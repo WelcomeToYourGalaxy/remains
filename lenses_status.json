@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-23T16:19:47.020676Z",
+ "checked": "2026-11-30T17:16:06.262626Z",
  "entries": {
   "36 CFR Part 800 (Section 106 regulations)": {
    "find": "36 CFR 800 protection of historic properties section 106 regulations",
@@ -58,9 +58,9 @@
    "state": "find-only"
   },
   "ArchSite (New Zealand)": {
-   "code": 500,
-   "note": "HTTP 500",
-   "state": "dead",
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked",
    "url": "https://www.archsite.org.nz/"
   },
   "Archaeological Resources Protection Act (US)": {
@@ -348,9 +348,8 @@
    "url": "https://www.historicenvironment.scot/"
   },
   "ICMP — International Commission on Missing Persons": {
-   "code": 403,
-   "note": "server refuses automated requests",
-   "state": "blocked",
+   "code": 202,
+   "state": "ok",
    "url": "https://www.icmp.int/"
   },
   "ICOM Code of Ethics for Museums": {
@@ -416,8 +415,9 @@
    "url": "https://www.arts.gov.au/"
   },
   "Inter-American Commission on Human Rights — petitions": {
-   "code": 200,
-   "state": "ok",
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked",
    "url": "https://www.oas.org/en/iachr/"
   },
   "Inter-American Court of Human Rights": {
@@ -533,8 +533,9 @@
    "url": "https://www.achp.gov/"
   },
   "National Conference of State Legislatures": {
-   "code": 200,
-   "state": "ok",
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked",
    "url": "https://www.ncsl.org/"
   },
   "National Congress of American Indians": {
@@ -780,8 +781,9 @@
    "url": "https://www.ohchr.org/en/treaty-bodies/human-rights-bodies-complaints-procedures"
   },
   "UNDRIP Article 12": {
-   "code": 200,
-   "state": "ok",
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked",
    "url": "https://social.desa.un.org/issues/indigenous-peoples"
   },
   "UNESCO 1970 Convention (illicit transfer)": {
@@ -789,9 +791,8 @@
    "state": "find-only"
   },
   "USGS EarthExplorer": {
-   "code": 503,
-   "note": "HTTP 503",
-   "state": "dead",
+   "code": 200,
+   "state": "ok",
    "url": "https://earthexplorer.usgs.gov/"
   },
   "Ukraine exhumation and identification": {
@@ -826,11 +827,11 @@
   }
  },
  "tally": {
-  "blocked": 19,
-  "dead": 9,
+  "blocked": 22,
+  "dead": 7,
   "find-only": 69,
   "moved-to-root": 0,
-  "ok": 73,
+  "ok": 72,
   "redirect": 2,
   "tls": 0
  }
