@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07T17:25:35.543672Z",
+ "checked": "2026-12-14T23:07:04.346706Z",
  "entries": {
   "36 CFR Part 800 (Section 106 regulations)": {
    "find": "36 CFR 800 protection of historic properties section 106 regulations",
@@ -41,8 +41,9 @@
    "state": "find-only"
   },
   "Advisory Council on Historic Preservation (US)": {
-   "code": 200,
-   "state": "ok",
+   "code": 504,
+   "note": "HTTP 504",
+   "state": "dead",
    "url": "https://www.achp.gov/"
   },
   "African Commission on Human and Peoples' Rights": {
@@ -59,8 +60,8 @@
    "state": "find-only"
   },
   "ArchSite (New Zealand)": {
-   "code": 500,
-   "note": "HTTP 500",
+   "code": 0,
+   "note": "The read operation timed out",
    "state": "dead",
    "url": "https://www.archsite.org.nz/"
   },
@@ -280,8 +281,9 @@
    "url": "https://forensic-architecture.org/"
   },
   "Forest Peoples Programme — legal and human rights": {
-   "code": 200,
-   "state": "ok",
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked",
    "url": "https://www.forestpeoples.org/"
   },
   "Fornsök (Sweden)": {
@@ -410,14 +412,15 @@
    "url": "https://indianlaw.org/"
   },
   "Indigenous Repatriation Program (Australia)": {
-   "code": 0,
-   "note": "The read operation timed out",
-   "state": "dead",
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked",
    "url": "https://www.arts.gov.au/"
   },
   "Inter-American Commission on Human Rights — petitions": {
-   "code": 200,
-   "state": "ok",
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked",
    "url": "https://www.oas.org/en/iachr/"
   },
   "Inter-American Court of Human Rights": {
@@ -528,13 +531,15 @@
    "url": "https://nctr.ca/"
   },
   "NHPA §106 and §304 (US)": {
-   "code": 200,
-   "state": "ok",
+   "code": 504,
+   "note": "HTTP 504",
+   "state": "dead",
    "url": "https://www.achp.gov/"
   },
   "National Conference of State Legislatures": {
-   "code": 200,
-   "state": "ok",
+   "code": 0,
+   "note": "The read operation timed out",
+   "state": "dead",
    "url": "https://www.ncsl.org/"
   },
   "National Congress of American Indians": {
@@ -825,11 +830,11 @@
   }
  },
  "tally": {
-  "blocked": 18,
-  "dead": 9,
+  "blocked": 21,
+  "dead": 11,
   "find-only": 69,
   "moved-to-root": 0,
-  "ok": 74,
+  "ok": 69,
   "redirect": 2,
   "tls": 0
  }
