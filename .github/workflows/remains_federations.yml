@@ -59,6 +59,11 @@ jobs:
         run: |
           ls -la fed_remains_part_*.json || echo "no parts downloaded"
           python harvest_remains.py
+      # Discards known-wrong rows, relabels mislabelled ones and refreshes the
+      # Wikidata sites. See the notes at the top of repair_records.py.
+      - name: Check and correct the records
+        run: python -u repair_records.py
+
       - name: Commit if changed
         # Do NOT merge. These jobs REGENERATE the file wholesale, so there is
         # nothing to reconcile -- and `git merge -X ours` cannot help anyway:
@@ -71,7 +76,7 @@ jobs:
         # So: take the remote exactly as it is, drop our freshly built file on top,
         # commit that. Survives deletes, concurrent edits and unrelated commits.
         env:
-          FILES: "remains.json.gz"
+          FILES: "remains.json.gz wikidata_sites.json.gz remains_set_aside.json.gz"
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

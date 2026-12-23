@@ -1,9 +1,16 @@
 {
- "checked": "2026-12-21T13:25:00.928220Z",
+ "checked": "2026-12-23T00:02:41.288319Z",
+ "tally": {
+  "find-only": 49,
+  "ok": 489,
+  "blocked": 64,
+  "dead": 31
+ },
  "entries": {
   "36 CFR Part 800 (Section 106 regulations)": {
-   "find": "36 CFR 800 protection of historic properties section 106 regulations",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ecfr.gov/current/title-36/chapter-VIII/part-800"
   },
   "ACHP — Section 106 objections and foreclosure": {
    "code": 200,
@@ -11,9 +18,8 @@
    "url": "https://www.achp.gov/"
   },
   "AHIMS (NSW)": {
-   "code": 0,
-   "note": "<urlopen error timed out>",
-   "state": "dead",
+   "code": 200,
+   "state": "ok",
    "url": "https://www.environment.nsw.gov.au/topics/heritage/aboriginal-cultural-heritage/aboriginal-heritage-information-management-system"
   },
   "AHIP Boundaries dataset (NSW)": {
@@ -23,7 +29,6 @@
   },
   "AIATSIS (Australia)": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://aiatsis.gov.au/"
   },
@@ -31,14 +36,25 @@
    "find": "APABE guidance treatment human remains archaeology England",
    "state": "find-only"
   },
+  "APSARA National Authority (Angkor)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://apsaraauthority.gov.kh/"
+  },
   "ASOR Cultural Heritage Initiatives": {
    "code": 200,
    "state": "ok",
    "url": "https://www.asor.org/"
   },
   "Aboriginal Heritage Act (Western Australia)": {
-   "find": "Aboriginal Heritage Act (Western Australia) full text",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.wa.gov.au/organisation/department-of-planning-lands-and-heritage/aboriginal-heritage-act-1972"
+  },
+  "Administration for the Protection of Cultural Properties": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gov.me/uzkd"
   },
   "Advisory Council on Historic Preservation (US)": {
    "code": 200,
@@ -50,23 +66,58 @@
    "state": "ok",
    "url": "https://achpr.au.int/"
   },
+  "Agence Nationale des Parcs Nationaux": {
+   "find": "Gabon Agence Nationale des Parcs Nationaux archaeology permit human remains",
+   "state": "find-only"
+  },
+  "Agency for Cultural Affairs (Bunkachō)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.bunka.go.jp/"
+  },
+  "Agency for Culture and Palaces (Slots- og Kulturstyrelsen)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://slks.dk/"
+  },
   "Ainu remains repatriation (Japan)": {
    "find": "Ainu human remains repatriation Hokkaido University government policy",
    "state": "find-only"
   },
   "American Association of Biological Anthropologists": {
-   "find": "American Association of Biological Anthropologists ethics human remains statement",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://bioanth.org/"
+  },
+  "Amt für Kultur (Office of Culture)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.llv.li/de/landesverwaltung/amt-fuer-kultur"
+  },
+  "Antiquities Division, Ministry of Natural Resources and Tourism": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.maliasili.go.tz/"
+  },
+  "Antiquities and Monuments Office": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.amo.gov.hk/"
+  },
+  "Antiquities, Monuments and Museum Corporation (AMMC)": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://ammcbahamas.com/"
   },
   "ArchSite (New Zealand)": {
-   "code": 500,
-   "note": "HTTP 500",
+   "code": 0,
    "state": "dead",
-   "url": "https://www.archsite.org.nz/"
+   "url": "https://nzarchaeology.org/archsite"
   },
   "Archaeological Resources Protection Act (US)": {
-   "find": "Archaeological Resources Protection Act 16 USC 470aa confidentiality",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nps.gov/subjects/archeology/archaeological-resources-protection-act.htm"
   },
   "Archaeological Survey of India": {
    "code": 200,
@@ -82,9 +133,25 @@
    "find": "Archis RCE archeologisch informatiesysteem Netherlands",
    "state": "find-only"
   },
+  "Archäologie Schweiz (links to cantonal archaeology services)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://archaeologie-schweiz.ch/"
+  },
+  "Arolsen Archives": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://arolsen-archives.org/"
+  },
   "Askeladden / Kulturminnesøk (Norway)": {
-   "find": "Askeladden Kulturminnesok Norway cultural heritage database",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.kulturminnesok.no/"
+  },
+  "Asociación para la Recuperación de la Memoria Histórica (Spain)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://memoriahistorica.org.es/"
   },
   "Assembly of First Nations (Canada)": {
    "code": 200,
@@ -92,13 +159,18 @@
    "url": "https://afn.ca/"
   },
   "Association on American Indian Affairs": {
-   "code": 200,
-   "state": "ok",
+   "code": 403,
+   "state": "blocked",
    "url": "https://www.indian-affairs.org/"
   },
   "Atlas des patrimoines / Patriarche (France)": {
    "find": "Atlas des patrimoines Patriarche carte archeologique nationale",
    "state": "find-only"
+  },
+  "Australian Human Rights Commission": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://humanrights.gov.au/"
   },
   "Australian Museum": {
    "code": 200,
@@ -106,33 +178,67 @@
    "url": "https://australian.museum/"
   },
   "Australian consulting archaeology standards": {
-   "find": "Australian Association of Consulting Archaeologists code of ethics standards",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.aacai.com.au/"
+  },
+  "Authorized Person of the Oliy Majlis of the Republic of Uzbekistan": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ombudsman.uz/"
   },
   "BABAO": {
    "code": 200,
    "state": "ok",
    "url": "https://babao.org.uk/"
   },
+  "Bahrain Authority for Culture and Antiquities": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://culture.gov.bh/"
+  },
   "Banco Nacional de Datos Genéticos (Argentina)": {
-   "find": "Banco Nacional de Datos Geneticos Argentina identificacion",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.argentina.gob.ar/banco-nacional-de-datos-geneticos"
+  },
+  "Barbados Museum & Historical Society": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.barbmuse.org.bb/"
   },
   "Belgian restitution of remains from the Congo": {
-   "find": "Belgium restitution human remains Congo AfricaMuseum provenance",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.africamuseum.be/en"
   },
   "Blue Shield International": {
-   "find": "Blue Shield International cultural property protection armed conflict",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://theblueshield.org/"
+  },
+  "Bundesdenkmalamt (Federal Monuments Authority)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.bda.gv.at/"
+  },
+  "Bureau of Cultural Heritage, Ministry of Culture": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.boch.gov.tw/"
+  },
+  "Bureau of Cultural and Historical Preservation": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.palaugov.pw/"
   },
   "Burial Act 1857 s.25 (England & Wales)": {
-   "find": "Burial Act 1857 s.25 (England & Wales) full text",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.legislation.gov.uk/ukpga/Vict/20-21/81/section/25"
   },
   "Business & Human Rights Resource Centre — lawsuits database": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://www.business-humanrights.org/en/from-us/lawsuits-database/"
   },
@@ -140,13 +246,53 @@
    "find": "Baastede Sami repatriation human remains Norway Sweden museum",
    "state": "find-only"
   },
+  "CAAF, forensic anthropology centre, Federal University of São Paulo": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.unifesp.br/reitoria/caaf/"
+  },
   "CERD early warning and urgent action": {
-   "find": "CERD early warning urgent action procedure OHCHR",
-   "state": "find-only"
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.ohchr.org/en/treaty-bodies/cerd/early-warning-and-urgent-action-procedure"
+  },
+  "CNRPAH, the national centre for research in prehistory, anthropology and history": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.cnrpah.org/"
+  },
+  "Cadw (Wales)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://cadw.gov.wales/"
   },
   "CalNAGPRA — a state law stronger than the federal one": {
-   "find": "California Native American Graves Protection and Repatriation Act CalNAGPRA",
+   "code": 403,
+   "state": "blocked",
+   "url": "https://nahc.ca.gov/calnagpra/"
+  },
+  "Canadian Human Rights Commission (Canada)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.chrc-ccdp.gc.ca/"
+  },
+  "Centre National de Documentation et de Recherche Scientifique (CNDRS)": {
+   "find": "Comoros Centre National de Documentation et de Recherche Scientifique (CNDRS) archaeology permit human remains",
    "state": "find-only"
+  },
+  "Centre National de Recherche pour le Développement": {
+   "find": "Chad Centre National de Recherche pour le Développement archaeology permit human remains",
+   "state": "find-only"
+  },
+  "Centre d'Études et de Recherche de Djibouti (CERD)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.cerd.dj/"
+  },
+  "Chancellor of Justice (Estonia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.oiguskantsler.ee/en"
   },
   "Charité Human Remains Project (Berlin)": {
    "find": "Charite Human Remains Project provenance colonial skulls Berlin",
@@ -157,27 +303,186 @@
    "state": "ok",
    "url": "https://www.archaeologists.net/"
   },
+  "Comision nacional de los derechos humanos (Mexico)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.cndh.org.mx/"
+  },
+  "Comisionado nacional de los derechos humanos (Honduras)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://conadeh.hn/"
+  },
   "Comisión Nacional de Búsqueda (Mexico)": {
    "find": "Comisión Nacional de Búsqueda registro fosas clandestinas",
    "state": "find-only"
+  },
+  "Comité supérieur des droits de l’Homme et des libertés fondamentales (Tunisia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://www.csdhlf.tn/"
+  },
+  "Comité sénégalais des droits de l’Homme (Senegal)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://cndh.sn/Accueil"
+  },
+  "Commission béninoise des droits de l’Homme (Benin)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://cbdh.bj/"
+  },
+  "Commission consultative des droits de l’Homme (Luxembourg)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ccdh.public.lu/fr.html"
+  },
+  "Commission for Human Rights and Good Governance (Tanzania)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.chragg.go.tz/"
+  },
+  "Commission for Protection Against Discrimination (Bulgaria)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://kzd-nondiscrimination.com/"
+  },
+  "Commission nationale consultative des droits de l’Homme (France)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.cncdh.fr/"
+  },
+  "Commission nationale des droits de l’Homme (Chad)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://cndh.td/fr/"
+  },
+  "Commission nationale des droits de l’Homme (Mali)": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://cndhmali.com/"
+  },
+  "Commission nationale des droits de l’Homme (Mauritania)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://cndh.mr/"
+  },
+  "Commission nationale des droits de l’Homme (Mauritius)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nhrc.govmu.org/nhrc/"
+  },
+  "Commission nationale des droits de l’Homme (Republic of the Congo)": {
+   "find": "Commission nationale des droits de l’Homme (Republic of the Congo) complaint",
+   "state": "find-only"
+  },
+  "Commission nationale des droits de l’Homme (Togo)": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://cndh-togo.org/"
+  },
+  "Commission nationale indépendante des droits de l’Homme (Burundi)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.cnidh.bi/"
+  },
+  "Commission nationale indépendante des droits de l’Homme (Madagascar)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.cnidh-madagascar.org/"
+  },
+  "Commission of Investigation on Enforced Disappeared Persons (Nepal)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ciedp.gov.np/"
+  },
+  "Commission on Human Rights (the Philippines)": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://chr.gov.ph/"
+  },
+  "Commission on Human Rights and Administrative Justice (Ghana)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://chraj.gov.gh/"
+  },
+  "Commission on Missing Persons (Serbia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://www.kznl.gov.rs/"
+  },
+  "Commission to Preserve National Monuments": {
+   "code": 503,
+   "state": "dead",
+   "url": "http://kons.gov.ba/"
+  },
+  "Commissioner for Administration and Human Rights (Cyprus)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ombudsman.gov.cy/ombudsman/ombudsman.nsf/index_gr/index_gr?OpenDocument&lang=el"
+  },
+  "Commissioner for Fundamental Rights (Hungary)": {
+   "find": "Commissioner for Fundamental Rights (Hungary) complaint",
+   "state": "find-only"
+  },
+  "Commissioner for Human Rights (Kazakhstan)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gov.kz/memleket/entities/ombudsman?lang=en"
+  },
+  "Commissioner for Human Rights (Poland)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://bip.brpo.gov.pl/pl"
   },
   "Committee on Enforced Disappearances — urgent actions": {
    "find": "Committee on Enforced Disappearances urgent action Article 30",
    "state": "find-only"
   },
   "Committee on Missing Persons in Cyprus": {
-   "find": "Committee on Missing Persons Cyprus exhumation identification bicommunal",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.cmp-cyprus.org/"
+  },
+  "Commonwealth War Graves Commission": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.cwgc.org/"
   },
   "Congress.gov — bill tracking": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://www.congress.gov/"
   },
+  "Conseil national des droits de l’Homme (Côte d’Ivoire)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://cndh.ci/"
+  },
+  "Conseil national des droits de l’Homme (Morocco)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://cndh.ma/fr"
+  },
+  "Consejo Nacional de Patrimonio Cultural": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://www.cnpc.cult.cu/"
+  },
+  "Consejo de Monumentos Nacionales": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.monumentos.gob.cl/"
+  },
   "Convention against Enforced Disappearance (ICPPED)": {
-   "find": "Convention against Enforced Disappearance (ICPPED) full text",
-   "state": "find-only"
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.ohchr.org/en/instruments-mechanisms/instruments/international-convention-protection-all-persons-enforced"
+  },
+  "Copernicus Browser": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://browser.dataspace.copernicus.eu/"
   },
   "Copernicus Data Space": {
    "code": 200,
@@ -185,22 +490,205 @@
    "url": "https://dataspace.copernicus.eu/"
   },
   "CourtListener and RECAP": {
-   "code": 200,
+   "code": 202,
    "state": "ok",
    "url": "https://www.courtlistener.com/"
+  },
+  "Cultural Affairs Bureau": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icm.gov.mo/"
+  },
+  "Cultural Heritage Agency": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://madaniymeros.uz/"
+  },
+  "Cultural Heritage Agency of Iceland (Minjastofnun Íslands)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.minjastofnun.is/"
   },
   "Cultural Survival": {
    "code": 200,
    "state": "ok",
    "url": "https://www.culturalsurvival.org/"
   },
-  "Digital Benin and colonial provenance projects": {
-   "find": "Digital Benin provenance colonial collections database",
+  "Cultural and Historic Preservation Office": {
+   "find": "Marshall Islands Cultural and Historic Preservation Office archaeology permit human remains",
    "state": "find-only"
   },
-  "Dutch committee on colonial collections": {
-   "find": "Commissie Koloniale Collecties Netherlands restitution",
+  "Danish Institute for Human Rights (Denmark)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.humanrights.dk/"
+  },
+  "Defense POW/MIA Accounting Agency": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.dpaa.mil/"
+  },
+  "Defensor del Pueblo (Spain)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.defensordelpueblo.es/"
+  },
+  "Defensoría del Pueblo (Argentina)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.dpn.gob.ar/"
+  },
+  "Defensoría del Pueblo (Bolivia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.defensoria.gob.bo/"
+  },
+  "Defensoría del Pueblo (Colombia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.defensoria.gov.co/"
+  },
+  "Defensoría del Pueblo (Costa Rica)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.dhr.go.cr/"
+  },
+  "Defensoría del Pueblo (Ecuador)": {
+   "find": "Defensoría del Pueblo (Ecuador) complaint",
    "state": "find-only"
+  },
+  "Defensoría del Pueblo (Panama)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.defensoria.gob.pa/portal/"
+  },
+  "Defensoría del Pueblo (Paraguay)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://defensoriadelpueblo.gov.py/"
+  },
+  "Defensoría del Pueblo (Peru)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.defensoria.gob.pe/"
+  },
+  "Defensoría del Pueblo (Venezuela)": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://www.defensoria.gob.ve/"
+  },
+  "Department for Communities, Historic Environment Division": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.communities-ni.gov.uk/topics/historic-environment"
+  },
+  "Department of Antiquities": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://doa.gov.ly/"
+  },
+  "Department of Archaeology": {
+   "code": 503,
+   "state": "dead",
+   "url": "http://www.archaeology.gov.lk/"
+  },
+  "Department of Archaeology and Museums": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://doam.gov.pk/"
+  },
+  "Department of Archaeology and National Museum": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://www.mora.gov.mm/"
+  },
+  "Department of Climate Change, Energy, the Environment and Water — heritage": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://www.dcceew.gov.au/parks-heritage/heritage"
+  },
+  "Department of Cultural Heritage": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://dsvh.gov.vn/"
+  },
+  "Department of Cultural Heritage, Ministry of Culture": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.cultura.ad/"
+  },
+  "Department of Culture": {
+   "find": "Tuvalu Department of Culture archaeology permit human remains",
+   "state": "find-only"
+  },
+  "Department of Culture and Dzongkha Development": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.moha.gov.bt/"
+  },
+  "Department of Culture, Ministry of Tourism": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gov.ls/"
+  },
+  "Department of Museums and Monuments (Uganda Museum)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.tourism.go.ug/"
+  },
+  "Department of National Heritage (Jabatan Warisan Negara)": {
+   "code": 429,
+   "state": "blocked",
+   "url": "https://www.heritage.gov.my/"
+  },
+  "Department of National Museum and Monuments": {
+   "code": 503,
+   "state": "dead",
+   "url": "https://www.gov.bw/arts-culture-heritage"
+  },
+  "Digital Benin": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://digitalbenin.org/"
+  },
+  "Direction Nationale du Patrimoine Culturel": {
+   "find": "Mali Direction Nationale du Patrimoine Culturel archaeology permit human remains",
+   "state": "find-only"
+  },
+  "Direction du Patrimoine Culturel, Ministère de la Culture": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.mjcc.gov.ma/"
+  },
+  "Directorate General of Antiquities, Ministry of Culture": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://culture.gov.lb/"
+  },
+  "Directorate of Culture": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://gov.sr/"
+  },
+  "Directorate-General of Antiquities and Museums": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://www.dgam.gov.sy/"
+  },
+  "Division of Culture": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://divisionofculture.gov.dm/"
+  },
+  "Documentation Center of Cambodia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://dccam.org/"
+  },
+  "Dutch committee on colonial collections": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://committee.kolonialecollecties.nl/"
   },
   "EAAF — Equipo Argentino de Antropología Forense": {
    "code": 200,
@@ -219,7 +707,6 @@
   },
   "EMRIP — Expert Mechanism on the Rights of Indigenous Peoples": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://www.ohchr.org/en/hrc-subsidiaries/expert-mechanism-on-indigenous-peoples"
   },
@@ -228,18 +715,43 @@
    "state": "ok",
    "url": "https://www.escr-net.org/"
   },
+  "ESJF — Jewish cemetery surveys": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.esjf-cemeteries.org/"
+  },
   "Earthjustice": {
    "code": 200,
    "state": "ok",
    "url": "https://earthjustice.org/"
   },
+  "Equality and Human Rights Commission (the United Kingdom)": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.equalityhumanrights.com/"
+  },
+  "Eswatini National Trust Commission": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.entc.org.sz/"
+  },
   "Ethics of ancient DNA and destructive sampling": {
    "find": "ancient DNA ethics guidelines destructive sampling human remains consent descendant communities",
    "state": "find-only"
   },
-  "European Association of Archaeologists": {
-   "find": "European Association of Archaeologists EAA statement human remains ethics",
+  "Ethiopian Heritage Authority": {
+   "find": "Ethiopia Ethiopian Heritage Authority archaeology permit human remains",
    "state": "find-only"
+  },
+  "Ethiopian Human Rights Commission": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ehrc.org/"
+  },
+  "European Association of Archaeologists": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.e-a-a.org/"
   },
   "European Court of Human Rights": {
    "code": 200,
@@ -262,17 +774,54 @@
    "url": "https://www.foia.gov/"
   },
   "Faro Convention (heritage and society)": {
-   "find": "Faro Convention (heritage and society) full text",
-   "state": "find-only"
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.coe.int/en/web/conventions/full-list?module=treaty-detail&treatynum=199"
+  },
+  "Faroe Islands National Museum (Tjóðsavnið)": {
+   "code": 429,
+   "state": "blocked",
+   "url": "https://tjodsavnid.fo/"
+  },
+  "Federal Office of Culture (Bundesamt für Kultur)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.bak.admin.ch/"
   },
   "Federal Register": {
-   "find": "Federal Register full text",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.federalregister.gov/"
   },
   "Field Museum repatriation catalogues": {
    "code": 200,
    "state": "ok",
    "url": "https://repatriation.fieldmuseum.org/"
+  },
+  "Fiji Museum": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.fijimuseum.org.fj/"
+  },
+  "Fine Arts Department": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.finearts.go.th/"
+  },
+  "Finnish Heritage Agency (Museovirasto)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.museovirasto.fi/"
+  },
+  "Finnish National Human Rights Institutions (Finland)": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.humanrightscentre.fi/"
+  },
+  "Flanders Heritage Agency (Onroerend Erfgoed)": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://www.onroerenderfgoed.be/"
   },
   "Forensic Architecture": {
    "code": 200,
@@ -281,40 +830,117 @@
   },
   "Forest Peoples Programme — legal and human rights": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://www.forestpeoples.org/"
   },
   "Fornsök (Sweden)": {
-   "find": "Fornsok Riksantikvarieambetet fornlamningsregister search",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://app.raa.se/open/fornsok/"
   },
   "Fund og Fortidsminder (Denmark)": {
    "find": "Fund og Fortidsminder Slots- og Kulturstyrelsen database",
    "state": "find-only"
   },
+  "General Directorate of Cultural Heritage and Museums": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://kvmgm.ktb.gov.tr/"
+  },
+  "General Organization of Antiquities and Museums (GOAM)": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://goam.gov.ye/"
+  },
+  "German Contact Point for Collections from Colonial Contexts": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.germancontactpoint.org/"
+  },
+  "German Institute for Human Rights (Germany)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.institut-fuer-menschenrechte.de/en/"
+  },
   "German Museums Association guidance on human remains": {
    "find": "Deutscher Museumsbund Empfehlungen menschliche Überreste",
    "state": "find-only"
   },
+  "Ghana Museums and Monuments Board": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://gmmb.gov.gh/"
+  },
   "Global Forest Watch": {
    "code": 200,
-   "final": "https://globalnaturewatch.org/",
-   "note": "resolves to a different URL",
-   "state": "redirect",
+   "state": "ok",
    "url": "https://www.globalforestwatch.org/"
+  },
+  "Government of Benin (the ministry responsible for culture)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gouv.bj/"
+  },
+  "Government of Grenada (the ministry responsible for culture)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gov.gd/"
+  },
+  "Government of Malawi (the ministry responsible for museums and monuments)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.malawi.gov.mw/"
+  },
+  "Government of Nauru, Department of Internal Affairs": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nauru.gov.nr/"
+  },
+  "Government of St Kitts and Nevis (the department responsible for culture)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gov.kn/"
+  },
+  "Government of St Vincent and the Grenadines (the ministry responsible for culture)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gov.vc/"
+  },
+  "Government portal (the ministry responsible for culture)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.guineaecuatorialpress.com/"
+  },
+  "Government services portal (the ministry responsible for culture and the National Museum)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://solomons.gov.sb/"
+  },
+  "Greenland National Museum and Archives (Nunatta Katersugaasivia Allagaateqarfialu)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nka.gl/"
   },
   "Ground-penetrating radar guidance for burial survey": {
    "find": "ground penetrating radar guidance unmarked graves survey limitations",
    "state": "find-only"
   },
+  "Guam Historic Resources Division": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://historicguam.org/"
+  },
   "Hawaiʻi HRS Chapter 6E and burial rules": {
    "find": "Hawaii Revised Statutes 6E burial sites HAR 13-300 iwi kupuna",
    "state": "find-only"
   },
+  "Heritage Commission": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://heritage.moc.gov.sa/"
+  },
   "Heritage Gateway (England)": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://www.heritagegateway.org.uk/gateway/"
   },
@@ -334,12 +960,17 @@
    "url": "https://www.heritage.org.nz/"
   },
   "Heritage New Zealand Pouhere Taonga Act 2014": {
-   "find": "Heritage New Zealand Pouhere Taonga Act 2014 full text",
-   "state": "find-only"
+   "code": 202,
+   "state": "ok",
+   "url": "https://www.legislation.govt.nz/act/public/2014/0026/latest/DLM4005414.html"
+  },
+  "High Commission for Human Rights (Iraq)": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.ihchr.iq/"
   },
   "Historic England": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://historicengland.org.uk/"
   },
@@ -348,20 +979,668 @@
    "state": "ok",
    "url": "https://www.historicenvironment.scot/"
   },
-  "ICMP — International Commission on Missing Persons": {
+  "Human Rights Commission (Maldives)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://hrcm.org.mv/en"
+  },
+  "Human Rights Commission (New Zealand)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://tikatangata.org.nz/"
+  },
+  "Human Rights Commission (Northern Ireland)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nihrc.org/"
+  },
+  "Human Rights Commission (Sierra Leone)": {
+   "find": "Human Rights Commission (Sierra Leone) complaint",
+   "state": "find-only"
+  },
+  "Human Rights Commission (Sri Lanka)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.hrcsl.lk/"
+  },
+  "Human Rights Commission (Uganda)": {
+   "find": "Human Rights Commission (Uganda) complaint",
+   "state": "find-only"
+  },
+  "Human Rights Commission (Zambia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://hrc.org.zm/"
+  },
+  "Human Rights Commission (Zimbabwe)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://zhrc.org.zw/"
+  },
+  "Human Rights Commission of Malaysia (SUHAKAM)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://suhakam.org.my/"
+  },
+  "Human Rights Commissioner (Ombudsman) (Azerbaijan)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ombudsman.az/en/"
+  },
+  "Human Rights Defender (Armenia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ombuds.am/"
+  },
+  "Human Rights Ombudsman (Slovenia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.varuh-rs.si/"
+  },
+  "Human Rights and Anti-Discrimination Commission (Fiji)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.fhradc.org.fj/"
+  },
+  "Human Rights commission (South Africa)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.sahrc.org.za/"
+  },
+  "Hungarian National Museum, National Institute of Archaeology": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
+   "url": "https://mnm.hu/"
+  },
+  "ICMP — International Commission on Missing Persons": {
+   "code": 200,
+   "state": "ok",
    "url": "https://www.icmp.int/"
   },
   "ICOM Code of Ethics for Museums": {
-   "find": "ICOM Code of Ethics for Museums full text",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://icom.museum/en/resources/standards-guidelines/code-of-ethics/"
+  },
+  "ICOM Red Lists": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://icom.museum/en/red-lists/"
   },
   "ICOMOS": {
    "code": 200,
    "state": "ok",
    "url": "https://www.icomos.org/"
+  },
+  "ICOMOS Albania": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Andorra": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Argentina": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Armenia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos-armenia.org"
+  },
+  "ICOMOS Australia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://australia.icomos.org"
+  },
+  "ICOMOS Austria": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.at"
+  },
+  "ICOMOS Azerbaijan": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://icomos.org.az/"
+  },
+  "ICOMOS Bahrain": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Bangladesh": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Barbados": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Belarus": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Belgium": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://belgium-icomos.org"
+  },
+  "ICOMOS Bolivia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Bosnia and Herzegovina": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomosubih.ba"
+  },
+  "ICOMOS Brazil": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org.br"
+  },
+  "ICOMOS Bulgaria": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos-bg.org"
+  },
+  "ICOMOS Burkina Faso": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Cambodia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Cameroon": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Canada": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.canada.icomos.org"
+  },
+  "ICOMOS Chad": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Chile": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS China": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://www.icomoschina.org.cn/"
+  },
+  "ICOMOS Colombia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Comoros": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Costa Rica": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Croatia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Cuba": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Cyprus": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Czechia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Côte d'Ivoire": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Denmark": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://danmark.icomos.org"
+  },
+  "ICOMOS Dominican Republic": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Estonia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://estonia.icomos.org"
+  },
+  "ICOMOS Ethiopia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Finland": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.fi"
+  },
+  "ICOMOS France": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomosfrance.fr"
+  },
+  "ICOMOS Georgia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org.ge"
+  },
+  "ICOMOS Germany": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.de"
+  },
+  "ICOMOS Greece": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://icomos.gr"
+  },
+  "ICOMOS Guatemala": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Haiti": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Honduras": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Hungary": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.hu"
+  },
+  "ICOMOS Iceland": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomosiceland.is"
+  },
+  "ICOMOS India": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomosindia.com"
+  },
+  "ICOMOS Indonesia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://icomosindonesia.org/"
+  },
+  "ICOMOS Iran": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Ireland": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.ie"
+  },
+  "ICOMOS Israel": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Italy": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomositalia.com"
+  },
+  "ICOMOS Japan": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://icomosjapan.org"
+  },
+  "ICOMOS Jordan": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Kazakhstan": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Latvia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Lebanon": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Lithuania": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Luxembourg": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Madagascar": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Malaysia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://miklweb.wixsite.com/icomosmalaysia"
+  },
+  "ICOMOS Mali": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Malta": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://malta.icomos.org"
+  },
+  "ICOMOS Mauritius": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Mexico": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Moldova": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Monaco": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Mongolia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Montenegro": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Morocco": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Myanmar": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Nepal": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://icomosnepal.org.np/"
+  },
+  "ICOMOS Netherlands (Kingdom of the)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.nl"
+  },
+  "ICOMOS New Zealand": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://icomos.org.nz"
+  },
+  "ICOMOS Nicaragua": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Nigeria": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS North Macedonia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://macedonia.icomos.org"
+  },
+  "ICOMOS Norway": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.no"
+  },
+  "ICOMOS Pakistan": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.neduet.edu.pk/arch_planning/ICOMOS"
+  },
+  "ICOMOS Palestine": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Panama": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Paraguay": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Peru": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://peru.icomos.org"
+  },
+  "ICOMOS Philippines": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://philippines.icomos.org"
+  },
+  "ICOMOS Poland": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://www.icomos-poland.org"
+  },
+  "ICOMOS Portugal": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.pt"
+  },
+  "ICOMOS Qatar": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Romania": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Russia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Saudi Arabia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Senegal": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Serbia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos-serbia.com"
+  },
+  "ICOMOS Seychelles": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Singapore": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos-sg.org"
+  },
+  "ICOMOS Slovakia": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://www.icomos.sk"
+  },
+  "ICOMOS Slovenia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.si"
+  },
+  "ICOMOS South Africa": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS South Korea": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos-korea.or.kr"
+  },
+  "ICOMOS Spain": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://icomos.es"
+  },
+  "ICOMOS Sri Lanka": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.lk"
+  },
+  "ICOMOS Sudan": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos-sudan.org/pages/contact"
+  },
+  "ICOMOS Sweden": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://icomos.se"
+  },
+  "ICOMOS Switzerland": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.ch"
+  },
+  "ICOMOS Syrian Arab Republic": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Thailand": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Togo": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Trinidad and Tobago": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Tunisia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Türkiye": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org.tr"
+  },
+  "ICOMOS Ukraine": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS United Kingdom": {
+   "code": 202,
+   "state": "ok",
+   "url": "http://www.icomos-uk.org"
+  },
+  "ICOMOS United States of America": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://www.usicomos.org"
+  },
+  "ICOMOS Uruguay": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
+  },
+  "ICOMOS Venezuela": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://icomosdevenezuela.blogspot.com/"
+  },
+  "ICOMOS Zambia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icomos.org/national-committees/"
   },
   "ICRC — missing persons and the dead": {
    "code": 200,
@@ -374,8 +1653,9 @@
    "url": "https://www.cao-ombudsman.org/"
   },
   "ILO Convention 169 — Article 24 representations": {
-   "find": "ILO Convention 169 Article 24 representation procedure NORMLEX",
-   "state": "find-only"
+   "code": 403,
+   "state": "blocked",
+   "url": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:12100:0::NO::P12100_ILO_CODE:C169"
   },
   "INAH (Mexico)": {
    "code": 200,
@@ -384,26 +1664,48 @@
   },
   "INRAP (France)": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://www.inrap.fr/"
   },
   "INTERPOL Disaster Victim Identification": {
-   "find": "INTERPOL DVI guide disaster victim identification standards",
-   "state": "find-only"
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.interpol.int/How-we-work/Forensics/Disaster-Victim-Identification-DVI"
   },
   "INTERPOL Stolen Works of Art database": {
-   "find": "INTERPOL Stolen Works of Art database full text",
-   "state": "find-only"
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.interpol.int/en/Crimes/Cultural-heritage-crime/Stolen-Works-of-Art-Database"
   },
   "IPHAN (Brazil)": {
-   "find": "IPHAN patrimonio arqueologico licenciamento endosso",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gov.br/iphan/pt-br"
   },
   "IWGIA": {
    "code": 200,
    "state": "ok",
    "url": "https://www.iwgia.org/en/"
+  },
+  "Independent Commission for Human Rights (Palestine)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ichr.ps/home"
+  },
+  "Independent Commission for the Location of Victims’ Remains": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.iclvr.ie/"
+  },
+  "Independent Institution on Missing Persons in Syria (UN)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://iimp.un.org/"
+  },
+  "Independent National Commission on Human Rights (Liberia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.inchrlib.org/index.php"
   },
   "Indian Law Resource Center": {
    "code": 200,
@@ -411,20 +1713,132 @@
    "url": "https://indianlaw.org/"
   },
   "Indigenous Repatriation Program (Australia)": {
-   "code": 403,
-   "note": "server refuses automated requests",
-   "state": "blocked",
+   "code": 0,
+   "state": "dead",
    "url": "https://www.arts.gov.au/"
+  },
+  "Institución Nacional de Derechos Humanos (Uruguay) — search for the disappeared": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/"
+  },
+  "Institución nacional de derechos humanos y defensoría del pueblo (Uruguay)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/"
+  },
+  "Institut National du Patrimoine (INP)": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://www.inp2020.tn/"
+  },
+  "Institut d'Archéologie de la Nouvelle-Calédonie et du Pacifique": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://www.iancp.nc/"
+  },
+  "Institut de Recherches en Sciences Humaines, Université Abdou Moumouni": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://uam.edu.ne/"
+  },
+  "Institut de Sauvegarde du Patrimoine National (ISPAN)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ispan.gouv.ht/"
+  },
+  "Institut des Musées Nationaux du Congo": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://imnc.cd/"
+  },
+  "Institut du Patrimoine / Direction des Affaires Culturelles": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.gouv.mc/"
+  },
+  "Institut national de recherches archéologiques (INRA)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://inra.public.lu/"
+  },
+  "Institute for the Protection of Cultural Heritage of Slovenia (ZVKDS)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.zvkds.si/"
+  },
+  "Institute for the Protection of Cultural Monuments of Serbia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://heritage.gov.rs/"
+  },
+  "Institute of Archaeology, National Academy of Sciences, which advises on excavation permits": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://iananu.org.ua/"
+  },
+  "Institute of Archaeology, National Institute of Culture and History (NICH)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nichbelize.org/"
+  },
+  "Institute of Archaeology, Russian Academy of Sciences (excavation permits review)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.archaeolog.ru/"
+  },
+  "Institute of History, National Academy of Sciences, which carries out and advises on archaeology": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://history.by/"
+  },
+  "Institute of Human Rights Ombudsman (Bosnia and Herzegovina)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ombudsmen.gov.ba/"
+  },
+  "Instituto Colombiano de Antropología e Historia (ICANH)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.icanh.gov.co/"
+  },
+  "Instituto Hondureño de Antropología e Historia (IHAH)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ihah.hn/"
+  },
+  "Instituto Nacional de Antropología y Pensamiento Latinoamericano (INAPL)": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://inapl.cultura.gob.ar/"
+  },
+  "Instituto Nacional de Patrimonio Cultural (INPC)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.patrimoniocultural.gob.ec/"
+  },
+  "Instituto Nicaragüense de Cultura": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.inc.gob.ni/"
+  },
+  "Instituto do Património Cultural (IPC)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ipc.cv/"
+  },
+  "Instituto nacional de derechos humanos (Chile)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.indh.cl/"
   },
   "Inter-American Commission on Human Rights — petitions": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://www.oas.org/en/iachr/"
   },
   "Inter-American Court of Human Rights": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://www.corteidh.or.cr/"
   },
@@ -438,40 +1852,300 @@
    "state": "ok",
    "url": "https://itk.ca/"
   },
+  "Irish human Rights and Equality Commission (Ireland)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ihrec.ie/"
+  },
   "Island Burial Councils (Hawaiʻi)": {
-   "find": "Hawaii Island Burial Council SHPD iwi kupuna burial treatment plan",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://dlnr.hawaii.gov/shpd/"
+  },
+  "Israel Antiquities Authority": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.antiquities.org.il/"
+  },
+  "Istituti Culturali / Musei di Stato": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.museidistato.sm/"
   },
   "Iziko Museums / UCT human remains (South Africa)": {
-   "find": "Iziko Museums South Africa human remains restitution UCT skeletal collection",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.iziko.org.za/"
+  },
+  "Jamaica National Heritage Trust": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.jnht.com/"
+  },
+  "JewishGen Cemetery Discovery Project": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://iajgscemetery.org/"
   },
   "Karanga Aotearoa Repatriation Programme, Te Papa (NZ)": {
    "code": 200,
    "state": "ok",
    "url": "https://www.tepapa.govt.nz/"
   },
+  "Korea Heritage Service": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://www.khs.go.kr/"
+  },
+  "Kosovo Council for Cultural Heritage": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://kktk.rks-gov.net/"
+  },
   "Ley 20/2022 de Memoria Democrática (Spain)": {
    "code": 200,
    "state": "ok",
    "url": "https://www.boe.es/"
   },
+  "Malawi Human Rights Commission": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://mhrcmw.org/"
+  },
+  "Mapa de Fosas (Spain)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.mpr.gob.es/memoriademocratica/mapa-de-fosas/Paginas/index.aspx"
+  },
   "Mass Graves Directorate (Iraq)": {
-   "find": "Iraq Mass Graves Directorate Martyrs Foundation exhumation Yazidi",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://alshuhadaa.gov.iq/"
   },
   "Memoria Abierta (Argentina)": {
    "code": 200,
    "state": "ok",
    "url": "https://memoriaabierta.org.ar/wp/en/inicio/"
   },
+  "Ministerio de Cultura (Dirección Nacional de Patrimonio Cultural)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://micultura.gob.pa/"
+  },
+  "Ministerio de Cultura (Dirección Nacional de Patrimonio Monumental)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.cultura.gob.do/"
+  },
+  "Ministerio de Cultura (Dirección de Arqueología)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.cultura.gob.sv/"
+  },
+  "Ministerio de Cultura (Instituto del Patrimonio Cultural de España); permits sit with each autonomous community": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ipce.cultura.gob.es/"
+  },
   "Ministerio de Cultura CIRA (Peru)": {
-   "find": "Peru Ministerio de Cultura CIRA certificado inexistencia restos arqueologicos",
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gob.pe/cultura"
+  },
+  "Ministerio de Cultura y Deportes (Dirección General del Patrimonio Cultural y Natural)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://mcd.gob.gt/"
+  },
+  "Ministerio de Culturas (Unidad de Arqueología y Museos)": {
+   "find": "Bolivia Ministerio de Culturas (Unidad de Arqueología y Museos) archaeology permit human remains",
+   "state": "find-only"
+  },
+  "Ministerio de Educación y Cultura (Comisión del Patrimonio Cultural de la Nación)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gub.uy/ministerio-educacion-cultura/"
+  },
+  "Ministerio del Poder Popular para la Cultura": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://www.mincultura.gob.ve/"
+  },
+  "Ministero della Cultura, Direzione generale Archeologia, Belle Arti e Paesaggio": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://dgabap.cultura.gov.it/"
+  },
+  "Ministry of Arts and Culture, which oversees the National Heritage Fund": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://culture.govmu.org/"
+  },
+  "Ministry of Croatian Veterans (Croatia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://branitelji.gov.hr/"
+  },
+  "Ministry of Cultural Development": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://www.culture.gov.ck/"
+  },
+  "Ministry of Cultural Heritage, Tourism and Handicrafts": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://www.mcth.ir/"
+  },
+  "Ministry of Culture": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.medeniyet.gov.tm/"
+  },
+  "Ministry of Culture (Ephorates of Antiquities)": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.culture.gov.gr/"
+  },
+  "Ministry of Culture (Kementerian Kebudayaan)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.kemenbud.go.id/"
+  },
+  "Ministry of Culture (National Institute of Cultural Heritage)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://mincult.gov.ao/"
+  },
+  "Ministry of Culture and Fine Arts": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.mcfa.gov.kh/"
+  },
+  "Ministry of Culture and Information": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gov.kz/memleket/entities/mam"
+  },
+  "Ministry of Culture and Internal Affairs": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.mcia.gov.ki/"
+  },
+  "Ministry of Culture and Media, Directorate for the Protection of Cultural Heritage": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://min-kulture.gov.hr/"
+  },
+  "Ministry of Culture and Tourism": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.kultura.gov.mk/"
+  },
+  "Ministry of Culture and Tourism, Department of Heritage": {
+   "find": "Laos Ministry of Culture and Tourism, Department of Heritage archaeology permit human remains",
+   "state": "find-only"
+  },
+  "Ministry of Culture, Department of State Protection of Cultural Heritage": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://culture.gov.ru/"
+  },
+  "Ministry of Culture, Information and Youth Policy": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://minculture.gov.kg/"
+  },
+  "Ministry of Culture, Museums and National Heritage": {
+   "find": "South Sudan Ministry of Culture, Museums and National Heritage archaeology permit human remains",
+   "state": "find-only"
+  },
+  "Ministry of Culture; Department of Culture and Tourism – Abu Dhabi": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://dct.gov.ae/"
+  },
+  "Ministry of Education, Sports and Culture (Culture Division)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.mesc.gov.ws/"
+  },
+  "Ministry of Heritage and Tourism": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://mht.gov.om/"
+  },
+  "Ministry of Information (gateway to government bodies, including those for culture)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://shabait.com/"
+  },
+  "Ministry of Information and Culture (Institute of Archaeology)": {
+   "find": "Afghanistan Ministry of Information and Culture (Institute of Archaeology) archaeology permit human remains",
+   "state": "find-only"
+  },
+  "Ministry of Information, Cultural Affairs and Tourism": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.micat.gov.lr/"
+  },
+  "Ministry of National Unity and Civic Engagement (Rwanda)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.minubumwe.gov.rw/"
+  },
+  "Ministry of Tourism and Antiquities": {
+   "find": "Palestine Ministry of Tourism and Antiquities archaeology permit human remains",
+   "state": "find-only"
+  },
+  "Ministry of Tourism and Antiquities, which includes the Supreme Council of Antiquities": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://mota.gov.eg/"
+  },
+  "Ministère de la Communication et de la Culture": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.mcc.gov.mg/"
+  },
+  "Ministère de la Communication, de la Culture, des Arts et du Tourisme": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.culture.gov.bf/"
+  },
+  "Ministère de la Culture": {
+   "find": "Togo Ministère de la Culture archaeology permit human remains",
+   "state": "find-only"
+  },
+  "Ministère de la Culture et de la Francophonie": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.culture.gouv.ci/"
+  },
+  "Ministère de la Culture, des Arts, de la Communication": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.culture.gov.mr/"
+  },
+  "Ministère de la Culture, du Tourisme et de l'Artisanat": {
+   "find": "Guinea Ministère de la Culture, du Tourisme et de l'Artisanat archaeology permit human remains",
+   "state": "find-only"
+  },
+  "Ministère des Arts et de la Culture": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.minac.gov.cm/"
+  },
+  "Ministère en charge de la Culture": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.mincom.gov.bi/"
+  },
+  "Ministério da Cultura": {
+   "find": "Guinea-Bissau Ministério da Cultura archaeology permit human remains",
    "state": "find-only"
   },
   "Minority Rights Group — strategic litigation": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://minorityrights.org/"
   },
@@ -479,10 +2153,35 @@
    "find": "Missing Persons Institute Bosnia Herzegovina exhumation",
    "state": "find-only"
   },
+  "Missing Persons Resource Center (Kosovo)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://mprc-ks.org/"
+  },
+  "Monuments Board of the Slovak Republic": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.pamiatky.sk/"
+  },
+  "Monuments and Relics Commission": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.sierraleoneheritage.org/"
+  },
+  "Museo Nacional de Costa Rica (Departamento de Antropología e Historia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.museocostarica.go.cr/"
+  },
   "Museums Association (UK) — ethics": {
    "code": 200,
    "state": "ok",
    "url": "https://www.museumsassociation.org/"
+  },
+  "Museums Department": {
+   "code": 401,
+   "state": "blocked",
+   "url": "http://www.museums.gov.bn/"
   },
   "Musée du quai Branly (France)": {
    "code": 200,
@@ -490,8 +2189,9 @@
    "url": "https://www.quaibranly.fr/en/"
   },
   "NAGPRA Review Committee": {
-   "find": "NAGPRA Review Committee dispute findings recommendation",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nps.gov/subjects/nagpra/review-committee.htm"
   },
   "NAGPRA and 43 CFR Part 10 (US)": {
    "code": 200,
@@ -499,14 +2199,14 @@
    "url": "https://www.nps.gov/subjects/nagpra/the-law.htm"
   },
   "NAGPRA civil penalties": {
-   "find": "NAGPRA civil penalty allegation failure to comply museum National Park Service",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nps.gov/subjects/nagpra/enforcement.htm"
   },
   "NAGPRA notices index": {
-   "code": 0,
-   "note": "<urlopen error [Errno -5] No address associated with hostname>",
-   "state": "dead",
-   "url": "https://home1.nps.gov/nagpra/NOTICES/INDEX.HTM"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nps.gov/subjects/nagpra/databases.htm"
   },
   "NATHPO — Tribal Historic Preservation Officers (US)": {
    "code": 200,
@@ -515,7 +2215,6 @@
   },
   "NCAP — National Collection of Aerial Photography": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://www.ncap.org/"
   },
@@ -534,9 +2233,88 @@
    "state": "ok",
    "url": "https://www.achp.gov/"
   },
-  "National Conference of State Legislatures": {
+  "National Advisory Committee on Residential Schools Missing Children and Unmarked Burials (Canada)": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://nac-cnn.ca/"
+  },
+  "National Agency for Cultural Heritage Preservation": {
    "code": 200,
    "state": "ok",
+   "url": "https://heritagesites.ge/"
+  },
+  "National Archaeological Agency (Agenția Națională Arheologică)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ana.md/"
+  },
+  "National Authority for the Protection of Cultural Heritage": {
+   "find": "North Korea National Authority for the Protection of Cultural Heritage archaeology permit human remains",
+   "state": "find-only"
+  },
+  "National Center for Cultural Heritage": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ncch.gov.mn/"
+  },
+  "National Centre for Arts and Culture (NCAC)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ncac.gm/"
+  },
+  "National Centre for Cultural Heritage": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://heritage.gov.mv/"
+  },
+  "National Centre for Human Rights (Jordan)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nchr.org.jo/en/"
+  },
+  "National Commission for Culture and the Arts": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://ncca.gov.ph/"
+  },
+  "National Commission for Human Rights (Greece)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nchr.gr/"
+  },
+  "National Commission for Human Rights (Pakistan)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nchr.gov.pk/"
+  },
+  "National Commission for Human Rights (Rwanda)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.cndp.org.rw/"
+  },
+  "National Commission for Museums and Monuments": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ncmm.gov.ng/"
+  },
+  "National Commission on Human Rights (Indonesia)": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.komnasham.go.id/"
+  },
+  "National Commission on Human Rights (Kenya)": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://www.knchr.org/"
+  },
+  "National Commission on Human Rights and Freedoms (Cameroon)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://cdhc.cm/"
+  },
+  "National Conference of State Legislatures": {
+   "code": 403,
+   "state": "blocked",
    "url": "https://www.ncsl.org/"
   },
   "National Congress of American Indians": {
@@ -544,20 +2322,179 @@
    "state": "ok",
    "url": "https://www.ncai.org/"
   },
-  "National Library of Scotland georeferenced maps": {
-   "find": "National Library of Scotland georeferenced maps full text",
+  "National Corporation for Antiquities and Museums (NCAM)": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://sudannationalmuseum.com/"
+  },
+  "National Council for Civil Liberties and Human Rights (Libya)": {
+   "find": "National Council for Civil Liberties and Human Rights (Libya) complaint",
    "state": "find-only"
+  },
+  "National Council for Culture, Arts and Letters": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.nccal.gov.kw/"
+  },
+  "National Council for Human Rights (Egypt)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nchr.eg/en"
+  },
+  "National Cultural Heritage Administration (NCHA)": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://www.ncha.gov.cn/"
+  },
+  "National Heritage Board": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nhb.gov.sg/"
+  },
+  "National Heritage Board (Muinsuskaitseamet)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.muinsuskaitseamet.ee/"
+  },
+  "National Heritage Board (NKMP)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nkmp.gov.lv/"
+  },
+  "National Heritage Conservation Commission, under the Ministry of Tourism": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.mot.gov.zm/"
+  },
+  "National Heritage Council of Namibia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nhc-nam.org/"
+  },
+  "National Heritage Institute (NPÚ)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.npu.cz/"
+  },
+  "National Human Rights Commission (Bangladesh)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nhrc.org.bd/"
+  },
+  "National Human Rights Commission (DR Congo)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://cndh.cd/"
+  },
+  "National Human Rights Commission (India)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nhrc.nic.in/"
+  },
+  "National Human Rights Commission (Mongolia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://mn-nhrc.org/eng/"
+  },
+  "National Human Rights Commission (Nepal)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nhrcnepal.org/"
+  },
+  "National Human Rights Commission (Nigeria)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nigeriarights.gov.ng/"
+  },
+  "National Human Rights Commission (Oman)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ohrc.om/en/"
+  },
+  "National Human Rights Commission (Thailand)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nhrc.or.th/introduction"
+  },
+  "National Human Rights Commission of Korea (South Korea)": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://www.humanrights.go.kr/eng/main/view"
+  },
+  "National Human Rights Commission of The Gambia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gm-nhrc.org/"
+  },
+  "National Human Rights Committee (Qatar)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nhrc-qa.org/"
+  },
+  "National Human Rights Council of Algeria / Conseil National des Droits de l’Homme": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://cndh.org.dz/"
+  },
+  "National Institute of Cultural Heritage (IKTK)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://iktk.gov.al/"
+  },
+  "National Institute of Cultural Heritage (NID)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nid.pl/"
+  },
+  "National Institute of Heritage (INP)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://patrimoniu.ro/"
+  },
+  "National Institution for Human Rights (Bahrain)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nihr.org.bh/EN/"
+  },
+  "National Library of Scotland georeferenced maps": {
+   "code": 405,
+   "state": "blocked",
+   "url": "https://maps.nls.uk/"
   },
   "National Monuments Service (Ireland)": {
    "code": 200,
    "state": "ok",
    "url": "https://www.archaeology.ie/"
   },
-  "National NAGPRA Inventories database": {
-   "code": 404,
-   "note": "HTTP 404",
+  "National Museum and Art Gallery": {
+   "code": 0,
    "state": "dead",
-   "url": "https://apps.cr.nps.gov/nagprapublic/Home/Inventory"
+   "url": "https://www.museumpng.gov.pg/"
+  },
+  "National Museum of Denmark (Danefæ and archaeology)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://natmus.dk/"
+  },
+  "National Museum of the Philippines": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nationalmuseum.gov.ph/"
+  },
+  "National Museums and Monuments of Zimbabwe": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nmmz.co.zw/"
+  },
+  "National Museums of Kenya": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://museums.or.ke/"
+  },
+  "National NAGPRA Inventories database": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nps.gov/subjects/nagpra/databases.htm"
   },
   "National NAGPRA Program (US)": {
    "code": 200,
@@ -565,32 +2502,29 @@
    "url": "https://www.nps.gov/subjects/nagpra/index.htm"
   },
   "National NAGPRA Summaries database": {
-   "code": 404,
-   "note": "HTTP 404",
-   "state": "dead",
-   "url": "https://apps.cr.nps.gov/nagprapublic/Home/Summary"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nps.gov/subjects/nagpra/databases.htm"
   },
   "National NAGPRA Unclaimed Lists": {
-   "code": 404,
-   "note": "HTTP 404",
-   "state": "dead",
-   "url": "https://apps.cr.nps.gov/nagprapublic/Home/UnclaimedList"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nps.gov/subjects/nagpra/databases.htm"
   },
   "National NAGPRA grants database": {
-   "code": 404,
-   "note": "HTTP 404",
-   "state": "dead",
-   "url": "https://apps.cr.nps.gov/nagprapublic/Home/Grant"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nps.gov/subjects/nagpra/databases.htm"
   },
   "National NAGPRA grants programme": {
-   "find": "National NAGPRA consultation documentation repatriation grants apply",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nps.gov/subjects/nagpra/grants.htm"
   },
   "National NAGPRA newspaper notices": {
-   "code": 404,
-   "note": "HTTP 404",
-   "state": "dead",
-   "url": "https://apps.cr.nps.gov/nagprapublic/Home/NID"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nps.gov/subjects/nagpra/databases.htm"
   },
   "National NAGPRA public databases": {
    "code": 200,
@@ -599,24 +2533,39 @@
   },
   "National Native Title Tribunal (Australia)": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "http://www.nntt.gov.au/"
   },
+  "National Parks Authority": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nationalparksantigua.com/"
+  },
   "National Parks and Wildlife Act 1974 s.90 (NSW)": {
-   "find": "National Parks and Wildlife Act 1974 s.90 (NSW) full text",
-   "state": "find-only"
+   "code": 403,
+   "state": "blocked",
+   "url": "https://legislation.nsw.gov.au/view/html/inforce/current/act-1974-080"
+  },
+  "National Prosecuting Authority — Missing Persons Task Team (South Africa)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.npa.gov.za/"
+  },
+  "National Trust of Guyana": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ntg.gov.gy/"
+  },
+  "National Trust of Trinidad and Tobago": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nationaltrust.tt/"
   },
   "Native American Consultation Database (US)": {
    "find": "NPS Native American Consultation Database NACD",
    "state": "find-only"
   },
   "Native American Rights Fund": {
-   "code": 200,
-   "state": "ok",
-   "url": "https://narf.org/"
-  },
-  "Native American Rights Fund — law reform docket": {
    "code": 200,
    "state": "ok",
    "url": "https://narf.org/"
@@ -631,14 +2580,75 @@
    "state": "ok",
    "url": "https://www.nhm.ac.uk/"
   },
-  "OECD National Contact Points": {
-   "find": "OECD National Contact Points full text",
-   "state": "find-only"
-  },
-  "Office of Hawaiian Affairs": {
+  "Netherlands Institute for Human Rights": {
    "code": 200,
    "state": "ok",
+   "url": "https://www.mensenrechten.nl/"
+  },
+  "Norwegian National Human Rights Institution (Norway)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.nhri.no/"
+  },
+  "OECD National Contact Points": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://mneguidelines.oecd.org/ncps/"
+  },
+  "Office for the Protection of Citizens (Haiti)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.facebook.com/OPCHaiti/?locale=fr_FR"
+  },
+  "Office of Hawaiian Affairs": {
+   "code": 403,
+   "state": "blocked",
    "url": "https://www.oha.org/"
+  },
+  "Office of National Archives, Culture and Historic Preservation": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://nach.gov.fm/"
+  },
+  "Office of the Authorized Representative for Human Rights (the Ombudsman) (Turkmenistan)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ombudsman.gov.tm/"
+  },
+  "Office of the Director of Authorised Intervention, Tuam (Ireland)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://odait.ie/"
+  },
+  "Office of the Independent Special Interlocutor (Canada)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://osi-bis.ca/"
+  },
+  "Office of the Ombudsman (Namibia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ombudsman.org.na/"
+  },
+  "Office of the Ombudsman (Samoa)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ombudsman.gov.ws/"
+  },
+  "Office of the People’s Advocate of Moldova": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ombudsman.md/"
+  },
+  "Office on Missing Persons (Sri Lanka)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://omp.gov.lk/"
+  },
+  "Ombudsman’s Office of the Republic of Latvia": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.tiesibsargs.lv/"
   },
   "Open Society Justice Initiative — strategic litigation": {
    "code": 200,
@@ -650,32 +2660,99 @@
    "state": "ok",
    "url": "https://parks.canada.ca/"
   },
+  "Património Cultural, I.P.": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.patrimoniocultural.gov.pt/"
+  },
   "Peabody Museum, Harvard": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://peabody.harvard.edu/"
   },
+  "People’s Advocate (Albania)": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://www.avokatipopullit.gov.al/sq/"
+  },
   "Planet NICFI basemaps": {
-   "find": "Planet NICFI Basemaps free access tropical imagery",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.planet.com/nicfi/"
+  },
+  "Pontifical Commission for Sacred Archaeology": {
+   "code": 200,
+   "state": "ok",
+   "url": "http://www.archeologiasacra.net/"
   },
   "ProPublica Repatriation Database": {
-   "find": "ProPublica repatriation NAGPRA database search institution",
-   "state": "find-only"
+   "code": 403,
+   "state": "blocked",
+   "url": "https://projects.propublica.org/repatriation-nagpra-database/"
   },
   "ProPublica — The Repatriation Project": {
    "code": 200,
    "state": "ok",
    "url": "https://www.propublica.org/series/the-repatriation-project"
   },
+  "Procuraduría de los derechos humanos (Guatemala)": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.pdh.org.gt/"
+  },
+  "Procuraduría para la defensa de los derechos humanos (El Salvador)": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.pddh.gob.sv/"
+  },
+  "Procuraduría para la defensa de los derechos humanos (Nicaragua)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.pddh.gob.ni/"
+  },
+  "Protector of Citizens (Serbia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ombudsman.rs/"
+  },
+  "Protector of Human Rights and Freedoms of Montenegro": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ombudsman.co.me/"
+  },
+  "Provedor de Justiça (Portugal)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.provedor-jus.pt/"
+  },
+  "Provedoria dos Direitos Humanos e Justiça (Timor-Leste)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.pdhj.tl/en/"
+  },
+  "Public Defender’s Office (Georgia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ombudsman.ge/"
+  },
+  "Qatar Museums": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://qm.org.qa/"
+  },
   "Register of Professional Archaeologists (US)": {
-   "find": "Register of Professional Archaeologists RPA grievance code of conduct",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://rpanet.org/"
   },
   "Registered Aboriginal Parties (Victoria, Australia)": {
    "find": "Registered Aboriginal Party Victoria First Peoples State Relations map",
    "state": "find-only"
+  },
+  "Republic of Croatia Ombudsman": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ombudsman.hr/hr/"
   },
   "Restitution of human remains, France (loi 2023-1194)": {
    "find": "loi 2023 restitution restes humains collections publiques France",
@@ -701,22 +2778,76 @@
    "state": "ok",
    "url": "https://www.icc-cpi.int/"
   },
+  "Rwanda Cultural Heritage Academy": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.rwandaheritage.gov.rw/"
+  },
   "SAHRA (South Africa)": {
    "code": 200,
    "state": "ok",
    "url": "https://www.sahra.org.za/"
   },
-  "Sentinel Hub EO Browser": {
-   "find": "Sentinel Hub EO Browser free satellite imagery",
+  "Saint Lucia National Trust": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://slunatrust.org/"
+  },
+  "Sametinget (Sweden)": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://www.sametinget.se/"
+  },
+  "Scottish Human Rights Commission (Scotland)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.scottishhumanrights.com/"
+  },
+  "Secretary of State for Arts and Culture": {
+   "find": "Timor-Leste Secretary of State for Arts and Culture archaeology permit human remains",
    "state": "find-only"
   },
+  "Secretaría Nacional de Cultura": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://cultura.gov.py/"
+  },
+  "Secrétariat d’État à la Culture et au Patrimoine historique": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.culture.gouv.sn/"
+  },
+  "Seimas Ombudsmen’s Office (Lithuania)": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.lrski.lt/"
+  },
+  "Service for the Protection of Historical Environment and Cultural Museum-Reservations": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://hushardzan.am/"
+  },
+  "Service régional de l'archéologie / Ministère de la Culture, Archéologie": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.culture.gouv.fr/thematiques/archeologie"
+  },
   "Servicio Médico Legal (Chile)": {
-   "find": "Servicio Medico Legal Chile unidad especial identificacion forense detenidos desaparecidos",
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.sml.gob.cl/"
+  },
+  "Seychelles National Institute for Culture, Heritage and the Arts": {
+   "find": "Seychelles Seychelles National Institute for Culture, Heritage and the Arts archaeology permit human remains",
    "state": "find-only"
+  },
+  "Slovak National Centre for Human Rights (Slovakia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.snslp.sk/"
   },
   "Smithsonian National Museum of Natural History": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://naturalhistory.si.edu/"
   },
@@ -726,58 +2857,139 @@
    "url": "https://www.saa.org/"
   },
   "Society for Historical Archaeology": {
-   "find": "Society for Historical Archaeology ethics burial descendant communities",
+   "code": 200,
+   "state": "ok",
+   "url": "https://sha.org/"
+  },
+  "Somali Academy of Science and Arts": {
+   "find": "Somalia Somali Academy of Science and Arts archaeology permit human remains",
    "state": "find-only"
+  },
+  "State Board of Antiquities and Heritage": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.sbah.gov.iq/"
+  },
+  "State Historic Preservation Office (OECH)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.oech.pr.gov/"
+  },
+  "State Service of Cultural Heritage Conservation, Development and Rehabilitation": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://heritage.gov.az/"
   },
   "Stop-work and interim protection orders (NSW)": {
    "find": "NSW National Parks Wildlife Act stop work order interim protection order Aboriginal object",
    "state": "find-only"
+  },
+  "Superintendence of Cultural Heritage": {
+   "code": 403,
+   "state": "blocked",
+   "url": "https://culturalheritage.gov.mt/"
   },
   "Survival International": {
    "code": 200,
    "state": "ok",
    "url": "https://www.survivalinternational.org/"
   },
-  "Sámi Parliaments (Norway, Sweden, Finland)": {
-   "find": "Sametinget Sami Parliament repatriation cultural heritage",
+  "Sámediggi (Finland)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.samediggi.fi/"
+  },
+  "Sámediggi / Sametinget (Norway)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://sametinget.no/"
+  },
+  "Taoga Niue": {
+   "find": "Taoga Niue department culture heritage",
    "state": "find-only"
+  },
+  "The Austrian Ombudsman Board": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://volksanwaltschaft.gv.at/en/"
+  },
+  "The Federal Institute for the Protection and Promotion of Human Rights (Belgium)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.federalinstitutehumanrights.be/en"
+  },
+  "The Human Rights Ombudsman (Tajikistan)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ombudsman.tj/"
+  },
+  "The Human Rights and Equality Institution of Türkiye": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.tihek.gov.tr/"
+  },
+  "The Interfederal Centre for Equal Opportunity and Fight Against Racism and Discrimination (UNIA) (Belgium)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.unia.be/en"
+  },
+  "The Ombudsman (Kyrgyzstan)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ombudsman.kg/en"
+  },
+  "The Ombudsman (North Macedonia)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://ombudsman.mk/"
+  },
+  "The Ombudsman of the Republic of Bulgaria": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ombudsman.bg/"
+  },
+  "The Swedish Institute for Human Rights (Sweden)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://mrinstitutet.se/choose-languagee/english"
+  },
+  "Tonga national portal (the ministry responsible for culture)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gov.to/"
   },
   "UBPD (Colombia)": {
    "code": 200,
-   "final": "https://unidadbusqueda.gov.co/",
-   "note": "resolves to a different URL",
-   "state": "redirect",
+   "state": "ok",
    "url": "https://ubpdbusquedadesaparecidos.co/"
   },
   "UK Parliament — bills before Parliament": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://bills.parliament.uk/"
   },
   "UK guidance on the care of human remains in museums": {
-   "find": "DCMS Guidance for the Care of Human Remains in Museums",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.gov.uk/government/publications/guidance-for-the-care-of-human-remains-in-museums"
   },
   "UN Committee on Enforced Disappearances": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://www.ohchr.org/"
   },
   "UN Permanent Forum on Indigenous Issues": {
-   "find": "UN Permanent Forum on Indigenous Issues session participation",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://social.desa.un.org/issues/indigenous-peoples/unpfii"
   },
   "UN Special Rapporteur on the Rights of Indigenous Peoples": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://www.ohchr.org/"
   },
   "UN treaty body individual complaints": {
    "code": 403,
-   "note": "server refuses automated requests",
    "state": "blocked",
    "url": "https://www.ohchr.org/en/treaty-bodies/human-rights-bodies-complaints-procedures"
   },
@@ -787,8 +2999,14 @@
    "url": "https://social.desa.un.org/issues/indigenous-peoples"
   },
   "UNESCO 1970 Convention (illicit transfer)": {
-   "find": "UNESCO 1970 Convention (illicit transfer) full text",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.unesco.org/en/fight-illicit-trafficking"
+  },
+  "UNESCO database of national heritage laws": {
+   "code": 0,
+   "state": "dead",
+   "url": "https://www.unesco.org/en/cultnatlaws/list"
   },
   "USGS EarthExplorer": {
    "code": 200,
@@ -799,21 +3017,47 @@
    "find": "Ukraine exhumation identification war dead prosecutor general forensic",
    "state": "find-only"
   },
+  "Ukrainian Parliament Commissioner for Human Rights (Ukraine)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.ombudsman.gov.ua/"
+  },
   "University anatomical collections": {
    "find": "university anatomical museum human remains provenance audit collection",
    "state": "find-only"
   },
   "Valletta Convention (archaeological heritage)": {
-   "find": "Valletta Convention (archaeological heritage) full text",
+   "code": 403,
+   "state": "blocked",
+   "url": "https://www.coe.int/en/web/conventions/full-list?module=treaty-detail&treatynum=143"
+  },
+  "Vanuatu Cultural Centre (Vanuatu Kaljoral Senta)": {
+   "find": "Vanuatu Vanuatu Cultural Centre (Vanuatu Kaljoral Senta) archaeology permit human remains",
    "state": "find-only"
+  },
+  "Verband der Landesarchäologien, the association of the 16 state archaeology offices, which issue the permits": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.landesarchaeologien.de/"
+  },
+  "Vereinigung der Landesdenkmalpflegerinnen und Landesdenkmalpfleger (state monument offices)": {
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.vdl-denkmalpflege.de/"
   },
   "Vermillion Accord on Human Remains": {
    "find": "Vermillion Accord on Human Remains full text",
    "state": "find-only"
   },
+  "Volksbund (German War Graves Commission)": {
+   "code": 401,
+   "state": "blocked",
+   "url": "https://www.volksbund.de/"
+  },
   "WA Department of Planning, Lands and Heritage": {
-   "find": "DPLH Aboriginal Heritage Inquiry System section 18 consent register",
-   "state": "find-only"
+   "code": 200,
+   "state": "ok",
+   "url": "https://www.wa.gov.au/organisation/department-of-planning-lands-and-heritage"
   },
   "World Archaeological Congress": {
    "code": 200,
@@ -825,14 +3069,5 @@
    "state": "ok",
    "url": "https://www.inspectionpanel.org/"
   }
- },
- "tally": {
-  "blocked": 21,
-  "dead": 8,
-  "find-only": 69,
-  "moved-to-root": 0,
-  "ok": 72,
-  "redirect": 2,
-  "tls": 0
  }
 }

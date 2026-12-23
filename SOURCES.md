@@ -1238,3 +1238,25 @@ absence of a published regime, not absence of the problem** — that warning sit
 file's own `_meta` so it travels with the data.
 
 Run `Check lens links` first; treat its `dead` and `redirect` output as the punch list.
+
+
+## Audit, 2026-12-22
+
+**Records.** 10,140 of 17,567 records were false: the harvest asked Wikidata for the wrong
+category numbers, so fire stations came in as mass graves, oil fields as ossuaries, gyms as
+charnel houses and engineering colleges as Magdalene laundries. `repair_records.py` now runs
+after every harvest, discards them and fetches the right categories (10,492 sites). It also
+corrects labels on UK planning applications, open-data cemetery lists, NAGPRA notices and
+Regulations.gov comments. 794 portal rows that are not about burial, or do not say what they
+are, sit in `remains_set_aside.json.gz`. The harvest script itself still holds the wrong numbers.
+
+**Resources.** Bodies that serve one region had been tagged GLOBAL and showed under every
+country. `lenses.json` now has a `groups` table (treaty and region membership, taken from the
+ICC, the UN Treaty Collection, the ILO and the World Bank) and a `parents` table for
+territories. Every country has a heritage office; rights bodies come from GANHRI's June 2026
+chart and heritage committees from ICOMOS. Sites that had been hijacked or shut were not linked.
+
+**Findings.** Each figure was compared with its paper or the publisher's abstract. Egypt's
+24.3% counts looting and encroachment together; it had been described as looting alone.
+
+**Removed.** The fire, thaw and erosion layers. Two had no data behind them.
