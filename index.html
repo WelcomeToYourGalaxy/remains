@@ -994,6 +994,8 @@ var SOURCE_LABEL={
   'berlin_war_graves':'Berlin graves of victims of war and tyranny',
   'fr_tombes_1870':'France, military graves of 1870\u201371 (Archives nationales)',
   'peru_cultura':'Peru Culture Ministry decisions (gob.pe)',
+  'cl_cmn_actas':'Chile monuments council minutes (CMN)',
+  'mx_inah_salvamentos':'Mexico rescue digs (INAH)',
   'doj_looting':'US prosecutions for grave looting (DOJ)',
   'nps_nagpra_grid':'US NAGPRA inventories','ckan_remains':'Open-data portals (CKAN)',
   'ods_remains':'Open-data portals (ODS)','geonode_remains':'Open-data portals (GeoNode)'};
@@ -1534,6 +1536,27 @@ function explain(r){
     w.act='The document names the place, the applicant and the archaeologist in charge. In Peru you can ask the ministry for the whole file under the access-to-information law.';
     w.from='Resolutions published on gob.pe, in Spanish.';
     w.quote=['The ministry’s own words, in Spanish',r.desc];
+  } else if(s==='cl_cmn_actas'){
+    var t=(r.name.split(/\s--\s/)[0]||'').replace(/,.*$/,''); t=t.charAt(0).toLowerCase()+t.slice(1);
+    w.what='An item in the minutes of Chile\u2019s National Monuments Council (Consejo de Monumentos Nacionales)'
+      +(r.date?', session of '+r.date:'')+'. It is about '+(t||'human remains')+'.'
+      +(r.status?' The council\u2019s answer: '+r.status+'.':' The minutes do not give a plain yes or no; read its words below.');
+    w.means=k==='discovery'?'In Chile, old graves and human remains in the ground are archaeological monuments that belong to the state, by law (Law 17.288, article 21). Whoever finds them while digging must report it at once (article 26). The council then decides who may recover them and where they go.'
+      :k==='excavation'?'No one may dig an archaeological site in Chile without the council\u2019s permit. This item grants, refuses or sets conditions on one, or reports on work done under one.'
+      :k==='transfer'?'Samples of human remains, or the remains themselves, may leave Chile only with the council\u2019s report. The minutes say what the samples are for, often dating tests abroad.'
+      :k==='reinterment'?'It concerns returning remains to a community or burying them again.'
+      :k==='exhumation'?'It concerns digging up or moving graves.'
+      :k==='burial-works'?'It concerns building or repair work at a cemetery that is a protected monument, or work next to one. Many are family vaults or repairs.'
+      :'The council discussed a matter that names human remains, graves or a cemetery. Read its words below for what was decided.';
+    w.act='Open the original at the page shown: it names the place, the people who wrote to the council and what the council asked for. In Chile you can ask the council for the whole file under the transparency law (Law 20.285).';
+    w.from='The minutes of the council\u2019s sessions, published on monumentos.gob.cl, in Spanish. Items about the dictatorship\u2019s victims or the search for the disappeared are left out of this map.';
+    w.quote=['The minutes\u2019 own words, in Spanish',r.desc];
+  } else if(s==='mx_inah_salvamentos'){
+    w.what='A rescue dig (salvamento arqueol\u00f3gico) by Mexico\u2019s National Institute of Anthropology and History, INAH'+(r.year?', in '+r.year:'')+'.';
+    w.means='INAH digs where a road, pipeline or building is about to go, to record and recover what is in the ground before the work goes ahead. The list does not say whether burials were found.';
+    w.act='Ask the INAH centre in the state for the dig report. In Mexico you can ask for it through the national transparency platform.';
+    w.from='INAH\u2019s open-data list of the rescue digs it has carried out, on datos.inah.gob.mx.';
+    w.quote=r.desc?['What the list says',r.desc]:null;
   } else if(s==='doj_looting'){
     w.what='The US Department of Justice announced a case about looted graves, human remains or antiquities.';
     w.means='Digging up graves on federal or tribal land, and trading in Native American remains, are crimes in the US. An indictment or a charge is an accusation; a plea or a sentence is an outcome. The headline above says which this was.';
@@ -1574,6 +1597,11 @@ function placeSay(r){
     :'The mark is at the building where the remains were held, used or shown. It is not a grave.';
   if(r.source==='wikidata_killings'&&r.geo!=='coarsened') return 'The mark is where Wikidata places it. It is not a known grave.';
   if(r.source==='fr_tombes_1870') return 'The source places each file on its commune, not on the graves. The map blurs that point as well, to within about 5 km.';
+  if(r.source==='cl_cmn_actas') return r.place_level==='comuna'?'The mark is at the centre of the comuna the minutes name, not at the place itself.'
+    :r.place_level==='region'?'The minutes name only a region. The mark is at its capital.'
+    :'The minutes name no comuna or region. The mark is at the council’s office in Santiago.';
+  if(r.source==='mx_inah_salvamentos') return r.place_level==='state'?'The mark is at the capital of the state named, not at the dig.'
+    :'The list names no state. The mark is in the middle of Mexico.';
   if(r.source==='berlin_war_graves') return 'The mark is at the cemetery. It does not show where in the cemetery the graves are.';
   if(r.source==='tribal_comments') return 'The mark is at the agency that received the comment, not at the place it is about.';
   if(r.source==='courtlistener') return 'The mark is at the court, not at the ground in dispute.';
