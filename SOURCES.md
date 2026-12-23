@@ -1399,7 +1399,7 @@ whatever the fetcher did.
 | Source | Publisher | Licence or terms | Records | Placed |
 |---|---|---|---|---|
 | Minutes of the council's sessions (actas), 1966 to 2026 | Chile, Consejo de Monumentos Nacionales (`monumentos.gob.cl`, read through its JSON:API, `/jsonapi/node/acta`) | No licence stated. Public minutes of a state body; the map keeps a short extract of each item and links to the page of the PDF | 6,082 items from 979 minutes | centre of the comuna named (4,251), capital of the region named (795), or the council's office in Santiago when neither is named (1,036) |
-| Salvamentos arqueológicos (rescue digs carried out), 2020 to 2025 | Mexico, INAH, Dirección de Salvamento Arqueológico (`datos.inah.gob.mx`) | No licence stated on the dataset page | 290 digs | capital of the state named (about 235), or Mexico City, where INAH's national offices are, when none is named |
+| Salvamentos arqueológicos (rescue digs carried out), 2020 to 2025 | Mexico, INAH, Dirección de Salvamento Arqueológico (`datos.inah.gob.mx`) | No licence stated on the dataset page | 290 digs | capital of the state named (236), or Mexico City, where INAH's national offices are, when none is named |
 
 **Chile.** Each session's minutes are a PDF with numbered items: a letter, report or request,
 and what the council decided. `cl_cmn_actas` keeps every item that names human remains,
