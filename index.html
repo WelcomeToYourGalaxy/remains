@@ -1601,7 +1601,7 @@ function placeSay(r){
     :r.place_level==='region'?'The minutes name only a region. The mark is at its capital.'
     :'The minutes name no comuna or region. The mark is at the council’s office in Santiago.';
   if(r.source==='mx_inah_salvamentos') return r.place_level==='state'?'The mark is at the capital of the state named, not at the dig.'
-    :'The list names no state. The mark is in the middle of Mexico.';
+    :'The list names no state. The mark is in Mexico City, where INAH\u2019s national offices are.';
   if(r.source==='berlin_war_graves') return 'The mark is at the cemetery. It does not show where in the cemetery the graves are.';
   if(r.source==='tribal_comments') return 'The mark is at the agency that received the comment, not at the place it is about.';
   if(r.source==='courtlistener') return 'The mark is at the court, not at the ground in dispute.';

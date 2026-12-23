@@ -525,7 +525,11 @@ MX_STATE_CAPITAL = {   # state -> (capital, lat, lng); capitals' coordinates fro
     "zacatecas": ("Zacatecas", 22.7717, -102.5753),
 }
 _MX_ALIASES = {"cdmx": "ciudad de mexico", "distrito federal": "ciudad de mexico",
-               "mexico city": "ciudad de mexico", "edomex": "estado de mexico"}
+               "mexico city": "ciudad de mexico", "edomex": "estado de mexico",
+               "alcaldia": "ciudad de mexico", "chapultepec": "ciudad de mexico"}   # alcaldías: Mexico City's boroughs
+MX_STATE_NAME = {"ciudad de mexico": "Ciudad de México", "estado de mexico": "Estado de México",
+                 "nuevo leon": "Nuevo León", "michoacan": "Michoacán", "queretaro": "Querétaro",
+                 "san luis potosi": "San Luis Potosí", "yucatan": "Yucatán"}
 
 
 def _decode(b):
@@ -584,16 +588,17 @@ def mx_inah_salvamentos():
             continue
         st = _mx_state(name, p.get("centro_trabajo", ""), p.get("unidad_ejecutora", ""))
         cap = MX_STATE_CAPITAL.get(st)
-        lat, lng = (cap[1], cap[2]) if cap else (23.6345, -102.5528)
+        # No state named: INAH's national offices, in Mexico City, which ran these digs.
+        lat, lng = (cap[1], cap[2]) if cap else MX_STATE_CAPITAL["ciudad de mexico"][1:]
         r = {"name": ("%s -- archaeological rescue dig" % name[:180])[:220], "kind": "excavation",
              "posture": "harm", "trigger": "development", "country": "Mexico",
-             "region": st.title() if st else "", "url": INAH_PAGE, "source": "mx_inah_salvamentos",
+             "region": MX_STATE_NAME.get(st, st.title()) if st else "", "url": INAH_PAGE,
+             "source": "mx_inah_salvamentos",
              "lat": lat, "lng": lng, "geo": "admin", "place_level": "state" if cap else "none",
              "actor": p.get("unidad_ejecutora") or p.get("centro_trabajo") or "INAH",
              "lang": "es", "impact": 2}
         if (p.get("anio") or "").isdigit():
-            r["year"] = int(p["anio"])
-            r["date"] = p["anio"]
+            r["date"] = p["anio"]           # the year of the dig
         if p.get("centro_trabajo"):
             r["desc"] = "Responsible: " + p["centro_trabajo"] + (
                 "; carried out by " + p["unidad_ejecutora"] if p.get("unidad_ejecutora") and
