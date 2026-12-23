@@ -115,6 +115,9 @@ _LNG_MIN, _LNG_MAX = -180.0, 180.0
 _EPS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
+    # Added 2026-12-22 as a spare: private.coffee was answering with a database error.
+    # Whole planet, checked in Germany, the US and Brazil.
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ]
 
 # facility type -> Overpass selector (node + way + relation).
@@ -412,7 +415,10 @@ def _memo_out():
 # Raised from 14. A full sweep at 4 jobs at a time takes several runs, and weekly
 # runs reach past 14 days -- at which point the saved progress was thrown away
 # and the sweep restarted from the southern edge, never reaching the US/Europe.
-DONE_MAX_AGE_DAYS = int(os.environ.get("DONE_MAX_AGE_DAYS", "60"))
+# Raised again from 60 on 2026-12-22. sweep_started is only cleared when no shard has
+# anything banked, which never happens, so the marker ages although the sweep is healthy:
+# by then every one of the 8,352 squares had been fetched or confirmed empty.
+DONE_MAX_AGE_DAYS = int(os.environ.get("DONE_MAX_AGE_DAYS", "180"))
 
 
 # Memo format version. Version 1 memos are DISCARDED on load, because they were

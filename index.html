@@ -2083,7 +2083,7 @@ var KIND_WORD={regulator:'government office',ngo:'independent group',database:'d
   collection:'collection',archive:'archive',imagery:'imagery',tool:'tool',legal:'lawyers',complaint:'complaint route',remedy:'remedy',
   funding:'funding',journalism:'journalism',operator:'operator','treaty-body':'UN committee','rights body':'human rights body'};
 function resItem(r){
-  var it=r.it, st=(LENS_STATUS&&LENS_STATUS.entries)?LENS_STATUS.entries[it.name]:null;
+  var it=r.it, st=(LENS_STATUS&&LENS_STATUS.entries)?LENS_STATUS.entries[it.url]:null;
   /* "no answer" is not "gone": many government sites refuse automated visits */
   var gone=st&&st.state==='dead'&&(st.code===404||st.code===410), quiet=st&&st.state==='dead'&&!gone;
   var kw=KIND_WORD[it.kind]||(it.intent==='rule'?'court, complaint or law reform':'');

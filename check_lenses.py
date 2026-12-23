@@ -36,6 +36,8 @@ Tunables (env):
 """
 
 import json, os, sys, time, datetime
+import html, re
+from concurrent.futures import ThreadPoolExecutor
 import ssl
 import urllib.request, urllib.error, urllib.parse
 
@@ -111,71 +113,67 @@ def _check(url):
         return "dead", 0, url, str(e)[:90]
 
 
+def _title(url):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}),
+                                    timeout=TIMEOUT) as r:
+            page = r.read(200000).decode("utf-8", "replace")
+        m = re.search(r"<title[^>]*>(.*?)</title>", page, re.S | re.I)
+        return html.unescape(re.sub(r"\s+", " ", m.group(1))).strip()[:140] if m else ""
+    except Exception:
+        return ""
+
+
+def _one(url):
+    """Check one address, twice more if it fails, so one slow moment is not a verdict."""
+    for i in range(3):
+        state, code, final, note = _check(url)
+        if state != "dead" or code in (404, 410):
+            break
+        time.sleep(4 * (i + 1))
+    return url, state, code, final, note, _title(url) if state in ("ok", "redirect") else ""
+
+
 def main():
-    if not os.path.exists(LENSES):
-        print("%s not found" % LENSES)
-        sys.exit(2)
+    """Results are stored by ADDRESS. They used to be stored by name, so the
+    Departments of Antiquities of Cyprus, Jordan and Libya overwrote one another.
+
+    `fails` counts checks in a row with no answer. Many government sites refuse
+    visitors from abroad, so silence is reported as silence, never as "gone"."""
     doc = json.load(open(LENSES, encoding="utf-8"))
-    lenses = doc.get("lenses") or []
-
-    results = {}
-    tally = {"ok": 0, "redirect": 0, "blocked": 0, "dead": 0, "find-only": 0,
-             "tls": 0, "moved-to-root": 0}
-    dead_list, redirects = [], []
-
-    total = sum(len(l.get("items") or []) for l in lenses)
-    print("checking %d entries across %d lenses\n" % (total, len(lenses)))
-
-    for lens in lenses:
-        print("== %s ==" % lens.get("label", lens.get("key")))
-        for it in (lens.get("items") or []):
-            name = it.get("name", "?")
-            url = it.get("url")
-            if not url:
-                results[name] = {"state": "find-only", "find": it.get("find", "")}
-                tally["find-only"] += 1
-                print("  %-56s find-only" % name[:56])
-                continue
-            state, code, final, note = _check(url)
-            rec = {"state": state, "code": code, "url": url}
+    items = [it for l in doc.get("lenses") or [] for it in l.get("items") or []]
+    urls = sorted({it["url"] for it in items if it.get("url")})
+    tries = sorted({u for it in items if not it.get("url") for u in it.get("try", [])})
+    try:
+        before = json.load(open(STATUS, encoding="utf-8")).get("entries") or {}
+    except Exception:
+        before = {}
+    print("checking %d addresses and %d unconfirmed ones" % (len(urls), len(tries)))
+    entries, tried, tally = {}, {}, {"find-only": sum(not it.get("url") for it in items)}
+    with ThreadPoolExecutor(10) as ex:
+        for url, state, code, final, note, title in ex.map(_one, urls + tries):
+            rec = {"state": state, "code": code}
             if final and final.rstrip("/") != url.rstrip("/"):
                 rec["final"] = final
             if note:
                 rec["note"] = note
-            results[name] = rec
-            tally[state] = tally.get(state, 0) + 1
+            if title:
+                rec["title"] = title
             if state == "dead":
-                dead_list.append((name, url, note))
-            if state == "redirect":
-                redirects.append((name, url, final))
-            print("  %-56s %-8s %s" % (name[:56], state,
-                                       (note or final if state != "ok" else "")[:60]))
-            time.sleep(SLEEP)
-        print("")
-
-    out = {"checked": datetime.datetime.utcnow().isoformat() + "Z",
-           "tally": tally, "entries": results}
+                rec["fails"] = (before.get(url) or {}).get("fails", 0) + 1
+            if url in urls:
+                entries[url] = rec
+                tally[state] = tally.get(state, 0) + 1
+            else:
+                tried[url] = rec
+            if state != "ok" or url in tried:
+                print("  %-9s %-4s %s  %s" % (state, code, url, title or note))
     with open(STATUS, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1, sort_keys=True)
-
-    print("=== LENS CHECK ===")
-    for k in ("ok", "redirect", "blocked", "dead", "find-only"):
-        print("  %-10s %d" % (k, tally.get(k, 0)))
-    if redirects:
-        print("\n  REDIRECTS (update lenses.json to the final URL):")
-        for n, u, f in redirects:
-            print("    %s\n      %s\n      -> %s" % (n, u, f))
-    if dead_list:
-        print("\n  DEAD (fix or replace -- the map will grey these out):")
-        for n, u, note in dead_list:
-            print("    %s\n      %s  (%s)" % (n, u, note))
-    else:
-        print("\n  no dead links")
-    print("  wrote %s" % STATUS)
-    print("=== END ===")
-
-    # A dead link is a maintenance task, not a build failure: the map degrades
-    # gracefully and the workflow should still commit the status file.
+        json.dump({"checked": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "tally": tally, "entries": entries, "tries": tried},
+                  f, ensure_ascii=False, indent=1, sort_keys=True)
+    print(tally)
+    # A dead link is a maintenance task, not a build failure.
     return 0
 
 
