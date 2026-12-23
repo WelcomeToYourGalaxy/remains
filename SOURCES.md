@@ -1248,7 +1248,17 @@ charnel houses and engineering colleges as Magdalene laundries. `repair_records.
 after every harvest, discards them and fetches the right categories (10,492 sites). It also
 corrects labels on UK planning applications, open-data cemetery lists, NAGPRA notices and
 Regulations.gov comments. 794 portal rows that are not about burial, or do not say what they
-are, sit in `remains_set_aside.json.gz`. The harvest script itself still holds the wrong numbers.
+are, sit in `remains_set_aside.json.gz`. The two wrong searches have been removed from
+`harvest_remains.py`; `repair_records.py` is now the only place Wikidata categories are kept.
+
+**Memorials.** The memorial search had correct numbers but had never put a record on the map.
+It now runs in `repair_records.py`: places that Wikidata says commemorate a massacre or genocide.
+
+**Contact address.** The scripts identify themselves to other sites with the map's public
+address, not a personal email. Wikidata and OpenStreetMap accept a project page as the contact.
+
+**Update bundle.** `apply_update.py` was emptied; it held October copies that would have undone
+later changes.
 
 **Resources.** Bodies that serve one region had been tagged GLOBAL and showed under every
 country. `lenses.json` now has a `groups` table (treaty and region membership, taken from the

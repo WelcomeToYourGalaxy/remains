@@ -513,8 +513,8 @@
       <li><b>United States &mdash; prosecutions, court cases and comments.</b> Justice Department
         press releases on grave looting, CourtListener judgments, and comments filed on
         Regulations.gov.</li>
-      <li><b>Worldwide &mdash; mass graves, ossuaries and institutions on Wikidata.</b> Mass graves
-        that are marked or listed in public, ossuaries, and the residential, boarding and
+      <li><b>Worldwide &mdash; mass graves, ossuaries, memorials and institutions on Wikidata.</b> Mass graves
+        that are marked or listed in public, ossuaries, memorials to massacres and genocides, and the residential, boarding and
         industrial schools and Magdalene laundries where children and inmates were buried.
         Volunteer-edited. Strongest in Russia, Spain, Ukraine and Belarus, because those
         countries&rsquo; official lists have been copied in; near empty elsewhere.</li>
@@ -885,7 +885,7 @@ var KIND_LABEL={
   'transfer':'Deaccession or transfer',
   'discovery':'Inadvertent discovery',
   'looting':'Illicit disturbance','review':'Review flagging burials',
-  'ossuary':'Ossuary or charnel house','institution':'Institution where children or inmates were buried',
+  'ossuary':'Ossuary or charnel house','memorial':'Memorial to a massacre or genocide','institution':'Institution where children or inmates were buried',
   'listed-ground':'Listed burial ground','burial-works':'Works at a churchyard or cemetery'};
 /* which glossary entry explains each kind */
 var KIND_GLOSS={'repatriation':'repatriation notice','disposition':'disposition',
@@ -969,7 +969,7 @@ var SOURCE_LABEL={
   'courtlistener':'US case law (CourtListener)',
   'tribal_comments':'Comments filed (Regulations.gov)',
   'propublica_holdings':'Institutions holding remains (NAGPRA/ProPublica)',
-  'wikidata_burials':'Mass graves & ossuaries (Wikidata)',
+  'wikidata_burials':'Mass graves, ossuaries & memorials (Wikidata)',
   'wikidata_institutions':'Residential schools & laundries (Wikidata)',
   'peru_cultura':'Peru Culture Ministry decisions (gob.pe)',
   'doj_looting':'US prosecutions for grave looting (DOJ)',
@@ -1384,6 +1384,11 @@ function explain(r){
       :'Read the title above for what is proposed. Many of these are tree pruning, lighting or paths, and some are new burial space. They are here because digging in old churchyards often turns up unmarked graves, not because graves are known to be affected.';
     w.act='If it is undecided, anyone can comment on the council’s website. Ask whether an archaeologist will watch the digging and what happens if remains are found.';
     w.from='PlanIt, which collects applications from UK councils.';
+  } else if(k==='memorial'){
+    w.what='A memorial to people killed in a massacre or genocide'+(r.event?'. Wikidata links it to: '+r.event:'')+'.';
+    w.means='It marks the killing. It does not say whether anyone is buried here: some memorials stand over mass graves or keep the remains of the dead, and others are far from where people were killed.';
+    w.act='To find out whether remains are held here and who cares for them, ask the memorial itself or the heritage office of '+(countryOf(r)||'the country')+'. If someone in your family may be among the dead, click the country on this map to find who searches for the missing.';
+    w.from='Wikidata, a public database that volunteers edit. It is not an official register and entries can be wrong or out of date.';
   } else if(s==='wikidata_burials'){
     var c=r.cls||'mass grave';
     w.what=(k==='ossuary'?'A place where the bones of many people were gathered together after their first burial, listed as '+article(c)+'.'

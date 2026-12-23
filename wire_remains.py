@@ -46,7 +46,7 @@ except Exception:
     feedparser = None
     _HAVE_FP = False
 
-CONTACT = os.environ.get("CONTACT", "wheelock.chris@gmail.com")
+CONTACT = os.environ.get("CONTACT", "https://welcometoyourgalaxy.github.io/remains/")
 UA = {"User-Agent": "remains-map-wire/1.0 (+%s)" % CONTACT}
 WIRE_OUT = "wire.json"
 MAX_AGE_DAYS = int(os.environ.get("WIRE_MAX_AGE_DAYS", "90"))

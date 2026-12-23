@@ -48,7 +48,7 @@ TIMEOUT = int(os.environ.get("CHECK_TIMEOUT", "20"))
 SLEEP = float(os.environ.get("CHECK_SLEEP", "0.7"))
 
 UA = ("Mozilla/5.0 (compatible; remains-map-linkcheck/1.0; "
-      "+wheelock.chris@gmail.com)")
+      "+https://welcometoyourgalaxy.github.io/remains/)")
 
 
 def _check(url):

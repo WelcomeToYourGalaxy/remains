@@ -95,7 +95,7 @@ Tunables (env):
 
 import os, sys, time, json, glob, gzip, urllib.request, urllib.parse
 
-CONTACT     = os.environ.get("CONTACT", "wheelock.chris@gmail.com")
+CONTACT     = os.environ.get("CONTACT", "https://welcometoyourgalaxy.github.io/remains/")
 UA          = "remains-map-cemeteries/1.0 (+%s)" % CONTACT
 OSM_MIN_DEG = float(os.environ.get("OSM_MIN_DEG", "0.3125"))
 TILE_DEG    = float(os.environ.get("OSM_TILE_DEG", "2.5"))

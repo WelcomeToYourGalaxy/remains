@@ -6,11 +6,12 @@ before the commit. Safe to run any number of times.
 
 What it corrects, and why (found in the audit of 2026-12-22):
 
-1. WIKIDATA. The harvest asks Wikidata for the wrong category numbers. "Mass grave"
-   returned fire stations, "ossuary" returned oil fields, "charnel house" returned gyms
+1. WIKIDATA. The harvest used to ask Wikidata for the wrong category numbers (that search
+   has since been removed from harvest_remains.py). "Mass grave" returned fire stations, "ossuary" returned oil fields, "charnel house" returned gyms
    and ski areas, "Magdalene laundry" returned engineering colleges: 10,140 of the
    17,567 records on the map. Those rows are discarded and the right categories are
-   fetched here instead (see CLASSES). If Wikidata cannot be reached, the last good
+   fetched here instead (see CLASSES), with memorials
+   that commemorate a massacre or genocide (see MEMORIALS). If Wikidata cannot be reached, the last good
    copy (wikidata_sites.json.gz) is used.
 
 2. UK PLANNING. Every application that mentions a churchyard was labelled an exhumation,
@@ -43,6 +44,12 @@ CLASSES = {  # category number: (kind, plain name, blur the location?)
     "Q5056369": ("institution", "industrial school", False),
     "Q1346041": ("institution", "Magdalene asylum (laundry)", False),
 }
+# Places Wikidata says commemorate (P547) an event that is a massacre or a genocide.
+# Memorials are built to be visited, so they are not blurred.
+MEMORIALS = """SELECT ?x ?xLabel ?c ?coLabel ?adLabel ?evLabel WHERE {
+  VALUES ?k { wd:Q3199915 wd:Q41397 }
+  ?ev wdt:P31/wdt:P279* ?k . ?x wdt:P547 ?ev ; wdt:P625 ?c .
+"""
 BAD = {"wikidata_graves", "institution_investigations"}
 
 # Portal datasets that hold something other than burial places.
@@ -76,14 +83,16 @@ def blur(v):
 
 def fetch_sites():
     out = {}
-    for q, (kind, label, coarse) in CLASSES.items():
-        rows = sparql("""SELECT ?x ?xLabel ?c ?coLabel ?adLabel WHERE {
-          ?x wdt:P31 wd:%s ; wdt:P625 ?c .
+    jobs = [(q, v, "SELECT ?x ?xLabel ?c ?coLabel ?adLabel WHERE { "
+                   "?x wdt:P31 wd:%s ; wdt:P625 ?c ." % q) for q, v in CLASSES.items()]
+    jobs.append(("P547", ("memorial", "memorial to a massacre or genocide", False), MEMORIALS))
+    for q, (kind, label, coarse), head in jobs:
+        rows = sparql(head + """
           OPTIONAL { ?x wdt:P17 ?co . FILTER NOT EXISTS { ?co wdt:P576 ?gone } }
           OPTIONAL { ?x wdt:P131 ?ad }
           SERVICE wikibase:label { bd:serviceParam wikibase:language
             "en,es,ru,uk,be,be-tarask,pl,de,fr,it,pt,sl,fi,cs,nl,ga,ca,gl,eu,mul". }
-        }""" % q)
+        }""")
         for b in rows:
             def g(k):
                 return b.get(k, {}).get("value", "")
@@ -102,6 +111,8 @@ def fetch_sites():
                  "lat": blur(lat) if coarse else round(lat, 4),
                  "lng": blur(lng) if coarse else round(lng, 4),
                  "geo": "coarsened" if coarse else "exact", "impact": 3}
+            if g("evLabel") and not re.fullmatch(r"Q\d+", g("evLabel")):
+                r["event"] = g("evLabel")[:160]
             out[qid] = {k: v for k, v in r.items() if v not in ("", None)
                         and not (k in ("country", "region") and re.fullmatch(r"Q\d+", str(v)))}
         print("  %-9s %-36s %5d" % (q, label, sum(r["cls"] == label for r in out.values())))
