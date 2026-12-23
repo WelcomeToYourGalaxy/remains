@@ -2,7 +2,7 @@
  "_meta": {
   "tranche": 8,
   "compiled": "2026-12-22",
-  "note": "Curated resource lenses for the unearthings map. Every entry names a real body or instrument. URLs are NOT live-checked in this file -- check_lenses.py verifies them and writes lenses_status.json, which the map reads to grey out anything that no longer resolves. An entry with no url carries a \"find\" string instead: the search that reaches it. That is deliberate; a guessed URL that 404s is worse than an honest search string, because it looks authoritative.",
+  "note": "Curated resource lenses for the unearthings map. Every entry names a real body or instrument. URLs are NOT live-checked in this file -- check_lenses.py verifies them and writes lenses_status.json, which the map reads to grey out anything that no longer resolves. An entry with no url carries a \"find\" string instead: the search that reaches it. That is deliberate; a guessed URL that 404s is worse than an honest search string, because it looks authoritative. \"try\" holds addresses that are likely but unconfirmed: the checker tests them and records each page title, and the map does not show them.",
   "coverage_warning": "Every country has a heritage office listed, and most have a human rights body and an ICOMOS committee. That is a starting point, not a full directory: regional offices, community organisations and local lawyers are thin outside the United States, Canada, Australia and the United Kingdom.",
   "blind_spot": "Erosion, permafrost thaw and wildfire unearth human remains with no permit, no applicant and no accountable party. Every register this map harvests is a consent or compliance regime, so none of them can see that. The climate lens is a partial answer; the dot layer has no answer at all, and that gap is structural rather than a matter of adding another feed.",
   "serves": "Every entry carries a service area: GLOBAL, an ISO3 country code, or ISO3/UnitName for one ADM1 unit. The rule is jurisdiction of SERVICE, not physical address -- National NAGPRA sits in Washington DC but administers the whole statute, so it is filed under USA, not DC. A body serving several states is listed in each of them. Entries with located:true are the deliberate exception: a museum is not a service area but a place holding ancestors taken from elsewhere, so it is filed where it sits and the map says so.",
@@ -26,7 +26,11 @@
       "AFG"
      ],
      "intent": "stop",
-     "find": "Afghanistan Ministry of Information and Culture (Institute of Archaeology) archaeology permit human remains"
+     "find": "Afghanistan Ministry of Information and Culture (Institute of Archaeology) archaeology permit human remains",
+     "try": [
+      "https://moic.gov.af/",
+      "https://www.moic.gov.af/"
+     ]
     },
     {
      "name": "National Institute of Cultural Heritage (IKTK)",
@@ -235,7 +239,10 @@
       "BOL"
      ],
      "intent": "stop",
-     "find": "Bolivia Ministerio de Culturas (Unidad de Arqueología y Museos) archaeology permit human remains"
+     "find": "Bolivia Ministerio de Culturas (Unidad de Arqueología y Museos) archaeology permit human remains",
+     "try": [
+      "https://www.minculturas.gob.bo/"
+     ]
     },
     {
      "name": "Commission to Preserve National Monuments",
@@ -393,14 +400,14 @@
     },
     {
      "name": "Centre National de Documentation et de Recherche Scientifique (CNDRS)",
-     "note": "The office responsible for archaeology and old burial places in Comoros. Ask here who issued a permit to dig, and report remains or damage here. Its website could not be reached or confirmed on 22 December 2026.",
+     "note": "The office responsible for archaeology and old burial places in Comoros. Ask here who issued a permit to dig, and report remains or damage here.",
      "kind": "regulator",
      "level": "national",
      "serves": [
       "COM"
      ],
      "intent": "stop",
-     "find": "Comoros Centre National de Documentation et de Recherche Scientifique (CNDRS) archaeology permit human remains"
+     "url": "https://cndrs.km/"
     },
     {
      "name": "Government portal (the ministry responsible for culture)",
@@ -602,14 +609,14 @@
     },
     {
      "name": "Ethiopian Heritage Authority",
-     "note": "The office responsible for archaeology and old burial places in Ethiopia. Ask here who issued a permit to dig, and report remains or damage here. Its website could not be reached or confirmed on 22 December 2026.",
+     "note": "The office responsible for archaeology and old burial places in Ethiopia. Ask here who issued a permit to dig, and report remains or damage here.",
      "kind": "regulator",
      "level": "national",
      "serves": [
       "ETH"
      ],
      "intent": "stop",
-     "find": "Ethiopia Ethiopian Heritage Authority archaeology permit human remains"
+     "url": "https://eha.gov.et/"
     },
     {
      "name": "Fiji Museum",
@@ -653,7 +660,11 @@
       "GAB"
      ],
      "intent": "stop",
-     "find": "Gabon Agence Nationale des Parcs Nationaux archaeology permit human remains"
+     "find": "Gabon Agence Nationale des Parcs Nationaux archaeology permit human remains",
+     "try": [
+      "https://www.anpn.ga/",
+      "https://www.parcsgabon.ga/"
+     ]
     },
     {
      "name": "National Centre for Arts and Culture (NCAC)",
@@ -972,7 +983,11 @@
       "LAO"
      ],
      "intent": "stop",
-     "find": "Laos Ministry of Culture and Tourism, Department of Heritage archaeology permit human remains"
+     "find": "Laos Ministry of Culture and Tourism, Department of Heritage archaeology permit human remains",
+     "try": [
+      "https://www.micat.gov.la/",
+      "https://mict.gov.la/"
+     ]
     },
     {
      "name": "National Heritage Board (NKMP)",
@@ -1115,7 +1130,10 @@
       "MLI"
      ],
      "intent": "stop",
-     "find": "Mali Direction Nationale du Patrimoine Culturel archaeology permit human remains"
+     "find": "Mali Direction Nationale du Patrimoine Culturel archaeology permit human remains",
+     "try": [
+      "https://culture.gouv.ml/"
+     ]
     },
     {
      "name": "Superintendence of Cultural Heritage",
@@ -1130,14 +1148,14 @@
     },
     {
      "name": "Cultural and Historic Preservation Office",
-     "note": "The office responsible for archaeology and old burial places in Marshall Islands. Ask here who issued a permit to dig, and report remains or damage here. Its website could not be reached or confirmed on 22 December 2026.",
+     "note": "The office responsible for archaeology and old burial places in Marshall Islands. Ask here who issued a permit to dig, and report remains or damage here.",
      "kind": "regulator",
      "level": "national",
      "serves": [
       "MHL"
      ],
      "intent": "stop",
-     "find": "Marshall Islands Cultural and Historic Preservation Office archaeology permit human remains"
+     "url": "https://www.michpo.org/"
     },
     {
      "name": "Ministère de la Culture, des Arts, de la Communication",
@@ -1379,7 +1397,11 @@
       "PSE"
      ],
      "intent": "stop",
-     "find": "Palestine Ministry of Tourism and Antiquities archaeology permit human remains"
+     "find": "Palestine Ministry of Tourism and Antiquities archaeology permit human remains",
+     "try": [
+      "https://www.mota.ps/",
+      "https://mota.ps/"
+     ]
     },
     {
      "name": "Ministerio de Cultura (Dirección Nacional de Patrimonio Cultural)",
@@ -1621,7 +1643,11 @@
       "SYC"
      ],
      "intent": "stop",
-     "find": "Seychelles Seychelles National Institute for Culture, Heritage and the Arts archaeology permit human remains"
+     "find": "Seychelles Seychelles National Institute for Culture, Heritage and the Arts archaeology permit human remains",
+     "try": [
+      "https://www.snicha.gov.sc/",
+      "https://www.snicha.sc/"
+     ]
     },
     {
      "name": "Monuments and Relics Commission",
@@ -1687,7 +1713,11 @@
       "SOM"
      ],
      "intent": "stop",
-     "find": "Somalia Somali Academy of Science and Arts archaeology permit human remains"
+     "find": "Somalia Somali Academy of Science and Arts archaeology permit human remains",
+     "try": [
+      "https://sasa.so/",
+      "https://www.sasa.gov.so/"
+     ]
     },
     {
      "name": "Korea Heritage Service",
@@ -1808,7 +1838,11 @@
       "TJK"
      ],
      "intent": "stop",
-     "find": "Tajikistan Ministry of Culture archaeology permit human remains"
+     "find": "Tajikistan Ministry of Culture archaeology permit human remains",
+     "try": [
+      "https://vfarhang.tj/",
+      "https://www.vfarhang.tj/"
+     ]
     },
     {
      "name": "Antiquities Division, Ministry of Natural Resources and Tourism",
@@ -1841,18 +1875,22 @@
       "TLS"
      ],
      "intent": "stop",
-     "find": "Timor-Leste Secretary of State for Arts and Culture archaeology permit human remains"
+     "find": "Timor-Leste Secretary of State for Arts and Culture archaeology permit human remains",
+     "try": [
+      "https://www.cultura.gov.tl/",
+      "https://cultura.gov.tl/"
+     ]
     },
     {
      "name": "Ministère de la Culture",
-     "note": "The office responsible for archaeology and old burial places in Togo. Ask here who issued a permit to dig, and report remains or damage here. Its website could not be reached or confirmed on 22 December 2026.",
+     "note": "The office responsible for archaeology and old burial places in Togo. Ask here who issued a permit to dig, and report remains or damage here.",
      "kind": "regulator",
      "level": "national",
      "serves": [
       "TGO"
      ],
      "intent": "stop",
-     "find": "Togo Ministère de la Culture archaeology permit human remains"
+     "url": "https://tourisme.gouv.tg/"
     },
     {
      "name": "Tonga national portal (the ministry responsible for culture)",
@@ -1984,7 +2022,11 @@
       "VUT"
      ],
      "intent": "stop",
-     "find": "Vanuatu Vanuatu Cultural Centre (Vanuatu Kaljoral Senta) archaeology permit human remains"
+     "find": "Vanuatu Vanuatu Cultural Centre (Vanuatu Kaljoral Senta) archaeology permit human remains",
+     "try": [
+      "https://vanuatuculturalcentre.vu/",
+      "https://vks.gov.vu/"
+     ]
     },
     {
      "name": "Pontifical Commission for Sacred Archaeology",
@@ -2380,7 +2422,11 @@
       "LBY"
      ],
      "intent": "help",
-     "find": "National Council for Civil Liberties and Human Rights (Libya) complaint"
+     "find": "National Council for Civil Liberties and Human Rights (Libya) complaint",
+     "try": [
+      "https://ncclhr.org.ly/",
+      "https://nccl.ly/"
+     ]
     },
     {
      "name": "Commission nationale indépendante des droits de l’Homme (Madagascar)",
@@ -2501,7 +2547,7 @@
       "SLE"
      ],
      "intent": "help",
-     "find": "Human Rights Commission (Sierra Leone) complaint"
+     "url": "https://hrc-sl.org/"
     },
     {
      "name": "Human Rights commission (South Africa)",
@@ -2556,7 +2602,7 @@
       "UGA"
      ],
      "intent": "help",
-     "find": "Human Rights Commission (Uganda) complaint"
+     "url": "https://uhrc.ug/contact-us/"
     },
     {
      "name": "Human Rights Commission (Zambia)",
@@ -2655,7 +2701,10 @@
       "ECU"
      ],
      "intent": "help",
-     "find": "Defensoría del Pueblo (Ecuador) complaint"
+     "find": "Defensoría del Pueblo (Ecuador) complaint",
+     "try": [
+      "https://www.dpe.gob.ec/"
+     ]
     },
     {
      "name": "Procuraduría para la defensa de los derechos humanos (El Salvador)",
@@ -3304,7 +3353,10 @@
       "HUN"
      ],
      "intent": "help",
-     "find": "Commissioner for Fundamental Rights (Hungary) complaint"
+     "find": "Commissioner for Fundamental Rights (Hungary) complaint",
+     "try": [
+      "https://www.ajbh.hu/en/"
+     ]
     },
     {
      "name": "Irish human Rights and Equality Commission (Ireland)",
@@ -5097,7 +5149,7 @@
       "NIU"
      ],
      "intent": "stop",
-     "find": "Taoga Niue department culture heritage"
+     "url": "https://taoganiue.nu/"
     }
    ]
   },
@@ -5197,14 +5249,14 @@
     },
     {
      "name": "German Museums Association guidance on human remains",
-     "find": "Deutscher Museumsbund Empfehlungen menschliche Überreste",
      "note": "The reference standard for German collections, including colonial-era acquisitions.",
      "kind": "standard",
      "level": "national",
      "serves": [
       "DEU"
      ],
-     "intent": "home"
+     "intent": "home",
+     "url": "https://www.museumsbund.de/publikationen/care-of-human-remains-in-museums-and-collections/"
     },
     {
      "name": "Dutch committee on colonial collections",
@@ -5218,15 +5270,15 @@
      "url": "https://committee.kolonialecollecties.nl/"
     },
     {
-     "name": "Restitution of human remains, France (loi 2023-1194)",
-     "find": "loi 2023 restitution restes humains collections publiques France",
-     "note": "France legislated a general procedure for returning human remains from public collections. Replaces the previous need for a bespoke statute per case.",
+     "name": "Restitution of human remains, France (loi 2023-1251)",
+     "note": "Since 26 December 2023 France has had one general procedure for returning human remains from public collections, instead of a new law for each case. Only another country can apply under it. It does not cover remains from France’s own overseas territories.",
      "kind": "statute",
      "level": "national",
      "serves": [
       "FRA"
      ],
-     "intent": "home"
+     "intent": "home",
+     "url": "https://www.vie-publique.fr/loi/289831-loi-restitution-de-restes-humains-appartenant-aux-collections-publiques"
     },
     {
      "name": "Belgian restitution of remains from the Congo",
@@ -5241,26 +5293,26 @@
     },
     {
      "name": "Bååstede and Sámi repatriation (Norway/Sweden)",
-     "find": "Baastede Sami repatriation human remains Norway Sweden museum",
-     "note": "The Nordic route: state museums returning Sámi ancestral remains and objects to Sámi institutions.",
+     "note": "The return of about 1,600 Sámi objects from two Oslo museums to Sámi museums, agreed in 2019. It covers objects. Remains have been returned case by case, such as the 94 people reburied at Neiden in 2011. Ask the Sámi Parliament about ancestral remains.",
      "kind": "regulator",
      "level": "national",
      "serves": [
       "NOR",
       "SWE"
      ],
-     "intent": "home"
+     "intent": "home",
+     "url": "https://senterfornordligefolk.no/en/baastede-tilbakeforing-av-samisk-kulturarv/"
     },
     {
      "name": "Ainu remains repatriation (Japan)",
-     "find": "Ainu human remains repatriation Hokkaido University government policy",
      "note": "Japan runs a government process for returning Ainu remains held by universities, with a national ossuary at Upopoy as the default destination.",
      "kind": "regulator",
      "level": "national",
      "serves": [
       "JPN"
      ],
-     "intent": "home"
+     "intent": "home",
+     "url": "https://www.cas.go.jp/jp/seisakukaigi/ainusuishin/return.html"
     },
     {
      "name": "Museums Association (UK) — ethics",
@@ -5305,14 +5357,14 @@
     },
     {
      "name": "Native American Consultation Database (US)",
-     "find": "NPS Native American Consultation Database NACD",
      "note": "Consultation contacts for federally recognised Tribes, Alaska Native corporations and Native Hawaiian organizations.",
      "kind": "database",
      "level": "federal",
      "serves": [
       "USA"
      ],
-     "intent": "stop"
+     "intent": "stop",
+     "url": "https://www.nps.gov/subjects/nagpra/databases.htm"
     },
     {
      "name": "AIATSIS (Australia)",
@@ -5393,14 +5445,14 @@
     },
     {
      "name": "Registered Aboriginal Parties (Victoria, Australia)",
-     "find": "Registered Aboriginal Party Victoria First Peoples State Relations map",
-     "note": "Victoria formally appoints RAPs with decision-making power over cultural heritage in a defined area. Check which RAP covers the ground before anything else.",
+     "note": "Victoria formally appoints RAPs with decision-making power over cultural heritage in a defined area. Check which RAP covers the ground before anything else. The Aboriginal Heritage Council appoints them and lists who covers where.",
      "kind": "regulator",
      "level": "state",
      "serves": [
       "AUS/Victoria"
      ],
-     "intent": "stop"
+     "intent": "stop",
+     "url": "https://www.aboriginalheritagecouncil.vic.gov.au/"
     },
     {
      "name": "Sámediggi / Sametinget (Norway)",
@@ -5702,7 +5754,11 @@
      "serves": [
       "MEX"
      ],
-     "intent": "find"
+     "intent": "find",
+     "try": [
+      "https://www.gob.mx/cnb",
+      "https://comisionnacionaldebusqueda.gob.mx/"
+     ]
     },
     {
      "name": "ICRC — missing persons and the dead",
@@ -5757,7 +5813,10 @@
      "serves": [
       "BIH"
      ],
-     "intent": "find"
+     "intent": "find",
+     "try": [
+      "https://www.ino.ba/"
+     ]
     },
     {
      "name": "Mass Graves Directorate (Iraq)",
@@ -5924,14 +5983,14 @@
     },
     {
      "name": "Vermillion Accord on Human Remains",
-     "note": "The 1989 professional agreement that respect for the dead and for descendant wishes outranks research interest.",
+     "note": "The 1989 professional agreement that respect for the dead and for descendant wishes outranks research interest. It is part of the World Archaeological Congress’s codes of ethics.",
      "kind": "standard",
      "level": "international",
      "serves": [
       "GLOBAL"
      ],
-     "find": "Vermillion Accord on Human Remains full text",
-     "intent": "home"
+     "intent": "home",
+     "url": "https://worldarchaeologicalcongress.com/code-of-ethics/"
     },
     {
      "name": "Convention against Enforced Disappearance (ICPPED)",
@@ -6001,14 +6060,14 @@
     },
     {
      "name": "Hawaiʻi HRS Chapter 6E and burial rules",
-     "find": "Hawaii Revised Statutes 6E burial sites HAR 13-300 iwi kupuna",
      "note": "Creates the burial councils and the inadvertent-discovery procedure. Stronger protection for previously identified burials than most US states offer.",
      "kind": "statute",
      "level": "state",
      "serves": [
       "USA/Hawaii"
      ],
-     "intent": "stop"
+     "intent": "stop",
+     "url": "https://dlnr.hawaii.gov/shpd/"
     }
    ]
   },
@@ -6126,18 +6185,22 @@
      "serves": [
       "DNK"
      ],
-     "intent": "who"
+     "intent": "who",
+     "try": [
+      "https://www.kulturarv.dk/fundogfortidsminder/",
+      "https://www2.slks.dk/fundogfortidsminder/"
+     ]
     },
     {
      "name": "Archis (Netherlands)",
-     "find": "Archis RCE archeologisch informatiesysteem Netherlands",
-     "note": "The Dutch archaeological information system; excavation documentation is deposited here.",
+     "note": "The Dutch archaeological information system; excavation documentation is deposited here. Full access needs a login.",
      "kind": "database",
      "level": "national",
      "serves": [
       "NLD"
      ],
-     "intent": "who"
+     "intent": "who",
+     "url": "https://archis.cultureelerfgoed.nl/"
     },
     {
      "name": "Atlas des patrimoines / Patriarche (France)",
@@ -6148,7 +6211,10 @@
      "serves": [
       "FRA"
      ],
-     "intent": "who"
+     "intent": "who",
+     "try": [
+      "http://atlas.patrimoines.culture.fr/"
+     ]
     },
     {
      "name": "National NAGPRA Summaries database",
@@ -6641,7 +6707,10 @@
      "serves": [
       "AUS/New South Wales"
      ],
-     "intent": "stop"
+     "intent": "stop",
+     "try": [
+      "https://legislation.nsw.gov.au/view/html/inforce/current/act-1974-080"
+     ]
     },
     {
      "name": "Native American Rights Fund",
@@ -6829,7 +6898,10 @@
       "@ICPPED"
      ],
      "note": "Article 30 urgent actions on the disappeared, and Article 33 country visits. The committee has pressed states directly on search, exhumation and identification obligations.",
-     "intent": "rule"
+     "intent": "rule",
+     "try": [
+      "https://www.ohchr.org/en/treaty-bodies/ced/urgent-actions"
+     ]
     },
     {
      "name": "EMRIP — Expert Mechanism on the Rights of Indigenous Peoples",
@@ -7020,7 +7092,10 @@
      "serves": [
       "GBR/England"
      ],
-     "intent": "help"
+     "intent": "help",
+     "try": [
+      "https://apabe.archaeologyuk.org/"
+     ]
     },
     {
      "name": "Register of Professional Archaeologists (US)",
@@ -7057,25 +7132,25 @@
     },
     {
      "name": "Ground-penetrating radar guidance for burial survey",
-     "find": "ground penetrating radar guidance unmarked graves survey limitations",
      "note": "GPR finds soil disturbance, not bodies. Knowing that distinction is what stops both over-claiming and dismissal — it has been central to the residential-school reporting.",
      "kind": "standard",
      "level": "international",
      "serves": [
       "GLOBAL"
      ],
-     "intent": "help"
+     "intent": "help",
+     "url": "https://canadianarchaeology.com/caa/resources-indigenous-communities-considering-investigating-unmarked-graves"
     },
     {
      "name": "Ethics of ancient DNA and destructive sampling",
-     "find": "ancient DNA ethics guidelines destructive sampling human remains consent descendant communities",
      "note": "Destructive analysis consumes the remains. Published community guidelines now set expectations for descendant consent before sampling, and they are cited in journal review.",
      "kind": "standard",
      "level": "international",
      "serves": [
       "GLOBAL"
      ],
-     "intent": "help"
+     "intent": "help",
+     "url": "https://www.nature.com/articles/s41586-021-04008-x"
     }
    ]
   }
