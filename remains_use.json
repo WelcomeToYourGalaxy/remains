@@ -1,0 +1,141 @@
+{
+  "_meta": {
+    "what": "Cases where the bodies or bones of particular people were taken for science or display. Written and checked by hand, each against the sources named in it. Added to the map by repair_records.py so the daily harvest never drops them.",
+    "checked": "2026-12-22",
+    "places": "Coordinates come from each place's Wikidata entry (number given in 'place'). The mark is where the remains were held or used, not where anyone is buried."
+  },
+  "records": [
+    {
+      "name": "Anatomy institute of the Reich University of Posen (now Collegium Anatomicum, Poznań)",
+      "kind": "remains-use", "posture": "harm", "trigger": "research",
+      "country": "Poland", "region": "Poznań", "year": 1941,
+      "lat": 52.4042, "lng": 16.9047, "geo": "exact", "place": "Q11691317",
+      "url": "https://en.wikipedia.org/wiki/Hermann_Voss_(anatomist)",
+      "source": "curated_remains_use", "impact": 4,
+      "say": {
+        "what": "Under German occupation the anatomy institute in Posen (Poznań) was run by the anatomist Hermann Voss. In 1941 he agreed to let the Gestapo, the secret police, burn bodies in the furnace in the institute's basement. In return the institute received some of the bodies of people executed by hanging or beheading.",
+        "means": "Polish records made after the war put the number of bodies burned here at about 8,000, Poles and Jews. The institute also prepared skulls and sold some to the Natural History Museum in Vienna. In the early 1990s the Vienna museum released the skulls of Jewish victims, and they were buried in Vienna.",
+        "act": "The ashes of many of the dead lie in a war grave for victims of German terror at Górczyn cemetery in Poznań. Poland's Institute of National Remembrance (IPN) keeps records of the victims; its Poznań branch is the place to ask about a relative.",
+        "from": "Wikipedia (Hermann Voss); the Wielkopolska regional government's war-grave record for Górczyn; The New York Review of Books (20 November 1997); The New York Sun."
+      }
+    },
+    {
+      "name": "Hokkaido University, Sapporo: Ainu remains taken from graves for research",
+      "kind": "remains-use", "posture": "harm", "trigger": "research",
+      "country": "Japan", "region": "Sapporo", "year": 1933, "date": "2026-07-27",
+      "lat": 43.0747, "lng": 141.3408, "geo": "exact", "place": "Q1057199",
+      "url": "https://unseen-japan.com/hokkaido-university-ainu-remains-apology/",
+      "source": "curated_remains_use", "impact": 4,
+      "say": {
+        "what": "From 1933 to 1937 the medical school of Hokkaido Imperial University, now Hokkaido University, took Ainu remains from graves across Hokkaido for research. In 2026 the university acknowledged that it had held more than 1,000 sets of Ainu remains and grave goods taken this way.",
+        "means": "On 27 July 2026 the university's president issued its first formal apology to all Ainu people. Many Ainu remains given back by universities are now kept at a memorial site near the National Ainu Museum (Upopoy) in Shiraoi.",
+        "act": "Ainu families and communities seeking the return of remains can write to Hokkaido University and to the Ainu Association of Hokkaido.",
+        "from": "Unseen Japan, reporting the university's statement of 27 July 2026; Number 1 Shimbun (Foreign Correspondents' Club of Japan), September 2026."
+      }
+    },
+    {
+      "name": "Army Medical Museum at Ford's Theatre, Washington: Native American skulls",
+      "kind": "remains-use", "posture": "harm", "trigger": "research",
+      "country": "United States", "region": "Washington, D.C.", "year": 1868,
+      "lat": 38.8966, "lng": -77.0257, "geo": "exact", "place": "Q1416812",
+      "url": "https://www.oregonencyclopedia.org/articles/kintpuash_captain_jack/",
+      "source": "curated_remains_use", "impact": 4,
+      "say": {
+        "what": "From 1867 to 1887 the US Army Medical Museum filled the third floor of Ford's Theatre in Washington. In 1868 the Surgeon General's office ordered army doctors to collect Native American skulls and send them to the museum. After the Modoc War the army hanged four Modoc men at Fort Klamath, Oregon, on 3 October 1873, among them Kintpuash (Captain Jack). Their heads were cut off and sent by train to the museum.",
+        "means": "In 1898 the museum passed its Native American skulls, thousands of them, to the Smithsonian Institution. The Smithsonian later returned the Modoc skulls to relatives.",
+        "act": "Tribes can ask the Smithsonian and the National Museum of Health and Medicine in Silver Spring, Maryland (the Army Medical Museum's successor) what they still hold. Other US museums and agencies must list Native American remains under NAGPRA: click the United States on this map.",
+        "from": "Oregon Encyclopedia (Kintpuash); Indian Country Today; National Park Service and National Museum of Health and Medicine pages on Ford's Theatre."
+      }
+    },
+    {
+      "name": "Musée de l'Homme, Paris: the remains of Sarah Baartman",
+      "kind": "remains-use", "posture": "redress", "trigger": "research",
+      "country": "France", "region": "Paris", "year": 1815,
+      "lat": 48.8622, "lng": 2.2874, "geo": "exact", "place": "Q670268",
+      "url": "https://www.sahistory.org.za/people/sara-saartjie-baartman",
+      "source": "curated_remains_use", "impact": 4,
+      "say": {
+        "what": "Sarah Baartman, a Khoisan woman from South Africa, was put on show in London and Paris as the \"Hottentot Venus\". After she died in Paris in 1815, the naturalist Georges Cuvier dissected her body. Her skeleton, brain and genitals were kept, and a plaster cast was made of her body.",
+        "means": "Her remains were on display at the Musée de l'Homme (Museum of Mankind) in Paris until 1974, according to the Mail & Guardian and South African History Online; one legal summary says the late 1970s. South Africa asked for her return in 1994. France passed a law in 2002 to give her back, and she was buried at Hankey, Eastern Cape, on 9 August 2002.",
+        "act": "She has been buried. France now has a general law, of 2023, for returning human remains held in public collections: click France on this map for who handles requests.",
+        "from": "Mail & Guardian; South African History Online; University of Geneva ArThemis case note; University of Cape Town timeline (2025)."
+      }
+    },
+    {
+      "name": "University of Oslo anatomy collection: the skulls of Mons Somby and Aslak Hætta",
+      "kind": "remains-use", "posture": "redress", "trigger": "research",
+      "country": "Norway", "region": "Oslo", "year": 1854,
+      "lat": 59.9133, "lng": 10.7389, "geo": "admin", "place": "Q585",
+      "url": "https://snl.no/Mons_Aslaksen_Somby",
+      "source": "curated_remains_use", "impact": 4,
+      "say": {
+        "what": "Mons Somby and Aslak Hætta, two Sámi men, led the Kautokeino uprising of 1852, in which a merchant and a sheriff were killed. They were beheaded at Alta on 14 October 1854. Their bodies were buried outside the churchyard fence at Kåfjord, and their heads were sent to the Anatomical Institute of the University of Oslo for race research. Hætta's skull was passed to the University of Copenhagen in 1856.",
+        "means": "In 1985 a relative, Niillas Somby, asked for Mons Somby's skull and the institute refused, calling it its property. Both skulls were given back and buried at Kåfjord churchyard in Alta on 21 November 1997. Norway has since reburied other Sámi remains from collections, among them 94 skeletons at Neiden in 2011.",
+        "act": "They have been buried. The Oslo skull collection is now called the Schreiner Collection; questions about Sámi remains in it go to the University of Oslo.",
+        "from": "Store norske leksikon (Mons Aslaksen Somby; Aslak Hætta); Wikipedia (Mons Somby); research by UiT The Arctic University of Norway."
+      }
+    },
+    {
+      "name": "Tasmanian Museum and Art Gallery, Hobart: William Lanne and Truganini",
+      "kind": "remains-use", "posture": "harm", "trigger": "research",
+      "country": "Australia", "region": "Tasmania", "year": 1869,
+      "lat": -42.8819, "lng": 147.332, "geo": "exact", "place": "Q7687474",
+      "url": "https://adb.anu.edu.au/biography/trugernanner-truganini-4752",
+      "source": "curated_remains_use", "impact": 4,
+      "say": {
+        "what": "William Lanne, a Tasmanian Aboriginal man, died in Hobart on 3 March 1869. A surgeon, William Crowther, cut off his head in the hospital for the Royal College of Surgeons in London, and members of the Royal Society of Tasmania took parts of the rest of his body. His partner Truganini died in 1876, having asked not to be cut up. In December 1878 the government let the Royal Society of Tasmania dig up her body, on condition that her skeleton was not shown to the public.",
+        "means": "Her skeleton was on public display in the Tasmanian Museum from 1904 to 1947. It was cremated and the ashes scattered in 1976, as she had wished. In 2002 some of her hair and skin were found at the Royal College of Surgeons of England and returned to Tasmania. In 2021 the museum and the Royal Society of Tasmania apologised to the Aboriginal community.",
+        "act": "To ask about Aboriginal ancestral remains held in Australia or overseas, click Australia on this map.",
+        "from": "Australian Dictionary of Biography; Wikipedia (Truganini; William Lanne); Stefan Petrow, Australian Cultural History (1998); The New Daily (2021)."
+      }
+    },
+    {
+      "name": "National Sanatorium Matsuoka Hoyoen, Aomori: preserved fetuses and newborns",
+      "kind": "remains-use", "posture": "harm", "trigger": "research",
+      "country": "Japan", "region": "Aomori", "year": 1924,
+      "lat": 40.8211, "lng": 140.6833, "geo": "exact", "place": "Q4661094",
+      "url": "https://www.mhlw.go.jp/topics/bukyoku/kenkou/hansen/kanren/dl/4c.pdf",
+      "source": "curated_remains_use", "impact": 4, "group": "hansen-fetuses"
+    },
+    {
+      "name": "National Sanatorium Tama Zenshoen, Tokyo: preserved fetuses and newborns",
+      "kind": "remains-use", "posture": "harm", "trigger": "research",
+      "country": "Japan", "region": "Higashimurayama, Tokyo", "year": 1924,
+      "lat": 35.7653, "lng": 139.4938, "geo": "exact", "place": "Q4660977",
+      "url": "https://www.mhlw.go.jp/topics/bukyoku/kenkou/hansen/kanren/dl/4c.pdf",
+      "source": "curated_remains_use", "impact": 4, "group": "hansen-fetuses"
+    },
+    {
+      "name": "National Suruga Sanatorium, Shizuoka: preserved fetuses and newborns",
+      "kind": "remains-use", "posture": "harm", "trigger": "research",
+      "country": "Japan", "region": "Gotemba, Shizuoka", "year": 1924,
+      "lat": 35.2283, "lng": 138.9392, "geo": "exact", "place": "Q4660758",
+      "url": "https://www.mhlw.go.jp/topics/bukyoku/kenkou/hansen/kanren/dl/4c.pdf",
+      "source": "curated_remains_use", "impact": 4, "group": "hansen-fetuses"
+    },
+    {
+      "name": "National Sanatorium Oku Komyoen, Okayama: preserved fetuses and newborns",
+      "kind": "remains-use", "posture": "harm", "trigger": "research",
+      "country": "Japan", "region": "Setouchi, Okayama", "year": 1924,
+      "lat": 34.6708, "lng": 134.2244, "geo": "exact", "place": "Q4660452",
+      "url": "https://www.mhlw.go.jp/topics/bukyoku/kenkou/hansen/kanren/dl/4c.pdf",
+      "source": "curated_remains_use", "impact": 4, "group": "hansen-fetuses"
+    },
+    {
+      "name": "National Sanatorium Hoshizuka Keiaien, Kagoshima: preserved fetuses and newborns",
+      "kind": "remains-use", "posture": "harm", "trigger": "research",
+      "country": "Japan", "region": "Kanoya, Kagoshima", "year": 1924,
+      "lat": 31.3422, "lng": 130.8586, "geo": "exact", "place": "Q4661041",
+      "url": "https://www.mhlw.go.jp/topics/bukyoku/kenkou/hansen/kanren/dl/4c.pdf",
+      "source": "curated_remains_use", "impact": 4, "group": "hansen-fetuses"
+    }
+  ],
+  "groups": {
+    "hansen-fetuses": {
+      "what": "Japan confined people with leprosy (Hansen's disease) in state sanatoria from 1907 until the law was repealed in 1996. Women who became pregnant there were made to have abortions or induced early births. In 2005 an inquiry for the health ministry found 114 fetuses and newborns kept in jars at six places, this one among them: the sanatoria Matsuoka Hoyoen (Aomori), Tama Zenshoen (Tokyo), Suruga (Shizuoka), Oku Komyoen (Okayama) and Hoshizuka Keiaien (Kagoshima), and the Leprosy Research Center in Tokyo.",
+      "means": "The specimens were made between 1924 and 1956. The inquiry judged that some of the babies had been born alive; news reports of its findings said 29 were probably killed after birth. Parents were usually not told that their child had been kept. Four more were found later, bringing the total to 118.",
+      "act": "The link opens the inquiry's chapter on the specimens, in Japanese, published by the Ministry of Health, Labour and Welfare.",
+      "from": "Verification Committee Concerning Hansen's Disease Problem, final report (Japan Law Foundation, March 2005); The Japan Times (28 January and 9 June 2005); Kumamoto University repository."
+    }
+  }
+}

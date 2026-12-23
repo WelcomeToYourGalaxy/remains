@@ -27,6 +27,14 @@ What it corrects, and why (found in the audit of 2026-12-22):
 
 5. Comments on Regulations.gov were all titled "Objection". The feed does not say whether
    a comment objects, so they are titled "Comment filed".
+
+6. COUNTRY. Records the harvest left without a country (mostly OpenStreetMap entries) get
+   one from their coordinates, using country_shapes.json.gz (Natural Earth outlines from
+   world-atlas, with each country named as Wikidata names it).
+
+7. HAND-CHECKED CASES. remains_use.json holds cases of bodies and bones taken for science
+   or display, each written and checked by hand against its sources. They are added here
+   so the daily harvest never drops them.
 """
 import datetime, gzip, json, os, re, time, urllib.parse, urllib.request
 
@@ -35,15 +43,45 @@ SITES = "wikidata_sites.json.gz"
 ASIDE = "remains_set_aside.json.gz"
 HEADERS = {"User-Agent": "research-script/1.0", "Accept": "application/sparql-results+json"}
 
-CLASSES = {  # category number: (kind, plain name, blur the location?)
-    "Q734271":  ("mass-grave", "mass grave", True),
-    "Q255595":  ("ossuary", "ossuary", True),
-    "Q658645":  ("ossuary", "charnel house", True),
-    "Q945507":  ("institution", "Canadian Indian residential school", False),
-    "Q2096204": ("institution", "American Indian boarding school", False),
-    "Q5056369": ("institution", "industrial school", False),
-    "Q1346041": ("institution", "Magdalene asylum (laundry)", False),
+# category number: (kind, plain name, blur the location?, source)
+# To add a category: add one line here, then give its kind a label (KIND_LABEL) and a
+# popup (explain) in index.html. Each number was looked up on wikidata.org.
+# Blurred to about 5 km, under the map's placement policy (SOURCES.md, section 1):
+# anything that is itself, or may well be, a burial place. That is mass graves and
+# plague pits, ossuaries, catacombs, former cemeteries, paupers' and slave burial
+# grounds, and the sites of massacres and executions, where the dead were often buried.
+# Not blurred: camps and institutions (placed like the residential schools already on
+# the map) and war cemeteries (signposted public cemeteries, like the cemetery layer).
+B, K, I = "wikidata_burials", "wikidata_killings", "wikidata_institutions"
+CLASSES = {  # an item in two categories is kept under the first: specific ones come first
+    "Q2073075":   ("mass-grave", "plague pit", True, B),
+    "Q734271":    ("mass-grave", "mass grave", True, B),
+    "Q255595":    ("ossuary", "ossuary", True, B),
+    "Q658645":    ("ossuary", "charnel house", True, B),
+    "Q177716":    ("massacre", "pogrom", True, K),
+    "Q3199915":   ("massacre", "massacre", True, K),
+    "Q2151479":   ("execution-site", "execution site", True, K),
+    "Q153813":    ("camp", "extermination camp", False, K),
+    "Q328468":    ("camp", "Nazi concentration camp", False, K),
+    "Q152081":    ("camp", "concentration camp", False, K),
+    "Q1070290":   ("camp", "prisoner-of-war camp", False, K),
+    "Q5996900":   ("camp", "internment camp", False, K),
+    "Q1241568":   ("war-cemetery", "war cemetery", False, B),
+    "Q1707610":   ("war-cemetery", "war cemetery", False, B),
+    "Q105197922": ("pauper-burial", "slave cemetery", True, B),
+    "Q859551":    ("pauper-burial", "potter's field", True, B),
+    "Q21751045":  ("removed-ground", "former cemetery", True, B),
+    "Q172896":    ("catacombs", "catacombs", True, B),
+    "Q945507":    ("institution", "Canadian Indian residential school", False, I),
+    "Q2096204":   ("institution", "American Indian boarding school", False, I),
+    "Q5056369":   ("institution", "industrial school", False, I),
+    "Q1346041":   ("institution", "Magdalene asylum (laundry)", False, I),
+    "Q1406569":   ("care-institution", "leper colony", False, I),
+    "Q628155":    ("care-institution", "workhouse", False, I),
+    "Q160645":    ("care-institution", "orphanage", False, I),
+    "Q210999":    ("care-institution", "psychiatric hospital", False, I),
 }
+REBUILT = {B, K, I}
 # Places Wikidata says commemorate (P547) an event that is a massacre or a genocide.
 # Memorials are built to be visited, so they are not blurred.
 MEMORIALS = """SELECT ?x ?xLabel ?c ?coLabel ?adLabel ?evLabel WHERE {
@@ -83,13 +121,15 @@ def blur(v):
 
 def fetch_sites():
     out = {}
-    jobs = [(q, v, "SELECT ?x ?xLabel ?c ?coLabel ?adLabel WHERE { "
+    jobs = [(q, v, "SELECT ?x ?xLabel ?c ?coLabel ?adLabel ?t ?dead WHERE { "
                    "?x wdt:P31 wd:%s ; wdt:P625 ?c ." % q) for q, v in CLASSES.items()]
-    jobs.append(("P547", ("memorial", "memorial to a massacre or genocide", False), MEMORIALS))
-    for q, (kind, label, coarse), head in jobs:
+    jobs.append(("P547", ("memorial", "memorial to a massacre or genocide", False, B), MEMORIALS))
+    for q, (kind, label, coarse, source), head in jobs:
         rows = sparql(head + """
           OPTIONAL { ?x wdt:P17 ?co . FILTER NOT EXISTS { ?co wdt:P576 ?gone } }
           OPTIONAL { ?x wdt:P131 ?ad }
+          OPTIONAL { ?x wdt:P585|wdt:P580|wdt:P571 ?t }
+          OPTIONAL { ?x wdt:P1120 ?dead }
           SERVICE wikibase:label { bd:serviceParam wikibase:language
             "en,es,ru,uk,be,be-tarask,pl,de,fr,it,pt,sl,fi,cs,nl,ga,ca,gl,eu,mul". }
         }""")
@@ -107,17 +147,82 @@ def fetch_sites():
             r = {"name": name[:220], "kind": kind, "cls": label, "posture": "watch",
                  "trigger": "unknown", "country": g("coLabel"), "region": g("adLabel"),
                  "url": "https://www.wikidata.org/wiki/" + qid,
-                 "source": "wikidata_institutions" if kind == "institution" else "wikidata_burials",
+                 "source": source,
                  "lat": blur(lat) if coarse else round(lat, 4),
                  "lng": blur(lng) if coarse else round(lng, 4),
-                 "geo": "coarsened" if coarse else "exact", "impact": 3}
+                 "geo": "coarsened" if coarse else "exact", "impact": 3, "wd": q}
             if g("evLabel") and not re.fullmatch(r"Q\d+", g("evLabel")):
                 r["event"] = g("evLabel")[:160]
+            # When it happened (massacres) or began (camps, institutions): the year only.
+            yr = re.match(r"(-?\d{1,4})-", g("t"))
+            if yr:
+                r["year"] = int(yr.group(1))
+            if re.fullmatch(r"\d+(\.0+)?", g("dead")):
+                r["deaths"] = int(float(g("dead")))
             out[qid] = {k: v for k, v in r.items() if v not in ("", None)
                         and not (k in ("country", "region") and re.fullmatch(r"Q\d+", str(v)))}
-        print("  %-9s %-36s %5d" % (q, label, sum(r["cls"] == label for r in out.values())))
-        time.sleep(3)
+        print("  %-11s %-36s %5d" % (q, label, sum(r["cls"] == label for r in out.values())))
+        time.sleep(10)        # Wikidata limits heavy use: space the queries out
     return list(out.values())
+
+
+SHAPES = "country_shapes.json.gz"
+CURATED = "remains_use.json"
+
+
+def _inside(x, y, ring):
+    c = False
+    j = len(ring) - 1
+    for i in range(len(ring)):
+        xi, yi = ring[i]
+        xj, yj = ring[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+            c = not c
+        j = i
+    return c
+
+
+def country_finder():
+    """Returns a function (lat, lng) -> country name, or '' if it lies in no country.
+    A point just off a coast (within about 25 km) takes the nearest country."""
+    if not os.path.exists(SHAPES):
+        return lambda lat, lng: ""
+    shapes = []
+    for s in load(SHAPES):
+        for p in s["polys"]:
+            xs = [q[0] for q in p[0]]
+            ys = [q[1] for q in p[0]]
+            shapes.append((s["name"], (min(xs), min(ys), max(xs), max(ys)), p))
+
+    def find(lat, lng):
+        for name, (x0, y0, x1, y1), p in shapes:
+            if x0 <= lng <= x1 and y0 <= lat <= y1 and _inside(lng, lat, p[0]) \
+                    and not any(_inside(lng, lat, h) for h in p[1:]):
+                return name
+        best, bd = "", 0.25 ** 2
+        for name, (x0, y0, x1, y1), p in shapes:
+            if x0 - .25 <= lng <= x1 + .25 and y0 - .25 <= lat <= y1 + .25:
+                for qx, qy in p[0]:
+                    d = (qx - lng) ** 2 + (qy - lat) ** 2
+                    if d < bd:
+                        best, bd = name, d
+        return best
+    return find
+
+
+def curated():
+    """Hand-checked cases (remains_use.json). Each carries its own popup text."""
+    if not os.path.exists(CURATED):
+        return []
+    with open(CURATED, encoding="utf-8") as f:
+        d = json.load(f)
+    out = []
+    for r in d["records"]:
+        r = dict(r)
+        if r.get("group"):                  # cases that share one text
+            r["say"] = d["groups"][r["group"]]
+        out.append(r)
+    return out
 
 
 def load(path):
@@ -133,7 +238,11 @@ def dump(path, obj):
 def sites():
     old = load(SITES) if os.path.exists(SITES) else []
     # Refetched on Mondays: these categories change slowly and Wikidata limits heavy use.
-    if old and datetime.date.today().weekday() != 0:
+    # Also refetched at once when a category has been added to CLASSES since the last copy.
+    have = {r.get("wd") for r in old}
+    new_cat = any(q not in have for q in CLASSES)
+    force = os.environ.get("REFRESH_WIKIDATA") == "1"     # set by hand to refetch now
+    if old and datetime.date.today().weekday() != 0 and not new_cat and not force:
         return old
     try:
         new = fetch_sites()
@@ -159,7 +268,7 @@ def main():
         if s in BAD:
             hit("wrong Wikidata category, discarded")
             continue
-        if s in ("wikidata_burials", "wikidata_institutions"):
+        if s in REBUILT or s == "curated_remains_use":
             continue                       # rebuilt below
         if s == "uk_burial_planning":
             if EXHUME.search(r.get("name", "")):
@@ -194,7 +303,23 @@ def main():
         keep.append(r)
 
     new = sites()
+    coarse = {q for q, v in CLASSES.items() if v[2]}
+    for r in new:
+        if r.get("wd") in coarse and r.get("geo") != "coarsened":
+            r["lat"], r["lng"], r["geo"] = blur(r["lat"]), blur(r["lng"]), "coarsened"
+            hit("Wikidata place blurred by category")
     keep += new
+    cases = curated()
+    keep += cases
+
+    find = country_finder()
+    for r in keep:
+        if not r.get("country") and isinstance(r.get("lat"), (int, float)) \
+                and isinstance(r.get("lng"), (int, float)):
+            c = find(r["lat"], r["lng"])
+            if c:
+                r["country"] = c
+                hit("country filled in from coordinates")
 
     # One federal notice can arrive through two searches: keep the first.
     seen, uniq = set(), []
@@ -225,6 +350,7 @@ def main():
         dump(ASIDE, aside)
     print("corrections:", n)
     print("Wikidata sites, right categories:", len(new))
+    print("hand-checked cases:", len(cases))
     print("records: %d in, %d out" % (len(rows), len(uniq)))
 
 
