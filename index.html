@@ -514,10 +514,21 @@
         press releases on grave looting, CourtListener judgments, and comments filed on
         Regulations.gov.</li>
       <li><b>Worldwide &mdash; mass graves, ossuaries, memorials and institutions on Wikidata.</b> Mass graves
-        that are marked or listed in public, ossuaries, memorials to massacres and genocides, and the residential, boarding and
+        and plague pits that are marked or listed in public, ossuaries, memorials to massacres and genocides, and the residential, boarding and
         industrial schools and Magdalene laundries where children and inmates were buried.
         Volunteer-edited. Strongest in Russia, Spain, Ukraine and Belarus, because those
         countries&rsquo; official lists have been copied in; near empty elsewhere.</li>
+      <li><b>Worldwide &mdash; places of killing, camps and cemeteries on Wikidata.</b> Sites of
+        massacres and pogroms, execution sites, concentration, extermination, internment and
+        prisoner-of-war camps, war cemeteries, former cemeteries, paupers&rsquo; and slave burial
+        grounds, and catacombs. Every place Wikidata lists in these categories with a location
+        is included. Volunteer-edited, so coverage follows where volunteers have worked.</li>
+      <li><b>Worldwide &mdash; psychiatric hospitals, orphanages, workhouses and leper colonies on Wikidata.</b>
+        Some buried patients or children on their grounds, often without names; many never buried anyone.
+        All are shown, and each popup says that the mark is the institution, not a known grave.</li>
+      <li><b>Worldwide &mdash; bodies and bones taken for science or display.</b> Cases checked by hand,
+        each against named sources: anatomy institutes, museums and sanatoria that took, kept or showed
+        the remains of particular people.</li>
       <li><b>Worldwide &mdash; removed burial grounds in OpenStreetMap.</b> Ground
         that mappers record as having held a cemetery that is now gone. Community
         contributed, not an official register, and labelled as such.</li>
@@ -886,7 +897,12 @@ var KIND_LABEL={
   'discovery':'Inadvertent discovery',
   'looting':'Illicit disturbance','review':'Review flagging burials',
   'ossuary':'Ossuary or charnel house','memorial':'Memorial to a massacre or genocide','institution':'Institution where children or inmates were buried',
-  'listed-ground':'Listed burial ground','burial-works':'Works at a churchyard or cemetery'};
+  'listed-ground':'Listed burial ground','burial-works':'Works at a churchyard or cemetery',
+  'massacre':'Site of a massacre or pogrom','execution-site':'Execution site',
+  'camp':'Concentration, internment or prisoner camp','war-cemetery':'War cemetery',
+  'pauper-burial':'Paupers\u2019 or slave burial ground','catacombs':'Catacombs',
+  'care-institution':'Asylum, orphanage, workhouse or leper colony',
+  'remains-use':'Bodies or bones taken for science or display'};
 /* which glossary entry explains each kind */
 var KIND_GLOSS={'repatriation':'repatriation notice','disposition':'disposition',
   'reinterment':'reinterment','holding':'provenance','harm-permit':'AHIP',
@@ -969,8 +985,10 @@ var SOURCE_LABEL={
   'courtlistener':'US case law (CourtListener)',
   'tribal_comments':'Comments filed (Regulations.gov)',
   'propublica_holdings':'Institutions holding remains (NAGPRA/ProPublica)',
-  'wikidata_burials':'Mass graves, ossuaries & memorials (Wikidata)',
-  'wikidata_institutions':'Residential schools & laundries (Wikidata)',
+  'wikidata_burials':'Mass graves, ossuaries, cemeteries & memorials (Wikidata)',
+  'wikidata_killings':'Massacres, execution sites & camps (Wikidata)',
+  'wikidata_institutions':'Schools, laundries, asylums & orphanages (Wikidata)',
+  'curated_remains_use':'Bodies taken for science (checked by hand)',
   'peru_cultura':'Peru Culture Ministry decisions (gob.pe)',
   'doj_looting':'US prosecutions for grave looting (DOJ)',
   'nps_nagpra_grid':'US NAGPRA inventories','ckan_remains':'Open-data portals (CKAN)',
@@ -1343,8 +1361,13 @@ function countryOf(r){
   return (r._c='');
 }
 function article(w){ return (/^[aeiou]/i.test(w)?'an ':'a ')+w; }
+function yearSay(y){ return y<0?(-y)+' BCE':String(y); }
+/* "the United Kingdom", "the Netherlands": for country names inside a sentence */
+function theCountry(r){ var c=countryOf(r); if(!c) return 'the country';
+  return (/^(United |Netherlands|Philippines|Czech Republic|Democratic Republic|Republic of|Central African|Dominican Republic|Gambia|Bahamas|Maldives|Solomon|Marshall)/.test(c)?'the ':'')+c; }
 function explain(r){
   var s=r.source, k=r.kind, who=r.held_by||r.actor||r.name||'the holder', w={};
+  if(r.say) return {what:r.say.what, means:r.say.means, act:r.say.act, from:r.say.from};
   if(s==='propublica_holdings'){
     var m=/(\d+) of (\d+)/.exec(r.status||''), done=m?+m[1]:null, all=m?+m[2]:null, left=m?all-done:r.count;
     w.what=r.name+' has told the US government that it holds, or has held, the remains of at least '
@@ -1384,6 +1407,61 @@ function explain(r){
       :'Read the title above for what is proposed. Many of these are tree pruning, lighting or paths, and some are new burial space. They are here because digging in old churchyards often turns up unmarked graves, not because graves are known to be affected.';
     w.act='If it is undecided, anyone can comment on the council’s website. Ask whether an archaeologist will watch the digging and what happens if remains are found.';
     w.from='PlanIt, which collects applications from UK councils.';
+  } else if(k==='massacre'){
+    w.what=(r.cls==='pogrom'?'A pogrom: a violent attack by a crowd on a Jewish or other minority community'
+      :'A massacre: the killing of many people who could not defend themselves')
+      +(r.year!=null?', in '+yearSay(r.year):'')+'.';
+    w.means='Wikidata places the killing in or near this area. '
+      +'It does not say where the dead were buried, whether they were identified, or whether anyone has looked for their graves.';
+    w.act='Open the entry for the number of dead, the sources Wikidata cites and any memorial linked to it. '
+      +'To ask where the dead lie, contact the heritage or war-graves office of '+theCountry(r)+'. Click the country on this map for who can help.';
+    w.from='Wikidata, a public database that volunteers edit. It is not an official register and entries can be wrong or out of date.';
+  } else if(k==='execution-site'){
+    w.what='A place where people were put to death, listed on Wikidata as an execution site'+(r.year!=null?' ('+yearSay(r.year)+')':'')+'.';
+    w.means='Some execution grounds were also where the dead were buried, often in pits with no names. Others were a prison yard or a town square. The entry does not say which this is.';
+    w.act='Open the entry for its history and any memorial. To ask whether the dead are buried here, contact the heritage or war-graves office of '+theCountry(r)+'.';
+    w.from='Wikidata, a public database that volunteers edit. It is not an official register and entries can be wrong or out of date.';
+  } else if(k==='camp'){
+    var cc=r.cls||'camp';
+    w.what=r.name+' is listed as '+article(cc)+(r.year!=null?', opened in '+yearSay(r.year):'')+'.';
+    w.means=(/extermination/.test(cc)?'A camp built to kill the people sent to it.'
+      :/concentration/i.test(cc)?'People were held here without trial. In many such camps prisoners died of hunger, disease, forced labour or killing, and the dead were often buried or burned on or near the grounds.'
+      :/prisoner/.test(cc)?'Soldiers captured in war were held here. Many such camps had a cemetery for prisoners who died; some did not.'
+      :'Civilians were held here, as enemies in wartime or for who they were. Some such camps had a cemetery for those who died; some did not.')
+      +' This mark shows the camp. It does not say where graves are.';
+    w.act='Open the entry for the camp\u2019s history and any memorial. War-graves offices and memorial museums keep lists of who died in many camps: click '+theCountry(r)+' on this map for who can help.';
+    w.from='Wikidata, a public database that volunteers edit. It is not an official register and entries can be wrong or out of date.';
+  } else if(k==='war-cemetery'){
+    w.what='A cemetery for people killed in war, listed on Wikidata as a war cemetery'+(r.year!=null?', founded in '+yearSay(r.year):'')+'.';
+    w.means='War cemeteries are usually marked, cared for and open to visitors. Many hold soldiers moved from graves on the battlefield; some also hold civilians or prisoners of war.';
+    w.act='National war-graves bodies keep lists of who is buried in many of these cemeteries. Open the entry for the cemetery\u2019s website or register number.';
+    w.from='Wikidata, a public database that volunteers edit. It is not an official register and entries can be wrong or out of date.';
+  } else if(k==='pauper-burial'){
+    w.what=/slave/.test(r.cls||'')?'A burial ground for enslaved people, listed on Wikidata as a slave cemetery.'
+      :'A burial ground for people who were poor, unknown or unclaimed, listed on Wikidata as a potter\u2019s field.';
+    w.means='Graves in places like this were often unmarked or marked only with a number, and the records may be thin or lost. Some have been built over.';
+    w.act='Ask the local council or archive for the burial registers. If building is planned nearby, tell the planning authority that it is a burial ground.';
+    w.from='Wikidata, a public database that volunteers edit. It is not an official register and entries can be wrong or out of date.';
+  } else if(k==='catacombs'){
+    w.what='Underground passages used as a burial place, listed on Wikidata as catacombs.';
+    w.means='Most catacombs are old, and many are open to visitors or kept as historic sites. The bones of many thousands of people can lie in one.';
+    w.act='Open the entry for who manages the site.';
+    w.from='Wikidata, a public database that volunteers edit. It is not an official register and entries can be wrong or out of date.';
+  } else if(s==='wikidata_burials'&&k==='removed-ground'){
+    w.what='A cemetery that Wikidata lists as former: no longer in use, or no longer there.';
+    w.means='The entry does not say whether the dead were moved. Often the headstones go and the people stay.';
+    w.act='Ask the local archive or council for clearance or exhumation records. If building is planned there now, tell the planning authority that it was a burial ground.';
+    w.from='Wikidata, a public database that volunteers edit. It is not an official register and entries can be wrong or out of date.';
+  } else if(k==='care-institution'){
+    var ci=r.cls||'institution';
+    w.what=r.name+' is listed as '+article(ci)+(r.year!=null?', founded in '+yearSay(r.year):'')+'.';
+    w.means=(/psychiatric/.test(ci)?'Many old psychiatric hospitals had their own cemeteries, where patients who died were buried, often under a number instead of a name. Many others never buried anyone, and many of these hospitals are still open.'
+      :/orphan/.test(ci)?'Some orphanages buried children who died in their care on the grounds or in nearby plots, often without telling the families. Many never did, and many orphanages listed here are ordinary children\u2019s homes.'
+      :/workhouse/.test(ci)?'Workhouses housed poor people in return for work. Many had their own burial ground or buried inmates in paupers\u2019 graves nearby.'
+      :'People with leprosy were often confined in places like this for life, and many leper colonies had their own cemeteries.')
+      +' This mark shows the institution. It does not say that anyone is buried here.';
+    w.act='Old patient and inmate records are often in the regional or national archive of '+theCountry(r)+'. If you think there are graves on the grounds, ask the present owner and the local heritage office. Click the country on this map for who can help.';
+    w.from='Wikidata, a public database that volunteers edit. It is not an official register and entries can be wrong or out of date.';
   } else if(k==='memorial'){
     w.what='A memorial to people killed in a massacre or genocide'+(r.event?'. Wikidata links it to: '+r.event:'')+'.';
     w.means='It marks the killing. It does not say whether anyone is buried here: some memorials stand over mass graves or keep the remains of the dead, and others are far from where people were killed.';
@@ -1461,6 +1539,10 @@ var GEO_SAY={
   admin:'The source gives only a state, province or country. The mark is at the centre of that area, not at the place itself.',
   coarsened:'The mark has been moved on purpose, to somewhere within about 5 km, because this map never shows where a grave is.'};
 function placeSay(r){
+  if(r.source==='curated_remains_use') return r.geo==='admin'
+    ?'The mark is on the city where the remains were held. The sources do not give the building.'
+    :'The mark is at the building where the remains were held, used or shown. It is not a grave.';
+  if(r.source==='wikidata_killings'&&r.geo!=='coarsened') return 'The mark is where Wikidata places it. It is not a known grave.';
   if(r.source==='tribal_comments') return 'The mark is at the agency that received the comment, not at the place it is about.';
   if(r.source==='courtlistener') return 'The mark is at the court, not at the ground in dispute.';
   return GEO_SAY[r.geo||'admin'];
@@ -1484,9 +1566,10 @@ function popupHTML(r){
   if(r.held_by) f+='<div class="kv"><span>Who holds the remains:</span> '+esc(r.held_by)+'</div>';
   if(r.actor&&r.actor!==r.held_by&&r.actor!==r.name) f+='<div class="kv"><span>Responsible:</span> '+esc(r.actor)+'</div>';
   if(r.date) f+='<div class="kv"><span>Date on the record:</span> '+esc(r.date)+'</div>';
+  if(r.year!=null&&!r.say) f+='<div class="kv"><span>'+(r.kind==='massacre'?'Year':'Year it began')+' (Wikidata):</span> '+esc(yearSay(r.year))+'</div>';
   if(r.deadline) f+='<div class="kv"><span>Deadline:</span> <b>'+esc(r.deadline)+'</b></div>';
-  f+='<div class="kv"><span>People counted:</span> '+(r.count!=null&&r.source!=='propublica_holdings'?'<b>'+nfmt(r.count)+'</b>'
-    :r.source==='propublica_holdings'?'see above':'the source does not say')+'</div>';
+  if(!r.say) f+='<div class="kv"><span>People counted:</span> '+(r.count!=null&&r.source!=='propublica_holdings'?'<b>'+nfmt(r.count)+'</b>'
+    :r.source==='propublica_holdings'?'see above':r.deaths!=null?'<b>'+nfmt(r.deaths)+'</b> dead, as Wikidata gives it':'the source does not say')+'</div>';
   h+=f;
   h+='<div class="q">What it means</div><div class="say">'+glossTerms(esc(w.means))+'</div>';
   if(w.quote&&w.quote[1]) h+='<div class="q">'+esc(w.quote[0])+'</div><div class="say"><i>'+esc(clipped(w.quote[1]))+'</i></div>';

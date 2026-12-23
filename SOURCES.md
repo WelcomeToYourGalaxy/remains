@@ -330,6 +330,72 @@ war memorial in a village square is not this map's business, and the test drops 
 The placement gate still applies: `mass-grave` identifies a burial location, so it
 is coarsened like everything else, memorial or not. Verified.
 
+**Added 2026-12-22 (round 2).** The list of categories now lives in one place,
+`CLASSES` in `repair_records.py`, with each category number looked up on wikidata.org.
+Exact category matches only; sub-categories are not followed. Everything Wikidata
+lists in a category with a location is taken, nothing filtered by judgment.
+
+| Category | Number | Kind on the map | Placed |
+|---|---|---|---|
+| Massacre (the event) | Q3199915 | `massacre` | blurred |
+| Pogrom | Q177716 | `massacre` | blurred |
+| Execution site | Q2151479 | `execution-site` | blurred |
+| Extermination camp | Q153813 | `camp` | exact |
+| Nazi concentration camp | Q328468 | `camp` | exact |
+| Concentration camp | Q152081 | `camp` | exact |
+| Prisoner-of-war camp | Q1070290 | `camp` | exact |
+| Internment camp | Q5996900 | `camp` | exact |
+| War cemetery (two entries) | Q1241568, Q1707610 | `war-cemetery` | exact |
+| Slave cemetery | Q105197922 | `pauper-burial` | blurred |
+| Potter's field | Q859551 | `pauper-burial` | blurred |
+| Former cemetery | Q21751045 | `removed-ground` | blurred |
+| Plague pit | Q2073075 | `mass-grave` | blurred |
+| Catacombs | Q172896 | `catacombs` | blurred |
+| Leper colony | Q1406569 | `care-institution` | exact |
+| Workhouse | Q628155 | `care-institution` | exact |
+| Orphanage | Q160645 | `care-institution` | exact |
+| Psychiatric hospital | Q210999 | `care-institution` | exact |
+
+Why blurred: a massacre or execution site is often where the dead were buried, and a
+former, paupers' or slave burial ground or catacomb is itself a burial place. Section 1
+says anything that is itself a burial location is blurred, so these are. Camps and
+institutions are placed like the residential schools already on the map; war
+cemeteries are signposted public cemeteries, like the cemetery layer.
+
+Psychiatric hospitals, orphanages, workhouses and leper colonies: many never buried
+anyone and many are still open. They are all shown, because the source publishes them
+all, and every popup says the mark is the institution, not a known grave.
+
+Also kept from Wikidata: the year (point in time, start, or founding) and the number
+of dead where the entry gives one. Massacres, execution sites and camps carry the
+source name `wikidata_killings`.
+
+**Country from coordinates.** Records with no country (mostly OpenStreetMap entries,
+and Wikidata places whose country no longer exists) get one from
+`country_shapes.json.gz`: Natural Earth outlines from world-atlas 50m, each named as
+Wikidata names the country (matched on the ISO 3166-1 numeric code). A point up to
+about 25 km off a coast takes the nearest country.
+
+### Bodies and bones taken for science or display → `remains_use.json`
+
+Cases written and checked by hand, each against the sources named in its popup. They
+are added by `repair_records.py`, so the daily harvest never drops them. The mark is
+where the remains were held, used or shown, never a grave. Coordinates come from each
+place's Wikidata entry (its number is in the `place` field).
+
+Round 2 added: the anatomy institute at Posen (Hermann Voss, 1941 onward); Hokkaido
+University (Ainu remains, apology of 27 July 2026); the Army Medical Museum at Ford's
+Theatre (1868 skull order, the Modoc heads of 1873); the Musée de l'Homme (Sarah
+Baartman); the University of Oslo (Mons Somby and Aslak Hætta); the Tasmanian Museum
+(William Lanne and Truganini); and the five Japanese leprosy sanatoria where the 2005
+inquiry found preserved fetuses and newborns (the sixth place, the Leprosy Research
+Center in Tokyo, is named in the text but has no Wikidata location, so it has no mark).
+
+Corrections made while checking: Hætta's skull went to the University of Copenhagen in
+1856, not Oslo; sources differ on whether Baartman's remains were on display until 1974
+or the late 1970s, and the popup says so; four more specimens were found in Japan after
+2005, bringing the total to 118.
+
 ### Institutional holdings → ProPublica's state pages
 
 The `holding` kind is now populated by name, not by aggregate. `fetch_propublica_holdings()`
