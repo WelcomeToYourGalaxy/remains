@@ -63,6 +63,11 @@ jobs:
           # NPS_GRID_PATHS: ""
         run: python -u harvest_remains.py
 
+      # Official war-grave registers from Europe (round 3): Czech Ministry of Defence,
+      # Berlin, French Archives nationales. Keeps the last good copy of any that fail.
+      - name: Fetch official registers
+        run: python -u harvest_registers.py
+
       # Discards known-wrong rows, relabels mislabelled ones and refreshes the
       # Wikidata sites. See the notes at the top of repair_records.py.
       - name: Check and correct the records
@@ -80,7 +85,7 @@ jobs:
         # So: take the remote exactly as it is, drop our freshly built file on top,
         # commit that. Survives deletes, concurrent edits and unrelated commits.
         env:
-          FILES: "remains.json.gz wikidata_sites.json.gz remains_set_aside.json.gz"
+          FILES: "remains.json.gz wikidata_sites.json.gz remains_set_aside.json.gz registers_sites.json.gz"
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

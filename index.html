@@ -900,6 +900,7 @@ var KIND_LABEL={
   'listed-ground':'Listed burial ground','burial-works':'Works at a churchyard or cemetery',
   'massacre':'Site of a massacre or pogrom','execution-site':'Execution site',
   'camp':'Concentration, internment or prisoner camp','war-cemetery':'War cemetery',
+  'war-grave':'War grave on a state register',
   'pauper-burial':'Paupers\u2019 or slave burial ground','catacombs':'Catacombs',
   'care-institution':'Asylum, orphanage, workhouse or leper colony',
   'remains-use':'Bodies or bones taken for science or display'};
@@ -989,6 +990,9 @@ var SOURCE_LABEL={
   'wikidata_killings':'Massacres, execution sites & camps (Wikidata)',
   'wikidata_institutions':'Schools, laundries, asylums & orphanages (Wikidata)',
   'curated_remains_use':'Bodies taken for science (checked by hand)',
+  'cz_war_graves':'Czech register of war graves (Ministry of Defence)',
+  'berlin_war_graves':'Berlin graves of victims of war and tyranny',
+  'fr_tombes_1870':'France, military graves of 1870\u201371 (Archives nationales)',
   'peru_cultura':'Peru Culture Ministry decisions (gob.pe)',
   'doj_looting':'US prosecutions for grave looting (DOJ)',
   'nps_nagpra_grid':'US NAGPRA inventories','ckan_remains':'Open-data portals (CKAN)',
@@ -1407,6 +1411,32 @@ function explain(r){
       :'Read the title above for what is proposed. Many of these are tree pruning, lighting or paths, and some are new burial space. They are here because digging in old churchyards often turns up unmarked graves, not because graves are known to be affected.';
     w.act='If it is undecided, anyone can comment on the council’s website. Ask whether an archaeologist will watch the digging and what happens if remains are found.';
     w.from='PlanIt, which collects applications from UK councils.';
+  } else if(s==='cz_war_graves'){
+    w.what=(r.places?nfmt(r.places.length)+' places':'A place')+' on the Czech Republic\u2019s central register of war graves, kept by the Ministry of Defence'
+      +(r.region?', in '+(r.places?'':'the municipality of ')+r.region:'')+'.'
+      +(r.graves!=null?' The register lists '+nfmt(r.graves)+' '+(r.graves===1?'entry':'entries')+(r.places?' across them.':' here.'):'')
+      +(r.places?' They are shown as one mark because they fall in the same 5 km square.':'');
+    w.means='Czech law protects war graves: no one may move or remove one without the ministry\u2019s consent. '
+      +'The register holds graves and also memorials to the dead where no one is buried, and this feed does not say which this is. The ministry\u2019s page for the place does, and often names the dead.';
+    w.act='Open '+(r.places?'each place below':'the original')+' for the exact place, the type of each entry and the names. If one of these graves is threatened by building or neglect, tell the owner of the land, often the municipality, and the ministry\u2019s war graves department.';
+    w.from='The Czech Ministry of Defence\u2019s central register of war graves, through the national environment agency\u2019s map service. This is the official register.';
+  } else if(s==='fr_tombes_1870'){
+    w.what='The French state set up military graves here after the war of 1870\u201371 against Prussia and its allies. The Archives nationales keep a file for this commune'
+      +(r.region?' ('+r.region+')':'')+'.';
+    w.means='A law of 4 April 1873 let the state buy plots in town cemeteries, or take land from owners, to make graves for French and German soldiers. '
+      +'Some files also concern a memorial. Some of these graves have since disappeared. The file may hold the order setting up the graves, a plan, the cost of moving the bodies, and sometimes the number or names of the dead.'
+      +(r.desc?' '+r.desc.charAt(0).toUpperCase()+r.desc.slice(1):'');
+    w.act='Open the original to see the file in the Archives nationales catalogue and ask to read it there. To find out whether the graves are still there, ask the town hall, which runs the cemetery.';
+    w.from='The Archives nationales, through data.gouv.fr. This is the list of files the state kept, not a survey of what is there now.';
+  } else if(s==='berlin_war_graves'){
+    w.what=r.name+' is one of the Berlin cemeteries that hold graves of people killed in war or under dictatorship'
+      +(r.address?', at '+r.address:'')+'.'
+      +(r.graves!=null?' The city counts '+nfmt(r.graves)+' single '+(r.graves===1?'grave':'graves'):'')
+      +(r.mass_graves?(r.graves!=null?' and ':' The city counts ')+nfmt(r.mass_graves)+' mass '+(r.mass_graves===1?'grave':'graves'):'')
+      +(r.graves!=null||r.mass_graves?' here.':'');
+    w.means='Under Germany\u2019s war graves law (Gr\u00e4bergesetz) these graves are kept for ever and may not be cleared, as other graves are once their lease ends. They include soldiers, civilians killed in bombing, forced labourers and people killed by the Nazi regime.';
+    w.act='The cemetery office can show you where the graves are. If you think a grave of this kind is missing from the list, or is about to be cleared, tell the cemetery office and Berlin\u2019s Senate Department for Urban Development, which publishes this list.';
+    w.from='Berlin\u2019s city government (Senate Department for Urban Development), open data under the Data Licence Germany Zero. The link opens the dataset\u2019s description.';
   } else if(k==='massacre'){
     w.what=(r.cls==='pogrom'?'A pogrom: a violent attack by a crowd on a Jewish or other minority community'
       :'A massacre: the killing of many people who could not defend themselves')
@@ -1543,6 +1573,8 @@ function placeSay(r){
     ?'The mark is on the city where the remains were held. The sources do not give the building.'
     :'The mark is at the building where the remains were held, used or shown. It is not a grave.';
   if(r.source==='wikidata_killings'&&r.geo!=='coarsened') return 'The mark is where Wikidata places it. It is not a known grave.';
+  if(r.source==='fr_tombes_1870') return 'The source places each file on its commune, not on the graves. The map blurs that point as well, to within about 5 km.';
+  if(r.source==='berlin_war_graves') return 'The mark is at the cemetery. It does not show where in the cemetery the graves are.';
   if(r.source==='tribal_comments') return 'The mark is at the agency that received the comment, not at the place it is about.';
   if(r.source==='courtlistener') return 'The mark is at the court, not at the ground in dispute.';
   return GEO_SAY[r.geo||'admin'];
@@ -1564,9 +1596,13 @@ function popupHTML(r){
   var f='', c=countryOf(r), where=[r.region,c].filter(function(x,i,a){return x&&a.indexOf(x)===i;}).join(', ');
   if(where) f+='<div class="kv"><span>Where:</span> '+esc(where)+'</div>';
   if(r.held_by) f+='<div class="kv"><span>Who holds the remains:</span> '+esc(r.held_by)+'</div>';
-  if(r.actor&&r.actor!==r.held_by&&r.actor!==r.name) f+='<div class="kv"><span>Responsible:</span> '+esc(r.actor)+'</div>';
+  if(r.actor&&r.actor!==r.held_by&&r.actor!==r.name&&r.source!=='berlin_war_graves') f+='<div class="kv"><span>Responsible:</span> '+esc(r.actor)+'</div>';
   if(r.date) f+='<div class="kv"><span>Date on the record:</span> '+esc(r.date)+'</div>';
-  if(r.year!=null&&!r.say) f+='<div class="kv"><span>'+(r.kind==='massacre'?'Year':'Year it began')+' (Wikidata):</span> '+esc(yearSay(r.year))+'</div>';
+  if(r.address) f+='<div class="kv"><span>Address:</span> '+esc(r.address)+'</div>';
+  if(r.actor&&r.source==='berlin_war_graves') f+='<div class="kv"><span>Cemetery run by:</span> '+esc(r.actor)+'</div>';
+  if(r.graves!=null) f+='<div class="kv"><span>'+(r.source==='cz_war_graves'?'Entries on the register':'Single graves')+':</span> <b>'+nfmt(r.graves)+'</b></div>';
+  if(r.mass_graves) f+='<div class="kv"><span>Mass graves:</span> <b>'+nfmt(r.mass_graves)+'</b></div>';
+  if(r.year!=null&&!r.say&&r.source!=='fr_tombes_1870') f+='<div class="kv"><span>'+(r.kind==='massacre'?'Year':'Year it began')+' (Wikidata):</span> '+esc(yearSay(r.year))+'</div>';
   if(r.deadline) f+='<div class="kv"><span>Deadline:</span> <b>'+esc(r.deadline)+'</b></div>';
   if(!r.say) f+='<div class="kv"><span>People counted:</span> '+(r.count!=null&&r.source!=='propublica_holdings'?'<b>'+nfmt(r.count)+'</b>'
     :r.source==='propublica_holdings'?'see above':r.deaths!=null?'<b>'+nfmt(r.deaths)+'</b> dead, as Wikidata gives it':'the source does not say')+'</div>';
@@ -1576,7 +1612,11 @@ function popupHTML(r){
   h+='<div class="q">What you can do</div><div class="say">'+glossTerms(esc(w.act))+'</div>';
   h+='<div class="q">Where the mark is</div><div class="say">'+esc(placeSay(r))+'</div>';
   h+='<div class="q">Where this comes from</div><div class="say">'+esc(w.from)+'</div>';
-  if(r.url) h+='<a class="plink" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open the original &rarr;</a>';
+  if(r.places&&r.places.length){
+    h+='<div class="q">The places in this square</div><div class="say">'+r.places.map(function(p){
+      return p[1]?'<a href="'+esc(p[1])+'" target="_blank" rel="noopener">'+esc(p[0])+'</a>':esc(p[0]);
+    }).join('<br>')+'</div>';
+  } else if(r.url) h+='<a class="plink" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open the original &rarr;</a>';
   return h;
 }
 function openRecord(r){ openEntry('record', KIND_LABEL[r.kind]||'Record', popupHTML(r)); }
