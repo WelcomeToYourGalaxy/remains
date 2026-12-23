@@ -1035,14 +1035,17 @@
     },
     {
      "name": "Department of Antiquities",
-     "note": "The office responsible for archaeology and old burial places in Libya. Ask here who issued a permit to dig, and report remains or damage here.",
+     "note": "The office responsible for archaeology and old burial places in Libya. Ask here who issued a permit to dig, and report remains or damage here. Its website address no longer exists, checked 22 December 2026.",
      "kind": "regulator",
      "level": "national",
      "serves": [
       "LBY"
      ],
      "intent": "stop",
-     "url": "https://doa.gov.ly/"
+     "find": "Libya Department of Antiquities مصلحة الآثار الليبية",
+     "try": [
+      "https://doa.gov.ly/"
+     ]
     },
     {
      "name": "Amt für Kultur (Office of Culture)",
@@ -1416,14 +1419,17 @@
     },
     {
      "name": "National Museum and Art Gallery",
-     "note": "The office responsible for archaeology and old burial places in Papua New Guinea. Ask here who issued a permit to dig, and report remains or damage here.",
+     "note": "The office responsible for archaeology and old burial places in Papua New Guinea. Ask here who issued a permit to dig, and report remains or damage here. Its website address no longer exists, checked 22 December 2026.",
      "kind": "regulator",
      "level": "national",
      "serves": [
       "PNG"
      ],
      "intent": "stop",
-     "url": "https://www.museumpng.gov.pg/"
+     "find": "Papua New Guinea National Museum and Art Gallery Waigani Drive Port Moresby contact",
+     "try": [
+      "https://www.museumpng.gov.pg/"
+     ]
     },
     {
      "name": "Secretaría Nacional de Cultura",
@@ -1456,7 +1462,7 @@
       "PHL"
      ],
      "intent": "stop",
-     "url": "https://ncca.gov.ph/"
+     "url": "https://www.ncca.gov.ph/"
     },
     {
      "name": "National Institute of Cultural Heritage (NID)",
@@ -2015,18 +2021,14 @@
     },
     {
      "name": "Vanuatu Cultural Centre (Vanuatu Kaljoral Senta)",
-     "note": "The office responsible for archaeology and old burial places in Vanuatu. Ask here who issued a permit to dig, and report remains or damage here. Its website could not be reached or confirmed on 22 December 2026.",
+     "note": "The office responsible for archaeology and old burial places in Vanuatu. Ask here who issued a permit to dig, and report remains or damage here. All research in Vanuatu needs its permission. Official Vanuatu government addresses end in .gov.vu; the centre warns of fake copies.",
      "kind": "regulator",
      "level": "national",
      "serves": [
       "VUT"
      ],
      "intent": "stop",
-     "find": "Vanuatu Vanuatu Cultural Centre (Vanuatu Kaljoral Senta) archaeology permit human remains",
-     "try": [
-      "https://vanuatuculturalcentre.vu/",
-      "https://vks.gov.vu/"
-     ]
+     "url": "https://vanuatuculturalcentre.gov.vu/research"
     },
     {
      "name": "Pontifical Commission for Sacred Archaeology",
@@ -2452,14 +2454,17 @@
     },
     {
      "name": "Commission nationale des droits de l’Homme (Mali)",
-     "note": "The state’s independent human rights body. Takes complaints when an authority refuses to search for, identify or return the dead. Rated fully independent (A) by its global peers.",
+     "note": "The state’s independent human rights body. Takes complaints when an authority refuses to search for, identify or return the dead. Rated fully independent (A) by its global peers. Its website address no longer exists, checked 22 December 2026.",
      "kind": "rights body",
      "level": "national",
      "serves": [
       "MLI"
      ],
      "intent": "help",
-     "url": "https://cndhmali.com/"
+     "find": "Commission nationale des droits de l’homme Mali CNDH plainte",
+     "try": [
+      "https://cndhmali.com/"
+     ]
     },
     {
      "name": "Commission nationale des droits de l’Homme (Mauritania)",
@@ -2701,10 +2706,7 @@
       "ECU"
      ],
      "intent": "help",
-     "find": "Defensoría del Pueblo (Ecuador) complaint",
-     "try": [
-      "https://www.dpe.gob.ec/"
-     ]
+     "url": "https://www.dpe.gob.ec/"
     },
     {
      "name": "Procuraduría para la defensa de los derechos humanos (El Salvador)",
@@ -3353,10 +3355,7 @@
       "HUN"
      ],
      "intent": "help",
-     "find": "Commissioner for Fundamental Rights (Hungary) complaint",
-     "try": [
-      "https://www.ajbh.hu/en/"
-     ]
+     "url": "https://ajbh.hu/web/ajbh-en/how-can-you-complain-to-the-ombudsman-"
     },
     {
      "name": "Irish human Rights and Equality Commission (Ireland)",
@@ -6178,7 +6177,6 @@
     },
     {
      "name": "Fund og Fortidsminder (Denmark)",
-     "find": "Fund og Fortidsminder Slots- og Kulturstyrelsen database",
      "note": "Danish register of finds and monuments.",
      "kind": "database",
      "level": "national",
@@ -6186,10 +6184,7 @@
       "DNK"
      ],
      "intent": "who",
-     "try": [
-      "https://www.kulturarv.dk/fundogfortidsminder/",
-      "https://www2.slks.dk/fundogfortidsminder/"
-     ]
+     "url": "https://www.kulturarv.dk/fundogfortidsminder/"
     },
     {
      "name": "Archis (Netherlands)",
@@ -6893,15 +6888,12 @@
     {
      "name": "Committee on Enforced Disappearances — urgent actions",
      "level": "international",
-     "find": "Committee on Enforced Disappearances urgent action Article 30",
      "serves": [
       "@ICPPED"
      ],
      "note": "Article 30 urgent actions on the disappeared, and Article 33 country visits. The committee has pressed states directly on search, exhumation and identification obligations.",
      "intent": "rule",
-     "try": [
-      "https://www.ohchr.org/en/treaty-bodies/ced/urgent-actions"
-     ]
+     "url": "https://www.ohchr.org/en/treaty-bodies/ced/urgent-actions"
     },
     {
      "name": "EMRIP — Expert Mechanism on the Rights of Indigenous Peoples",
@@ -7085,7 +7077,6 @@
     },
     {
      "name": "APABE (Advisory Panel on the Archaeology of Burials in England)",
-     "find": "APABE guidance treatment human remains archaeology England",
      "note": "Joint Church of England and Historic England panel. Its guidance is what English practice is measured against, including reburial and retention decisions.",
      "kind": "standard",
      "level": "national",
@@ -7093,9 +7084,7 @@
       "GBR/England"
      ],
      "intent": "help",
-     "try": [
-      "https://apabe.archaeologyuk.org/"
-     ]
+     "url": "https://apabe.archaeologyuk.org/"
     },
     {
      "name": "Register of Professional Archaeologists (US)",
