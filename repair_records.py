@@ -35,6 +35,10 @@ What it corrects, and why (found in the audit of 2026-12-22):
 7. HAND-CHECKED CASES. remains_use.json holds cases of bodies and bones taken for science
    or display, each written and checked by hand against its sources. They are added here
    so the daily harvest never drops them.
+
+8. OFFICIAL REGISTERS. registers_sites.json.gz, written by harvest_registers.py, holds
+   official war-grave registers from Europe (round 3). They are added here. Any record of
+   a kind that is itself a grave (BLUR_KINDS) is blurred again here, whatever its source.
 """
 import datetime, gzip, json, os, re, time, urllib.parse, urllib.request
 
@@ -167,6 +171,14 @@ def fetch_sites():
 
 
 SHAPES = "country_shapes.json.gz"
+REGISTERS = "registers_sites.json.gz"
+REGISTER_SOURCES = {"cz_war_graves", "berlin_war_graves", "fr_tombes_1870"}
+BLUR_KINDS = {"war-grave", "mass-grave", "pauper-burial", "catacombs"}
+
+
+def registers():
+    """Official registers (harvest_registers.py). Empty if the file is missing."""
+    return load(REGISTERS) if os.path.exists(REGISTERS) else []
 CURATED = "remains_use.json"
 
 
@@ -268,7 +280,7 @@ def main():
         if s in BAD:
             hit("wrong Wikidata category, discarded")
             continue
-        if s in REBUILT or s == "curated_remains_use":
+        if s in REBUILT or s in REGISTER_SOURCES or s == "curated_remains_use":
             continue                       # rebuilt below
         if s == "uk_burial_planning":
             if EXHUME.search(r.get("name", "")):
@@ -309,6 +321,12 @@ def main():
             r["lat"], r["lng"], r["geo"] = blur(r["lat"]), blur(r["lng"]), "coarsened"
             hit("Wikidata place blurred by category")
     keep += new
+    regs = registers()
+    for r in regs:
+        if r.get("kind") in BLUR_KINDS and r.get("geo") != "coarsened":
+            r["lat"], r["lng"], r["geo"] = blur(r["lat"]), blur(r["lng"]), "coarsened"
+            hit("register place blurred by kind")
+    keep += regs
     cases = curated()
     keep += cases
 
@@ -350,6 +368,7 @@ def main():
         dump(ASIDE, aside)
     print("corrections:", n)
     print("Wikidata sites, right categories:", len(new))
+    print("official registers:", len(regs))
     print("hand-checked cases:", len(cases))
     print("records: %d in, %d out" % (len(rows), len(uniq)))
 

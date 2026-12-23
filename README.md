@@ -60,6 +60,7 @@ The full reasoning, including how to overrule any of it, is in
 |---|---|
 | `index.html` | The map. Self-contained, no build step. |
 | `harvest_remains.py` | Unearthings and decisions → `remains.json.gz` |
+| `harvest_registers.py` | Official war-grave registers in Europe → `registers_sites.json.gz` |
 | `harvest_cemeteries.py` | Global burial directory from OSM → `remains_local_*.json.gz` |
 | `wire_remains.py` | Topic news, per region → `wire.json` |
 | `check_lenses.py` | Link-checks the lenses → `lenses_status.json` |

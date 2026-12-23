@@ -1349,3 +1349,47 @@ overwrite each other. It retries, records page titles, counts failed checks in a
 separates "faulty certificate" from "no answer". Addresses under `try` in `lenses.json` are
 likely but unconfirmed, and the map does not show them. Read each title before promoting one:
 www.cndrs-comores.org, once a heritage body's address, is now a gambling site.
+
+## Round 3, 2026-12-23: Europe's official registers
+
+New file `harvest_registers.py` fetches official registers and writes
+`registers_sites.json.gz`; `repair_records.py` adds them to the map. It runs in
+`remains.yml` before the repair step. If a register cannot be reached, its last good
+copy is kept.
+
+| Register | Publisher | Licence or terms | Records | Placed |
+|---|---|---|---|---|
+| Central register of war graves (Centrální evidence válečných hrobů) | Czech Ministry of Defence, served by CENIA as a WFS (`gis.cenia.cz/geoserver/mo_valecne_hroby`) | Public access with no restriction, per the service metadata; conditions of use are not stated | about 16,000 places | blurred to about 5 km |
+| Begräbnisorte der Opfer von Krieg und Gewaltherrschaft | Berlin, Senate Department for Urban Development (`gdi.berlin.de/services/wfs/okg`) | Datenlizenz Deutschland Zero 2.0 | 169 cemeteries | exact (public cemeteries with street addresses) |
+| Tombes militaires de 1870-1871 | Archives nationales, through data.gouv.fr | Licence Ouverte 2.0 | 1,415 commune files | blurred to about 5 km |
+
+**Czech register.** It holds graves and also places of commemoration where no one is
+buried, and the map service does not say which each place is. So every place is
+treated as a grave and blurred. Places that fall in the same 5 km square are drawn as
+one mark that lists every place with its own link: the register has an entry in
+almost every village, and 16,000 separate halos covered the country. The service's
+links use `evidencevh.army.cz`, which loses the record when it redirects; they are
+rewritten to `evidencevh.mo.gov.cz`.
+
+**French files.** Each row is a commune where the state set up graves under the law of
+4 April 1873. The coordinates are the commune's, not the graves'. Some files concern a
+memorial too, and the dataset says some of the graves have disappeared.
+
+**Berlin.** Each row is a cemetery, with the number of single and mass graves of
+victims of war and tyranny in it. Kind `war-cemetery`, like Wikidata's war cemeteries.
+
+New kind: `war-grave` (a grave or grave site on a state register). Always blurred:
+`repair_records.py` blurs any record of a grave kind from a register (`BLUR_KINDS`),
+whatever the fetcher did.
+
+### Checked and not loaded
+
+| Register | Why not |
+|---|---|
+| **CWGC** (Commonwealth War Graves Commission) cemeteries | Its terms (clause 5.7) forbid scraping and data mining of the site and its data, and limit use to personal, non-commercial use. Refused. |
+| **Volksbund** war cemeteries (`kriegsgraeberstaetten.volksbund.de`, about 6,000 sites) | No download, no licence stated; the only route is reading some 6,000 pages. Not loaded. |
+| **Poland, register of immovable monuments** (NID, dane.gov.pl dataset 1130, CC BY 4.0) | 4,616 cemetery entries, but the file has addresses only, no coordinates, and NID's REST API was down (checked 2026-12-23). Would need geocoding by place name. Pending. |
+| **Poland, register of archaeological monuments** (NID, dataset 210) | A register of archaeological site locations. Refused on policy (section 3a). |
+| **Mecklenburg-Vorpommern, Kriegsgräberstätten in M-V** (587 sites) | The metadata lists a viewing (WMS) service only. No download route found. Pending. |
+| **Slovenia, register of war graves** | Public by regulation (Pravilnik o registru vojnih grobišč, art. 3), but no machine-readable copy found. Pending. |
+| **Czech Ministry of Defence, consents to remove war graves** | Its annual report has a section on requests to remove war graves, which would be decisions this map is built for. The PDF could not be opened from here. Worth checking by hand. |
