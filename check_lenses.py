@@ -110,6 +110,10 @@ def _check(url):
                                 "incomplete")
                 except Exception as e2:
                     return "dead", 0, url, str(e2)[:90]
+        if "CERTIFICATE_VERIFY_FAILED" in str(e):
+            # Something is there, but its security certificate is faulty or incomplete.
+            # Browsers often repair this; Python does not. Not a dead link.
+            return "cert", 0, url, "security certificate faulty or incomplete"
         return "dead", 0, url, str(e)[:90]
 
 

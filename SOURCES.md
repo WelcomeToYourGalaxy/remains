@@ -1270,3 +1270,16 @@ chart and heritage committees from ICOMOS. Sites that had been hijacked or shut 
 24.3% counts looting and encroachment together; it had been described as looting alone.
 
 **Removed.** The fire, thaw and erosion layers. Two had no data behind them.
+
+## Round 1, 2026-12-22
+
+**Cemetery sweep.** Checked across all 11 runs since October, not only the last: every one of
+the 8,352 squares has been fetched or confirmed empty. 25 of 26 "empty" squares holding large
+towns (Congo, Angola, Zambia, Chad) were re-queried and OpenStreetMap has nothing mapped there.
+What is missing now is missing from OpenStreetMap, not from the sweep.
+
+**Links.** `check_lenses.py` stores results by address, not name; offices sharing a name used to
+overwrite each other. It retries, records page titles, counts failed checks in a row, and
+separates "faulty certificate" from "no answer". Addresses under `try` in `lenses.json` are
+likely but unconfirmed, and the map does not show them. Read each title before promoting one:
+www.cndrs-comores.org, once a heritage body's address, is now a gambling site.
