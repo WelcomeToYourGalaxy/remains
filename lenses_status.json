@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T01:16:59Z",
+ "checked": "2026-12-23T01:27:05Z",
  "entries": {
   "http://belgium-icomos.org": {
    "code": 200,
@@ -27,7 +27,7 @@
   },
   "http://kons.gov.ba/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -37,15 +37,14 @@
    "title": "Sudan National Museum"
   },
   "http://www.archaeology.gov.bd/": {
-   "code": 200,
-   "final": "https://archaeology.gov.bd/",
-   "note": "resolves to a different URL",
-   "state": "redirect",
-   "title": "হোম | প্রত্নতত্ত্ব অধিদপ্তর"
+   "code": 0,
+   "fails": 1,
+   "note": "<urlopen error timed out>",
+   "state": "dead"
   },
   "http://www.archaeology.gov.lk/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -80,7 +79,7 @@
   },
   "http://www.icomos-uk.org": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -154,6 +153,12 @@
    "note": "server refuses automated requests",
    "state": "blocked"
   },
+  "https://ajbh.hu/web/ajbh-en/how-can-you-complain-to-the-ombudsman-": {
+   "code": 0,
+   "fails": 1,
+   "note": "<urlopen error timed out>",
+   "state": "dead"
+  },
   "https://alshuhadaa.gov.iq/": {
    "code": 200,
    "state": "ok",
@@ -168,6 +173,10 @@
    "code": 200,
    "state": "ok",
    "title": "Agenția Națională Arheologică"
+  },
+  "https://apabe.archaeologyuk.org/": {
+   "code": 200,
+   "state": "ok"
   },
   "https://app.raa.se/open/fornsok/": {
    "code": 200,
@@ -285,9 +294,8 @@
   },
   "https://ciedp.gov.np/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismat",
-   "state": "dead"
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
   "https://cndh-togo.org/": {
    "code": 403,
@@ -318,7 +326,7 @@
   },
   "https://cndh.org.dz/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -331,12 +339,6 @@
    "code": 200,
    "state": "ok",
    "title": "CNDH"
-  },
-  "https://cndhmali.com/": {
-   "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [Errno -5] No address associated with hostname>",
-   "state": "dead"
   },
   "https://cndrs.km/": {
    "code": 200,
@@ -365,7 +367,7 @@
   },
   "https://culture.gov.bh/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -378,7 +380,7 @@
   },
   "https://culture.gov.ru/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -425,7 +427,7 @@
   },
   "https://dgabap.cultura.gov.it/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -445,14 +447,8 @@
   },
   "https://doa.gov.jo/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
-   "state": "dead"
-  },
-  "https://doa.gov.ly/": {
-   "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [Errno -2] Name or service not known>",
    "state": "dead"
   },
   "https://doa.gov.np/": {
@@ -539,9 +535,8 @@
   },
   "https://heritage.gov.az/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed cer",
-   "state": "dead"
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
   "https://heritage.gov.mv/": {
    "code": 200,
@@ -557,7 +552,7 @@
   },
   "https://heritage.moc.gov.sa/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -801,8 +796,7 @@
   },
   "https://min-kulture.gov.hr/": {
    "code": 200,
-   "state": "ok",
-   "title": "Ministarstvo kulture i medija Republike Hrvatske - Naslovna"
+   "state": "ok"
   },
   "https://mincult.gov.ao/": {
    "code": 200,
@@ -903,12 +897,6 @@
    "note": "server refuses automated requests",
    "state": "blocked"
   },
-  "https://ncca.gov.ph/": {
-   "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [Errno -5] No address associated with hostname>",
-   "state": "dead"
-  },
   "https://nchr.eg/en": {
    "code": 200,
    "state": "ok",
@@ -943,8 +931,7 @@
   },
   "https://nhrc.govmu.org/nhrc/": {
    "code": 200,
-   "state": "ok",
-   "title": "Home - National Hum​an Rights Commis​sion"
+   "state": "ok"
   },
   "https://nhrc.nic.in/": {
    "code": 200,
@@ -953,8 +940,8 @@
   },
   "https://nhrc.org.bd/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l",
+   "fails": 2,
+   "note": "<urlopen error timed out>",
    "state": "dead"
   },
   "https://nichbelize.org/": {
@@ -996,7 +983,7 @@
   },
   "https://nzarchaeology.org/archsite": {
    "code": 500,
-   "fails": 1,
+   "fails": 2,
    "note": "HTTP 500",
    "state": "dead"
   },
@@ -1141,7 +1128,7 @@
   },
   "https://shabait.com/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1152,7 +1139,7 @@
   },
   "https://slunatrust.org/": {
    "code": 502,
-   "fails": 1,
+   "fails": 2,
    "note": "HTTP 502",
    "state": "dead"
   },
@@ -1168,7 +1155,7 @@
   },
   "https://solomons.gov.sb/": {
    "code": 307,
-   "fails": 1,
+   "fails": 2,
    "note": "HTTP 307",
    "state": "dead"
   },
@@ -1218,9 +1205,14 @@
   },
   "https://uhrc.ug/contact-us/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
+  },
+  "https://vanuatuculturalcentre.gov.vu/research": {
+   "code": 200,
+   "state": "ok",
+   "title": "Permits"
   },
   "https://volksanwaltschaft.gv.at/en/": {
    "code": 200,
@@ -1292,7 +1284,7 @@
   },
   "https://www.arts.gov.au/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "The read operation timed out",
    "state": "dead"
   },
@@ -1347,7 +1339,7 @@
   },
   "https://www.canada.icomos.org": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1377,7 +1369,7 @@
   },
   "https://www.cmp-cyprus.org/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1486,15 +1478,13 @@
   },
   "https://www.culture.gouv.sn/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has",
-   "state": "dead"
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
   "https://www.culture.gov.bf/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has",
-   "state": "dead"
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
   "https://www.culture.gov.gr/": {
    "code": 403,
@@ -1518,7 +1508,7 @@
   },
   "https://www.dcceew.gov.au/parks-heritage/heritage": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "The read operation timed out",
    "state": "dead"
   },
@@ -1557,6 +1547,12 @@
    "note": "server refuses automated requests",
    "state": "blocked"
   },
+  "https://www.dpe.gob.ec/": {
+   "code": 0,
+   "fails": 1,
+   "note": "<urlopen error timed out>",
+   "state": "dead"
+  },
   "https://www.dpn.gob.ar/": {
    "code": 200,
    "state": "ok",
@@ -1569,8 +1565,10 @@
   },
   "https://www.ecfr.gov/current/title-36/chapter-VIII/part-800": {
    "code": 200,
-   "state": "ok",
-   "title": "eCFR :: 36 CFR Part 800 -- Protection of Historic Properties"
+   "final": "https://unblock.federalregister.gov/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Federal Register :: Request Access"
   },
   "https://www.echr.coe.int/": {
    "code": 200,
@@ -1579,7 +1577,7 @@
   },
   "https://www.entc.org.sz/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1624,13 +1622,14 @@
   },
   "https://www.federalinstitutehumanrights.be/en": {
    "code": 200,
-   "state": "ok",
-   "title": "Home | FIRM-IFDH"
+   "state": "ok"
   },
   "https://www.federalregister.gov/": {
    "code": 200,
-   "state": "ok",
-   "title": "Federal Register :: Home - Tuesday, December 22nd"
+   "final": "https://unblock.federalregister.gov/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Federal Register :: Request Access"
   },
   "https://www.fhradc.org.fj/": {
    "code": 200,
@@ -1705,9 +1704,8 @@
   },
   "https://www.gov.bw/arts-culture-heritage": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l",
-   "state": "dead"
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
   "https://www.gov.gd/": {
    "code": 200,
@@ -1735,9 +1733,8 @@
   },
   "https://www.gov.ls/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l",
-   "state": "dead"
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
   "https://www.gov.me/uzkd": {
    "code": 200,
@@ -1763,9 +1760,8 @@
   },
   "https://www.gov.vc/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l",
-   "state": "dead"
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
   "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/": {
    "code": 200,
@@ -1783,9 +1779,11 @@
    "title": "Página Oficial del Gobierno de la República de Guinea Ecuatorial"
   },
   "https://www.heritage.gov.my/": {
-   "code": 429,
-   "note": "server refuses automated requests",
-   "state": "blocked"
+   "code": 200,
+   "final": "https://www.heritage.gov.my/ms/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Utama"
   },
   "https://www.heritage.org.nz/": {
    "code": 200,
@@ -1826,7 +1824,7 @@
   },
   "https://www.iancp.nc/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -1864,7 +1862,7 @@
   },
   "https://www.icomos-armenia.org": {
    "code": 503,
-   "fails": 1,
+   "fails": 2,
    "note": "HTTP 503",
    "state": "dead"
   },
@@ -1885,9 +1883,10 @@
    "title": "Aktualności"
   },
   "https://www.icomos-serbia.com": {
-   "code": 200,
-   "state": "ok",
-   "title": "ICOMOS Srbija Nacionalni Komitet"
+   "code": 0,
+   "fails": 1,
+   "note": "<urlopen error timed out>",
+   "state": "dead"
   },
   "https://www.icomos-sg.org": {
    "code": 200,
@@ -1975,8 +1974,7 @@
   },
   "https://www.icomos.org/national-committees/": {
    "code": 200,
-   "state": "ok",
-   "title": "National Committees - ICOMOS"
+   "state": "ok"
   },
   "https://www.icomos.pt": {
    "code": 200,
@@ -2003,9 +2001,10 @@
    "title": "ICOMOS Iceland"
   },
   "https://www.icomosindia.com": {
-   "code": 200,
-   "state": "ok",
-   "title": "Icomos India"
+   "code": 0,
+   "fails": 1,
+   "note": "<urlopen error timed out>",
+   "state": "dead"
   },
   "https://www.icomositalia.com": {
    "code": 200,
@@ -2057,9 +2056,8 @@
   },
   "https://www.indh.cl/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l",
-   "state": "dead"
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
   "https://www.indian-affairs.org/": {
    "code": 200,
@@ -2130,7 +2128,7 @@
   },
   "https://www.knchr.org/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -2145,6 +2143,11 @@
    "note": "resolves to a different URL",
    "state": "redirect",
    "title": "Министерство за култура и туризам"
+  },
+  "https://www.kulturarv.dk/fundogfortidsminder/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Forside"
   },
   "https://www.kulturminnesok.no/": {
    "code": 200,
@@ -2181,10 +2184,9 @@
    "title": "Malawi Government Information and Services - Home"
   },
   "https://www.maliasili.go.tz/": {
-   "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed cer",
-   "state": "dead"
+   "code": 200,
+   "state": "ok",
+   "title": "Ministry of Natural Resources and Tourism"
   },
   "https://www.mcc.gov.mg/": {
    "code": 200,
@@ -2205,7 +2207,7 @@
   },
   "https://www.mcth.ir/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -2284,15 +2286,14 @@
   },
   "https://www.mora.gov.mm/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
   "https://www.mot.gov.zm/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l",
-   "state": "dead"
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
   "https://www.mpr.gob.es/memoriademocratica/mapa-de-fosas/Paginas/index.aspx": {
    "code": 200,
@@ -2319,12 +2320,6 @@
    "state": "ok",
    "title": "Huomisen kulttuuriperintö luodaan tänään. Yhdessä. - Museovirasto"
   },
-  "https://www.museumpng.gov.pg/": {
-   "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [Errno -2] Name or service not known>",
-   "state": "dead"
-  },
   "https://www.museumsassociation.org/": {
    "code": 200,
    "state": "ok",
@@ -2347,7 +2342,7 @@
   },
   "https://www.nature.com/articles/s41586-021-04008-x": {
    "code": 200,
-   "final": "https://www.nature.com/articles/s41586-021-04008-x?error=cookies_not_supported&code=07148daa-2ffc-4a70-98ce-1df63b427f6a",
+   "final": "https://www.nature.com/articles/s41586-021-04008-x?error=cookies_not_supported&code=b02428bf-d28f-47ad-9c07-2606b3a521b9",
    "note": "resolves to a different URL",
    "state": "redirect",
    "title": "Ethics of DNA research on human remains: five globally applicable guidelines | Nature"
@@ -2370,6 +2365,11 @@
    "title": "Home | NCAI"
   },
   "https://www.ncap.org/": {
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked"
+  },
+  "https://www.ncca.gov.ph/": {
    "code": 403,
    "note": "server refuses automated requests",
    "state": "blocked"
@@ -2455,9 +2455,8 @@
   },
   "https://www.npa.gov.za/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l",
-   "state": "dead"
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
   "https://www.nps.gov/subjects/archeology/archaeological-resources-protection-act.htm": {
    "code": 200,
@@ -2475,9 +2474,10 @@
    "title": "Enforcement - Native American Graves Protection and Repatriation Act (U.S. National Park Service)"
   },
   "https://www.nps.gov/subjects/nagpra/grants.htm": {
-   "code": 200,
-   "state": "ok",
-   "title": "Grants - Native American Graves Protection and Repatriation Act (U.S. National Park Service)"
+   "code": 0,
+   "fails": 1,
+   "note": "The read operation timed out",
+   "state": "dead"
   },
   "https://www.nps.gov/subjects/nagpra/index.htm": {
    "code": 200,
@@ -2485,9 +2485,10 @@
    "title": "Native American Graves Protection and Repatriation Act (U.S. National Park Service)"
   },
   "https://www.nps.gov/subjects/nagpra/review-committee.htm": {
-   "code": 200,
-   "state": "ok",
-   "title": "Review Committee - Native American Graves Protection and Repatriation Act (U.S. National Park Service)"
+   "code": 0,
+   "fails": 1,
+   "note": "The read operation timed out",
+   "state": "dead"
   },
   "https://www.nps.gov/subjects/nagpra/the-law.htm": {
    "code": 200,
@@ -2501,9 +2502,9 @@
    "title": "Národní památkový ústav"
   },
   "https://www.oas.org/en/iachr/": {
-   "code": 200,
-   "state": "ok",
-   "title": "Inter-American Commission on Human Rights (IACHR)"
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked"
   },
   "https://www.oech.pr.gov/": {
    "code": 200,
@@ -2526,6 +2527,11 @@
    "state": "blocked"
   },
   "https://www.ohchr.org/en/instruments-mechanisms/instruments/international-convention-protection-all-persons-enforced": {
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked"
+  },
+  "https://www.ohchr.org/en/treaty-bodies/ced/urgent-actions": {
    "code": 403,
    "note": "server refuses automated requests",
    "state": "blocked"
@@ -2595,9 +2601,10 @@
    "title": "Onroerend Erfgoed"
   },
   "https://www.palaugov.pw/": {
-   "code": 200,
-   "state": "ok",
-   "title": "PalauGov.pw – Your guide to finding and using Palau National Government services"
+   "code": 502,
+   "fails": 1,
+   "note": "HTTP 502",
+   "state": "dead"
   },
   "https://www.pamiatky.sk/": {
    "code": 200,
@@ -2696,11 +2703,10 @@
    "title": "Saamelaiskäräjät"
   },
   "https://www.sametinget.se/": {
-   "code": 200,
-   "final": "https://sametinget.se/",
-   "note": "resolves to a different URL",
-   "state": "redirect",
-   "title": "Hem - Sametinget.se"
+   "code": 0,
+   "fails": 1,
+   "note": "<urlopen error timed out>",
+   "state": "dead"
   },
   "https://www.sbah.gov.iq/": {
    "code": 200,
@@ -2726,9 +2732,8 @@
   },
   "https://www.sml.gob.cl/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l",
-   "state": "dead"
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
   "https://www.snslp.sk/": {
    "code": 200,
@@ -2766,8 +2771,7 @@
   },
   "https://www.unesco.org/en/fight-illicit-trafficking": {
    "code": 200,
-   "state": "ok",
-   "title": "Fight Illicit Trafficking of Cultural Property | UNESCO"
+   "state": "ok"
   },
   "https://www.unia.be/en": {
    "code": 200,
@@ -2820,11 +2824,12 @@
   }
  },
  "tally": {
-  "blocked": 61,
-  "dead": 41,
-  "find-only": 31,
-  "ok": 346,
-  "redirect": 80
+  "blocked": 63,
+  "cert": 11,
+  "dead": 34,
+  "find-only": 28,
+  "ok": 342,
+  "redirect": 81
  },
  "tries": {
   "http://atlas.patrimoines.culture.fr/": {
@@ -2833,9 +2838,11 @@
    "note": "HTTP 503",
    "state": "dead"
   },
-  "https://apabe.archaeologyuk.org/": {
-   "code": 200,
-   "state": "ok"
+  "https://cndhmali.com/": {
+   "code": 0,
+   "fails": 2,
+   "note": "<urlopen error [Errno -5] No address associated with hostname>",
+   "state": "dead"
   },
   "https://comisionnacionaldebusqueda.gob.mx/": {
    "code": 0,
@@ -2851,8 +2858,13 @@
   },
   "https://culture.gouv.ml/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismat",
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
+  },
+  "https://doa.gov.ly/": {
+   "code": 0,
+   "fails": 2,
+   "note": "<urlopen error [Errno -2] Name or service not known>",
    "state": "dead"
   },
   "https://mict.gov.la/": {
@@ -2891,45 +2903,21 @@
    "note": "<urlopen error [Errno -2] Name or service not known>",
    "state": "dead"
   },
-  "https://vanuatuculturalcentre.vu/": {
-   "code": 429,
-   "note": "server refuses automated requests",
-   "state": "blocked"
-  },
   "https://vfarhang.tj/": {
    "code": 0,
    "fails": 1,
    "note": "<urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1018)>",
    "state": "dead"
   },
-  "https://vks.gov.vu/": {
-   "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [Errno -2] Name or service not known>",
-   "state": "dead"
-  },
-  "https://www.ajbh.hu/en/": {
-   "code": 0,
-   "fails": 1,
-   "note": "<urlopen error timed out>",
-   "state": "dead"
-  },
   "https://www.anpn.ga/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed cer",
-   "state": "dead"
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
   "https://www.cultura.gov.tl/": {
    "code": 0,
    "fails": 1,
    "note": "<urlopen error [Errno -3] Temporary failure in name resolution>",
-   "state": "dead"
-  },
-  "https://www.dpe.gob.ec/": {
-   "code": 0,
-   "fails": 1,
-   "note": "<urlopen error timed out>",
    "state": "dead"
   },
   "https://www.gob.mx/cnb": {
@@ -2943,11 +2931,6 @@
    "fails": 1,
    "note": "<urlopen error timed out>",
    "state": "dead"
-  },
-  "https://www.kulturarv.dk/fundogfortidsminder/": {
-   "code": 200,
-   "state": "ok",
-   "title": "Forside"
   },
   "https://www.micat.gov.la/": {
    "code": 0,
@@ -2969,14 +2952,14 @@
   },
   "https://www.mota.ps/": {
    "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismat",
-   "state": "dead"
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
-  "https://www.ohchr.org/en/treaty-bodies/ced/urgent-actions": {
-   "code": 403,
-   "note": "server refuses automated requests",
-   "state": "blocked"
+  "https://www.museumpng.gov.pg/": {
+   "code": 0,
+   "fails": 2,
+   "note": "<urlopen error [Errno -2] Name or service not known>",
+   "state": "dead"
   },
   "https://www.parcsgabon.ga/": {
    "code": 0,
@@ -3006,12 +2989,6 @@
    "code": 0,
    "fails": 1,
    "note": "<urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1018)>",
-   "state": "dead"
-  },
-  "https://www2.slks.dk/fundogfortidsminder/": {
-   "code": 0,
-   "fails": 1,
-   "note": "<urlopen error [Errno -5] No address associated with hostname>",
    "state": "dead"
   }
  }
