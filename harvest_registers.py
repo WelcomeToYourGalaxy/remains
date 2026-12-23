@@ -555,7 +555,27 @@ def _mx_state(*texts):
 
 def mx_inah_salvamentos():
     import csv, io
-    rows = list(csv.DictReader(io.StringIO(_decode(get(INAH_CSV)))))
+    # The file's address has moved before; read it off the dataset's own page first.
+    tried = []
+    try:
+        page = get(INAH_PAGE, tries=2).decode("utf-8", "replace")
+        tried = [urllib.parse.urljoin(INAH_PAGE, h) for h in
+                 re.findall(r'href="([^"]*salvament[^"]*\.csv)"', page, re.I) if "diccionario" not in h]
+        print("  mx_inah_salvamentos: the dataset page links", tried or "no CSV")
+    except Exception as e:
+        print("  mx_inah_salvamentos: dataset page not read:", str(e)[:80])
+    tried += [INAH_CSV, INAH_CSV.replace("/sites/", "/index.php/sites/")]
+    raw = None
+    for u in dict.fromkeys(tried):
+        try:
+            raw = get(u, tries=1)
+            print("  mx_inah_salvamentos: read", u)
+            break
+        except Exception:
+            continue
+    if raw is None:
+        raise RuntimeError("no copy of the CSV answered")
+    rows = list(csv.DictReader(io.StringIO(_decode(raw))))
     out = []
     for p in rows:
         p = {(k or "").strip().lower(): (v or "").strip() for k, v in p.items()}
