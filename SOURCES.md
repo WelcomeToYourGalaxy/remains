@@ -1146,9 +1146,9 @@ Sources that return even one row are replaced in full, as before.
 | **Mexico CNB** | Clandestine-grave registry. Publication intermittent and aggregate. |
 | **England & Wales MoJ licences** (Burial Act 1857 s.25) | Issued in volume; released only on request. |
 | **ICMP** | Fullest record of conflict-grave exhumations anywhere. Publishes reports, not data. |
-| **Brazil — IPHAN** archaeological-research authorisations | Published as *portarias* in the Diário Oficial; IPHAN's open-data host did not answer (checked 2026-10-19). |
-| **Mexico — INAH** rescue and salvage permits | No published register located; INAH publishes press bulletins only. |
-| **Colombia — ICANH** preventive-archaeology programmes | Published as resolutions in PDF only. datos.gov.co holds two small grave layers (2 and 9 rows); the Bogotá one is a site-location layer and is refused on policy. |
+| **Brazil — IPHAN** archaeological-research authorisations | Published as *portarias* in the Diário Oficial. Rechecked 2026-12-23: in.gov.br does not answer from the workspace or the cloud browser; dados.gov.br has no archaeology dataset; IPHAN's own site has no list. Still pending. |
+| **Mexico — INAH** rescue and salvage permits | **Found 2026-12-23**: INAH's open-data site lists the rescue digs it has carried out. Loaded as `mx_inah_salvamentos`; see Round 4. |
+| **Colombia — ICANH** preventive-archaeology programmes | Published as resolutions in PDF only. Rechecked 2026-12-23: ICANH's only datasets on datos.gov.co are site registers ("Sitios Arqueológicos de Colombia"), refused on policy, and Bogotá's finds and potential layers are site-location layers, also refused. Still pending. |
 | **CWGC** war graves | Cemeteries, not unearthings, and already in the OSM cemetery layer where mapped. Recoveries of war dead reach the map through the wire (CWGC, DPAA feeds). |
 
 ### The NPS grids now probe for themselves
@@ -1393,3 +1393,53 @@ whatever the fetcher did.
 | **Mecklenburg-Vorpommern, Kriegsgräberstätten in M-V** (587 sites) | The metadata lists a viewing (WMS) service only. No download route found. Pending. |
 | **Slovenia, register of war graves** | Public by regulation (Pravilnik o registru vojnih grobišč, art. 3), but no machine-readable copy found. Pending. |
 | **Czech Ministry of Defence, consents to remove war graves** | Its annual report has a section on requests to remove war graves, which would be decisions this map is built for. The PDF could not be opened from here. Worth checking by hand. |
+
+## Round 4, 2026-12-23: Latin America
+
+| Source | Publisher | Licence or terms | Records | Placed |
+|---|---|---|---|---|
+| Minutes of the council's sessions (actas), 1966 to 2026 | Chile, Consejo de Monumentos Nacionales (`monumentos.gob.cl`, read through its JSON:API, `/jsonapi/node/acta`) | No licence stated. Public minutes of a state body; the map keeps a short extract of each item and links to the page of the PDF | 6,082 items from 979 minutes | centre of the comuna named (4,251), capital of the region named (795), or the council's office in Santiago when neither is named (1,036) |
+| Salvamentos arqueológicos (rescue digs carried out) | Mexico, INAH, Dirección de Salvamento Arqueológico (`datos.inah.gob.mx`) | No licence stated on the dataset page | not yet known | capital of the state named |
+
+**Chile.** Each session's minutes are a PDF with numbered items: a letter, report or request,
+and what the council decided. `cl_cmn_actas` keeps every item that names human remains,
+burials, graves or a cemetery, and sorts it by its own wording: remains found (1,914),
+permits and rulings on digging (1,066), works at cemeteries (1,232), remains or samples
+leaving Chile for study (218), returns and reburials (291), exhumations (43), and other
+decisions that name the dead (1,318). Animal and fossil bone is left out. The council's
+answer is shown where the minutes say it plainly (approved 1,229, sent back with comments
+551, noted 415, refused 62).
+
+- **Left out by rule:** 316 items that mention the disappeared, the dictatorship's victims,
+  human-rights cases or memorial sites. No searches for the disappeared on this map.
+- **Placement:** comunas come from Wikidata (class Q1840161, 354 names, CC0) in
+  `cl_comunas.json`. A comuna counts only after "comuna de", "localidad de", "en", "de" and
+  similar, never as a surname. The council's own addresses (Santiago, Providencia) are not
+  read as places.
+- **Reading:** 979 minutes listed. 968 had text (most older ones are scans with a text
+  layer). 11 are scans with no text and could only be read by OCR: sessions of 1950-1952,
+  1961, 1982, 1993, 2011, 19 December 2018 and 25 June 2025. Read state is kept in
+  `registers_read.json`, so a daily run downloads only new minutes. The site takes about a
+  minute to serve each PDF and each page of its listing, so the listing is read newest
+  first and stops at the first page with nothing new.
+- **Not every item is a case.** Some items about a cemetery are family vaults in a protected
+  cemetery (Punta Arenas, Recoleta). They are kept, as "works at a cemetery".
+
+**Mexico.** `mx_inah_salvamentos` reads INAH's CSV (columns `numero`, `anio`,
+`centro_trabajo`, `unidad_ejecutora`, `nombre`, per the published data dictionary). Neither
+the workspace nor the cloud browser could reach `datos.inah.gob.mx` or `datos.gob.mx`
+(Akamai "Access Denied"), so the fetcher was written to the dictionary and is tested by the
+daily run. If it fails, the log says so and nothing else changes.
+
+### Checked and not loaded
+
+| Source | Why not |
+|---|---|
+| **Argentina, Boletín Oficial** (INAI resolutions on returning Indigenous remains, Law 25.517) | The site answers automated requests with "Acceso automatizado no permitido". Refused. |
+| **Argentina, INAI restitutions** | No list published; only news items. datos.gob.ar holds a list of Indigenous communities, not of restitutions. |
+| **Brazil, IPHAN** | See section 3. |
+| **Colombia, ICANH** | See section 3. Its open datasets are site registers, refused on policy. |
+| **Chile, datos.gob.cl** | Holds the list of declared monuments only, not decisions. |
+| **Ecuador, INPC** | Grants research and export permits (gob.ec lists the procedures) but publishes no list of them. |
+| **Uruguay, Comisión del Patrimonio Cultural de la Nación** | Grants archaeology permits; no published list found. |
+| **Peru** | Already loaded (`peru_cultura`). |

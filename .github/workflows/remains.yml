@@ -63,8 +63,13 @@ jobs:
           # NPS_GRID_PATHS: ""
         run: python -u harvest_remains.py
 
-      # Official war-grave registers from Europe (round 3): Czech Ministry of Defence,
-      # Berlin, French Archives nationales. Keeps the last good copy of any that fail.
+      # Official registers: Europe's war graves (round 3: Czech Ministry of Defence,
+      # Berlin, French Archives nationales) and Latin American decisions (round 4:
+      # Chile's monuments council minutes, Mexico's INAH rescue digs). Keeps the last
+      # good copy of any that fail. Chile's minutes are PDFs, read with pdftotext.
+      - name: Install pdftotext
+        run: sudo apt-get install -y -q poppler-utils
+
       - name: Fetch official registers
         run: python -u harvest_registers.py
 
@@ -85,7 +90,7 @@ jobs:
         # So: take the remote exactly as it is, drop our freshly built file on top,
         # commit that. Survives deletes, concurrent edits and unrelated commits.
         env:
-          FILES: "remains.json.gz wikidata_sites.json.gz remains_set_aside.json.gz registers_sites.json.gz"
+          FILES: "remains.json.gz wikidata_sites.json.gz remains_set_aside.json.gz registers_sites.json.gz registers_read.json"
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

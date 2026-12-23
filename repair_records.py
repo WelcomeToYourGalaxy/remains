@@ -37,7 +37,9 @@ What it corrects, and why (found in the audit of 2026-12-22):
    so the daily harvest never drops them.
 
 8. OFFICIAL REGISTERS. registers_sites.json.gz, written by harvest_registers.py, holds
-   official war-grave registers from Europe (round 3). They are added here. Any record of
+   official war-grave registers from Europe (round 3) and official decisions from Latin
+   America (round 4: Chile's monuments council minutes, Mexico's INAH rescue digs).
+   They are added here. Any record of
    a kind that is itself a grave (BLUR_KINDS) is blurred again here, whatever its source.
 """
 import datetime, gzip, json, os, re, time, urllib.parse, urllib.request
@@ -172,7 +174,8 @@ def fetch_sites():
 
 SHAPES = "country_shapes.json.gz"
 REGISTERS = "registers_sites.json.gz"
-REGISTER_SOURCES = {"cz_war_graves", "berlin_war_graves", "fr_tombes_1870"}
+REGISTER_SOURCES = {"cz_war_graves", "berlin_war_graves", "fr_tombes_1870",
+                    "cl_cmn_actas", "mx_inah_salvamentos"}
 BLUR_KINDS = {"war-grave", "mass-grave", "pauper-burial", "catacombs"}
 
 
