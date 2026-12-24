@@ -1,9 +1,9 @@
 {
  "_meta": {
   "what": "Per-jurisdiction how-to guides, keyed to the same service areas as the resources, so they surface when you open that unit on the map.",
-  "why_only_nine": "Guides exist only where the lens work gave a verified statutory hook. A thin guide that names the wrong office is worse than no guide, because somebody acts on it and loses a window.",
   "not_legal_advice": "This is a description of published procedure, not legal advice. Deadlines and offices change; verify before you rely on one.",
-  "count": 9
+  "count": 13,
+  "why_few": "Guides exist only where the statute itself was read. A thin guide that names the wrong office is worse than no guide, because somebody acts on it and loses a window."
  },
  "guides": [
   {
@@ -252,6 +252,122 @@
    ],
    "watch": "The law changed the duty; it did not by itself change the pace. Regional capacity and political will still determine whether a grave is opened.",
    "find": "Mapa de Fosas Memoria Democrática solicitud exhumación"
+  },
+  {
+   "serves": "ZAF",
+   "title": "South Africa — old graves need a permit, and a found grave stops the work",
+   "hook": "National Heritage Resources Act 25 of 1999, sections 35, 36 and 38",
+   "when": "Any building, farming or other work that may disturb a grave, a burial ground or an archaeological site.",
+   "steps": [
+    {
+     "do": "Know which graves the law covers",
+     "how": "Section 36(3) says no one may disturb, move or exhume a grave older than 60 years outside a formal municipal cemetery, or the grave of a victim of conflict, without a permit from SAHRA or the provincial heritage authority. Bringing digging equipment or metal detectors onto such a grave also needs a permit."
+    },
+    {
+     "do": "Large projects must tell the heritage authority first",
+     "how": "Section 38(1): a road, pipeline or power line over 300 m, a bridge over 50 m, work changing a site over 5,000 m², or a rezoning over 10,000 m² must be reported at the very start. Within 14 days the authority decides whether a heritage impact assessment is needed. The developer pays for it, and it must include the results of consulting affected communities."
+    },
+    {
+     "do": "Moving old graves needs the community's agreement",
+     "how": "Section 36(5): a permit for graves over 60 years old can be issued only if the applicant has made a real effort to contact the communities and people with a traditional interest in them, and has reached agreement with them. For victims of conflict, section 36(4) requires reburial arranged at the applicant's cost."
+    },
+    {
+     "do": "If a grave turns up during work",
+     "how": "Section 36(6): the work must stop at once and the find must be reported to the heritage authority. It investigates with the South African Police Service and, if the grave is protected or significant, helps descendants arrange exhumation and reburial. Archaeological finds made during building or farming must also be reported at once (section 35(3))."
+    },
+    {
+     "do": "If work goes on without a permit",
+     "how": "Section 35(5) lets the heritage authority order work that is damaging an archaeological site to stop, and, if no permit application follows within two weeks, recover the cost of investigating."
+    }
+   ],
+   "watch": "Section 36(3)(b) covers graves older than 60 years. A more recent grave outside a formal cemetery falls outside it unless the person was a victim of conflict, so ask SAHRA which rule applies.",
+   "find": "SAHRA burial grounds and graves permit section 36"
+  },
+  {
+   "serves": "IRL",
+   "title": "Ireland — digging needs a licence, and finds must be reported within 96 hours",
+   "hook": "National Monuments Act 1930, section 26; National Monuments (Amendment) Act 1994, sections 14 and 19",
+   "when": "Any digging at a known or suspected archaeological site, and any find of old human bones.",
+   "steps": [
+    {
+     "do": "Old human remains count as archaeological objects",
+     "how": "Section 14 of the 1994 Act defines an archaeological object to include ancient human, animal or plant remains. Everything below applies to old bones as much as to metalwork or pottery."
+    },
+    {
+     "do": "Digging for archaeology needs a licence",
+     "how": "Section 26 of the 1930 Act makes it an offence to dig in search of archaeological objects without a licence. Licences are now issued through the National Monuments Service, and excavations.ie publishes summaries of licensed digs, so you can check whether a dig near a burial place was licensed."
+    },
+    {
+     "do": "Leave a find in place and report it within 96 hours",
+     "how": "Section 23, as replaced by section 19 of the 1994 Act: a finder must not move or interfere with an archaeological object unless that is needed to keep it safe, and must report it to the Director of the National Museum of Ireland or a designated person within 96 hours."
+    },
+    {
+     "do": "If the bones might be recent, call the Gardaí",
+     "how": "The heritage law covers ancient remains. Bones that could be recent are a matter for the Gardaí first."
+    }
+   ],
+   "watch": "Section 26 does not apply to digging in the course of farming or industrial work, so a quarry or a farm drain needs no excavation licence. The duty to report a find still applies to whoever finds it.",
+   "find": "National Monuments Service excavation licence report archaeological object National Museum"
+  },
+  {
+   "serves": "NOR",
+   "title": "Norway — graves from before 1537, and Sámi graves from 1917 or earlier, are protected without any decision",
+   "hook": "Kulturminneloven (Cultural Heritage Act) of 9 June 1978, §§ 4, 8, 9, 12, 13 and 28",
+   "when": "Any building or ground work that may touch an old grave, and any find of old human bones.",
+   "steps": [
+    {
+     "do": "Know what is protected automatically",
+     "how": "§ 4 (j) protects graves of every kind from before 1537: burial mounds, cairns, cremation, urn and coffin graves, churchyards and their walls, and grave markers. Sámi graves and other Sámi remains from 1917 or earlier are protected in the same way. No listing decision is needed."
+    },
+    {
+     "do": "Report before work starts",
+     "how": "§ 8: anyone planning work that may affect such a site must report it as early as possible to the heritage authority or the nearest police. The authority decides whether and how the work may go ahead. Its decision can be appealed to the ministry within 6 weeks."
+    },
+    {
+     "do": "Public and larger private projects must check first",
+     "how": "§ 9: whoever plans the project must find out whether it will affect protected remains. The authority has 3 months to give its view and can ask for 1 month more; the work may not start while that time runs."
+    },
+    {
+     "do": "If something turns up during work",
+     "how": "§ 8: report it at once and stop the work as far as it may affect the site. The authority must decide within 3 weeks whether, and on what terms, the work can continue."
+    },
+    {
+     "do": "Loose bones belong to the state and must be reported",
+     "how": "§ 12 counts skeletons and parts of skeletons among the old loose finds that belong to the state, and § 13 says a finder must report them as soon as possible to the local police or the heritage authority. Under § 28, county councils and the Sámi Parliament (Sametinget) can act as the authority; for a Sámi site, ask the Sámi Parliament."
+    }
+   ],
+   "watch": "§ 8 needs no permit for building that follows a zoning plan adopted after the Act came into force. The time to object is while the plan is being made, not when the machines arrive.",
+   "find": "Riksantikvaren kulturminneloven § 8 melding fylkeskommune Sametinget"
+  },
+  {
+   "serves": "SWE",
+   "title": "Sweden — graves from before 1850 are protected, and work must stop when one is found",
+   "hook": "Kulturmiljölag (1988:950), chapter 2, sections 1, 1a, 6 and 10 to 13",
+   "when": "Any building or ground work near an old burial place, and any find of an old grave.",
+   "steps": [
+    {
+     "do": "Know what is protected",
+     "how": "Chapter 2, section 1 protects graves, grave buildings, grave fields, churchyards and other burial places that are permanently abandoned. Section 1a: this does not apply if they were made in 1850 or later, but the county administrative board (länsstyrelsen) can declare a later one protected."
+    },
+    {
+     "do": "No one may disturb one without a permit",
+     "how": "Section 6 forbids moving, removing, digging out, covering or damaging a protected site without a permit. Section 12: the permit comes from the county administrative board, and only if the site is an obstacle out of reasonable proportion to its importance."
+    },
+    {
+     "do": "Ask before building",
+     "how": "Section 10: anyone planning a building or other work should find out in good time from the county administrative board whether a protected site may be affected, and consult it if so."
+    },
+    {
+     "do": "If a grave is found during work",
+     "how": "Section 10: the work must stop at once as far as it affects the site, and whoever leads the work must report it to the county administrative board straight away."
+    },
+    {
+     "do": "The developer pays for the archaeology",
+     "how": "Section 11: for larger projects the developer pays for the survey that finds out whether a site is affected. Section 13: a permit can come with conditions, including an archaeological excavation."
+    }
+   ],
+   "watch": "A permit with an excavation condition under section 13 means the grave is dug up and recorded, and no longer stays in the ground.",
+   "find": "Länsstyrelsen tillstånd fornlämning 2 kap 12 § kulturmiljölagen"
   }
  ]
 }
