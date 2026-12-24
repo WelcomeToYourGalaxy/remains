@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T01:27:05Z",
+ "checked": "2026-12-24T07:19:44Z",
  "entries": {
   "http://belgium-icomos.org": {
    "code": 200,
@@ -27,7 +27,7 @@
   },
   "http://kons.gov.ba/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -38,13 +38,13 @@
   },
   "http://www.archaeology.gov.bd/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
   "http://www.archaeology.gov.lk/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -79,7 +79,7 @@
   },
   "http://www.icomos-uk.org": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -155,7 +155,7 @@
   },
   "https://ajbh.hu/web/ajbh-en/how-can-you-complain-to-the-ombudsman-": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -282,6 +282,11 @@
    "state": "ok",
    "title": "Accueil - CDHC"
   },
+  "https://cdpf.gov.dm/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Home - Commonwealth of Dominica Police Force (CDPF)"
+  },
   "https://chr.gov.ph/": {
    "code": 200,
    "state": "ok",
@@ -291,6 +296,11 @@
    "code": 200,
    "state": "ok",
    "title": "Commission on Human Rights and Administrative Justice"
+  },
+  "https://chrpa.org.sz/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Commission on Human Rights and Public Administration Integrity - Kingdom of Eswatini"
   },
   "https://ciedp.gov.np/": {
    "code": 0,
@@ -322,11 +332,11 @@
   "https://cndh.mr/": {
    "code": 200,
    "state": "ok",
-   "title": "Site momentanément indisponible"
+   "title": "CNDH - Mauritanie"
   },
   "https://cndh.org.dz/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -367,7 +377,7 @@
   },
   "https://culture.gov.bh/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -380,7 +390,7 @@
   },
   "https://culture.gov.ru/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -406,6 +416,11 @@
    "state": "ok",
    "title": "Copernicus Data Space Ecosystem | Europe's eyes on Earth"
   },
+  "https://dca.guam.gov/": {
+   "code": 200,
+   "state": "ok",
+   "title": "DCA | Department of Chamorro Affairs"
+  },
   "https://dccam.org/": {
    "code": 200,
    "final": "https://www.dccam.org/",
@@ -426,10 +441,9 @@
    "title": "DEFENSORÍA DEL PUEBLO – Tetãygua Ñeipysyrõ"
   },
   "https://dgabap.cultura.gov.it/": {
-   "code": 0,
-   "fails": 2,
-   "note": "<urlopen error timed out>",
-   "state": "dead"
+   "code": 200,
+   "state": "ok",
+   "title": "Home - DGABAP"
   },
   "https://digitalbenin.org/": {
    "code": 200,
@@ -447,14 +461,14 @@
   },
   "https://doa.gov.jo/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
   "https://doa.gov.np/": {
-   "code": 200,
-   "state": "ok",
-   "title": "Department of Archaeology"
+   "code": 0,
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
   },
   "https://doam.gov.pk/": {
    "code": 200,
@@ -525,13 +539,17 @@
   },
   "https://gouvernement.cg/": {
    "code": 200,
-   "state": "ok",
-   "title": "Accueil - Gouvernement"
+   "state": "ok"
   },
   "https://gov.sr/": {
    "code": 200,
    "state": "ok",
    "title": "Home"
+  },
+  "https://gpd.guam.gov/": {
+   "code": 200,
+   "state": "ok",
+   "title": "GPD | The Guam Police Department"
   },
   "https://heritage.gov.az/": {
    "code": 0,
@@ -552,7 +570,7 @@
   },
   "https://heritage.moc.gov.sa/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -594,6 +612,13 @@
    "state": "ok",
    "title": "HRCM - Human Rights Commission of the Maldives"
   },
+  "https://humanrights.gl/": {
+   "code": 200,
+   "final": "https://ipps.gl/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Rådet for Menneskerettigheder"
+  },
   "https://humanrights.gov.au/": {
    "code": 403,
    "note": "server refuses automated requests",
@@ -609,6 +634,13 @@
    "note": "resolves to a different URL",
    "state": "redirect",
    "title": "JewishGen’s Cemetery Discovery Project"
+  },
+  "https://icf.pr.gov/": {
+   "code": 200,
+   "final": "https://www.icf.pr.gov/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "ICF"
   },
   "https://icom.museum/en/red-lists/": {
    "code": 200,
@@ -710,6 +742,16 @@
    "state": "ok",
    "title": "National Representational Organization for Inuit in Canada"
   },
+  "https://jcf.gov.jm/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Jamaica Constabulary Force — People, Quality and Technology"
+  },
+  "https://kalinagoaffairs.gov.dm/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Home - Kalinago Affairs"
+  },
   "https://kktk.rks-gov.net/": {
    "code": 200,
    "state": "ok",
@@ -796,7 +838,8 @@
   },
   "https://min-kulture.gov.hr/": {
    "code": 200,
-   "state": "ok"
+   "state": "ok",
+   "title": "Ministarstvo kulture i medija Republike Hrvatske - Naslovna"
   },
   "https://mincult.gov.ao/": {
    "code": 200,
@@ -813,6 +856,13 @@
    "note": "server refuses automated requests",
    "state": "blocked"
   },
+  "https://minusca.unmissions.org/": {
+   "code": 200,
+   "final": "https://minusca.unmissions.org/fr",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Accueil | MINUSCA"
+  },
   "https://mn-nhrc.org/eng/": {
    "code": 200,
    "state": "ok",
@@ -827,6 +877,11 @@
    "code": 403,
    "note": "server refuses automated requests",
    "state": "blocked"
+  },
+  "https://moaa.gov.gy/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Ministry of Amerindian Affairs"
   },
   "https://mota.gov.eg/": {
    "code": 200,
@@ -912,6 +967,11 @@
    "state": "ok",
    "title": "Homepage | The National Centre For Human Rights"
   },
+  "https://nciye.org/": {
+   "code": 200,
+   "state": "ok",
+   "title": "اللجنة الوطنية للتحقيق في إدعاءات إنتهاكات حقوق الإنسان – اللجنة الوطنية للتحقيق ، حقوق الإنسان في اليمن ، حقوق الانسان ، منظمة حقوقية ، انت"
+  },
   "https://ncmm.gov.ng/": {
    "code": 200,
    "final": "https://museum.ng/",
@@ -931,7 +991,8 @@
   },
   "https://nhrc.govmu.org/nhrc/": {
    "code": 200,
-   "state": "ok"
+   "state": "ok",
+   "title": "Home - National Hum​an Rights Commis​sion"
   },
   "https://nhrc.nic.in/": {
    "code": 200,
@@ -940,9 +1001,14 @@
   },
   "https://nhrc.org.bd/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "<urlopen error timed out>",
    "state": "dead"
+  },
+  "https://nhriuae.com/": {
+   "code": 200,
+   "state": "ok",
+   "title": "National Human Rights Institution"
   },
   "https://nichbelize.org/": {
    "code": 200,
@@ -982,9 +1048,9 @@
    "title": "National Trust – Safeguarding & Promoting Our Heritage"
   },
   "https://nzarchaeology.org/archsite": {
-   "code": 500,
-   "fails": 2,
-   "note": "HTTP 500",
+   "code": 0,
+   "fails": 3,
+   "note": "The read operation timed out",
    "state": "dead"
   },
   "https://odait.ie/": {
@@ -1084,6 +1150,21 @@
    "state": "ok",
    "title": "ICOMOS Philippines – Towards An Informed Philippine Heritage Practice"
   },
+  "https://police.gov.ag/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Home - RPFAB"
+  },
+  "https://police.kn/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Government of ST. Christopher (St. Kitts) Nevis"
+  },
+  "https://politi.gl/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Saqqaa | Kalaallit Nunaata Politiivi"
+  },
   "https://projects.propublica.org/repatriation-nagpra-database/": {
    "code": 403,
    "note": "server refuses automated requests",
@@ -1128,7 +1209,7 @@
   },
   "https://shabait.com/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1139,7 +1220,7 @@
   },
   "https://slunatrust.org/": {
    "code": 502,
-   "fails": 2,
+   "fails": 3,
    "note": "HTTP 502",
    "state": "dead"
   },
@@ -1155,7 +1236,7 @@
   },
   "https://solomons.gov.sb/": {
    "code": 307,
-   "fails": 2,
+   "fails": 3,
    "note": "HTTP 307",
    "state": "dead"
   },
@@ -1205,9 +1286,23 @@
   },
   "https://uhrc.ug/contact-us/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "<urlopen error timed out>",
    "state": "dead"
+  },
+  "https://unama.unmissions.org/human-rights": {
+   "code": 200,
+   "final": "https://unama.unmissions.org/fr/droits-de-lhomme-0",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Droits de l'homme | Opérations de paix des Nations Unies"
+  },
+  "https://unmiss.unmissions.org/human-rights": {
+   "code": 200,
+   "final": "https://unmiss.unmissions.org/fr/droits-de-lhomme-0",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Droits de l'homme | Opérations de paix des Nations Unies"
   },
   "https://vanuatuculturalcentre.gov.vu/research": {
    "code": 200,
@@ -1230,9 +1325,10 @@
    "title": "Code of Ethics – World Archaeological Congress"
   },
   "https://www.aacai.com.au/": {
-   "code": 200,
-   "state": "ok",
-   "title": "Home - AACAI"
+   "code": 0,
+   "fails": 1,
+   "note": "The read operation timed out",
+   "state": "dead"
   },
   "https://www.aboriginalheritagecouncil.vic.gov.au/": {
    "code": 200,
@@ -1243,6 +1339,11 @@
    "code": 200,
    "state": "ok",
    "title": "| Advisory Council on Historic Preservation"
+  },
+  "https://www.adpolice.gov.ae/": {
+   "code": 200,
+   "state": "ok",
+   "title": "الصفحة الرئيسية | عن شرطة أبوظبي"
   },
   "https://www.africamuseum.be/en": {
    "code": 200,
@@ -1259,6 +1360,13 @@
    "final": "https://www.iaa.org.il/",
    "note": "resolves to a different URL",
    "state": "redirect"
+  },
+  "https://www.apaguyana.com/": {
+   "code": 200,
+   "final": "https://apaguyana.com/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Home - Amerindian Peoples Association"
   },
   "https://www.archaeolog.ru/": {
    "code": 200,
@@ -1284,7 +1392,7 @@
   },
   "https://www.arts.gov.au/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "The read operation timed out",
    "state": "dead"
   },
@@ -1339,7 +1447,7 @@
   },
   "https://www.canada.icomos.org": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1352,6 +1460,11 @@
    "code": 200,
    "state": "ok",
    "title": "海外に所在するアイヌ遺骨等の返還手続について：アイヌ政策推進会議"
+  },
+  "https://www.ccac.org.mo/en/": {
+   "code": 200,
+   "state": "ok",
+   "title": "CCAC"
   },
   "https://www.cerd.dj/": {
    "code": 200,
@@ -1367,9 +1480,14 @@
    "state": "ok",
    "title": "Homepage | Canadian Human Rights Commission"
   },
+  "https://www.cip.gov.tw/en/index.html": {
+   "code": 200,
+   "state": "ok",
+   "title": "The web site of Council of Indigenous Peoples"
+  },
   "https://www.cmp-cyprus.org/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1378,10 +1496,28 @@
    "state": "ok",
    "title": "Page d'accueil | CNCDH"
   },
+  "https://www.cndh-niger.org/": {
+   "code": 200,
+   "final": "https://cndh-niger.org/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "CNDH - Promouvoir et protéger les droits humains au Niger"
+  },
   "https://www.cndh.org.mx/": {
    "code": 200,
    "state": "ok",
    "title": "CNDH | Comisión Nacional de los Derechos Humanos"
+  },
+  "https://www.cndh.org.mz/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Comissão Nacional dos Direitos Humanos"
+  },
+  "https://www.cndhc.org.cv/": {
+   "code": 0,
+   "fails": 1,
+   "note": "<urlopen error timed out>",
+   "state": "dead"
   },
   "https://www.cndp.org.rw/": {
    "code": 200,
@@ -1508,7 +1644,7 @@
   },
   "https://www.dcceew.gov.au/parks-heritage/heritage": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "The read operation timed out",
    "state": "dead"
   },
@@ -1549,7 +1685,7 @@
   },
   "https://www.dpe.gob.ec/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -1557,6 +1693,13 @@
    "code": 200,
    "state": "ok",
    "title": "Defensoría del Pueblo de la Nación"
+  },
+  "https://www.dubaipolice.gov.ae/": {
+   "code": 200,
+   "final": "https://www.dubaipolice.gov.ae/app/home",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Dubai Police - Smart Secure Together"
   },
   "https://www.e-a-a.org/": {
    "code": 200,
@@ -1577,7 +1720,7 @@
   },
   "https://www.entc.org.sz/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1631,6 +1774,11 @@
    "state": "redirect",
    "title": "Federal Register :: Request Access"
   },
+  "https://www.fehd.gov.hk/english/cc/index.html": {
+   "code": 200,
+   "state": "ok",
+   "title": "Cemeteries and Crematoria"
+  },
   "https://www.fhradc.org.fj/": {
    "code": 200,
    "state": "ok",
@@ -1659,6 +1807,16 @@
    "code": 403,
    "note": "server refuses automated requests",
    "state": "blocked"
+  },
+  "https://www.fsmlaw.org/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Legal Information System of the Federated States of Micronesia"
+  },
+  "https://www.gendarmeria.sm/on-line/home.html": {
+   "code": 200,
+   "state": "ok",
+   "title": "San Marino - Gendarmeria"
   },
   "https://www.germancontactpoint.org/": {
    "code": 200,
@@ -1703,6 +1861,11 @@
    "title": "Instituto do Patrimônio Histórico e Artístico Nacional (Iphan)"
   },
   "https://www.gov.bw/arts-culture-heritage": {
+   "code": 0,
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
+  },
+  "https://www.gov.bw/ministries/office-ombudsman": {
    "code": 0,
    "note": "security certificate faulty or incomplete",
    "state": "cert"
@@ -1763,6 +1926,11 @@
    "note": "security certificate faulty or incomplete",
    "state": "cert"
   },
+  "https://www.guamlegalservices.org/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Guam Legal Services Corporation – Disability Law Center (GLSC-DLC) | Justice and Advocacy for Equal Rights."
+  },
   "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/": {
    "code": 200,
    "state": "ok",
@@ -1777,6 +1945,11 @@
    "code": 200,
    "state": "ok",
    "title": "Página Oficial del Gobierno de la República de Guinea Ecuatorial"
+  },
+  "https://www.guyanapoliceforce.gy/": {
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked"
   },
   "https://www.heritage.gov.my/": {
    "code": 200,
@@ -1824,7 +1997,7 @@
   },
   "https://www.iancp.nc/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -1862,7 +2035,7 @@
   },
   "https://www.icomos-armenia.org": {
    "code": 503,
-   "fails": 2,
+   "fails": 3,
    "note": "HTTP 503",
    "state": "dead"
   },
@@ -1884,7 +2057,7 @@
   },
   "https://www.icomos-serbia.com": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -1974,7 +2147,8 @@
   },
   "https://www.icomos.org/national-committees/": {
    "code": 200,
-   "state": "ok"
+   "state": "ok",
+   "title": "National Committees - ICOMOS"
   },
   "https://www.icomos.pt": {
    "code": 200,
@@ -2002,7 +2176,7 @@
   },
   "https://www.icomosindia.com": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -2016,6 +2190,11 @@
    "note": "resolves to a different URL",
    "state": "redirect",
    "title": "ICOMOS u BiH"
+  },
+  "https://www.icp.pr.gov/": {
+   "code": 200,
+   "state": "ok",
+   "title": "ICP | Instituto de Cultura Puertorriqueña"
   },
   "https://www.icrc.org/en": {
    "code": 200,
@@ -2111,6 +2290,11 @@
    "state": "ok",
    "title": "Jamaica National Heritage Trust"
   },
+  "https://www.judiciary.hk/en/court_services_facilities/cor.html": {
+   "code": 200,
+   "state": "ok",
+   "title": "Hong Kong Judiciary - The Coroner's Court"
+  },
   "https://www.justiceinitiative.org/": {
    "code": 200,
    "state": "ok",
@@ -2127,10 +2311,9 @@
    "title": "국가유산청"
   },
   "https://www.knchr.org/": {
-   "code": 0,
-   "fails": 2,
-   "note": "<urlopen error timed out>",
-   "state": "dead"
+   "code": 200,
+   "state": "ok",
+   "title": "Kenya National Commission on Human Rights"
   },
   "https://www.komnasham.go.id/": {
    "code": 403,
@@ -2154,10 +2337,25 @@
    "state": "ok",
    "title": "Kulturminnesøk"
   },
+  "https://www.lad.gov.hk/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Legal Aid Department"
+  },
+  "https://www.laf.org.tw/": {
+   "code": 200,
+   "state": "ok",
+   "title": "財團法人法律扶助基金會"
+  },
   "https://www.landesarchaeologien.de/": {
    "code": 200,
    "state": "ok",
    "title": "Startseite | Verband der Landesarchäologien"
+  },
+  "https://www.landespolizei.li/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Landespolizei des Fürstentums Liechtenstein"
   },
   "https://www.legislation.gov.uk/ukpga/Vict/20-21/81/section/25": {
    "code": 200,
@@ -2172,6 +2370,13 @@
    "code": 200,
    "state": "ok",
    "title": "Amt für Kultur - Landesverwaltung - Liechtensteinische Landesverwaltung"
+  },
+  "https://www.lmps.org.ls/": {
+   "code": 200,
+   "final": "https://lmps.org.ls/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Lesotho Mounted Police Service – Lepolesa, Mothusi, Motsoalle."
   },
   "https://www.lrski.lt/": {
    "code": 403,
@@ -2207,7 +2412,7 @@
   },
   "https://www.mcth.ir/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -2222,6 +2427,11 @@
    "code": 200,
    "state": "ok",
    "title": "Medeniyet"
+  },
+  "https://www.menschenrechte.li/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Verein für Menschenrechte Liechtenstein – Ihre Stimme für Menschenrechte"
   },
   "https://www.mensenrechten.nl/": {
    "code": 200,
@@ -2257,6 +2467,13 @@
    "state": "redirect",
    "title": "Accueil - Ministère de la Communication et des Médias"
   },
+  "https://www.minint.gov.ao/": {
+   "code": 200,
+   "final": "https://minint.gov.ao/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Ministério do Interior"
+  },
   "https://www.minjastofnun.is/": {
    "code": 200,
    "state": "ok",
@@ -2279,14 +2496,22 @@
    "state": "ok",
    "title": "Ministry of Home Affairs"
   },
-  "https://www.monumentos.gob.cl/": {
+  "https://www.moi.gov.kw/": {
    "code": 200,
-   "state": "ok",
-   "title": "Inicio | Consejo de Monumentos Nacionales de Chile"
+   "final": "https://www.moi.gov.kw/main/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Home Page - Ministry of Interior - Kuwait"
+  },
+  "https://www.monumentos.gob.cl/": {
+   "code": 0,
+   "fails": 1,
+   "note": "The read operation timed out",
+   "state": "dead"
   },
   "https://www.mora.gov.mm/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -2299,6 +2524,11 @@
    "code": 200,
    "state": "ok",
    "title": "MPR. Mapa integrado de localización de personas desaparecidas [Localización de personas desaparecidas]"
+  },
+  "https://www.mps.gov.vn/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Cổng Thông tin điện tử Bộ Công an"
   },
   "https://www.muinsuskaitseamet.ee/": {
    "code": 200,
@@ -2342,7 +2572,7 @@
   },
   "https://www.nature.com/articles/s41586-021-04008-x": {
    "code": 200,
-   "final": "https://www.nature.com/articles/s41586-021-04008-x?error=cookies_not_supported&code=b02428bf-d28f-47ad-9c07-2606b3a521b9",
+   "final": "https://www.nature.com/articles/s41586-021-04008-x?error=cookies_not_supported&code=f3139293-15b3-4e94-b050-77cec64072cd",
    "note": "resolves to a different URL",
    "state": "redirect",
    "title": "Ethics of DNA research on human remains: five globally applicable guidelines | Nature"
@@ -2351,6 +2581,11 @@
    "code": 200,
    "state": "ok",
    "title": "The Government of the Republic of Naoero - The Government of the Republic of Nauru"
+  },
+  "https://www.nauru.gov.nr/government/departments/nauru-police-force.aspx": {
+   "code": 200,
+   "state": "ok",
+   "title": "Welcome to the Nauru Police Force. - The Government of the Republic of Nauru"
   },
   "https://www.ncac.gm/": {
    "code": 200,
@@ -2474,10 +2709,9 @@
    "title": "Enforcement - Native American Graves Protection and Repatriation Act (U.S. National Park Service)"
   },
   "https://www.nps.gov/subjects/nagpra/grants.htm": {
-   "code": 0,
-   "fails": 1,
-   "note": "The read operation timed out",
-   "state": "dead"
+   "code": 200,
+   "state": "ok",
+   "title": "Grants - Native American Graves Protection and Repatriation Act (U.S. National Park Service)"
   },
   "https://www.nps.gov/subjects/nagpra/index.htm": {
    "code": 200,
@@ -2485,10 +2719,9 @@
    "title": "Native American Graves Protection and Repatriation Act (U.S. National Park Service)"
   },
   "https://www.nps.gov/subjects/nagpra/review-committee.htm": {
-   "code": 0,
-   "fails": 1,
-   "note": "The read operation timed out",
-   "state": "dead"
+   "code": 200,
+   "state": "ok",
+   "title": "Review Committee - Native American Graves Protection and Repatriation Act (U.S. National Park Service)"
   },
   "https://www.nps.gov/subjects/nagpra/the-law.htm": {
    "code": 200,
@@ -2502,9 +2735,9 @@
    "title": "Národní památkový ústav"
   },
   "https://www.oas.org/en/iachr/": {
-   "code": 403,
-   "note": "server refuses automated requests",
-   "state": "blocked"
+   "code": 200,
+   "state": "ok",
+   "title": "Inter-American Commission on Human Rights (IACHR)"
   },
   "https://www.oech.pr.gov/": {
    "code": 200,
@@ -2561,10 +2794,41 @@
    "state": "ok",
    "title": "Ombudsman"
   },
+  "https://www.ombudsman.gd/": {
+   "code": 200,
+   "final": "https://ombudsman.gd/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Ombudsman Office – Grenada Ombudsman"
+  },
+  "https://www.ombudsman.gov.bz/": {
+   "code": 200,
+   "final": "https://ombudsman.gov.bz/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Office Of The Ombudsman"
+  },
+  "https://www.ombudsman.gov.ck/": {
+   "code": 200,
+   "final": "https://ombudsman.gov.ck/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Office of the Ombudsman Cook Islands"
+  },
   "https://www.ombudsman.gov.cy/ombudsman/ombudsman.nsf/index_gr/index_gr?OpenDocument&lang=el": {
    "code": 200,
    "state": "ok",
    "title": "Επίτροπος Διοικήσεως και Προστασίας Ανθρωπίνων Δικαιωμάτων"
+  },
+  "https://www.ombudsman.gov.pg/": {
+   "code": 200,
+   "state": "ok",
+   "title": "OCPNG"
+  },
+  "https://www.ombudsman.gov.sb/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Home - Office of the Ombudsman of Solomon Islands"
   },
   "https://www.ombudsman.gov.ua/": {
    "code": 406,
@@ -2576,10 +2840,20 @@
    "state": "ok",
    "title": "Office of the Ombudsman"
   },
+  "https://www.ombudsman.hk/": {
+   "code": 200,
+   "state": "ok",
+   "title": "申訴專員公署"
+  },
   "https://www.ombudsman.hr/hr/": {
    "code": 200,
    "state": "ok",
    "title": "Pučka pravobraniteljica – Ombudsman HR"
+  },
+  "https://www.ombudsman.org.ls/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Ombudsman.org.ls"
   },
   "https://www.ombudsman.rs/": {
    "code": 200,
@@ -2587,6 +2861,18 @@
    "note": "resolves to a different URL",
    "state": "redirect",
    "title": "Почетна"
+  },
+  "https://www.ombudsman.to/": {
+   "code": 200,
+   "final": "https://ombudsman.to/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Office of the Ombudsman Tonga – Office of the Ombudsman Tonga"
+  },
+  "https://www.ombudsmand.gl/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Forside | Ombudsmanden for Inatsisartut"
   },
   "https://www.ombudsmen.gov.ba/": {
    "code": 200,
@@ -2600,16 +2886,34 @@
    "state": "ok",
    "title": "Onroerend Erfgoed"
   },
+  "https://www.opd.gov.jm/": {
+   "code": 200,
+   "final": "https://opd.gov.jm/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Office of the Public Defender - A Voice of the Voiceless... to loose the chains of injustice"
+  },
+  "https://www.paclii.org/": {
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked"
+  },
   "https://www.palaugov.pw/": {
+   "code": 200,
+   "state": "ok",
+   "title": "PalauGov.pw – Your guide to finding and using Palau National Government services"
+  },
+  "https://www.palaugov.pw/executive-branch/ministries/justice/": {
    "code": 502,
    "fails": 1,
    "note": "HTTP 502",
    "state": "dead"
   },
   "https://www.pamiatky.sk/": {
-   "code": 200,
-   "state": "ok",
-   "title": "Pamiatkový úrad - Portál"
+   "code": 0,
+   "fails": 1,
+   "note": "Remote end closed connection without response",
+   "state": "dead"
   },
   "https://www.patrimoniocultural.gob.ec/": {
    "code": 200,
@@ -2641,10 +2945,52 @@
    "state": "ok",
    "title": "Home - PDHJ"
   },
+  "https://www.pj.gov.mo/": {
+   "code": 200,
+   "state": "ok"
+  },
   "https://www.planet.com/nicfi/": {
    "code": 200,
    "state": "ok",
    "title": "Planet"
+  },
+  "https://www.police.gov.bw/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Botswana Police Service"
+  },
+  "https://www.police.gov.hk/": {
+   "code": 200,
+   "state": "ok"
+  },
+  "https://www.policia.pr.gov/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Bienvenido"
+  },
+  "https://www.policianacional.cv/": {
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked"
+  },
+  "https://www.polis.gov.bn/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Pasukan Polis Diraja Brunei | Civil Service Institute, Prime Minister's Office"
+  },
+  "https://www.politi.fo/": {
+   "code": 200,
+   "final": "https://politi.fo/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Forsíða | Føroya Politi"
+  },
+  "https://www.politie.sr/": {
+   "code": 200,
+   "final": "https://politie.sr/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Welkom bij Korps Politie Suriname"
   },
   "https://www.portaldogoverno.gov.mz/": {
    "code": 200,
@@ -2663,6 +3009,16 @@
    "state": "ok",
    "title": "Homepage - Provedoria de Justiça"
   },
+  "https://www.province-nord.nc/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Accueil | Province Nord"
+  },
+  "https://www.province-sud.nc/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Province Sud • Site officiel de Nouvelle-Calédonie"
+  },
   "https://www.quaibranly.fr/en/": {
    "code": 200,
    "state": "ok",
@@ -2672,6 +3028,30 @@
    "code": 200,
    "state": "ok",
    "title": "Startsida – Riksantikvarieämbetet"
+  },
+  "https://www.rbp.gov.bt/": {
+   "code": 200,
+   "final": "https://rbp.gov.bt/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "RBP – Royal Bhutan Police"
+  },
+  "https://www.royalbahamaspolice.org/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Home Page- Royal Bahamas Police Force"
+  },
+  "https://www.rpngc.gov.pg/": {
+   "code": 200,
+   "final": "https://rpngc.gov.pg/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Royal Papua New Guinea Constabulary – Partnering with you to build a safer online community for PNG."
+  },
+  "https://www.rsipf.gov.sb/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Royal Solomon Islands Police Force | Polis blo iu"
   },
   "https://www.rwandaheritage.gov.rw/": {
    "code": 200,
@@ -2704,7 +3084,7 @@
   },
   "https://www.sametinget.se/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -2788,10 +3168,24 @@
    "state": "ok",
    "title": "Uvodna stran - Varuh človekovih pravic"
   },
+  "https://www.vaticanstate.va/": {
+   "code": 200,
+   "final": "https://vaticanstate.va/it/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Vatican State"
+  },
   "https://www.vdl-denkmalpflege.de/": {
    "code": 200,
    "state": "ok",
    "title": "VDL-Denkmalpflege"
+  },
+  "https://www.vids.sr/": {
+   "code": 200,
+   "final": "https://vids.sr/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Home - VIDS"
   },
   "https://www.vie-publique.fr/loi/289831-loi-restitution-de-restes-humains-appartenant-aux-collections-publiques": {
    "code": 200,
@@ -2824,12 +3218,12 @@
   }
  },
  "tally": {
-  "blocked": 63,
-  "cert": 11,
+  "blocked": 65,
+  "cert": 13,
   "dead": 34,
-  "find-only": 28,
-  "ok": 342,
-  "redirect": 81
+  "find-only": 52,
+  "ok": 386,
+  "redirect": 103
  },
  "tries": {
   "http://atlas.patrimoines.culture.fr/": {
@@ -2838,13 +3232,38 @@
    "note": "HTTP 503",
    "state": "dead"
   },
+  "http://police.gov.ki/": {
+   "code": 200,
+   "final": "http://police.gov.ki/demo26-underConstruction/index.html",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Kiribati Police Service"
+  },
+  "http://www.ombudsman.gov.ag/": {
+   "code": 200,
+   "final": "https://ombudsman.gov.ag/",
+   "note": "resolves to a different URL",
+   "state": "redirect"
+  },
+  "http://www.rslpf.com/": {
+   "code": 0,
+   "fails": 1,
+   "note": "<urlopen error [Errno -2] Name or service not known>",
+   "state": "dead"
+  },
   "https://cndhmali.com/": {
    "code": 0,
-   "fails": 2,
+   "fails": 1,
    "note": "<urlopen error [Errno -5] No address associated with hostname>",
    "state": "dead"
   },
   "https://comisionnacionaldebusqueda.gob.mx/": {
+   "code": 0,
+   "fails": 1,
+   "note": "<urlopen error [Errno -2] Name or service not known>",
+   "state": "dead"
+  },
+  "https://cps-rca.cf/": {
    "code": 0,
    "fails": 1,
    "note": "<urlopen error [Errno -2] Name or service not known>",
@@ -2863,9 +3282,16 @@
   },
   "https://doa.gov.ly/": {
    "code": 0,
-   "fails": 2,
+   "fails": 1,
    "note": "<urlopen error [Errno -2] Name or service not known>",
    "state": "dead"
+  },
+  "https://legal-aid.moj.gov.la/": {
+   "code": 200,
+   "final": "https://legal-aid.moj.gov.la/la/index.html",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "ເວັບໄຊ ການຊ່ວຍເຫຼືອທາງດ້ານກົດໝາຍ ຢູ່ ສປປ ລາວ | ໜ້າຫຼັກ"
   },
   "https://mict.gov.la/": {
    "code": 0,
@@ -2897,6 +3323,11 @@
    "note": "<urlopen error [Errno -2] Name or service not known>",
    "state": "dead"
   },
+  "https://nhrc.cy.gov.tw/": {
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked"
+  },
   "https://sasa.so/": {
    "code": 0,
    "fails": 1,
@@ -2924,6 +3355,12 @@
    "code": 404,
    "fails": 1,
    "note": "HTTP 404",
+   "state": "dead"
+  },
+  "https://www.indecom.gov.jm/": {
+   "code": 0,
+   "fails": 1,
+   "note": "Remote end closed connection without response",
    "state": "dead"
   },
   "https://www.ino.ba/": {
@@ -2957,9 +3394,19 @@
   },
   "https://www.museumpng.gov.pg/": {
    "code": 0,
-   "fails": 2,
+   "fails": 1,
    "note": "<urlopen error [Errno -2] Name or service not known>",
    "state": "dead"
+  },
+  "https://www.ohchr.org/en/special-procedures/sr-dprk": {
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked"
+  },
+  "https://www.ohchr.org/en/special-procedures/sr-eritrea": {
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked"
   },
   "https://www.parcsgabon.ga/": {
    "code": 0,
@@ -2967,10 +3414,21 @@
    "note": "<urlopen error [Errno -2] Name or service not known>",
    "state": "dead"
   },
+  "https://www.rsvgpf.gov.vc/": {
+   "code": 0,
+   "note": "security certificate faulty or incomplete",
+   "state": "cert"
+  },
   "https://www.sasa.gov.so/": {
    "code": 0,
    "fails": 1,
    "note": "<urlopen error [Errno -2] Name or service not known>",
+   "state": "dead"
+  },
+  "https://www.senat-coutumier.nc/": {
+   "code": 0,
+   "fails": 1,
+   "note": "<urlopen error timed out>",
    "state": "dead"
   },
   "https://www.snicha.gov.sc/": {
