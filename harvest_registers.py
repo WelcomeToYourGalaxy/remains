@@ -63,6 +63,22 @@ Round 5 (December 2026), Africa and the Middle East:
                     (registers_read.json). The journal says it is moving to
                     publications.iaa.org.il; when it does, HA needs the new address.
 
+Round 6 (December 2026), Asia and the Pacific:
+
+  nz_tepapa_repatriations
+                    New Zealand, Te Papa (Museum of New Zealand Te Papa Tongarewa): its two
+                    published lists of returns. International: museums and universities abroad
+                    that gave Maori and Moriori ancestral remains back (placed at the institution
+                    when Wikidata has it, else the city Te Papa names). Domestic: remains Te Papa
+                    handed back to iwi (placed at Te Papa, which made the return).
+  jp_ainu_remains   Japan, Ainu remains taken for study. The transport ministry's (MLIT) count of
+                    remains moved to the memorial at Upopoy, Shiraoi, by university, museum and
+                    overseas holder; the education ministry's 2019 survey of universities and the
+                    Agency for Cultural Affairs' 2022 survey of museums; and MLIT's list of the
+                    remains now at the memorial by the town they were dug up in, which is blurred
+                    to about 5 km. The two MLIT PDFs are found by their link text on the MLIT page,
+                    so a new edition is picked up. Needs pdftotext.
+
 If a source cannot be reached, its last good copy is kept, so one failure never empties
 the map. Run by .github/workflows/remains.yml before repair_records.py, which adds these
 records to remains.json.gz.
@@ -985,10 +1001,516 @@ def il_hadashot(prev, state):
     return out
 
 
+# ---------------------------------------------------------------- Round 6: Asia and the Pacific
+
+TEPAPA = "https://www.tepapa.govt.nz"
+TEPAPA_PAGES = {"international": TEPAPA + "/international-repatriation",
+                "domestic": TEPAPA + "/about/repatriation/domestic-repatriation"}
+TEPAPA_AT = (-41.2906, 174.7819)          # Te Papa, Wellington (Wikidata Q915603)
+# Where each holder is. An institution is placed on its own building when Wikidata has it
+# (checked to lie within 60 km of the city Te Papa's list names); otherwise on that city.
+# All coordinates from Wikidata (CC0); the Q-number is beside each.
+TP_INST = {
+    'American Museum of Natural History': (40.7808, -73.9744),  # Q217717
+    'Australian Museum': (-33.8743, 151.213),  # Q769416
+    'Beneski Museum of Natural History, Amherst College': (42.3721, -72.5142),  # Q4887514
+    'Bexhill Museum': (50.8374, 0.4659),  # Q15921706
+    'Bishop Museum, Hawai’i & National Burials Programme': (21.3333, -157.8706),  # Q826520
+    'British Museum (partial approval for kōiwi tangata only)': (51.5194, -0.1269),  # Q6373
+    'Charité – Universitätsmedizin': (52.5269, 13.3772),  # Q162684
+    'Cuming Museum': (51.4908, -0.0972),  # Q5194089
+    'De Young Museum': (37.7715, -122.4687),  # Q1470276
+    'Falconer Museum': (57.6093, -3.6119),  # Q43550336
+    'Georg-August-Universität Göttingen': (51.534, 9.9379),  # Q152838
+    'Hancock Museum': (54.98, -1.613),  # Q5647057
+    'Hunterian Museum and Art Gallery, University of Glasgow': (55.8719, -4.2886),  # Q1465387
+    'Karolinska Institutet': (59.3489, 18.0267),  # Q219564
+    'Kelvingrove Art Gallery and Museum': (55.8686, -4.2906),  # Q1061094
+    'Linden Museum': (48.7825, 9.1703),  # Q454416
+    'Lund University': (55.7058, 13.1933),  # Q218506
+    'Manchester Museum': (53.4664, -2.2344),  # Q2087619
+    'Marischal Museum': (57.1497, -2.0962),  # Q15247922
+    'Montreal Museum of Fine Arts': (45.4991, -73.5798),  # Q860812
+    'Museum Vrolik': (52.2944, 4.9604),  # Q2480545
+    'Museum Wiesbaden': (50.0775, 8.2458),  # Q316514
+    'Museum der kulturen Basel': (47.5572, 7.5908),  # Q639818
+    'Museum of Archaeology and Anthropology, University of Cambridge': (52.2027, 0.121),  # Q1954733
+    'Musée des Confluences': (45.7324, 4.8179),  # Q8352
+    'National Museum of Australia': (-35.2931, 149.121),  # Q1967496
+    'National Museum of Denmark': (55.6747, 12.5747),  # Q648166
+    'National Museum of Natural History, Smithsonian Institution': (38.8913, -77.0259),  # Q148554
+    'National Museums Liverpool': (53.4078, -2.9892),  # Q1967497
+    'Peabody Essex Museum': (42.5222, -70.8925),  # Q3373790
+    'Peabody Museum of Archaeology and Ethnology, Harvard University': (42.3782, -71.1148),  # Q1249027
+    'Pitt Rivers Museum': (51.7586, -1.255),  # Q1456119
+    'Queensland Museum': (-27.4732, 153.0174),  # Q1537684
+    'Royal Albert Memorial Museum': (50.7251, -3.5323),  # Q7373646
+    'Royal College of Surgeons of England': (51.5153, -0.1158),  # Q1584160
+    'Royal Ontario Museum': (43.6676, -79.3947),  # Q649250
+    'Saffron Walden Museum': (52.0253, 0.2418),  # Q992960
+    'South Australian Museum': (-34.9205, 138.6032),  # Q2546445
+    'Stanford University': (37.4275, -122.1703),  # Q41506
+    'Suffolk Regiment Museum': (52.2477, 0.6999),  # Q98088434
+    'Swansea Museum': (51.6178, -3.9381),  # Q7653706
+    'Ulster Museum': (54.582, -5.935),  # Q3547979
+    'University of Birmingham': (52.4506, -1.9306),  # Q223429
+    'University of British Columbia': (49.2647, -123.2528),  # Q391028
+    'University of Edinburgh': (55.9474, -3.1872),  # Q160302
+    'University of Melbourne': (-37.7963, 144.9614),  # Q319078
+    'Weltmuseum Wien': (48.205, 16.3631),  # Q686488
+    'Woburn Abbey': (51.983, -0.5967),  # Q1629626
+    'Yale Peabody Museum': (41.3158, -72.9212),  # Q122945
+}
+TP_CITY = {
+    'Aberdeen': (57.15, -2.1),  # Q36405
+    'Adelaide': (-34.9275, 138.6),  # Q5112
+    'Amherst (MA)': (42.3667, -72.5167),  # Q49164
+    'Amsterdam': (52.3667, 4.8833),  # Q727
+    'Basel': (47.5581, 7.5878),  # Q78
+    'Bedfordshire': (52.0833, -0.4167),  # Q23143
+    'Belfast': (54.5967, -5.93),  # Q10686
+    'Berlin': (52.5167, 13.3833),  # Q64
+    'Birmingham': (52.4805, -1.8982),  # Q20986424
+    'Boston (MA)': (42.3603, -71.0578),  # Q100
+    'Bremen': (53.1333, 8.7333),  # Q1209
+    'Brisbane': (-27.4678, 153.0278),  # Q34932
+    'Buenos Aires': (-34.5997, -58.3819),  # Q1486
+    'Cambridge': (52.1971, 0.1282),  # Q21713103
+    'Canberra': (-35.2931, 149.1269),  # Q3114
+    'Cardiff': (51.4817, -3.1792),  # Q10690
+    'Chicago (IL)': (41.8819, -87.6278),  # Q1297
+    'Cologne': (50.9422, 6.9578),  # Q365
+    'Connecticut': (41.6, -72.7),  # Q779
+    'Copenhagen': (55.6761, 12.5689),  # Q1748
+    'Dublin': (53.3497, -6.2603),  # Q1761
+    'Dunkurque': (51.0378, 2.3764),  # Q45797
+    'Edinburgh': (55.9533, -3.1892),  # Q23436
+    'Essex': (51.7773, 0.5284),  # Q67442940
+    'Exeter': (50.7168, -3.5095),  # Q21886091
+    'Forres (Moray) Scotland': (57.6086, -3.6157),  # Q1010531
+    'Frankfurt': (50.1106, 8.6822),  # Q1794
+    'Geneva': (46.2, 6.15),  # Q71
+    'Glasgow': (55.8611, -4.25),  # Q4093
+    'Goettingen': (51.5339, 9.9356),  # Q3033
+    'Gothenburg': (57.7075, 11.9675),  # Q25287
+    'Guernsey': (49.4558, -2.5775),  # Q3311985
+    'Göttingen': (51.5339, 9.9356),  # Q3033
+    'Hamburg': (53.55, 10.0),  # Q1055
+    "Hawai'i": (21.5, -158.0),  # Q782
+    'Hildesheim': (52.08, 9.92),  # Q5978
+    'Leeds': (53.7992, -1.5492),  # Q774015
+    'Leiden': (52.16, 4.49),  # Q43631
+    'Leipzig': (51.3406, 12.3747),  # Q2079
+    'Lille': (50.6319, 3.0575),  # Q648
+    'Liverpool': (53.4072, -2.9917),  # Q24826
+    'London': (51.5072, -0.1275),  # Q84
+    'London, England': (51.5072, -0.1275),  # Q84
+    'Lund': (55.7083, 13.1992),  # Q2167
+    'Lyon': (45.7675, 4.835),  # Q456
+    'Manchester': (53.4167, -2.25),  # Q21525592
+    'Manchester, England': (53.4167, -2.25),  # Q21525592
+    'Mannheim': (49.4878, 8.4661),  # Q2119
+    'Marseille': (43.2967, 5.3764),  # Q23482
+    'Melbourne': (-37.8142, 144.9631),  # Q3141
+    'Milwaukee (WI)': (43.05, -87.95),  # Q37836
+    'Montpellier': (43.6109, 3.8772),  # Q6441
+    'Montreal City': (45.5033, -73.5868),  # Q340
+    'Nantes': (47.2172, -1.5539),  # Q12191
+    'New York (NY)': (40.7128, -74.0061),  # Q60
+    'Newcastle': (54.9778, -1.6133),  # Q1425428
+    'North Yorkshire': (54.1, -1.35),  # Q23086
+    'Oklahoma': (35.5, -98.0),  # Q1649
+    'Oslo': (59.9133, 10.7389),  # Q585
+    'Ottawa': (45.4247, -75.695),  # Q1930
+    'Oxford': (51.7531, -1.2385),  # Q20986484
+    'Oxford, England': (51.7531, -1.2385),  # Q20986484
+    'Paris': (48.8567, 2.3522),  # Q90
+    'Perth': (56.3958, -3.4333),  # Q203000
+    'Philadelphia (PA)': (39.9528, -75.1636),  # Q1345
+    'Plymouth': (50.3714, -4.1422),  # Q43382
+    'Rhode Island (RI)': (41.7, -71.5),  # Q1387
+    'Rouen': (49.4431, 1.1025),  # Q30974
+    'Salem (MA)': (42.5168, -70.8985),  # Q54140
+    'San Francisco': (37.775, -122.4194),  # Q62
+    'Sens': (48.1972, 3.2833),  # Q212420
+    'Sheffield': (53.4167, -1.5),  # Q12956644
+    'Sheffield, England': (53.4167, -1.5),  # Q12956644
+    'Staffordshire': (52.8242, -2.0436),  # Q67574558
+    'Stockholm': (59.3294, 18.0686),  # Q1754
+    'Stuttgart': (48.7775, 9.18),  # Q1022
+    'Suffolk': (52.2, 1.0),  # Q23111
+    'Sussex': (50.9471, -0.1414),  # Q23346
+    'Swansea': (51.6167, -3.95),  # Q23051
+    'Sydney': (-33.8678, 151.21),  # Q3130
+    'Tasmania': (-42.0, 147.0),  # Q34366
+    'Toronto': (43.6703, -79.3867),  # Q172
+    'Vancouver': (49.2608, -123.1139),  # Q24639
+    'Vienna': (48.2083, 16.3725),  # Q1741
+    'Warrington': (53.3889, -2.5961),  # Q894095
+    'Washington D.C': (38.895, -77.0367),  # Q61
+    'Wiesbaden': (50.0825, 8.24),  # Q1721
+}
+
+
+def _tp_rows(url):
+    import html as _h
+    s = get(url).decode("utf-8", "replace")
+    rows = []
+    for tr in re.findall(r"<tr.*?</tr>", s, re.S):
+        cells = [_h.unescape(re.sub(r"<[^>]+>|\s+", " ", c)).strip()
+                 for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)]
+        links = re.findall(r'href="([^"]+)"', tr)
+        if cells and re.fullmatch(r"\d{4}", cells[0]):
+            rows.append((cells, links))
+    return rows
+
+
+def nz_tepapa_repatriations():
+    """Te Papa's two published lists: ancestral remains returned to Aotearoa New Zealand by
+    museums and universities abroad, and remains Te Papa has handed back to iwi at home."""
+    out = []
+    intl = _tp_rows(TEPAPA_PAGES["international"])
+    dom = _tp_rows(TEPAPA_PAGES["domestic"])
+    if len(intl) < 100 or len(dom) < 25:
+        raise RuntimeError("lists look cut short: %d and %d rows" % (len(intl), len(dom)))
+    for cells, _ in intl:
+        year, inst, city = cells[0], cells[1], cells[2]
+        country = cells[3] if len(cells) > 3 else ""
+        if inst in TP_INST:
+            (lat, lng), geo, lvl = TP_INST[inst], "exact", "institution"
+        elif city in TP_CITY:
+            (lat, lng), geo, lvl = TP_CITY[city], "admin", "city"
+        else:
+            (lat, lng), geo, lvl = TEPAPA_AT, "admin", "none"
+        out.append({
+            "name": ("%s, %s -- returned M\u0101ori or Moriori ancestral remains to Aotearoa New Zealand, %s"
+                     % (inst, city, year))[:230],
+            "kind": "repatriation", "posture": "redress", "trigger": "research",
+            "country": {"England": "United Kingdom", "Scotland": "United Kingdom", "Wales": "United Kingdom",
+                        "Republic of Ireland": "Ireland", "Guernsey Island": "Guernsey",
+                        "United States of America": "United States"}.get(country, country),
+            "region": city, "url": TEPAPA_PAGES["international"], "source": "nz_tepapa_repatriations",
+            "lat": lat, "lng": lng, "geo": geo, "place_level": lvl,
+            "actor": inst, "date": year, "list": "international",
+            "desc": "%s, %s, %s. Year of return: %s." % (inst, city, country, year), "lang": "en", "impact": 3})
+    for cells, links in dom:
+        year, who = cells[0], cells[1]
+        report = cells[2] if len(cells) > 2 else ""
+        link = links[0] if links else ""
+        if link.startswith("/"):
+            link = TEPAPA + link
+        cast = bool(re.search(r"plaster cast", who, re.I))
+        out.append({
+            "name": ("Te Papa returned %s to %s, %s" % ("a plaster cast" if cast else "ancestral remains",
+                                                         re.sub(r"\s*\(plaster cast\)", "", who), year))[:230],
+            "kind": "reinterment", "posture": "redress", "trigger": "research",
+            "country": "New Zealand", "region": "Wellington",
+            "url": link or TEPAPA_PAGES["domestic"], "source": "nz_tepapa_repatriations",
+            "lat": TEPAPA_AT[0], "lng": TEPAPA_AT[1], "geo": "exact", "place_level": "institution",
+            "actor": "Museum of New Zealand Te Papa Tongarewa (Karanga Aotearoa Repatriation Programme)",
+            "date": year, "list": "domestic", "cast": cast,
+            "desc": ("Returned to: %s. Year: %s.%s" % (who, year, (" Report: " + report) if report else "")),
+            "lang": "en", "impact": 3})
+    print("  nz_tepapa_repatriations: %d international, %d domestic" % (len(intl), len(dom)))
+    return out
+
+
+MLIT_AINU = "https://www.mlit.go.jp/hkb/hkb_fr1_000008.html"
+MEXT_UNIV_2019 = ("https://www.mext.go.jp/component/a_menu/science/detail/__icsFiles/afieldfile/"
+                  "2019/04/25/1376459_4_1.pdf")
+BUNKA_MUSEUMS_2022 = "https://www.bunka.go.jp/seisaku/bunkazai/ainu/pdf/93737701_03.pdf"
+# Municipalities named in the government's list of Ainu remains, and the holders.
+# Wikidata (CC0) coordinates and English names; the Q-number is beside each.
+JP_PLACES = {
+    '赤井川村': (43.0835, 140.8136, 'Akaigawa'),  # Q1354513
+    '厚真町': (42.7237, 141.8779, 'Atsuma'),  # Q1354230
+    '厚岸町': (43.052, 144.8473, 'Akkeshi'),  # Q419720
+    '網走市': (44.0206, 144.2736, 'Abashiri'),  # Q305640
+    '石狩市': (43.1714, 141.3155, 'Ishikari'),  # Q693221
+    '岩内町': (42.9798, 140.5146, 'Iwanai'),  # Q1354481
+    '浦河町': (42.1683, 142.7683, 'Urakawa'),  # Q1355506
+    '江差町': (41.8691, 140.1274, 'Esashi'),  # Q1348738
+    '枝幸町': (44.9387, 142.5814, 'Esashi'),  # Q1210596
+    '択捉': (45.225, 147.875, 'Iturup'),  # Q215727
+    '恵庭市': (42.8826, 141.5778, 'Eniwa'),  # Q733979
+    'えりも町': (42.0163, 143.1484, 'Erimo'),  # Q187124
+    '遠軽町': (44.0621, 143.5276, 'Engaru'),  # Q1348788
+    '大空町': (43.9119, 144.1726, 'Ozora'),  # Q1208839
+    '興部町': (44.4699, 143.124, 'Okoppe'),  # Q1348729
+    '長万部町': (42.5136, 140.3804, 'Oshamambe'),  # Q1354333
+    '小樽市': (43.1907, 140.9944, 'Otaru'),  # Q242108
+    '小平町': (44.0154, 141.6627, 'Obira'),  # Q1348684
+    '上ノ国町': (41.8011, 140.1214, 'Kaminokuni'),  # Q1354203
+    '神恵内村': (43.1435, 140.4307, 'Kamoenai'),  # Q644751
+    '北見市': (43.8031, 143.8947, 'Kitami'),  # Q265555
+    '共和町': (42.9804, 140.6112, 'Kyowa'),  # Q1354347
+    '国後': (44.07, 145.77, 'Kunashir Island'),  # Q847285
+    '栗山町': (43.0563, 141.7843, 'Kuriyama'),  # Q1357008
+    '札幌市': (43.0619, 141.3544, 'Sapporo'),  # Q37951
+    '様似町': (42.1278, 142.9337, 'Samani'),  # Q1208030
+    '標津町': (43.6614, 145.1313, 'Shibetsu'),  # Q1186204
+    '島牧村': (42.7005, 140.0615, 'Shimamaki'),  # Q1354462
+    '積丹町': (43.2987, 140.598, 'Shakotan'),  # Q1354431
+    '斜里町': (43.9115, 144.6708, 'Shari'),  # Q1365478
+    '新ひだか町': (42.3413, 142.3686, 'Shinhidaka'),  # Q1210679
+    '寿都町': (42.791, 140.2288, 'Suttsu'),  # Q1355602
+    'せたな町': (42.4171, 139.883, 'Setana'),  # Q1036505
+    '伊達市': (42.4719, 140.8647, 'Date'),  # Q693178
+    '千島': (47.0, 152.1, 'Kuril Islands'),  # Q80389
+    '千歳市': (42.821, 141.6509, 'Chitose'),  # Q693237
+    '洞爺湖町': (42.5512, 140.7641, 'Tōyako-chō'),  # Q1022930
+    '苫小牧市': (42.6341, 141.6055, 'Tomakomai'),  # Q390413
+    '苫前町': (44.306, 141.653, 'Tomamae'),  # Q1355396
+    '泊村': (43.0632, 140.4987, 'Tomari'),  # Q268750
+    '豊浦町': (42.5834, 140.7119, 'Toyoura'),  # Q1354284
+    '豊頃町': (42.801, 143.5059, 'Toyokoro'),  # Q1210588
+    '中標津町': (43.5552, 144.9714, 'Nakashibetsu'),  # Q514324
+    '名寄市': (44.3559, 142.4632, 'Nayoro'),  # Q820725
+    '新冠町': (42.3624, 142.3184, 'Niikappu'),  # Q1355583
+    '仁木町': (43.1517, 140.766, 'Niki'),  # Q1354360
+    '根室市': (43.3301, 145.5829, 'Nemuro'),  # Q502205
+    '登別市': (42.4656, 141.0758, 'Noboribetsu'),  # Q428989
+    '函館市': (41.7687, 140.7289, 'Hakodate'),  # Q26418
+    '羽幌町': (44.3606, 141.6973, 'Haboro'),  # Q1357163
+    '浜頓別町': (45.1238, 142.3598, 'Hamatonbetsu'),  # Q1210124
+    '日高町': (42.4803, 142.0743, 'Hidaka'),  # Q1354380
+    '広尾町': (42.2859, 143.3116, 'Hiroo'),  # Q1210489
+    '古平町': (43.2653, 140.6389, 'Furubira'),  # Q524318
+    '北斗市': (41.8241, 140.653, 'Hokuto'),  # Q842301
+    '増毛町': (43.856, 141.5251, 'Mashike'),  # Q746578
+    '室蘭市': (42.3152, 140.974, 'Muroran'),  # Q496667
+    '芽室町': (42.9119, 143.0508, 'Memuro'),  # Q1210480
+    '森町': (42.105, 140.5764, 'Mori'),  # Q1354319
+    '八雲町': (42.256, 140.2652, 'Yakumo'),  # Q1354242
+    '夕張市': (43.0568, 141.9739, 'Yubari'),  # Q637145
+    '余市町': (43.1953, 140.7835, 'Yoichi'),  # Q1348748
+    '利尻富士町': (45.2476, 141.2146, 'Rishirifuji'),  # Q1355406
+    '留萌市': (43.941, 141.637, 'Rumoi'),  # Q714628
+    '礼文町': (45.303, 141.0477, 'Rebun'),  # Q1272571
+    '稚内市': (45.3325, 141.8283, 'Wakkanai'),  # Q267894
+}
+JP_INST = {
+    '北海道大学': (43.0747, 141.3408, 'Hokkaido University'),  # Q1057199
+    '東北大学': (38.2542, 140.8736, 'Tohoku University'),  # Q1062129
+    '東京大学': (35.7134, 139.7623, 'University of Tokyo'),  # Q7842
+    '新潟大学': (37.8677, 138.9426, 'Niigata University'),  # Q267111
+    '京都大学': (35.0262, 135.7808, 'Kyoto University'),  # Q336264
+    '大阪大学': (34.8192, 135.5267, 'University of Osaka'),  # Q651233
+    '札幌医科大学': (43.0556, 141.3317, 'Sapporo Medical University'),  # Q835726
+    '大阪市立大学': (34.5927, 135.5075, 'Osaka City University'),  # Q1143396
+    '天理大学': (34.5975, 135.845, 'Tenri University'),  # Q4387971
+    '岡山理科大学': (34.6961, 133.9269, 'Okayama University of Science'),  # Q3521222
+    '東京医科歯科大学': (35.7014, 139.7653, 'Tokyo Medical and Dental University'),  # Q3180921
+    '北海道博物館': (43.053, 141.4966, 'Hokkaido Museum'),  # Q11403709
+    '北海道立埋蔵文化財センター': (43.0602, 141.4944, 'Hokkaido Archaeological Operations Center'),  # Q11402962
+    '市立函館博物館': (41.7559, 140.7146, 'Hakodate City Museum'),  # Q11480647
+    '小樽市総合博物館': (43.2113, 141.0013, 'Otaru Museum'),  # Q11462160
+    '室蘭市民俗資料館': (42.3689, 140.951, 'Muroran Historical Museum'),  # Q123126930
+    '夕張市石炭博物館': (43.0684, 141.9892, 'Yūbari Coal Mine Museum'),  # Q11430194
+    '網走市立郷土博物館': (44.0177, 144.2691, 'Abashiri City Folk Museum'),  # Q11607220
+    '苫小牧市美術博物館': (42.6375, 141.613, 'Tomakomai City Museum'),  # Q17222455
+    '紋別市立博物館': (44.3555, 143.353, 'Mombetsu Municipal Museum'),  # Q105728168
+    '根室市歴史と自然の資料館': (43.2887, 145.5903, 'Nemuro City Museum of History and Nature'),  # Q104847273
+    '伊達市噴火湾文化研究所': (42.4812, 140.8551, 'Date City Institute of Funkawan Culture'),  # Q104236483
+    'いしかり砂丘の風資料館': (43.2464, 141.3502, 'Ishikari Local Museum'),  # Q64143355
+    '八雲町郷土資料館': (42.2545, 140.2683, 'Yakumo Town Museum'),  # Q11391845
+    '厚岸町海事記念館': (43.0512, 144.8491, 'Akkeshi Maritime Museum'),  # Q104239410
+    '東京国立博物館': (35.7189, 139.7764, 'Tokyo National Museum'),  # Q653433
+    'ウポポイ': (42.5603, 141.3655, 'Upopoy'),  # Q76283211
+}
+
+JP_INST_MORE = {   # holders Wikidata gives no point for: placed on their town, or city
+    "南山大学": (35.1814, 136.9064, "Nanzan University"),                      # Nagoya, Q11751
+    "釧路市埋蔵文化財調査センター": (42.9849, 144.3817, "Kushiro City Buried Cultural Property Research Center"),  # Kushiro, Q271917
+    "上之国館調査整備センター": (41.8011, 140.1214, "Kaminokuni-date Research and Maintenance Center"),  # Kaminokuni, Q1354203
+    "豊浦町中央公民館": (42.5834, 140.7119, "Toyoura Town Central Community Hall"),     # Toyoura, Q1354284
+    "ベルリン人類学民俗学先史学協会": (52.5167, 13.3833, "Berlin Society for Anthropology, Ethnology and Prehistory (BGAEU)"),  # Berlin, Q64
+    "オーストラリア国立博物館": (-35.2931, 149.121, "National Museum of Australia"),   # Q1967496
+    "ミュージアムズ・ビクトリア": (-37.8033, 144.9717, "Museums Victoria"),          # Q500890
+    "エディンバラ大学": (55.9474, -3.1872, "University of Edinburgh"),               # Q160302
+    "自然史博物館": (51.4961, -0.1761, "Natural History Museum, London"),            # Q309388
+}
+JP_EXACT = set(JP_INST) | {"オーストラリア国立博物館", "ミュージアムズ・ビクトリア", "エディンバラ大学", "自然史博物館"}
+_FW = str.maketrans("０１２３４５６７８９，", "0123456789,")
+
+
+def _pdf_text(url):
+    import subprocess, tempfile
+    data = get(url, timeout=240)
+    with tempfile.TemporaryDirectory() as d:
+        pdf, txt = os.path.join(d, "a.pdf"), os.path.join(d, "a.txt")
+        open(pdf, "wb").write(data)
+        subprocess.run(["pdftotext", "-layout", pdf, txt], timeout=300, check=True)
+        return open(txt, encoding="utf-8", errors="replace").read()
+
+
+def _jp_table(text, names):
+    """Rows of a count table whose names may be split over lines: name -> [bodies, named, boxes]."""
+    rows, cur, done = {}, None, False
+    for line in text.translate(_FW).splitlines():
+        s = re.sub(r"[（(][^）)]*[）)]", "", line).strip()
+        if s.startswith("計"):
+            if cur and done:
+                rows.setdefault(cur[0], cur[1])
+            cur, done = None, False
+            continue
+        counts = re.findall(r"([\d,]+)\s*(体|箱)", s)
+        label = re.sub(r"[\d,]+\s*(体|箱)?|\s+", "", s)
+        if label:
+            if cur is None or done:
+                if cur and done:
+                    rows.setdefault(cur[0], cur[1])
+                cur, done = None, False
+                if any(n.startswith(label) for n in names):
+                    cur = [label, [0, 0, 0]]
+            elif any(n.startswith(cur[0] + label) for n in names):
+                cur[0] += label
+            if cur:
+                done = cur[0] in names
+        if cur:
+            bodies = [int(c.replace(",", "")) for c, u in counts if u == "体"]
+            boxes = [int(c.replace(",", "")) for c, u in counts if u == "箱"]
+            if bodies:
+                cur[1][0] = cur[1][0] or bodies[0]
+                if len(bodies) > 1:
+                    cur[1][1] = bodies[1]
+            if boxes:
+                cur[1][2] = boxes[0]
+    if cur and done:
+        rows.setdefault(cur[0], cur[1])
+    return rows
+
+
+def _reiwa(text):
+    m = re.search(r"令和\s*(\d+)\s*年\s*(\d+)\s*月\s*(\d+)\s*日", text.translate(_FW))
+    return "%d-%02d-%02d" % (2018 + int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else ""
+
+
+def _jp_say(n, boxes=0, named=0):
+    parts = []
+    if n:
+        parts.append("{:,} individual{}".format(n, "" if n == 1 else "s"))
+    if boxes:
+        parts.append("{:,} box{} of bones that could not be sorted into individuals".format(boxes, "" if boxes == 1 else "es"))
+    s = " and ".join(parts) or "none"
+    if named:
+        s += " (%d of them identified by name)" % named
+    return s
+
+
+def jp_ainu_remains():
+    """Japan's government lists of Ainu remains taken for study: who held them, how many went
+    to the memorial at Upopoy in Shiraoi, and the places they were taken from."""
+    page = get(MLIT_AINU).decode("utf-8", "replace")
+    links = {re.sub(r"<[^>]+>|\s+", "", t): h for h, t in re.findall(r'href="([^"]+\.pdf)"[^>]*>(.*?)</a>', page, re.S)}
+    counts_url = next((h for t, h in links.items() if "集約されたアイヌ遺骨の数" in t), None)
+    list_url = next((h for t, h in links.items() if "管理するアイヌ遺骨等の情報" in t), None)
+    if not counts_url or not list_url:
+        raise RuntimeError("MLIT page no longer links the two lists")
+    counts_url, list_url = (urllib.parse.urljoin(MLIT_AINU, u) for u in (counts_url, list_url))
+    ctext, ltext = _pdf_text(counts_url), _pdf_text(list_url)
+    utext, mtext = _pdf_text(MEXT_UNIV_2019), _pdf_text(BUNKA_MUSEUMS_2022)
+    names = set(JP_INST) | set(JP_INST_MORE)
+    asof = _reiwa(ctext)
+    moved = _jp_table(ctext, names)
+    held_u = _jp_table(utext[:utext.find("５．")] if "５．" in utext else utext, names)
+    held_m = _jp_table(mtext[:mtext.find("５．")] if "５．" in mtext else mtext, names)
+    if len(moved) < 20 or len(held_u) < 12 or len(held_m) < 18:
+        raise RuntimeError("tables read short: %d moved, %d universities, %d museums"
+                           % (len(moved), len(held_u), len(held_m)))
+    out = []
+    for jn in sorted(set(moved) | set(held_u) | set(held_m)):
+        lat, lng, en = JP_INST.get(jn) or JP_INST_MORE[jn]
+        parts = []
+        if jn in held_u:
+            n, named, boxes = held_u[jn]
+            parts.append("In the education ministry's survey of April 2019 it held %s." % _jp_say(n, boxes, named))
+        if jn in held_m:
+            n, named, boxes = held_m[jn]
+            parts.append("In the Agency for Cultural Affairs' survey of 1 June 2022 it held %s." % _jp_say(n, boxes, named))
+        if jn in moved:
+            n, named, boxes = moved[jn]
+            parts.append("By %s, %s had been moved to the memorial at Upopoy in Shiraoi, Hokkaido." % (asof or "the latest count", _jp_say(n, boxes, named)))
+        out.append({
+            "name": "%s (%s) -- Ainu remains%s" % (en, jn, " moved to the memorial at Upopoy" if jn in moved else " held"),
+            "kind": "transfer" if jn in moved else "holding", "posture": "watch", "trigger": "research",
+            "country": "", "region": "", "url": counts_url if jn in moved else (MEXT_UNIV_2019 if jn in held_u else BUNKA_MUSEUMS_2022),
+            "source": "jp_ainu_remains", "lat": lat, "lng": lng,
+            "geo": "exact" if jn in JP_EXACT else "admin", "place_level": "institution" if jn in JP_EXACT else "town",
+            "actor": en, "date": asof if jn in moved else ("2022-06-01" if jn in held_m else "2019-04"),
+            "desc": " ".join(parts), "lang": "ja", "impact": 3, "list": "holder",
+            "count": (moved.get(jn) or held_m.get(jn) or held_u.get(jn))[0] or None})
+    lat, lng, en = JP_INST["ウポポイ"]
+    sum_b = sum(v[0] for v in moved.values())
+    sum_x = sum(v[2] for v in moved.values())
+    out.append({
+        "name": "Memorial at Upopoy, Shiraoi -- Ainu remains gathered from universities and museums",
+        "kind": "holding", "posture": "watch", "trigger": "research", "country": "Japan", "region": "Hokkaido",
+        "url": counts_url, "source": "jp_ainu_remains", "lat": lat, "lng": lng, "geo": "exact",
+        "place_level": "institution", "actor": "Japan, Ministry of Land, Infrastructure, Transport and Tourism (Hokkaido Bureau)",
+        "date": asof, "list": "memorial", "count": sum_b,
+        "desc": ("By %s the memorial facility held %s, moved there from %d universities, museums and "
+                 "institutions in Japan and abroad." % (asof, _jp_say(sum_b, sum_x), len(moved))),
+        "lang": "ja", "impact": 3})
+    # The list of remains now at the memorial, by the place they were dug up or found.
+    lt = ltext.translate(_FW)
+    secs = re.split(r"\n\s*【([^】]+)】\s*\n", lt)
+    holders = sorted(names, key=len, reverse=True)
+    for i in range(1, len(secs) - 1, 2):
+        place, body = re.sub(r"\s+", "", secs[i]), secs[i + 1]
+        if place not in JP_PLACES:
+            if place not in ("目次", "その他"):
+                print("  jp_ainu_remains: no place for", place)
+            continue
+        lines = body.splitlines()
+        nums, who, years = set(), {}, []
+        for j, line in enumerate(lines):
+            m = re.match(r"\s*(\d{1,4})\s{2,}(\S+)", line)
+            if not m:
+                continue
+            nums.add(int(m.group(1)))
+            y = re.match(r"(\d{4})", m.group(2))
+            if y:
+                years.append(int(y.group(1)))
+            near = " ".join(lines[max(0, j - 1):j + 2])
+            h = next((n for n in holders if n in line), None) or next((n for n in holders if n in near), None)
+            if h:
+                who[h] = who.get(h, 0) + 1
+        if not nums:
+            continue
+        lat, lng, en = JP_PLACES[place]
+        byw = ", ".join("%s %d" % ((JP_INST.get(h) or JP_INST_MORE[h])[2], c)
+                        for h, c in sorted(who.items(), key=lambda kv: -kv[1]))
+        span = (("%d" % min(years)) if min(years) == max(years) else "%d to %d" % (min(years), max(years))) if years else ""
+        out.append({
+            "name": "%s (%s) -- Ainu remains taken from graves here, now at the memorial at Upopoy" % (en, place),
+            "kind": "exhumation", "posture": "harm", "trigger": "research",
+            "country": "", "region": "Hokkaido" if 41 < lat < 46 and lng < 146 else "",
+            "url": list_url, "source": "jp_ainu_remains",
+            "lat": blur(lat), "lng": blur(lng), "geo": "coarsened", "place_level": "municipality",
+            "true_lat": lat, "true_lng": lng,
+            "actor": ", ".join((JP_INST.get(k) or JP_INST_MORE[k])[2] for k, _ in sorted(who.items(), key=lambda kv: -kv[1])),
+            "date": asof, "list": "place", "entries": len(nums), "count": len(nums),
+            "desc": ("%d entr%s in the government's list of Ainu remains now held at the memorial, with %s as the place "
+                     "they were dug up or found. One person can be listed under two or three places when the "
+                     "record does not say which.%s%s" % (len(nums), "y" if len(nums) == 1 else "ies", place,
+                     (" Dated finds: " + span + ".") if span else " No dates given.",
+                     (" Held before by: " + byw + ".") if byw else "")),
+            "lang": "ja", "impact": 3})
+    for r in out:
+        if not r["country"]:
+            r["country"] = _ha_country(r.pop("true_lat", r["lat"]), r.pop("true_lng", r["lng"])) or "Japan"
+        r.pop("true_lat", None); r.pop("true_lng", None)
+    print("  jp_ainu_remains: %d holders, %d places, list of %s" % (
+        sum(r.get("list") == "holder" for r in out), sum(r.get("list") == "place" for r in out), asof))
+    return out
+
+
 SOURCES = {"cz_war_graves": cz_war_graves, "berlin_war_graves": berlin_war_graves,
            "fr_tombes_1870": fr_tombes_1870, "cl_cmn_actas": cl_cmn_actas,
            "mx_inah_salvamentos": mx_inah_salvamentos, "za_sahra_notices": za_sahra_notices,
-           "il_hadashot": il_hadashot}
+           "il_hadashot": il_hadashot, "nz_tepapa_repatriations": nz_tepapa_repatriations,
+           "jp_ainu_remains": jp_ainu_remains}
 INCREMENTAL = {"cl_cmn_actas", "il_hadashot"}          # these add to what they found before
 
 

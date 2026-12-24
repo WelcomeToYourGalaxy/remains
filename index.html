@@ -998,6 +998,8 @@ var SOURCE_LABEL={
   'mx_inah_salvamentos':'Mexico rescue digs (INAH)',
   'za_sahra_notices':'South Africa heritage agency notices (SAHRA)',
   'il_hadashot':'Israel excavation reports (Antiquities Authority)',
+  'nz_tepapa_repatriations':'New Zealand returns of M\u0101ori and Moriori remains (Te Papa)',
+  'jp_ainu_remains':'Japan, Ainu remains taken for study (government lists)',
   'doj_looting':'US prosecutions for grave looting (DOJ)',
   'nps_nagpra_grid':'US NAGPRA inventories','ckan_remains':'Open-data portals (CKAN)',
   'ods_remains':'Open-data portals (ODS)','geonode_remains':'Open-data portals (GeoNode)'};
@@ -1579,6 +1581,34 @@ function explain(r){
     w.act='Open the report for the full account, plans and photographs. The Authority\u2019s archive holds the field records; quote the permit number.';
     w.from='Hadashot Arkheologiyot: Excavations and Surveys in Israel, the Israel Antiquities Authority\u2019s journal (hadashot-esi.org.il). Surveys are left out; only digs are on this map.';
     w.quote=r.desc?['The report\u2019s own words',r.desc]:null;
+  } else if(s==='nz_tepapa_repatriations'&&r.list==='international'){
+    w.what=(r.actor||'A museum or university')+' returned M\u0101ori or Moriori ancestral remains to Aotearoa New Zealand'+(r.date?' in '+r.date:'')+'. They went to Te Papa, the national museum, on their way home.';
+    w.means='Collectors, scientists and dealers took the bones of M\u0101ori and Moriori dead, and toi moko (preserved tattooed heads), and sold or gave them to museums and universities abroad. Since May 2003 Te Papa has acted for the government in asking for them back, through its programme Karanga Aotearoa. Te Papa\u2019s list also includes returns made before the programme began. It does not say how many ancestors came back in each return.';
+    w.act='Te Papa keeps the ancestors in its w\u0101hi tapu (sacred store) until their iwi can take them home. To ask whether ancestors from your rohe have come back, or are still held abroad, contact Karanga Aotearoa at Te Papa.';
+    w.from='Te Papa\u2019s published list of international repatriations (tepapa.govt.nz).';
+    w.quote=r.desc?['What the list says',r.desc]:null;
+  } else if(s==='nz_tepapa_repatriations'){
+    w.what=r.cast?'Te Papa handed a plaster cast of an ancestor back to the whānau it was made from'+(r.date?', in '+r.date:'')+'.'
+      :'Te Papa handed ancestral remains back to the iwi, hap\u016b or region they came from'+(r.date?', in '+r.date:'')+'.';
+    w.means=r.cast?'This was a plaster cast of an ancestor, not the remains themselves. Te Papa lists its return with the others.'
+      :'Remains that come home from abroad are kept at Te Papa until their origin is known and the iwi are ready to receive them. Each return is led by the iwi, with Te Papa\u2019s support.';
+    w.act='Where Te Papa has published a report on the return, the link opens it: it says where the ancestors were taken from and how they were traced. To ask about ancestors from your rohe, contact Karanga Aotearoa at Te Papa.';
+    w.from='Te Papa\u2019s published list of returns within Aotearoa New Zealand (tepapa.govt.nz).';
+    w.quote=r.desc?['What the list says',r.desc]:null;
+  } else if(s==='jp_ainu_remains'&&r.list==='place'){
+    w.what='Ainu remains dug up or found in '+(r.name.split(/\s--\s/)[0]||'this place')+', and taken to a university or museum. The Japanese government now keeps them at the memorial at Upopoy, in Shiraoi, Hokkaido.';
+    w.means='From the 1870s on, university researchers and others dug Ainu graves in Hokkaido, Sakhalin and the Kuril Islands and took the bones for study, mostly to medical schools. In 2019 the government decided to return them to Ainu people where it could, and to gather the rest in one memorial. The government\u2019s list names the place each set of remains came from, so that Ainu groups from that place can ask for them back. The count here is of entries in that list, and one person can be listed under two or three places.';
+    w.act='An Ainu group from this area, or a family that can show a link, can ask for the remains to be returned. Since they were moved to the memorial, requests go to the Ainu policy office of the Hokkaido Bureau at Japan\u2019s Ministry of Land, Infrastructure, Transport and Tourism (MLIT). The link opens the full list.';
+    w.from='Japan, Ministry of Land, Infrastructure, Transport and Tourism: the list of Ainu remains held at the memorial, by place of origin (in Japanese).';
+    w.quote=r.desc?['What the list says',r.desc]:null;
+  } else if(s==='jp_ainu_remains'){
+    w.what=r.list==='memorial'?'The memorial at Upopoy, in Shiraoi, Hokkaido, where Japan\u2019s government has gathered Ainu remains taken by universities and museums.'
+      :(r.actor||'This institution')+' held Ainu remains'+(r.kind==='transfer'?', and has moved some or all of them to the memorial at Upopoy in Shiraoi, Hokkaido.':'. Government surveys list it as a holder.');
+    w.means='These remains were dug from Ainu graves, or found in digs and building work, and kept for study, most of them in medical schools. The education ministry\u2019s survey of 2019 found 1,574 individuals and 346 boxes of bones in 12 universities. It gave \u201ccollected for research\u201d as the reason for 894 of the individuals, and said university researchers had dug up or found 785. In 2019 the government decided to return remains to Ainu people where it could, and to gather the rest at a memorial in Upopoy, the national Ainu museum and park.'
+      +(r.list==='memorial'?'':' Remains still listed as held here were not moved by the last count.');
+    w.act='Families who can name a person, and Ainu groups from the place the remains came from, can ask for them back. For remains now at the memorial, ask the Ainu policy office of the Hokkaido Bureau at Japan\u2019s Ministry of Land, Infrastructure, Transport and Tourism. For remains still at a museum or university, ask the institution.';
+    w.from='Japan\u2019s government counts: the education ministry\u2019s survey of universities (April 2019), the Agency for Cultural Affairs\u2019 survey of museums (June 2022) and the transport ministry\u2019s count of remains at the memorial (in Japanese).';
+    w.quote=r.desc?['What the counts say',r.desc]:null;
   } else if(s==='doj_looting'){
     w.what='The US Department of Justice announced a case about looted graves, human remains or antiquities.';
     w.means='Digging up graves on federal or tribal land, and trading in Native American remains, are crimes in the US. An indictment or a charge is an accusation; a plea or a sentence is an outcome. The headline above says which this was.';
@@ -1629,6 +1659,11 @@ function placeSay(r){
     :'The notice names no place this map could find. The mark is at SAHRA\u2019s office in Cape Town.';
   if(r.source==='il_hadashot') return r.place_level==='grid'?'The report gives a grid reference. The mark has been moved on purpose, to somewhere within about 5 km of it, because this map never shows where a grave is.'
     :'The report gives no grid reference. The mark is near the Authority\u2019s office in Jerusalem, blurred like the rest.';
+  if(r.source==='nz_tepapa_repatriations') return r.list==='domestic'?'The mark is at Te Papa in Wellington, which made the return. It is not where the ancestors were laid to rest.'
+    :r.place_level==='institution'?'The mark is at the museum or university that gave the remains back.'
+    :'The mark is on the city or region Te Papa\u2019s list names for the museum or university, not on the building.';
+  if(r.source==='jp_ainu_remains') return r.list==='place'?'The mark is near the centre of the town or island the list names, moved on purpose to somewhere within about 5 km, because this map never shows where a grave is.'
+    :r.geo==='exact'?'The mark is at the institution named.':'The mark is on the town or city the institution is in. The sources do not give the building.';
   if(r.source==='berlin_war_graves') return 'The mark is at the cemetery. It does not show where in the cemetery the graves are.';
   if(r.source==='tribal_comments') return 'The mark is at the agency that received the comment, not at the place it is about.';
   if(r.source==='courtlistener') return 'The mark is at the court, not at the ground in dispute.';

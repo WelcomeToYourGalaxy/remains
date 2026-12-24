@@ -1506,3 +1506,42 @@ rather than dig them.
 | **Turkey, regional conservation councils** (`korumakurullari.ktb.gov.tr`) | Publish meeting agendas as PDFs, with items on illegal digging and graves. Reachable. Not read this round: the agendas give parcel numbers and site grades, so a fetcher must place items at district level only. Worth a round of its own. |
 | **data.gov.il** | No dataset on antiquities or excavations. |
 
+
+## Round 6, 2026-12-23: Asia and the Pacific
+
+| Source | Publisher | Licence or terms | Records | Placed |
+|---|---|---|---|---|
+| Lists of international and domestic repatriations | New Zealand, Museum of New Zealand Te Papa Tongarewa (`tepapa.govt.nz/international-repatriation`, `/about/repatriation/domestic-repatriation`) | No licence stated. Public lists; the map keeps the holder, city and year of each return and links to the list or to Te Papa's report | 129 returns from abroad, 33 returns to iwi | institution's own point from Wikidata (88), city the list names (74, from Wikidata), Te Papa for returns to iwi |
+| Count of Ainu remains moved to the memorial at Upopoy, and the list of those remains by place of origin (as of 2026-11-20) | Japan, Ministry of Land, Infrastructure, Transport and Tourism, Hokkaido Bureau (`mlit.go.jp/hkb/hkb_fr1_000008.html`) | Public Data License 1.0 (PDL1.0), with attribution | 24 holders, 66 places of origin, the memorial itself | holder's own point from Wikidata; places blurred to about 5 km |
+| Survey of Ainu remains held by universities (April 2019) | Japan, Ministry of Education (MEXT) | MEXT's terms of use, compatible with CC BY 4.0 | 12 universities | as above |
+| Survey of Ainu remains held by museums (1 June 2022, revised) | Japan, Agency for Cultural Affairs (`bunka.go.jp`) | No licence found on the agency's site; only the counts are used | 18 museums | as above; 3 museums with no point on Wikidata sit on their town |
+
+**New Zealand.** `nz_tepapa_repatriations` reads both tables live. A return from abroad is a
+`repatriation` placed at the institution that gave the remains back: on its own building where
+Wikidata has a point for an institution of that name within 60 km of the city Te Papa gives
+(49 institutions, `TP_INST`), otherwise on that city (`TP_CITY`, 87 names). Some "cities" in the
+list are counties or states (Bedfordshire, Connecticut, Tasmania); those that are not matched to
+a building sit on the county or state. Returns within New Zealand are `reinterment` records at Te
+Papa, which made them; four of them (2023) are plaster casts, and the popup says so. The list
+does not give the number of ancestors in each return.
+
+**Japan.** `jp_ainu_remains` finds MLIT's two PDFs by their link text, so a new edition is picked
+up. Holders get one record each, with every count the three sources give for them (held in
+2019 or 2022, moved to the memorial by 2026-11-20). Institutions with remains moved are
+`transfer` (it is not a return); those still listed as holding are `holding`. The 134-page list
+of remains at the memorial is read section by section (one section per town, island or the
+Kurils): each becomes one `exhumation` record at the town's Wikidata point, blurred to about
+5 km, with the number of entries, the dates given and who held them. 1,629 entries in 66 places;
+68 more entries have no place and are not mapped. One person can be listed under two or three
+towns when the record is unsure; the popup says so. Kunashir, Iturup and the Kurils fall in
+Russia on the map's country shapes.
+
+### Checked and not loaded
+
+| Source | Why not |
+|---|---|
+| **Japan, Nara National Research Institute, 全国文化財総覧 (Comprehensive Database of Archaeological Site Reports)** (`sitereports.nabunken.go.jp`) | The richest lead in the region: 147,517 site abstracts from excavation reports, each with type (墓, 古墳 and so on), main features, place and reason for the dig. Like Hadashot, these are digs, not a register. But the site answered 429 ("access concentrated") to the workspace, the cloud browser and the web fetcher for over an hour; one request in about ten got through. No API or export link was seen. Try again, slowly, possibly from GitHub Actions. Its 文化財総覧WebGIS is a site register and stays refused (section 3a). |
+| **Turkey, regional conservation councils** (`korumakurullari.ktb.gov.tr`) | Reachable, and the crawl path is now known: `/site-agaci` lists every council's year pages for agendas (gündem) and registration decisions (tescil kararları), as `href='/TR-nnnnn/...'` with single quotes; year pages link meeting pages; meeting pages link PDFs under `/Eklenti/`. About 35 councils, 129 agenda pages and 193 decision pages at the top level. Items name illegal digging (kaçak kazı) at tumuli and necropoleis, rock tombs and martyrs' graves, with parcel numbers: place at district level only. Too large for this round. |
+| **South Korea, data.go.kr** | No list of excavation permits. "Small-scale excavation reports" (15088759) are PDFs under a no-modification licence. Statistics only on index.go.kr. |
+| **India, Indian Archaeology – A Review** | The ASI's old PDF addresses (`asi.nic.in/nmma_reviews/...`) answer 503; the new site does not list the volumes. |
+| **Japan, MEXT pages on regional returns** (Urakawa 2020, Kushiro 2024, remains from Australia 2022) | The lists of remains they offered are withdrawn ("公開は終了しました"); only the procedures remain. |
