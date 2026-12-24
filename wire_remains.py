@@ -271,9 +271,53 @@ BLOCK = [
     "vrazd", "<vrah>", "gyilkos", "<crima>", "ubistv", "убиств", "ubic", "<drap>",
     "mistenkt", "<murha>",
     "skeleton in the closet",
+    # Round 10, the user's call: animal remains and pet cemeteries are blocked.
+    # Cemetery words are Wikidata's labels for "animal cemetery" (Q163778); the
+    # rest are phrases seen in stories the wire had let through.
+    "pet cemeteries", "animal cemetery", "animal cemeteries", "zoological cemetery",
+    "animal remains", "of animal origin", "not human remains",
+    "cementerio de animales", "cementerio de mascotas", "origen animal",
+    "cemiterio de animais", "origem animal",
+    "cimetiere pour animaux", "necropole d'animaux", "origine animale",
+    "tierfriedhof", "dyrekirkegard", "djurkyrkogard", "lemmikkien hautausmaa",
+    "elainten hautausmaa", "allattemeto", "allatok temetoje", "kisallattemeto",
+    "kedvencek temetoje", "hrbitov zvirat", "zvireci hrbitov", "psi hrbitov",
+    "hrbitov domacich mazlicku", "hrbitov pro domaci mazlicky", "dla zwierzat",
+    "cimitero per animali", "degli animali", "hayvan mezarligi",
+    "kuburan hewan peliharaan",
+    "кладбище домашних животных", "кладбище для домашних животных",
+    "останки животных", "останки скота", "шкуры скота", "кладовище тварин",
+    "בית קברות לחיות מחמד", "گورستان حيوان خانگي",
+    "ペット霊園", "動物霊園", "애완동물 묘지", "반려동물 유골", "寵物墓地", "宠物墓地",
 ]
 _BLOCK_PLAIN, _BLOCK_WORDS = _compile_terms(BLOCK, _fold)
 _BLOCK_X = [_keep(b) for b in BLOCK]
+
+# Round 10, the user's call: graveyards of cars, planes, ships and other vehicles
+# are blocked unless the story also speaks of human remains or bodies. Words are
+# Wikidata's labels for "aircraft boneyard" (Q127649), "ship graveyard" (Q331625)
+# and "vehicle graveyard" (Q55637013), plus two phrases seen on the wire.
+VEHICLE_YARD = [
+    "aircraft boneyard", "aircraft cemetery", "aircraft graveyard", "plane graveyard",
+    "plane cemetery", "car cemetery", "car graveyard", "vehicle cemetery",
+    "vehicle graveyard", "ship graveyard", "ship cemetery", "boat cemetery",
+    "cementerio de aviones", "cementerio de aeronaves", "cementerio de autos",
+    "cementerio de vehiculos", "cementerio de barcos", "cementerio de embarcaciones",
+    "cemiterio de avioes", "cemiterio de carros", "cimetiere d'avions",
+    "cimetiere de bateaux", "cimetiere des bateaux", "flugzeugfriedhof",
+    "schiffsfriedhof", "scheepskerkhof", "skibskirkegard", "vrakkyrkogard",
+    "lodni hrbitov", "hrbitov lodi", "autotemeto", "jarmutemeto",
+    "кладбище авиационной техники", "кладбище кораблей",
+    "кладбище транспортных средств", "مقبره الطائرات", "مقبره سفن",
+    "مقبره مركبات", "בית קברות למטוסים", "飛行機の墓場", "航空機の墓場", "船の墓場",
+    "飞机坟场", "飞机墓地", "船舶墳場", "船舶墓地",
+]
+_VEHICLE_C = [_fold(v) for v in VEHICLE_YARD]
+_HUMAN = [_fold(h) for h in (
+    "human remains", "bodies", "body of", "corpse", "skeleton", "bones of",
+    "restos humanos", "cuerpos", "cadaver", "restos mortais", "corpos", "ossada",
+    "restes humains", "ossements", "menschliche uberreste", "leichen",
+    "останки", "тела", "人骨", "遺骨", "遗骸", "遺骸", "رفات", "جثث")]
 
 
 def matches(text):
@@ -282,6 +326,8 @@ def matches(text):
 
 def blocked(text):
     t, k = _fold(text), _keep(text)
+    if any(v in t for v in _VEHICLE_C) and not any(h in t for h in _HUMAN):
+        return True
     return (any(b in t for b in _BLOCK_PLAIN) or any(w.search(t) for w in _BLOCK_WORDS)
             or any(b in k for b in _BLOCK_X))
 
@@ -899,27 +945,21 @@ def _gdelt(query, days=30, maxrec=75):
 # register, because no permit regime governs it. Announcements are how it becomes
 # public, so the wire is the right place for it, not the map.
 #
-# EVERY URL BELOW IS UNVERIFIED. The machine that wrote them could not reach any
-# external host, including feeds already working in production. The wire prints the
-# item count per feed on every run: a feed reporting 0 across several runs either
-# moved or never existed, and should be deleted from this list. That check is the
-# verification -- do not assume these work because they are written down.
+# Checked 24 December 2026 (round 10): each feed below answered with current
+# items. These are general feeds, so most runs keep nothing from them; a story is
+# kept only when it matches the topic words. Removed in round 10 because they
+# had no working feed: DPAA and CWGC (both refuse automated visitors, 403), ICMP
+# (/feed/ sends you to the home page), IWGIA (no feed found). Hyperallergic and
+# Survival International moved their feeds; the new addresses are below.
 CURATED = [
     ("ProPublica", "https://www.propublica.org/feeds/propublica/main"),
     ("The Conversation", "https://theconversation.com/articles.atom"),
-    ("Hyperallergic", "https://hyperallergic.com/feed/"),
+    ("Hyperallergic", "https://hyperallergic.com/latest/rss/"),
     ("ICIJ", "https://www.icij.org/feed/"),
     ("Anthropology News", "https://www.anthropology-news.org/feed/"),
-    # --- war dead: recoveries worldwide, announced case by case ---------------
-    ("DPAA", "https://www.dpaa.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=3&max=50"),
-    ("CWGC", "https://www.cwgc.org/rss/news/"),
-    # --- the disappeared: forensic recovery outside any permit regime ---------
-    ("ICMP", "https://www.icmp.int/feed/"),
     ("ICRC", "https://www.icrc.org/en/rss/news"),
-    # --- Indigenous rights bodies that report disturbance and repatriation -----
-    ("IWGIA", "https://www.iwgia.org/en/rss"),
     ("Cultural Survival", "https://www.culturalsurvival.org/rss.xml"),
-    ("Survival International", "https://www.survivalinternational.org/rss"),
+    ("Survival International", "https://www.survivalinternational.org/feeds"),
 ]
 
 # BBC World Service in languages that have no Google News edition, or whose

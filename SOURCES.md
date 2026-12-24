@@ -1705,3 +1705,61 @@ Uganda, Zimbabwe, Botswana, Namibia, Singapore and Malaysia.
 of them returned no items at all (Hyperallergic, DPAA, CWGC, ICMP, IWGIA, Survival
 International). That is for round 10.
 
+
+## Round 10 (2026-12-24): final check
+
+**Speed and phones.**
+- The data files were fetched with a time-stamp added to the address, so every visit
+  downloaded everything again (about 8 MB on a phone). They are now fetched with
+  `cache:'no-cache'`: the browser asks GitHub Pages whether the file changed (it answers 304 if
+  not) and only downloads a new harvest. Checked: GitHub Pages sends an ETag and answers 304.
+- The wire (about 1 MB) loads after the records on a computer, and only when its box is opened
+  on a phone.
+- Mortuaries (38,149) were one 1 MB file. They are now tiled like cemeteries and museums, with a
+  0.13 MB world-view file. `TILE_THRESHOLD` in harvest_cemeteries.py went from 40,000 to 30,000
+  so the next harvest keeps them tiled. The rows are unchanged.
+- Below 860 px the primer and the wire used to be hidden. All four boxes now sit folded at the
+  bottom of the screen and open one at a time. The title fits on one line and the view buttons
+  scroll sideways on one row. Tested at 390 x 844 with Playwright.
+
+**Wire.** The user chose (24 December) to block animal remains and pet cemeteries, and
+graveyards of cars, planes, ships and other vehicles unless the story also speaks of human
+remains or bodies. Crime finds and "repatriation" of living people stay, as the user did not
+choose to block them. Words: Wikidata labels for "animal cemetery" (Q163778), "aircraft
+boneyard" (Q127649), "ship graveyard" (Q331625), "vehicle graveyard" (Q55637013), plus phrases
+seen in stories the wire had let through. 30 stories left the wire (3,606 to 3,576).
+
+**Curated feeds**, each tried on 24 December:
+- Working: ProPublica, The Conversation, ICIJ, Anthropology News, ICRC, Cultural Survival.
+- Moved: Hyperallergic to `hyperallergic.com/latest/rss/` (found in its home page's feed link),
+  Survival International to `survivalinternational.org/feeds`.
+- Removed: DPAA (403 to the workspace and the cloud browser), CWGC (403), ICMP (`/feed/` sends
+  you to the home page; no feed found), IWGIA (no feed found).
+
+**Links.**
+- `eha.gov.et` is the Ethiopian Heritage Authority's real site. The title "Restaurant Recipe"
+  is left over from the WordPress theme; the page lists museum services, heritage conservation
+  and heritage registration. Kept.
+- ArchSite (New Zealand): `nzarchaeology.org/archsite` shows a WordPress error. The NZAA home
+  page links ArchSite at `nzaa-archsite.hub.arcgis.com`, which answers with the title
+  "ArchSite". The resource now points there. Its data is not loaded.
+- Of the 47 links the GitHub check marked "dead" or "faulty certificate", eight answered from
+  the workspace (archaeology.gov.bd, solomons.gov.sb, aacai.com.au, icomos-serbia.com,
+  icomosindia.com, monumentos.gob.cl, palaugov.pw, slunatrust.org). Most of the rest are
+  government sites that refuse automated visits; the map already labels them "did not answer
+  when checked", not "page gone".
+- A sample of three record links per source (90) was opened: none was gone. Federal Register,
+  ProPublica and Wikidata answered with bot checks, which a reader's browser passes.
+
+**Wording and facts.**
+- The satellite-survey box said imagery misses "roughly nine tenths" everywhere. The study
+  (Snyder and Haas, PLoS ONE 2024, doi:10.1371/journal.pone.0292272) found 9.3% on average and
+  up to 20%, in two valleys of southern Peru, and its authors say the figures apply only there.
+  Looter pits making sites visible is their suggestion, not a result. The box now says this.
+- "In much of the world the line sits around a century" had no source. Replaced with the United
+  States federal line: 100 years (ARPA, 16 U.S.C. 470bb(1)).
+- The cemetery layer note was rewritten in plain words.
+- Popups: two records from each of the 31 sources were opened; every one says what the mark is,
+  what it means, what you can do and where it comes from.
+- Norway guide: lovdata.no confirms that Sámi remains from 1917 or earlier are protected (§ 4
+  and § 12).
