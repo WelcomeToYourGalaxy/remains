@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
 <title>Live Global Unearthings Map</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -334,8 +335,16 @@
   @media (max-width:1180px){ #midcol{left:14px;z-index:1002;} #midcol > .panel{background:#16130e;} }
   @media (max-width:860px){
     #leftcol{display:none;}
-    #midcol{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:60vh;}
-    #rightcol{left:12px;right:12px;width:auto;top:auto;height:auto;max-height:46vh;}
+    #header{padding:9px 12px 18px;}
+    #header h1{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    #midcol{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:62vh;}
+    /* the four boxes, folded, in one stack at the bottom; one opens at a time */
+    #rightcol{left:8px;right:8px;width:auto;top:auto;bottom:8px;height:auto;max-height:58vh;
+      gap:6px;overflow-y:auto;}
+    #rightcol > .panel{flex:0 0 auto;padding:9px 12px;}
+    #rightcol > .panel:not(.collapsed) > .pnl-body{max-height:44vh;overflow-y:auto;margin-top:8px;}
+    #lensPanel{max-height:none;}
+    .pnl-head{font-size:11.5px;min-height:24px;}
     #header .subtitle{font-size:11px;}
   }
 </style>
@@ -374,6 +383,9 @@
   .maplibregl-ctrl-attrib a{color:var(--accent-hi)!important;}
   .maplibregl-ctrl-attrib-button{filter:invert(.8) sepia(.4);}
   @media (max-width:900px){ #globeBox{top:58px;left:8px;right:8px;max-width:none;gap:5px;justify-content:flex-start;} #globeBox .gb-sub,#globeBox .gb-cap{display:none;} }
+  /* on a phone the view buttons stay on one row that scrolls sideways */
+  @media (max-width:860px){ #globeBox{top:54px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+    #globeBox::-webkit-scrollbar{display:none;} #globeBox .gb-grp{flex:0 0 auto;} #globeBox .gb-sep{flex:0 0 1px;} }
 </style>
 </head>
 <body>
@@ -458,8 +470,7 @@
     <label class="chk"><input type="checkbox" id="layCem" checked>
       <b>Cemeteries &amp; burial grounds</b> <span id="nCem" class="qn">not loaded</span>
       <span class="lay-desc">&mdash; working, signposted burial places. Unmarked burial
-      sites are excluded from these layers by design &mdash; the places where a community
-      was never permitted to record its dead cannot be but silent</span></label>
+      sites are left out of these layers on purpose, so they are not exposed</span></label>
 
     <label class="chk"><input type="checkbox" id="layCrem" checked>
       <b>Crematoria</b> <span id="nCrem" class="qn">not loaded</span>
@@ -624,7 +635,8 @@
 
       <p>The first question anyone asks is how old they are. Recent remains become a criminal matter: police, a coroner, an
       investigation. Older remains pass a legal threshold and enter the heritage system
-      instead. In much of the world the line sits around a century.</p>
+      instead. Where the line sits differs by country. In United States federal law, for
+      example, it is 100 years (ARPA, 16 U.S.C. 470bb).</p>
 
       <p>Once it is a heritage matter, the law asks who has standing to speak for the
       dead. The answer is usually determined by the state, using the state's own
@@ -665,7 +677,9 @@
       laws, courts and groups that serve the country you choose. Beneath it, <b>Layers &amp;
       filters</b> holds the key to the marks, where every row is also a switch, and the filters
       for source, kind, cause, scale, date and free-text search. The buttons along the top
-      right change the view: globe or flat map, five basemaps, place names, full screen.</p>
+      right change the view: globe or flat map, five basemaps, place names, full screen.
+      On a phone, all four boxes sit folded at the bottom of the screen; tap a title to
+      open one.</p>
 
       <p>Every mark is a public record about people who are buried or have been unearthed: a
       repatriation notice, a permit authorising harm to a burial ground, a mass grave that has
@@ -717,13 +731,13 @@
       records, not necessarily in the ground &mdash; or the data is restricted, as in cases of
       archaeological sites vulnerable to looting and vandalism.</p>
 
-      <div class="callout">When researchers checked remote survey against ground survey
-        in southern Peru, <b>satellite analysts found only 9.3% of the sites already
-        known from walking the same ground</b> &mdash; the best performers reached 20%.
-        Any inventory built from imagery is missing roughly nine tenths of what is
-        there. The same study notes that <b>looter pits can make a site visible from
-        orbit that would otherwise be invisible</b>, so remote inventories also skew
-        toward sites that have already been dug into.</div>
+      <div class="callout">In two valleys of southern Peru, twelve people searched
+        satellite images for sites already found on foot. <b>On average they found 9.3%
+        of the known sites</b>; the most experienced found up to 20% (Snyder and Haas,
+        <i>PLoS ONE</i>, 2024). The authors say these figures apply only to that dry
+        coast. They also suggest that <b>looters' pits may make a site easier to see
+        from above</b>, so a count made from imagery may lean toward sites that have
+        already been dug into.</div>
 
       <div class="q">Design notes &mdash; the calls made here, and how to overrule them</div>
       <p><b>This map does not plot graves. That is the whole design.</b>
@@ -2281,7 +2295,7 @@ function gbUnitClick(feat){
    only where there was a verified statutory hook. */
 var GUIDES=null;
 function loadGuides(){
-  fetch('guides.json?_='+Date.now(),{cache:'no-store'})
+  fetch('guides.json',{cache:'no-cache'})
     .then(function(r){ if(!r.ok)throw 0; return r.json(); })
     .then(function(j){ GUIDES=j; renderLens(); refreshUnit(); })
     .catch(function(){ GUIDES=null; });
@@ -2599,7 +2613,7 @@ function facManifest(){
   if(FAC_MAN_PROMISE) return FAC_MAN_PROMISE;
   /* The manifest stays uncached on purpose: it is small, and it is what tells the
      map that a new harvest exists. The tiles it points at are cached by count. */
-  FAC_MAN_PROMISE=fetch('remains_local_manifest.json?_='+Date.now(),{cache:'no-store'})
+  FAC_MAN_PROMISE=fetch('remains_local_manifest.json',{cache:'no-cache'})
     .then(function(r){ if(!r.ok)throw 0; return r.json(); })
     .then(function(j){ FAC_MAN=j; return j; })
     .catch(function(){
@@ -2991,7 +3005,7 @@ function renderLens(){
   s2.innerHTML=t?'Links last checked '+esc(String(LENS_STATUS.checked).slice(0,10))+'. A country’s list is a starting point, not a full directory.':'';
 }
 function loadWire(){
-  fetch('wire.json?_='+Date.now(),{cache:'no-store'})
+  fetch('wire.json',{cache:'no-cache'})
     .then(function(r){if(!r.ok)return Promise.reject('http '+r.status);return r.json();})
     .then(function(d){
       WIRE=Array.isArray(d)?d:[];
@@ -3003,11 +3017,11 @@ function loadWire(){
       +'<b>Harvest unearthings wire</b> workflow.</div>';});
 }
 function loadLenses(){
-  fetch('lenses.json?_='+Date.now(),{cache:'no-store'})
+  fetch('lenses.json',{cache:'no-cache'})
     .then(function(r){if(!r.ok)return Promise.reject('http '+r.status);return r.json();})
     .then(function(d){
       LENSES=d;
-      return fetch('lenses_status.json?_='+Date.now(),{cache:'no-store'})
+      return fetch('lenses_status.json',{cache:'no-cache'})
         .then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});})
     .then(function(st){LENS_STATUS=st;buildResIndex();fillCountryPicker();renderLens();refreshUnit();})
     .catch(function(){document.getElementById('lensBody').innerHTML=
@@ -3016,10 +3030,13 @@ function loadLenses(){
 
 /* ---------------------------------------------------------------- records */
 function load(){
-  var bust='?_='+Date.now();
-  fetch('remains.json.gz'+bust,{cache:'no-store'}).then(parseGz)
+  /* cache:'no-cache' asks the server every time whether the file changed (it
+     answers 304 if not), so a reader always gets the latest harvest but does not
+     download 3 MB again on every visit. The old Date.now() buster forced that. */
+  var bust='';
+  fetch('remains.json.gz',{cache:'no-cache'}).then(parseGz)
     .catch(function(){
-      return fetch('remains.json'+bust,{cache:'no-store'}).then(function(r){
+      return fetch('remains.json',{cache:'no-cache'}).then(function(r){
         if(!r.ok)return Promise.reject('http '+r.status); return r.json();});
     })
     .then(function(d){
@@ -3059,7 +3076,34 @@ facCheckbox('mus','layMus','nMus');
 document.getElementById('layFind').addEventListener('change',function(){
   findOn=this.checked; layer.redraw();
 });
-load(); loadWire(); loadLenses(); loadFindings(); loadGuides(); gbWorld(false);
+/* PHONES. Below 860px the left column used to be hidden, so the primer and the
+   wire never showed on a phone. Now all four boxes sit folded in one stack at the
+   bottom of the screen and open one at a time, so the map stays in view. */
+var PHONE=window.matchMedia&&window.matchMedia('(max-width:860px)').matches;
+var wireLoaded=false;
+function ensureWire(){ if(wireLoaded)return; wireLoaded=true; loadWire(); }
+(function(){
+  var rc=document.getElementById('rightcol'), ids=['lensPanel','controls','legend','wirePanel'];
+  if(PHONE){
+    rc.appendChild(document.getElementById('legend'));
+    rc.appendChild(document.getElementById('wirePanel'));
+    ids.forEach(function(id){ document.getElementById(id).classList.add('collapsed'); });
+  }
+  ids.forEach(function(id){
+    var el=document.getElementById(id), head=el.querySelector('.pnl-head');
+    head.addEventListener('click',function(){
+      /* the inline onclick has already toggled it by the time this runs */
+      var open=!el.classList.contains('collapsed');
+      if(open&&id==='wirePanel') ensureWire();
+      if(open&&PHONE) ids.forEach(function(o){ if(o!==id) document.getElementById(o).classList.add('collapsed'); });
+    });
+  });
+})();
+load(); loadLenses(); loadFindings(); loadGuides(); gbWorld(false);
+/* The wire is about 1 MB. On a computer it is on screen, so it loads once the
+   records are in; on a phone it loads when its box is opened. */
+if(!PHONE&&!document.getElementById('wirePanel').classList.contains('collapsed'))
+  setTimeout(ensureWire,1500);
 
 /* The layer toggles are checked in the markup, but a checkbox that starts checked
    never fires `change` -- so without this the boxes would look on while nothing

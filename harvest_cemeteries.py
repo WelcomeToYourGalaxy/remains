@@ -782,7 +782,7 @@ def merge(ftype):
 # cell, so the map never has to probe for a file that does not exist -- an empty
 # ocean cell is simply absent from the manifest and never requested.
 LAYER_TILE_DEG = float(os.environ.get("LAYER_TILE_DEG", "10"))
-TILE_THRESHOLD = int(os.environ.get("TILE_THRESHOLD", "40000"))
+TILE_THRESHOLD = int(os.environ.get("TILE_THRESHOLD", "30000"))
 MANIFEST_FILE = "remains_local_manifest.json"
 
 
