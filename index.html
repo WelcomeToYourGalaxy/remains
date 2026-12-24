@@ -996,6 +996,8 @@ var SOURCE_LABEL={
   'peru_cultura':'Peru Culture Ministry decisions (gob.pe)',
   'cl_cmn_actas':'Chile monuments council minutes (CMN)',
   'mx_inah_salvamentos':'Mexico rescue digs (INAH)',
+  'za_sahra_notices':'South Africa heritage agency notices (SAHRA)',
+  'il_hadashot':'Israel excavation reports (Antiquities Authority)',
   'doj_looting':'US prosecutions for grave looting (DOJ)',
   'nps_nagpra_grid':'US NAGPRA inventories','ckan_remains':'Open-data portals (CKAN)',
   'ods_remains':'Open-data portals (ODS)','geonode_remains':'Open-data portals (GeoNode)'};
@@ -1557,6 +1559,26 @@ function explain(r){
     w.act='Ask the INAH centre in the state for the dig report. In Mexico you can ask for it through the national transparency platform.';
     w.from='INAH\u2019s open-data list of the rescue digs it has carried out, on datos.inah.gob.mx.';
     w.quote=r.desc?['What the list says',r.desc]:null;
+  } else if(s==='za_sahra_notices'){
+    w.what='A notice published by South Africa\u2019s national heritage agency, SAHRA'+(r.date?', dated '+r.date:'')+'. It is about '+(r.what||'graves or human remains')+'.'
+      +(r.status?' Stage on file: '+r.status+'.':'');
+    w.means=k==='listed-ground'?'Under section 27 of the National Heritage Resources Act, SAHRA can declare a grave a national heritage site. Once declared, no one may damage or change it without SAHRA\u2019s permit (section 27(18)).'
+      :k==='exhumation'?'Under section 36(3) of the National Heritage Resources Act, graves of victims of conflict, and graves over 60 years old outside a formal cemetery, may be dug up or moved only with a permit. Here SAHRA itself is paying for the remains to be lifted and buried again.'
+      :k==='reinterment'||k==='repatriation'?'SAHRA runs the national programme for returning human remains to the communities they were taken from, under the National Policy on the Repatriation and Restitution of Human Remains. Many were taken by museums and universities in the colonial period.'
+      :k==='discovery'?'Someone has reported that human remains were disturbed. SAHRA is hiring an expert to find out what happened and what is in the ground.'
+      :k==='burial-works'?'SAHRA is paying for repairs or a memorial at a grave it looks after, usually a declared heritage site.'
+      :'SAHRA is paying for work to find or study a grave.';
+    w.act='Open the notice: it gives the reference number and the documents. To ask about a grave, or to apply for a permit, write to SAHRA\u2019s Burial Grounds and Graves unit. You can also ask for records under the Promotion of Access to Information Act.';
+    w.from='SAHRA\u2019s own website (sahra.org.za): tender notices, declarations and pages on returns. Notices about South Africans who died in exile, victims of apartheid raids and political prisoners are left out of this map, as in Chile.';
+    w.quote=r.desc?['The notice\u2019s own words',r.desc]:null;
+  } else if(s==='il_hadashot'){
+    w.what='A dig licensed by the Israel Antiquities Authority'+(r.dug?', in '+r.dug:'')+', reported in its journal Hadashot Arkheologiyot'+(r.date?' on '+r.date:'')+'. The report says graves, tombs or human bones were found.'
+      +(r.permit?' Permit '+r.permit+'.':'');
+    w.means=(r.trigger==='development'?'Most digs like this are rescue digs, made before a road, pipe or building goes in. ':'')
+      +'In Israel, human bones are not antiquities in law. Since a directive of the Attorney General in July 1994, bones found in a dig are to be handed to the religious affairs ministry for reburial. Religious groups have long disputed whether this is always done. Who dug: '+(r.actor||'the Authority')+(r.authors?', report by '+r.authors:'')+'.';
+    w.act='Open the report for the full account, plans and photographs. The Authority\u2019s archive holds the field records; quote the permit number.';
+    w.from='Hadashot Arkheologiyot: Excavations and Surveys in Israel, the Israel Antiquities Authority\u2019s journal (hadashot-esi.org.il). Surveys are left out; only digs are on this map.';
+    w.quote=r.desc?['The report\u2019s own words',r.desc]:null;
   } else if(s==='doj_looting'){
     w.what='The US Department of Justice announced a case about looted graves, human remains or antiquities.';
     w.means='Digging up graves on federal or tribal land, and trading in Native American remains, are crimes in the US. An indictment or a charge is an accusation; a plea or a sentence is an outcome. The headline above says which this was.';
@@ -1602,6 +1624,11 @@ function placeSay(r){
     :'The minutes name no comuna or region. The mark is at the council’s office in Santiago.';
   if(r.source==='mx_inah_salvamentos') return r.place_level==='state'?'The mark is at the capital of the state named, not at the dig.'
     :'The list names no state. The mark is in Mexico City, where INAH\u2019s national offices are.';
+  if(r.source==='za_sahra_notices') return r.place_level==='town'?'The mark is at the centre of the town the notice names, not at the grave.'
+    :r.place_level==='province'?'The notice names only a province. The mark is at its capital.'
+    :'The notice names no place this map could find. The mark is at SAHRA\u2019s office in Cape Town.';
+  if(r.source==='il_hadashot') return r.place_level==='grid'?'The report gives a grid reference. The mark has been moved on purpose, to somewhere within about 5 km of it, because this map never shows where a grave is.'
+    :'The report gives no grid reference. The mark is near the Authority\u2019s office in Jerusalem, blurred like the rest.';
   if(r.source==='berlin_war_graves') return 'The mark is at the cemetery. It does not show where in the cemetery the graves are.';
   if(r.source==='tribal_comments') return 'The mark is at the agency that received the comment, not at the place it is about.';
   if(r.source==='courtlistener') return 'The mark is at the court, not at the ground in dispute.';

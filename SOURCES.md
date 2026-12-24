@@ -467,6 +467,13 @@ That is a **decision record, not a site register**, which is exactly the line th
 map draws. SAHRA's site inventory is refused for the same reason WA's is; the case
 and permit stream is squarely in scope.
 
+**Update, 2026-12-23 (round 5):** SAHRIS 1.0 at `sahris.sahra.org.za` has been an archive
+since the new system launched on 30 October 2023, and it no longer answers (it timed out from
+GitHub, the workspace and a browser). The new system, `www.sahris.org.za`, answers every
+request with a Cloudflare bot check, so it cannot be read by a daily job. `fetch_sahris()` now
+skips itself unless `SAHRIS_PATHS` is set. SAHRA's own notices are read instead
+(`za_sahra_notices`, see Round 5).
+
 SAHRIS runs on Drupal and is publicly accessible, but which JSON path is live could
 not be tested from here. So `fetch_sahris()` is a **discovery fetcher** like the NPS
 grids: it tries the conventional Drupal paths (`/jsonapi/…`, `/node.json`,
@@ -1446,3 +1453,56 @@ burials were found; every dig is kept, as the source publishes it. Mexico City b
 | **Ecuador, INPC** | Grants research and export permits (gob.ec lists the procedures) but publishes no list of them. |
 | **Uruguay, Comisión del Patrimonio Cultural de la Nación** | Grants archaeology permits; no published list found. |
 | **Peru** | Already loaded (`peru_cultura`). |
+
+## Round 5, 2026-12-23: Africa and the Middle East
+
+| Source | Publisher | Licence or terms | Records | Placed |
+|---|---|---|---|---|
+| Notices on sahra.org.za: tenders, declarations, pages on returns (2019 to 2026) | South Africa, South African Heritage Resources Agency (read through WordPress's `/wp-json/wp/v2/posts` and `/pages`) | No licence stated. Public notices of a state agency; the map keeps the first 600 characters and links to each notice | 48 of 790 notices | town named (30), province capital (2), SAHRA's office in Cape Town (16). One is in Botswana (Gaborone) |
+| Hadashot Arkheologiyot: Excavations and Surveys in Israel, volumes 108 to 139 | Israel Antiquities Authority (`hadashot-esi.org.il`) | No licence stated. Published journal; the map keeps one or two sentences of each report and links to it | 769 of 4,667 reports | grid reference converted (742), or the Authority's office in Jerusalem (27). Every mark blurred to about 5 km |
+
+**South Africa.** `za_sahra_notices` keeps every notice or page whose title or opening names
+graves, burials, human remains, coffins or reburial. By kind: works at graves (18),
+declarations of graves as national heritage sites (13), reburials (6), exhumations (4),
+returns of ancestral remains (2), reports of disturbed remains (2), searches for a grave (3).
+The stage is taken from the notice's category (tender open, closed, cancelled, bids received,
+awarded) or, for declarations, from its wording (intention to declare, declared).
+
+- **Left out by rule:** 3 notices about South Africans who died in exile, victims of
+  apartheid raids (Matola) and political prisoners, the same rule as for Chile's dictatorship.
+  The rule reads each notice's own wording. Some notices about the same programme do not say
+  so (the tender for remains in Zambia, the homecoming at Waterkloof, the two graves at
+  Maitland and Gugulethu) and are kept.
+- **Places:** `za_places.json` holds 3,059 place names in South Africa and Botswana and the
+  capitals of the neighbouring countries, from Wikidata (CC0). A name counts only after "in",
+  "at", "near", "from", "of" or before a comma or "province". Pages, which tell a life story,
+  are placed only by their title.
+
+**Israel.** `il_hadashot` reads each report once and keeps it if its own text says graves,
+tombs, burials or human bones were found, exposed or excavated in that dig (negated phrases
+such as "no skeletal remains" and animal skeletons do not count), or if its title names a
+tomb, cemetery or burial. 2,526 reports name none of these words. Most of the rest that are
+not kept mention a burial only in passing, usually an earlier find nearby. Surveys (302) are left out: they list sites
+rather than dig them.
+
+- **Placement:** the grid reference (New or Old Israel Grid, written to 1 m, 10 m, 100 m or
+  1 km) is converted to latitude and longitude in plain Python (checked against pyproj to
+  within metres), the country is read from that point, and then the mark is blurred to about
+  5 km. The reference is removed from the quoted text. 129 reports fall in the West Bank and
+  are shown under Palestine, as the map's country shapes have it.
+- **Who dug:** 746 by the Israel Antiquities Authority, 5 by the Archaeological Staff Officer
+  of Judea and Samaria, the rest by universities and projects.
+- **Reading:** 4,667 reports in 22 volumes were read once from the workspace; the read state is
+  in `registers_read.json`, so a daily run reads only new reports (up to `HA_MAX_NEW`, 400).
+  The journal says it is moving to `publications.iaa.org.il`.
+
+### Checked and not loaded
+
+| Source | Why not |
+|---|---|
+| **SAHRIS** (South Africa) | See section 2: the old system is an archive that does not answer, the new one blocks automated visits. |
+| **Heritage Western Cape** (`hwc.org.za`) | Its committees decide burial-ground permits in the Western Cape. The site answered with a server error (500) from the workspace and the cloud browser. Try again. |
+| **EAMENA** | Still account-gated, and a register of sites. Refused (section 3a). |
+| **Turkey, regional conservation councils** (`korumakurullari.ktb.gov.tr`) | Publish meeting agendas as PDFs, with items on illegal digging and graves. Reachable. Not read this round: the agendas give parcel numbers and site grades, so a fetcher must place items at district level only. Worth a round of its own. |
+| **data.gov.il** | No dataset on antiquities or excavations. |
+

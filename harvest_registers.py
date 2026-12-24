@@ -42,11 +42,32 @@ Round 4 (December 2026), Latin America:
                     capital of the state named. Could not be reached from the build
                     workspace; written to the published data dictionary.
 
+Round 5 (December 2026), Africa and the Middle East:
+
+  za_sahra_notices  South Africa, SAHRA (South African Heritage Resources Agency): every
+                    notice on its website (WordPress, read through /wp-json) that names
+                    graves, burials or human remains: tenders for rescue exhumations and
+                    reburials, declarations of graves as national heritage sites, and its
+                    pages on returning ancestral remains. Vacancies, seminars and training
+                    are left out. As in Chile, notices about South Africans who died in exile,
+                    victims of apartheid raids and political prisoners are left out by rule.
+                    Placed at the town named (za_places.json, from Wikidata), else the
+                    province's capital, else SAHRA's office in Cape Town. SAHRIS itself is
+                    unreachable (see harvest_remains.py, fetch_sahris).
+  il_hadashot       Israel, Hadashot Arkheologiyot, the Israel Antiquities Authority's journal
+                    of excavation reports. A report is kept when its own text says graves,
+                    tombs or human bones were found in that dig, or its title names a tomb or
+                    cemetery. Surveys are left out. Each report gives an Israeli grid
+                    reference; it is converted and then blurred to about 5 km, and removed
+                    from the quoted text. Only reports not read before are downloaded
+                    (registers_read.json). The journal says it is moving to
+                    publications.iaa.org.il; when it does, HA needs the new address.
+
 If a source cannot be reached, its last good copy is kept, so one failure never empties
 the map. Run by .github/workflows/remains.yml before repair_records.py, which adds these
 records to remains.json.gz.
 """
-import gzip, json, os, re, time, urllib.parse, urllib.request
+import gzip, json, math, os, re, time, urllib.parse, urllib.request
 
 OUT = "registers_sites.json.gz"
 UA = {"User-Agent": "WelcomeToYourGalaxy-remains/1.0 (+https://welcometoyourgalaxy.github.io/remains/)"}
@@ -607,10 +628,368 @@ def mx_inah_salvamentos():
     return out
 
 
+# ---------------------------------------------------------------------------
+# SOUTH AFRICA -- SAHRA's own notices (tenders, declarations, return projects)
+# ---------------------------------------------------------------------------
+SAHRA = "https://www.sahra.org.za"
+ZA_PLACES = "za_places.json"            # place -> [name, lat, lng, country], Wikidata (CC0)
+ZA_PROVINCES = {                        # province -> its capital, a name in ZA_PLACES
+    "eastern cape": "bhisho", "free state": "bloemfontein", "gauteng": "johannesburg",
+    "kwazulu natal": "pietermaritzburg", "kzn": "pietermaritzburg", "limpopo": "polokwane",
+    "mpumalanga": "mbombela", "northern cape": "kimberley", "north west": "mahikeng",
+    "western cape": "cape town"}
+ZA_PROVINCE_NAME = {"kzn": "KwaZulu-Natal", "kwazulu natal": "KwaZulu-Natal"}
+ZA_SPELLING = {"kimberly": "kimberley", "ginsburg": "qonce", "ginsberg": "qonce",
+               "king williams town": "qonce", "sydney on vall": "sydney on vaal"}
+ZA_CATEGORY = {27: "tender awarded", 26: "bids received", 19: "tender cancelled",
+               18: "tender closed", 17: "tender open"}
+# Words in the text that are also the names of small places.
+_ZA_STOP = {"cape", "free", "state", "north", "west", "south", "africa", "african", "province",
+            "village", "cemetery", "graves", "grave", "chief", "national", "heritage", "site",
+            "rescue", "mapping", "storage", "human", "remains", "home", "coming", "airport",
+            "base", "agency", "resources", "notice", "memorial", "dignified", "medium",
+            "local", "municipality", "town", "city", "district", "united", "royal", "park"}
+_ZA_REMAINS = re.compile(r"human remains|skelet|exhum|rebur|re-?inter|reintern|\bgraves?\b|gravesite|"
+                         r"burial|mortal remains|ancestral remains|ancestors|cemeter|tomb|coffin|"
+                         r"hearse|undertaker", re.I)
+# The rule kept in Chile applies here too: people who died in exile in the liberation
+# struggle, victims of apartheid raids and political prisoners are left out.
+_ZA_LEFT_OUT = re.compile(r"\bexile|\bexies\b|liberation struggle|political prisoner|\braids?\b|"
+                          r"liberation history|apartheid|truth and reconciliation|\bTRC\b|missing persons|disappeared|"
+                          r"umkhonto", re.I)
+_ZA_NOT_A_CASE = re.compile(r"vacanc|^closed:|seminar|webinar|workshop|conversation|consultation|"
+                            r"training|internship|bursar|career", re.I)
+
+
+def _za_norm(s):
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"[‘’'`\-]", " ", s)
+    s = re.sub(r"[^a-z0-9 ,;.()]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _za_text(h):
+    import html as _h
+    h = _h.unescape(h or "")
+    h = re.sub(r"\[/?et_pb[^\]]*\]", " ", h)            # page-builder codes
+    h = re.sub(r"<[^>]+>", " ", h)
+    h = re.sub(r"\s+", " ", _h.unescape(h)).strip()
+    return re.sub(r"^.*?TENDER NOTICES\s*", "", h)
+
+
+def _za_place(text, places):
+    """The town the notice names, then its province. Returns (name, lat, lng, country,
+    province, level) or None."""
+    t = _za_norm(text)
+    for a, b in ZA_SPELLING.items():
+        t = re.sub(r"\b%s\b" % a, b, t)
+    words = t.replace(",", " , ").replace(";", " ; ").replace(".", " . ").split()
+    prov = ""
+    for p in sorted(ZA_PROVINCES, key=len, reverse=True):
+        if re.search(r"\b%s\b" % p, t):
+            prov = p
+            break
+    found = None
+    for i in range(len(words)):
+        for n in (4, 3, 2, 1):
+            cand = " ".join(words[i:i + n])
+            if cand not in places or cand in _ZA_STOP or cand in ZA_PROVINCES:
+                continue
+            before = words[i - 1] if i else ""
+            after = words[i + n] if i + n < len(words) else ""
+            if cand in ZA_SPELLING.values() and cand in t and any(
+                    re.search(r"\b%s\b" % a, _za_norm(text)) for a, b in ZA_SPELLING.items() if b == cand) or \
+                    before in ("in", "at", "near", "from", "within", "of", "to") or \
+                    after in (",", ";", "village", "township", "province", "local", "district"):
+                found = cand
+                break
+        if found:
+            break
+    if found:
+        p = places[found]
+        return p[0], p[1], p[2], p[3], prov, "town"
+    if prov:
+        p = places[ZA_PROVINCES[prov]]
+        return p[0], p[1], p[2], p[3], prov, "province"
+    return None
+
+
+def _za_kind(t):
+    low = t.lower()
+    if re.search(r"declar", low):
+        return "listed-ground", "watch", "a grave declared a heritage site"
+    if re.search(r"repatriat", low):
+        return "repatriation", "redress", "the return of ancestral remains"
+    if re.search(r"rebur|re-?inter|reintern|home-?coming|coffin|hearse|transportation of", low) \
+            and not re.search(r"exhum|rescue", low):
+        return "reinterment", "redress", "the reburial of human remains"
+    if re.search(r"exhum|rescue|relocat|excavation of|excavations of", low):
+        return "exhumation", "harm", "the exhumation of human remains"
+    if re.search(r"disturb|desecrat", low):
+        return "discovery", "watch", "a report of disturbed human remains"
+    if re.search(r"locate the grave|ground penetrating", low):
+        return "review", "watch", "a search for a grave"
+    if re.search(r"repair|rehabilit|refurbish|upgrad|tombstone|restor|erection|memorial", low):
+        return "burial-works", "watch", "work on a grave"
+    return "review", "watch", "a matter that names graves or human remains"
+
+
+def za_sahra_notices():
+    """Every notice on SAHRA's website that names graves, burials or human remains."""
+    places = json.load(open(ZA_PLACES, encoding="utf-8"))
+    items = []
+    for kind in ("posts", "pages"):
+        page = 1
+        while True:
+            u = (SAHRA + "/wp-json/wp/v2/%s?per_page=100&page=%d&_fields=id,date,link,title,"
+                 "categories,content" % (kind, page))
+            try:
+                d = json.loads(get(u, timeout=120))
+            except Exception as e:
+                if page > 1 and "400" in str(e):
+                    break                               # past the last page
+                raise
+            if not d:
+                break
+            items += d
+            if len(d) < 100:
+                break
+            page += 1
+    if len(items) < 300:
+        raise RuntimeError("only %d notices listed" % len(items))
+    out, left_out = [], 0
+    hq = places["cape town"]
+    for x in items:
+        import html as _h
+        title = re.sub(r"\s+", " ", _h.unescape((x.get("title") or {}).get("rendered") or "")).strip()
+        cats = x.get("categories") or []
+        if 10 in cats or _ZA_NOT_A_CASE.search(title):
+            continue
+        body = _za_text((x.get("content") or {}).get("rendered"))
+        lead = body[:300]
+        if not _ZA_REMAINS.search(title + " " + lead):
+            continue
+        if _ZA_LEFT_OUT.search(title + " " + lead):
+            left_out += 1
+            continue
+        if "categories" not in x or not cats:
+            # A page, not a notice: keep only those about a declaration, a return or a reburial.
+            if not re.search(r"declar|exhum|rebur|repatriat", lead, re.I) or \
+                    re.fullmatch(r"burial grounds and graves", title, re.I):
+                continue
+            m = re.match(r"BACKGROUND ON (?:THE )?(.{4,60}?) (?:National Heritage|Declaration)", body)
+            if title.lower().startswith("auto draft") and m:
+                title = m.group(1).strip().title()
+        kind, posture, what = _za_kind(title + " " + lead)
+        page = "categories" not in x
+        # A page tells a life story full of places; only its title says where the grave is.
+        pl = _za_place(title if page else title + " . " + body[:600], places)
+        if pl:
+            name, lat, lng, country, prov, level = pl
+        else:
+            name, lat, lng, country, prov, level = "", hq[1], hq[2], "South Africa", "", "none"
+        status = next((ZA_CATEGORY[c] for c in cats if c in ZA_CATEGORY), "")
+        if kind == "listed-ground":
+            status = "intention to declare" if re.search(r"intention|propos", title, re.I) else "declared"
+        date = (x.get("date") or "")[:10]
+        where = name if level == "town" else (ZA_PROVINCE_NAME.get(prov) or prov.title())
+        label = title[:1].upper() + title[1:].lower() if title.isupper() else title
+        label = re.sub(r"\bSahra\b", "SAHRA", label)
+        r = {"name": ("%s -- SAHRA notice%s" % (label[:170], (", " + date) if date else ""))[:230],
+             "kind": kind, "posture": posture, "what": what,
+             "trigger": ("development" if re.search(r"develop|construct|mining|road", body[:800], re.I)
+                         else "erosion" if re.search(r"weathering|erosion|exposed", body[:800], re.I)
+                         else "law"),
+             "country": country, "region": ZA_PROVINCE_NAME.get(prov) or prov.title(),
+             "url": x.get("link") or SAHRA, "source": "za_sahra_notices",
+             "lat": round(lat, 4), "lng": round(lng, 4), "geo": "admin", "place_level": level,
+             "place": where, "actor": "South African Heritage Resources Agency (SAHRA)",
+             "date": date, "desc": body[:600], "lang": "en",
+             "impact": 3 if kind == "exhumation" else 2}
+        if status:
+            r["status"] = status
+        out.append(r)
+    print("  za_sahra_notices: %d notices read, %d kept, %d left out (exiles, raids, political "
+          "prisoners)" % (len(items), len(out), left_out))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# ISRAEL -- Hadashot Arkheologiyot, the Israel Antiquities Authority's journal
+# ---------------------------------------------------------------------------
+HA = "https://www.hadashot-esi.org.il/"
+IAA_OFFICE = (31.7767, 35.2342)          # IAA headquarters, Jerusalem (Wikidata Q2744135, P159)
+def _itm_to_wgs84(x, y):
+    """Israeli Transverse Mercator (EPSG:2039) -> lat, lng. GRS80, no datum shift:
+    good to a few metres, far finer than the 5 km blur applied afterwards."""
+    a, f = 6378137.0, 1 / 298.257222101
+    e2 = f * (2 - f); ep2 = e2 / (1 - e2)
+    k0, lat0, lon0 = 1.0000067, math.radians(31.7343936111), math.radians(35.2045169444)
+    fe, fn = 219529.584, 626907.390
+    def M(p):
+        return a * ((1 - e2/4 - 3*e2**2/64 - 5*e2**3/256) * p - (3*e2/8 + 3*e2**2/32 + 45*e2**3/1024) * math.sin(2*p)
+                    + (15*e2**2/256 + 45*e2**3/1024) * math.sin(4*p) - (35*e2**3/3072) * math.sin(6*p))
+    m = M(lat0) + (y - fn) / k0
+    mu = m / (a * (1 - e2/4 - 3*e2**2/64 - 5*e2**3/256))
+    e1 = (1 - math.sqrt(1 - e2)) / (1 + math.sqrt(1 - e2))
+    p1 = (mu + (3*e1/2 - 27*e1**3/32) * math.sin(2*mu) + (21*e1**2/16 - 55*e1**4/32) * math.sin(4*mu)
+          + (151*e1**3/96) * math.sin(6*mu) + (1097*e1**4/512) * math.sin(8*mu))
+    c1 = ep2 * math.cos(p1)**2; t1 = math.tan(p1)**2
+    n1 = a / math.sqrt(1 - e2 * math.sin(p1)**2)
+    r1 = a * (1 - e2) / (1 - e2 * math.sin(p1)**2)**1.5
+    d = (x - fe) / (n1 * k0)
+    lat = p1 - (n1 * math.tan(p1) / r1) * (d**2/2 - (5 + 3*t1 + 10*c1 - 4*c1**2 - 9*ep2) * d**4/24
+                                          + (61 + 90*t1 + 298*c1 + 45*t1**2 - 252*ep2 - 3*c1**2) * d**6/720)
+    lng = lon0 + (d - (1 + 2*t1 + c1) * d**3/6 + (5 - 2*c1 + 28*t1 - 3*c1**2 + 8*ep2 + 24*t1**2) * d**5/120) / math.cos(p1)
+    # plus the datum shift from GRS80/ITM to WGS84, about 70 m here, checked against pyproj
+    return math.degrees(lat) + 0.00037, math.degrees(lng) + 0.0007
+
+
+# The report must say that burials, tombs or human bones were found in this dig, not just
+# near it: a passing mention of a burial cave found years ago does not count.
+_HA_FOUND = re.compile(
+    r"\bhuman (?:bones?|remains|skeletons?|skulls?|teeth)|\bskeleton|\bskeletal|"
+    r"\bbones of (?:an? )?(?:adult|child|infant|individual)|\binterred\b|\binterments?\b|"
+    r"\bburials? (?:were|was) (?:found|exposed|excavated|uncovered|discovered)|"
+    r"\b(?:tombs?|burial caves?|graves?|cist graves?) (?:were|was) (?:found|exposed|excavated|uncovered|discovered)|"
+    r"\bossuar|\bsarcophag", re.I)
+_HA_ANIMAL = re.compile(r"(?:dog|donkey|horse|camel|cattle|cow|sheep|goat|animal|fish|bird|pig|cat|equid|"
+                        r"gazelle|ovicaprid|mammal)s?\W+(?:\w+\W+){0,3}skelet", re.I)
+_HA_NEG = re.compile(r"\b(?:no|not|nor|without|neither|absence of|lack of)\b[^.;]*$", re.I)
+_HA_ABBR = re.compile(r"\b(?:Nos?|ref|Figs?|Pls?|c|ca|cf|L|W|B|Dr|Prof|St|Mt|vol|pp?|ed|eds|e\.g|i\.e|[A-Z])\.(?=\s)")
+_HA_TITLE = re.compile(r"tomb|cemetery|burial|grave|necropolis|mausoleum", re.I)
+
+
+def _ha_text(s):
+    import html as _h
+    g = lambda p: ((re.search(p, s, re.S) or [None, ""])[1])
+    title = _h.unescape(re.sub(r"<[^>]+>|\s+", lambda m: "" if m.group(0).startswith("<") else " ",
+                               g(r'<h1 class="reportname">(.*?)</h1>'))).strip()
+    a = s.find(">", s.find('class="reportcontent')) + 1
+    b = s.find("Print Without Figures", a)
+    t = re.sub(r"<[^>]+>", " ", s[a:b if b > 0 else len(s)])
+    t = re.sub(r"\s+", " ", _h.unescape(t)).strip()
+    who = _h.unescape(re.sub(r"\s+", " ", g(r'class="reportwritters">(.*?)</div>'))).strip()
+    vol = g(r'class="journalrowlink"[^>]*>\s*(Volume \d+ Year \d+)')
+    return title, t, who, g(r'class="reportdate">\s*(\S+)\s*<'), g(r'class="reporttype">\s*(.*?)\s*<'), vol
+
+
+def _ha_ref(t):
+    """map ref. 21355-65/71225-35, NIG 24689/70688, 176521/662033, or Old Israel Grid."""
+    m = re.search(r"map ref\.?\s*(?:NIG:?\s*)?(\d{3,6})(?:\s*[–-]\s*\d+)?\s*/\s*(\d{3,6})", t, re.I)
+    if not m:
+        return None
+    sc = {3: 1000, 4: 100, 5: 10, 6: 1}
+    x, y = int(m.group(1)) * sc[len(m.group(1))], int(m.group(2)) * sc[len(m.group(2))]
+    if x > y:
+        x, y = y, x                       # written north first
+    if y < 330000:
+        x, y = x + 50000, y + 500000      # Old Israel Grid
+    lat, lng = _itm_to_wgs84(x, y)
+    return (lat, lng) if 29.3 < lat < 33.5 and 34.0 < lng < 36.0 else None
+
+
+_HA_FIND = []
+
+
+def _ha_country(lat, lng):
+    """Country of the true point, read before the blur can push it over a border."""
+    if not _HA_FIND:
+        from repair_records import country_finder
+        _HA_FIND.append(country_finder())
+    return _HA_FIND[0](lat, lng)
+
+
+def ha_record(rid, page):
+    """One report -> one map record, or None if no burial or human remains were found."""
+    title, t, who, date, rtype, vol = _ha_text(page)
+    if not title or re.search(r"\bsurvey\b", title, re.I):
+        return None                       # surveys inventory sites; they are not digs
+    found = [m for m in _HA_FOUND.finditer(t)
+             if not (m.group(0).lower().startswith("skelet") and _HA_ANIMAL.search(t[max(0, m.start() - 60):m.end()]))
+             and not _HA_NEG.search(t[max(0, m.start() - 40):m.start()])]
+    if not found and not _HA_TITLE.search(title):
+        return None
+    ll = _ha_ref(t)
+    lat, lng = ll if ll else IAA_OFFICE
+    prot = _HA_ABBR.sub(lambda a: a.group(0)[:-1] + "\u00a7", t)
+    sent = [x.replace("\u00a7", ".") for x in re.split(r"(?<=[a-z0-9\)])\.\s+(?=[A-Z])", prot)]
+    first = sent[0][:350] if sent else ""
+    key = found[0].group(0) if found else None
+    hit = next((x for x in sent if (key and key in x) or (not key and _HA_TITLE.search(x))), "")
+    desc = first + ((" … " + hit[:350]) if hit and hit != sent[0] else "")
+    # The mark is blurred; the quote must not give the grid reference back.
+    desc = re.sub(r"\s*(?:NIG|OIG)?:?\s*map ref\.?[^;)]*;?|\s*;?\s*(?:NIG|OIG):?\s*[\d–\-/ ]+", "", desc, flags=re.I)
+    desc = re.sub(r"\d{3,6}(?:\s*[–-]\s*\d+)?\s*/\s*\d{3,6}(?:\s*[–-]\s*\d+)?;?\s*", "", desc)
+    desc = re.sub(r"\(\s*;?\s*", "(", re.sub(r";\s*\)", ")", desc))
+    permit = (re.search(r"Permits? Nos?\.\s*([A-Z]{1,2}-\d+)", t) or [None, ""])[1]
+    dig = re.search(r"\b(?:In|During|From|Between)\b[^.]{0,40}?\b(1[89]\d\d|20\d\d)\b", t[:400])
+    on_behalf = (re.search(r"on behalf of (?:the )?([A-Z][^,.;(]{3,80})", t) or [None, ""])[1].strip()
+    d = re.match(r"(\d\d)/(\d\d)/(\d{4})", date or "")
+    r = {"name": ("%s -- excavation report, Hadashot Arkheologiyot%s" % (
+                  title[:150], (" " + vol.replace("Volume ", "vol. ").replace(" Year ", ", ")) if vol else ""))[:230],
+         "kind": "excavation", "posture": "harm",
+         "trigger": "development" if re.search(r"salvage|prior to|construction|development|widening|"
+                                                r"infrastructure|pipeline|road", t[:700], re.I) else "research",
+         "country": _ha_country(lat, lng) if ll else "Israel", "region": "",
+         "url": HA + "Report_Detail_Eng.aspx?id=%s" % rid, "source": "il_hadashot",
+         # Every mark is blurred: the report gives the grid reference of graves.
+         "lat": blur(lat), "lng": blur(lng), "geo": "coarsened",
+         "place_level": "grid" if ll else "none",
+         "actor": ("Israel Antiquities Authority" if not on_behalf or "Antiquities Authority" in on_behalf
+                   else on_behalf), "authors": who,
+         "date": "%s-%s-%s" % (d.group(3), d.group(2), d.group(1)) if d else "",
+         "desc": desc[:700], "lang": "en", "impact": 2}
+    if permit:
+        r["permit"] = permit
+    if dig:
+        r["dug"] = dig.group(1)
+    if rtype:
+        r["status"] = rtype.lower()
+    return r
+
+
+def il_hadashot(prev, state):
+    """Reads only the reports not read before. state[id] = 1 if kept, 0 if not."""
+    vols = sorted(set(re.findall(r"reports_eng\.aspx\?id=(\d+)",
+                                 get(HA + "reports_list_eng.aspx").decode("utf-8", "replace"))), key=int)
+    if len(vols) < 15:
+        raise RuntimeError("only %d volumes listed" % len(vols))
+    ids = []
+    for v in vols:
+        ids += re.findall(r"report_detail_eng\.aspx\?id=(\d+)",
+                          get(HA + "reports_eng.aspx?id=" + v).decode("utf-8", "replace"))
+    ids = list(dict.fromkeys(ids))
+    todo = [i for i in ids if i not in state]
+    limit = int(os.environ.get("HA_MAX_NEW", "400"))
+    print("  il_hadashot: %d volumes, %d reports listed, %d not read yet, reading up to %d"
+          % (len(vols), len(ids), len(todo), limit))
+    out = list(prev)
+
+    def read(i):
+        try:
+            return i, get(HA + "Report_Detail_Eng.aspx?id=" + i, tries=2, timeout=90).decode("utf-8", "replace")
+        except Exception as e:
+            print("  il_hadashot: could not read", i, str(e)[:80])
+            return i, None
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(6) as ex:
+        for i, page in ex.map(read, todo[:limit]):
+            if page is None:
+                continue
+            r = ha_record(i, page)
+            state[i] = 1 if r else 0
+            if r:
+                out.append(r)
+    return out
+
+
 SOURCES = {"cz_war_graves": cz_war_graves, "berlin_war_graves": berlin_war_graves,
            "fr_tombes_1870": fr_tombes_1870, "cl_cmn_actas": cl_cmn_actas,
-           "mx_inah_salvamentos": mx_inah_salvamentos}
-INCREMENTAL = {"cl_cmn_actas"}          # these add to what they found before
+           "mx_inah_salvamentos": mx_inah_salvamentos, "za_sahra_notices": za_sahra_notices,
+           "il_hadashot": il_hadashot}
+INCREMENTAL = {"cl_cmn_actas", "il_hadashot"}          # these add to what they found before
 
 
 def main():
