@@ -2165,6 +2165,9 @@ _ZERO_EXPECTED = {
     "colombia_ubpd":      "No machine-readable endpoint found yet.",
     "mexico_cnb":         "No machine-readable endpoint found yet.",
     "icmp":               "No machine-readable endpoint found yet.",
+    "sahris":             "SAHRIS 1.0 is an archive since October 2023 and no longer answers; "
+                          "the new sahris.org.za sits behind a bot check. SAHRA's own notices "
+                          "are read instead (za_sahra_notices, harvest_registers.py).",
 }
 _ZERO_NEEDS_KEY = {}
 # Sources that are down at the far end, not misconfigured here. Checked by hand on
@@ -3028,7 +3031,16 @@ _SAHRIS_FIELDS = ("title", "nid", "type", "created", "changed", "field_", "body"
 
 
 def fetch_sahris():
-    """South African heritage cases and permits mentioning burial or graves."""
+    """South African heritage cases and permits mentioning burial or graves.
+
+    Checked 2026-12-23: sahris.sahra.org.za is the archive of SAHRIS 1.0 and times out
+    from GitHub, the workspace and a browser; the new system (www.sahris.org.za) answers
+    every request with a Cloudflare bot check. Nothing to fetch until one of them opens.
+    """
+    if not os.environ.get("SAHRIS_PATHS"):
+        print("  sahris: skipped -- SAHRIS 1.0 is archived and the new site blocks automated "
+              "visits. SAHRA's notices come in through harvest_registers.py instead.")
+        return []
     out = []
     found_path = None
     for path in SAHRIS_PATHS:
