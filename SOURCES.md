@@ -1763,3 +1763,41 @@ seen in stories the wire had let through. 30 stories left the wire (3,606 to 3,5
   what it means, what you can do and where it comes from.
 - Norway guide: lovdata.no confirms that Sámi remains from 1917 or earlier are protected (§ 4
   and § 12).
+
+## Round 11 (2026-12-24): wire topics in every language
+
+**What was wrong.** The wire sorts each story into a topic (Return, Conflict, Development and
+so on). The topic words were English, with a few in Spanish, German, Portuguese and Polish.
+The wire reads 36 languages, so 3,648 of 3,875 stories (94%) sat under "Other".
+
+**What changed.** `wire_remains.py` has a new table, `_TOPIC_BY_LANG`: about 1,700 topic words
+in 39 languages. English rules run first, as before; if they find nothing, the story is checked
+in the language it is written in. Stories carried over from earlier runs are sorted again if
+they were under "Other".
+
+**Where the words come from.** None is invented.
+- Wikidata labels in each language for 51 subjects (genocide, war crime, massacre, war
+  cemetery, the world wars, prisoner of war, soldier, repatriation, restitution, auction,
+  smuggling, construction, bulldozer, quarry, mine, dam, demolition, vandalism, grave robbery,
+  looting, theft, museum, university, protest, lawsuit, indigenous people and others). The
+  Wikidata numbers are listed above the table in the script.
+- The "mass grave" and "reburial" words checked in round 9.
+- A few words read in the wire's own Google News headlines and then checked on Wikidata:
+  Vietnamese "liệt sĩ", Japanese 戦没, 戦死 and 遺骨収集, Korean 전사자, Chinese 陣亡 and 战死,
+  Bengali শহীদ.
+- Every word that matched was read against the headlines it matched. Labels with a second
+  everyday meaning were left out (Spanish "mina", French "vol", Dutch "mijn", Turkish "inşa",
+  Arabic "تشريح", Japanese 解体, Korean 병사 and others).
+- No word for "missing" or "the disappeared" was added in any language.
+
+**Result on the same 3,875 stories.** "Other" fell from 3,648 (94%) to 3,025 (78%). Conflict
+43 to 521, Return 164 to 228, Development 7 to 41, Desecration 9 to 29, Institutions 4 to 24,
+Trade 0 to 7. The stories still under "Other" are mostly plain cemetery news (new plots, fees,
+opening hours), ancient finds and crime finds. No topic exists for those, and none was made up.
+
+**Not done.**
+- Polish, Serbian, Greek, Turkish, Filipino, Malay, Swahili and Amharic gained little. Their
+  words change form inside a sentence, and Wikidata gives only the dictionary form.
+- Tamil and Telugu stories about a dinosaur skeleton sold at auction are on the wire under
+  "Trade in remains". The English block words ("dinosaur", "fossil") have no checked Tamil or
+  Telugu match yet.
