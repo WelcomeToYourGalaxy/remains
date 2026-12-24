@@ -5693,17 +5693,14 @@
     },
     {
      "name": "Kiribati Police Service",
-     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 23 December 2026.",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
      "kind": "police",
      "level": "national",
      "serves": [
       "KIR"
      ],
      "intent": "find",
-     "find": "Kiribati Police Service",
-     "try": [
-      "http://police.gov.ki/"
-     ]
+     "url": "http://police.gov.ki/"
     },
     {
      "name": "Royal St. Christopher and Nevis Police Force",
@@ -5740,17 +5737,14 @@
     },
     {
      "name": "Legal aid, Ministry of Justice",
-     "note": "Free legal advice from the Ministry of Justice, online and through legal aid offices across the country. Its website could not be reached or confirmed on 23 December 2026.",
+     "note": "Free legal advice from the Ministry of Justice, online and through legal aid offices across the country.",
      "kind": "legal",
      "level": "national",
      "serves": [
       "LAO"
      ],
      "intent": "help",
-     "find": "Lao Ministry of Justice legal aid platform",
-     "try": [
-      "https://legal-aid.moj.gov.la/"
-     ]
+     "url": "https://legal-aid.moj.gov.la/"
     },
     {
      "name": "Royal Saint Lucia Police Force",
