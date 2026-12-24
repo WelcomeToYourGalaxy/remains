@@ -1,14 +1,15 @@
 {
  "_meta": {
-  "tranche": 8,
-  "compiled": "2026-12-22",
+  "tranche": 9,
+  "compiled": "2026-12-23",
   "note": "Curated resource lenses for the unearthings map. Every entry names a real body or instrument. URLs are NOT live-checked in this file -- check_lenses.py verifies them and writes lenses_status.json, which the map reads to grey out anything that no longer resolves. An entry with no url carries a \"find\" string instead: the search that reaches it. That is deliberate; a guessed URL that 404s is worse than an honest search string, because it looks authoritative. \"try\" holds addresses that are likely but unconfirmed: the checker tests them and records each page title, and the map does not show them.",
   "coverage_warning": "Every country has a heritage office listed, and most have a human rights body and an ICOMOS committee. That is a starting point, not a full directory: regional offices, community organisations and local lawyers are thin outside the United States, Canada, Australia and the United Kingdom.",
   "blind_spot": "Erosion, permafrost thaw and wildfire unearth human remains with no permit, no applicant and no accountable party. Every register this map harvests is a consent or compliance regime, so none of them can see that. The climate lens is a partial answer; the dot layer has no answer at all, and that gap is structural rather than a matter of adding another feed.",
   "serves": "Every entry carries a service area: GLOBAL, an ISO3 country code, or ISO3/UnitName for one ADM1 unit. The rule is jurisdiction of SERVICE, not physical address -- National NAGPRA sits in Washington DC but administers the whole statute, so it is filed under USA, not DC. A body serving several states is listed in each of them. Entries with located:true are the deliberate exception: a museum is not a service area but a place holding ancestors taken from elsewhere, so it is filed where it sits and the map says so.",
   "climate_removed": "The 'climate' lens was removed. Erosion, thaw and fire are not a research method you pick up; they are conditions on the ground. They are now three map layers instead, where they can be seen against the records rather than read about.",
   "intents": "Resources are grouped by INTENTION -- what you are trying to do -- rather than by lens. The lenses are a research taxonomy; intention is the reader's. Six intentions regroup entries across the twelve lenses, so 'stop a disturbance' gathers the regulator, the consultation duty and the injunction into one place instead of three.",
-  "audit_2026_12_22": "Regional and national bodies had been tagged GLOBAL and appeared in every country (the Society for American Archaeology under Germany, for one). Each now lists only the countries it serves, or a group of countries defined under \"groups\". Every country now has at least its heritage office. Membership sources: ICC Assembly of States Parties; UN Treaty Collection IV-16; GANHRI accreditation chart, June 2026; ICOMOS national committees page; World Bank member list; ILO Convention 169 ratifications."
+  "audit_2026_12_22": "Regional and national bodies had been tagged GLOBAL and appeared in every country (the Society for American Archaeology under Germany, for one). Each now lists only the countries it serves, or a group of countries defined under \"groups\". Every country now has at least its heritage office. Membership sources: ICC Assembly of States Parties; UN Treaty Collection IV-16; GANHRI accreditation chart, June 2026; ICOMOS national committees page; World Bank member list; ILO Convention 169 ratifications.",
+  "round8": "Round 8 (23 December 2026) added the police, ombudsman, human rights body, Indigenous body, legal aid or UN office for the 60 countries and territories that had only one resource. Each address was looked up and its page title read; where no site could be confirmed the entry carries a search string and, if one is likely, a 'try' address."
  },
  "lenses": [
   {
@@ -5149,6 +5150,1086 @@
      ],
      "intent": "stop",
      "url": "https://taoganiue.nu/"
+    },
+    {
+     "name": "UN Assistance Mission in Afghanistan, human rights team (UNAMA)",
+     "note": "The UN mission's human rights team. It records killings and other abuses and reports on them in public. Afghanistan's own human rights commission was shut down after the Taliban took power in 2021.",
+     "kind": "un",
+     "level": "national",
+     "serves": [
+      "AFG"
+     ],
+     "intent": "help",
+     "url": "https://unama.unmissions.org/human-rights"
+    },
+    {
+     "name": "Ministério do Interior (Ministry of the Interior)",
+     "note": "The ministry in charge of the national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "AGO"
+     ],
+     "intent": "find",
+     "url": "https://www.minint.gov.ao/"
+    },
+    {
+     "name": "Provedor de Justiça (Ombudsman)",
+     "note": "The ombudsman set up under the constitution. Takes complaints when a public office treats a person unfairly, including over a burial place or a dig. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "AGO"
+     ],
+     "intent": "help",
+     "find": "Provedoria de Justiça de Angola queixa"
+    },
+    {
+     "name": "National Human Rights Institution (UAE)",
+     "note": "The state's human rights institution, set up by Federal Law No. 12 of 2021. Takes complaints about rights violations.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "ARE"
+     ],
+     "intent": "help",
+     "url": "https://nhriuae.com/"
+    },
+    {
+     "name": "Abu Dhabi Police",
+     "note": "The police of the emirate of Abu Dhabi. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "ARE"
+     ],
+     "intent": "find",
+     "url": "https://www.adpolice.gov.ae/"
+    },
+    {
+     "name": "Dubai Police",
+     "note": "The police of the emirate of Dubai. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "ARE"
+     ],
+     "intent": "find",
+     "url": "https://www.dubaipolice.gov.ae/"
+    },
+    {
+     "name": "Royal Police Force of Antigua and Barbuda",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "ATG"
+     ],
+     "intent": "find",
+     "url": "https://police.gov.ag/"
+    },
+    {
+     "name": "Office of the Ombudsman",
+     "note": "An officer of Parliament under section 66 of the constitution and the Ombudsman Act 1994. Takes complaints against government offices and statutory bodies. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "ATG"
+     ],
+     "intent": "help",
+     "find": "Office of the Ombudsman Antigua and Barbuda",
+     "try": [
+      "http://www.ombudsman.gov.ag/"
+     ]
+    },
+    {
+     "name": "Royal Bahamas Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "BHS"
+     ],
+     "intent": "find",
+     "url": "https://www.royalbahamaspolice.org/"
+    },
+    {
+     "name": "Office of the Ombudsman",
+     "note": "Takes complaints against government offices and the police, including over how a death or a burial place was handled.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "BLZ"
+     ],
+     "intent": "help",
+     "url": "https://www.ombudsman.gov.bz/"
+    },
+    {
+     "name": "Royal Bhutan Police",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "BTN"
+     ],
+     "intent": "find",
+     "url": "https://www.rbp.gov.bt/"
+    },
+    {
+     "name": "Botswana Police Service",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "BWA"
+     ],
+     "intent": "find",
+     "url": "https://www.police.gov.bw/"
+    },
+    {
+     "name": "Office of the Ombudsman",
+     "note": "Since the Ombudsman Act 2021 it also investigates human rights complaints, against private bodies as well as government. Its page refuses automated visits, so it may show as unchecked.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "BWA"
+     ],
+     "intent": "help",
+     "url": "https://www.gov.bw/ministries/office-ombudsman"
+    },
+    {
+     "name": "Royal Brunei Police Force (Polis Diraja Brunei)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "BRN"
+     ],
+     "intent": "find",
+     "url": "https://www.polis.gov.bn/"
+    },
+    {
+     "name": "UN mission in the Central African Republic (MINUSCA)",
+     "note": "The UN peace mission. Its human rights division documents killings and other abuses and can be told about graves.",
+     "kind": "un",
+     "level": "national",
+     "serves": [
+      "CAF"
+     ],
+     "intent": "help",
+     "url": "https://minusca.unmissions.org/"
+    },
+    {
+     "name": "Cour pénale spéciale (Special Criminal Court)",
+     "note": "A court in Bangui, with national and international judges, that tries war crimes and crimes against humanity. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "tribunal",
+     "level": "national",
+     "serves": [
+      "CAF"
+     ],
+     "intent": "rule",
+     "find": "Cour pénale spéciale Centrafrique Bangui",
+     "try": [
+      "https://cps-rca.cf/"
+     ]
+    },
+    {
+     "name": "Office of the Ombudsman",
+     "note": "Takes complaints against government offices.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "COK"
+     ],
+     "intent": "help",
+     "url": "https://www.ombudsman.gov.ck/"
+    },
+    {
+     "name": "Comissão Nacional para os Direitos Humanos e a Cidadania (CNDHC)",
+     "note": "The national commission for human rights and citizenship. Ask it to act when an authority will not search for, identify or return the dead.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "CPV"
+     ],
+     "intent": "help",
+     "url": "https://www.cndhc.org.cv/"
+    },
+    {
+     "name": "Polícia Nacional",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "CPV"
+     ],
+     "intent": "find",
+     "url": "https://www.policianacional.cv/"
+    },
+    {
+     "name": "Commission Nationale des Droits de l'Homme (CNDH)",
+     "note": "The national human rights commission, set up in 2008 and given a law of its own in 2014 (Law 59/AN/14). Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "DJI"
+     ],
+     "intent": "help",
+     "find": "Commission Nationale des Droits de l'Homme Djibouti CNDH"
+    },
+    {
+     "name": "Médiateur de la République (Ombudsman)",
+     "note": "Takes complaints against public offices. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "DJI"
+     ],
+     "intent": "help",
+     "find": "Médiateur de la République Djibouti"
+    },
+    {
+     "name": "Commonwealth of Dominica Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "DMA"
+     ],
+     "intent": "find",
+     "url": "https://cdpf.gov.dm/"
+    },
+    {
+     "name": "Ministry of Kalinago Affairs",
+     "note": "The ministry for the Kalinago, Dominica's Indigenous people. Ask it about Kalinago ancestors and burial places.",
+     "kind": "regulator",
+     "level": "national",
+     "serves": [
+      "DMA"
+     ],
+     "intent": "home",
+     "url": "https://kalinagoaffairs.gov.dm/"
+    },
+    {
+     "name": "UN Special Rapporteur on the situation of human rights in Eritrea",
+     "note": "The UN's independent expert on Eritrea. Eritrea has not let the expert in, so the expert gathers accounts from outside the country.",
+     "kind": "un",
+     "level": "national",
+     "serves": [
+      "ERI"
+     ],
+     "intent": "help",
+     "find": "UN Special Rapporteur on the situation of human rights in Eritrea",
+     "try": [
+      "https://www.ohchr.org/en/special-procedures/sr-eritrea"
+     ]
+    },
+    {
+     "name": "Føroya Politi (Faroe Islands Police)",
+     "note": "The police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "FRO"
+     ],
+     "intent": "find",
+     "url": "https://www.politi.fo/"
+    },
+    {
+     "name": "Legal Information System of the FSM",
+     "note": "The national and state laws and court decisions of the Federated States of Micronesia, free to read. Start here to find which law protects a burial place.",
+     "kind": "database",
+     "level": "national",
+     "serves": [
+      "FSM"
+     ],
+     "intent": "rule",
+     "url": "https://www.fsmlaw.org/"
+    },
+    {
+     "name": "Commission Nationale des Droits de l'Homme (CNDH)",
+     "note": "The national human rights commission, reorganised by Law 023/2024, which also made it the body that inspects places of detention. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "GAB"
+     ],
+     "intent": "help",
+     "find": "Commission nationale des droits de l'homme Gabon"
+    },
+    {
+     "name": "Institution Nationale Indépendante des Droits Humains (INIDH)",
+     "note": "The national human rights institution, set up by organic law L/008/CNT of 14 July 2011. Takes individual complaints. A UN review found that it does not meet the international standard for independence. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "GIN"
+     ],
+     "intent": "help",
+     "find": "INIDH Guinée Institution nationale indépendante des droits humains"
+    },
+    {
+     "name": "Liga Guineense dos Direitos Humanos (LGDH)",
+     "note": "An independent human rights group. It documents abuses and can help a family raise a case. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "ngo",
+     "level": "national",
+     "serves": [
+      "GNB"
+     ],
+     "intent": "help",
+     "find": "Liga Guineense dos Direitos Humanos Bissau"
+    },
+    {
+     "name": "Defensor del Pueblo (Ombudsman)",
+     "note": "The ombudsman, regulated by Law 4/2012. Takes complaints against public offices. Civil society groups say it is not independent of the government. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "GNQ"
+     ],
+     "intent": "help",
+     "find": "Defensor del Pueblo Guinea Ecuatorial"
+    },
+    {
+     "name": "Office of the Ombudsman",
+     "note": "Takes complaints against government offices.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "GRD"
+     ],
+     "intent": "help",
+     "url": "https://www.ombudsman.gd/"
+    },
+    {
+     "name": "Rådet for Menneskerettigheder (Greenland Council for Human Rights)",
+     "note": "Greenland's own human rights council. Ask it to raise a case about Inuit ancestors or burial places.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "GRL"
+     ],
+     "intent": "help",
+     "url": "https://humanrights.gl/"
+    },
+    {
+     "name": "Ombudsmanden for Inatsisartut (Ombudsman of the Greenland Parliament)",
+     "note": "Takes complaints against Greenland's public offices.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "GRL"
+     ],
+     "intent": "help",
+     "url": "https://www.ombudsmand.gl/"
+    },
+    {
+     "name": "Kalaallit Nunaata Politiivi (Greenland Police)",
+     "note": "The police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "GRL"
+     ],
+     "intent": "find",
+     "url": "https://politi.gl/"
+    },
+    {
+     "name": "Guam Police Department",
+     "note": "The police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "GUM"
+     ],
+     "intent": "find",
+     "url": "https://gpd.guam.gov/"
+    },
+    {
+     "name": "Department of Chamorro Affairs",
+     "note": "The government department for CHamoru culture and heritage. Ask it about CHamoru ancestors and burial places.",
+     "kind": "regulator",
+     "level": "national",
+     "serves": [
+      "GUM"
+     ],
+     "intent": "home",
+     "url": "https://dca.guam.gov/"
+    },
+    {
+     "name": "Guam Legal Services Corporation",
+     "note": "Free legal help for people on Guam who cannot pay a lawyer.",
+     "kind": "legal",
+     "level": "national",
+     "serves": [
+      "GUM"
+     ],
+     "intent": "help",
+     "url": "https://www.guamlegalservices.org/"
+    },
+    {
+     "name": "Ministry of Amerindian (Indigenous Peoples') Affairs",
+     "note": "The ministry for Guyana's Indigenous peoples. Ask it about Indigenous burial places on village land.",
+     "kind": "regulator",
+     "level": "national",
+     "serves": [
+      "GUY"
+     ],
+     "intent": "home",
+     "url": "https://moaa.gov.gy/"
+    },
+    {
+     "name": "Amerindian Peoples Association",
+     "note": "An Indigenous rights organisation run by Indigenous people. It helps villages defend their land and heritage.",
+     "kind": "ngo",
+     "level": "national",
+     "serves": [
+      "GUY"
+     ],
+     "intent": "help",
+     "url": "https://www.apaguyana.com/"
+    },
+    {
+     "name": "Guyana Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its site refuses automated visits, so it may show as unchecked.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "GUY"
+     ],
+     "intent": "find",
+     "url": "https://www.guyanapoliceforce.gy/"
+    },
+    {
+     "name": "Coroner's Court",
+     "note": "Looks into deaths that are sudden, unexplained or unnatural.",
+     "kind": "institution",
+     "level": "national",
+     "serves": [
+      "HKG"
+     ],
+     "intent": "find",
+     "url": "https://www.judiciary.hk/en/court_services_facilities/cor.html"
+    },
+    {
+     "name": "Hong Kong Police Force",
+     "note": "The police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "HKG"
+     ],
+     "intent": "find",
+     "url": "https://www.police.gov.hk/"
+    },
+    {
+     "name": "The Ombudsman",
+     "note": "Takes complaints against government departments.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "HKG"
+     ],
+     "intent": "help",
+     "url": "https://www.ombudsman.hk/"
+    },
+    {
+     "name": "Legal Aid Department",
+     "note": "Pays for a lawyer for people who qualify.",
+     "kind": "legal",
+     "level": "national",
+     "serves": [
+      "HKG"
+     ],
+     "intent": "help",
+     "url": "https://www.lad.gov.hk/"
+    },
+    {
+     "name": "Food and Environmental Hygiene Department, cemeteries and crematoria",
+     "note": "Runs the public cemeteries and crematoria. Ask here who manages a grave in a public cemetery.",
+     "kind": "regulator",
+     "level": "national",
+     "serves": [
+      "HKG"
+     ],
+     "intent": "who",
+     "url": "https://www.fehd.gov.hk/english/cc/index.html"
+    },
+    {
+     "name": "Office of the Public Defender",
+     "note": "Investigates complaints that the state has abused a person's rights.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "JAM"
+     ],
+     "intent": "help",
+     "url": "https://www.opd.gov.jm/"
+    },
+    {
+     "name": "Jamaica Constabulary Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "JAM"
+     ],
+     "intent": "find",
+     "url": "https://jcf.gov.jm/"
+    },
+    {
+     "name": "Independent Commission of Investigations (INDECOM)",
+     "note": "Investigates deaths and injuries caused by the police and soldiers. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "JAM"
+     ],
+     "intent": "help",
+     "find": "INDECOM Jamaica Independent Commission of Investigations",
+     "try": [
+      "https://www.indecom.gov.jm/"
+     ]
+    },
+    {
+     "name": "Kiribati Police Service",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "KIR"
+     ],
+     "intent": "find",
+     "find": "Kiribati Police Service",
+     "try": [
+      "http://police.gov.ki/"
+     ]
+    },
+    {
+     "name": "Royal St. Christopher and Nevis Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "KNA"
+     ],
+     "intent": "find",
+     "url": "https://police.kn/"
+    },
+    {
+     "name": "Ministry of Interior",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "KWT"
+     ],
+     "intent": "find",
+     "url": "https://www.moi.gov.kw/"
+    },
+    {
+     "name": "National Diwan for Human Rights",
+     "note": "The state human rights body set up by Law No. 67 of 2015. Receives complaints and visits prisons. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "KWT"
+     ],
+     "intent": "help",
+     "find": "National Diwan for Human Rights Kuwait"
+    },
+    {
+     "name": "Legal aid, Ministry of Justice",
+     "note": "Free legal advice from the Ministry of Justice, online and through legal aid offices across the country. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "legal",
+     "level": "national",
+     "serves": [
+      "LAO"
+     ],
+     "intent": "help",
+     "find": "Lao Ministry of Justice legal aid platform",
+     "try": [
+      "https://legal-aid.moj.gov.la/"
+     ]
+    },
+    {
+     "name": "Royal Saint Lucia Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "LCA"
+     ],
+     "intent": "find",
+     "find": "Royal Saint Lucia Police Force",
+     "try": [
+      "http://www.rslpf.com/"
+     ]
+    },
+    {
+     "name": "Landespolizei (National Police)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "LIE"
+     ],
+     "intent": "find",
+     "url": "https://www.landespolizei.li/"
+    },
+    {
+     "name": "Verein für Menschenrechte in Liechtenstein (VMR)",
+     "note": "Liechtenstein's independent national human rights institution, working since 2016. Takes questions and complaints.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "LIE"
+     ],
+     "intent": "help",
+     "url": "https://www.menschenrechte.li/"
+    },
+    {
+     "name": "Lesotho Mounted Police Service",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "LSO"
+     ],
+     "intent": "find",
+     "url": "https://www.lmps.org.ls/"
+    },
+    {
+     "name": "Office of the Ombudsman",
+     "note": "Takes complaints against government offices.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "LSO"
+     ],
+     "intent": "help",
+     "url": "https://www.ombudsman.org.ls/"
+    },
+    {
+     "name": "Judiciary Police (Polícia Judiciária)",
+     "note": "Investigates crime in Macau, including deaths. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "MAC"
+     ],
+     "intent": "find",
+     "url": "https://www.pj.gov.mo/"
+    },
+    {
+     "name": "Commission Against Corruption (CCAC)",
+     "note": "Also acts as Macau's ombudsman: takes complaints against public offices.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "MAC"
+     ],
+     "intent": "help",
+     "url": "https://www.ccac.org.mo/en/"
+    },
+    {
+     "name": "Human Rights Committee",
+     "note": "The government's human rights committee, set up by the Human Rights Committee Act 2015. Takes complaints. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "MHL"
+     ],
+     "intent": "help",
+     "find": "Marshall Islands Human Rights Committee Ministry of Culture and Internal Affairs"
+    },
+    {
+     "name": "Comissão Nacional dos Direitos Humanos (CNDH)",
+     "note": "The national human rights commission. Takes complaints when an authority will not search for, identify or return the dead.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "MOZ"
+     ],
+     "intent": "help",
+     "url": "https://www.cndh.org.mz/"
+    },
+    {
+     "name": "Sénat coutumier (Customary Senate)",
+     "note": "The assembly of Kanak customary authorities. It must be consulted on matters of Kanak identity. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "assembly",
+     "level": "national",
+     "serves": [
+      "NCL"
+     ],
+     "intent": "home",
+     "find": "Sénat coutumier Nouvelle-Calédonie",
+     "try": [
+      "https://www.senat-coutumier.nc/"
+     ]
+    },
+    {
+     "name": "Province Sud",
+     "note": "The government of the Southern Province. Ask it which of its offices deals with heritage.",
+     "kind": "regulator",
+     "level": "national",
+     "serves": [
+      "NCL"
+     ],
+     "intent": "stop",
+     "url": "https://www.province-sud.nc/"
+    },
+    {
+     "name": "Province Nord",
+     "note": "The government of the Northern Province. Ask it which of its offices deals with heritage.",
+     "kind": "regulator",
+     "level": "national",
+     "serves": [
+      "NCL"
+     ],
+     "intent": "stop",
+     "url": "https://www.province-nord.nc/"
+    },
+    {
+     "name": "Commission Nationale des Droits Humains (CNDH)",
+     "note": "The national human rights commission. Takes complaints when an authority will not search for, identify or return the dead.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "NER"
+     ],
+     "intent": "help",
+     "url": "https://www.cndh-niger.org/"
+    },
+    {
+     "name": "Nauru Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "NRU"
+     ],
+     "intent": "find",
+     "url": "https://www.nauru.gov.nr/government/departments/nauru-police-force.aspx"
+    },
+    {
+     "name": "Ministry of Justice",
+     "note": "The ministry that includes the national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "PLW"
+     ],
+     "intent": "find",
+     "url": "https://www.palaugov.pw/executive-branch/ministries/justice/"
+    },
+    {
+     "name": "Ombudsman Commission",
+     "note": "Takes complaints against government bodies and officials.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "PNG"
+     ],
+     "intent": "help",
+     "url": "https://www.ombudsman.gov.pg/"
+    },
+    {
+     "name": "Royal Papua New Guinea Constabulary",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "PNG"
+     ],
+     "intent": "find",
+     "url": "https://www.rpngc.gov.pg/"
+    },
+    {
+     "name": "Instituto de Ciencias Forenses (ICF)",
+     "note": "Puerto Rico's forensic science institute. It examines unexplained deaths and unidentified human remains.",
+     "kind": "institution",
+     "level": "national",
+     "serves": [
+      "PRI"
+     ],
+     "intent": "find",
+     "url": "https://icf.pr.gov/"
+    },
+    {
+     "name": "Instituto de Cultura Puertorriqueña (ICP)",
+     "note": "Runs Puerto Rico's archaeology programme. Ask here who allowed work at a site with burials.",
+     "kind": "regulator",
+     "level": "national",
+     "serves": [
+      "PRI"
+     ],
+     "intent": "stop",
+     "url": "https://www.icp.pr.gov/"
+    },
+    {
+     "name": "Negociado de la Policía de Puerto Rico",
+     "note": "The police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "PRI"
+     ],
+     "intent": "find",
+     "url": "https://www.policia.pr.gov/"
+    },
+    {
+     "name": "UN Special Rapporteur on the situation of human rights in the DPRK",
+     "note": "The UN's independent expert on North Korea. The government does not cooperate, so the expert gathers accounts from people who have left the country.",
+     "kind": "un",
+     "level": "national",
+     "serves": [
+      "PRK"
+     ],
+     "intent": "help",
+     "find": "UN Special Rapporteur on the situation of human rights in the Democratic People's Republic of Korea",
+     "try": [
+      "https://www.ohchr.org/en/special-procedures/sr-dprk"
+     ]
+    },
+    {
+     "name": "Royal Solomon Islands Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "SLB"
+     ],
+     "intent": "find",
+     "url": "https://www.rsipf.gov.sb/"
+    },
+    {
+     "name": "Office of the Ombudsman",
+     "note": "Takes complaints against government offices.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "SLB"
+     ],
+     "intent": "help",
+     "url": "https://www.ombudsman.gov.sb/"
+    },
+    {
+     "name": "Gendarmeria",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "SMR"
+     ],
+     "intent": "find",
+     "url": "https://www.gendarmeria.sm/on-line/home.html"
+    },
+    {
+     "name": "National Independent Human Rights Commission",
+     "note": "Somalia's first human rights commission. The law setting it up was signed in December 2025 and it chose its first chair in February 2026. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "SOM"
+     ],
+     "intent": "help",
+     "find": "Somalia National Independent Human Rights Commission"
+    },
+    {
+     "name": "UN Mission in South Sudan, human rights division (UNMISS)",
+     "note": "The UN mission's human rights team. It records killings and other abuses and reports on them in public.",
+     "kind": "un",
+     "level": "national",
+     "serves": [
+      "SSD"
+     ],
+     "intent": "help",
+     "url": "https://unmiss.unmissions.org/human-rights"
+    },
+    {
+     "name": "South Sudan Human Rights Commission",
+     "note": "The state human rights commission, set up by an Act of 2009. Takes complaints. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "SSD"
+     ],
+     "intent": "help",
+     "find": "South Sudan Human Rights Commission Juba"
+    },
+    {
+     "name": "Polícia Judiciária",
+     "note": "The criminal investigation police. It has had a forensic laboratory since 2020. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "STP"
+     ],
+     "intent": "find",
+     "find": "Polícia Judiciária São Tomé e Príncipe"
+    },
+    {
+     "name": "Vereniging van Inheemse Dorpshoofden in Suriname (VIDS)",
+     "note": "The association of Indigenous village leaders. It speaks for Indigenous villages on land and heritage.",
+     "kind": "ngo",
+     "level": "national",
+     "serves": [
+      "SUR"
+     ],
+     "intent": "home",
+     "url": "https://www.vids.sr/"
+    },
+    {
+     "name": "Korps Politie Suriname",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "SUR"
+     ],
+     "intent": "find",
+     "url": "https://www.politie.sr/"
+    },
+    {
+     "name": "Commission on Human Rights and Public Administration Integrity",
+     "note": "The national human rights commission. Takes complaints against public offices and about rights violations.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "SWZ"
+     ],
+     "intent": "help",
+     "url": "https://chrpa.org.sz/"
+    },
+    {
+     "name": "Office of the Ombudsman",
+     "note": "Takes complaints against government offices.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "TON"
+     ],
+     "intent": "help",
+     "url": "https://www.ombudsman.to/"
+    },
+    {
+     "name": "Office of the Ombudsman",
+     "note": "Acts as Tuvalu's human rights institution under the National Human Rights Institution of Tuvalu Act 2017. Takes complaints. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "TUV"
+     ],
+     "intent": "help",
+     "find": "Tuvalu Office of the Ombudsman human rights"
+    },
+    {
+     "name": "Council of Indigenous Peoples",
+     "note": "The cabinet-level council for Taiwan's Indigenous peoples. The heritage law requires rules on Indigenous heritage to be made jointly with it.",
+     "kind": "regulator",
+     "level": "national",
+     "serves": [
+      "TWN"
+     ],
+     "intent": "home",
+     "url": "https://www.cip.gov.tw/en/index.html"
+    },
+    {
+     "name": "Legal Aid Foundation",
+     "note": "Pays for a lawyer for people who cannot afford one.",
+     "kind": "legal",
+     "level": "national",
+     "serves": [
+      "TWN"
+     ],
+     "intent": "help",
+     "url": "https://www.laf.org.tw/"
+    },
+    {
+     "name": "National Human Rights Commission (Control Yuan)",
+     "note": "Taiwan's human rights commission. Takes complaints about rights violations by the state. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "TWN"
+     ],
+     "intent": "help",
+     "find": "National Human Rights Commission Control Yuan Taiwan",
+     "try": [
+      "https://nhrc.cy.gov.tw/"
+     ]
+    },
+    {
+     "name": "Governatorato (Governorate of Vatican City State)",
+     "note": "Runs the state's services, including its police, the Gendarmerie.",
+     "kind": "regulator",
+     "level": "national",
+     "serves": [
+      "VAT"
+     ],
+     "intent": "who",
+     "url": "https://www.vaticanstate.va/"
+    },
+    {
+     "name": "Royal St. Vincent and the Grenadines Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 23 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "VCT"
+     ],
+     "intent": "find",
+     "find": "Royal St Vincent and the Grenadines Police Force",
+     "try": [
+      "https://www.rsvgpf.gov.vc/"
+     ]
+    },
+    {
+     "name": "Bộ Công an (Ministry of Public Security)",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "VNM"
+     ],
+     "intent": "find",
+     "url": "https://www.mps.gov.vn/"
+    },
+    {
+     "name": "National Commission to Investigate Alleged Violations of Human Rights",
+     "note": "A commission appointed by the government that investigates alleged violations and publishes reports.",
+     "kind": "rights body",
+     "level": "national",
+     "serves": [
+      "YEM"
+     ],
+     "intent": "help",
+     "url": "https://nciye.org/"
+    },
+    {
+     "name": "PacLII (Pacific Islands Legal Information Institute)",
+     "note": "The free online library of laws and court decisions for Pacific countries. Start here to find which law protects a burial place. Its site may ask visitors to prove they are human, so it can show as unchecked.",
+     "kind": "database",
+     "level": "national",
+     "serves": [
+      "KIR",
+      "TUV",
+      "MHL",
+      "NRU",
+      "NIU",
+      "PLW",
+      "TON",
+      "SLB",
+      "VUT",
+      "COK",
+      "PNG",
+      "WSM",
+      "FJI",
+      "FSM"
+     ],
+     "intent": "rule",
+     "url": "https://www.paclii.org/"
     }
    ]
   },

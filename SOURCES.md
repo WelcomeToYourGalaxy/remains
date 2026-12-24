@@ -1605,3 +1605,29 @@ applicant is a private person; the record says "A private landowner" instead of 
 | **Canada, Nova Scotia**, heritage research permits | Not published as a list. |
 | **Canada, Ontario**, burial-site declarations under the Funeral, Burial and Cremation Services Act | The Registrar's declarations go to the parties; no published list found. |
 | **Canada, the federal fund for searches at former residential schools** | Searches for missing children: left out under the rule against searches for the disappeared. |
+
+## Round 8 (2026-12-23): who can help
+
+**Resources.** 60 countries and territories had only one entry in `lenses.json` (their heritage
+office). Each now has at least two. 94 entries were added: the police (new kind `police`), the
+ombudsman or human rights body, Indigenous bodies (Kalinago Affairs, Department of Chamorro
+Affairs, Guyana's Ministry of Amerindian Affairs and the Amerindian Peoples Association, VIDS in
+Suriname, Taiwan's Council of Indigenous Peoples, New Caledonia's Sénat coutumier), legal aid,
+coroners and forensic institutes (Hong Kong's Coroner's Court, Puerto Rico's ICF), UN human rights
+teams where the state has none working (UNAMA, UNMISS, MINUSCA, new kind `un`), and PacLII for
+the Pacific. Every address was looked up and its page title read, from the workspace or in search
+results where the site refuses automated visits. Where no website could be confirmed the entry
+carries a search string, and a `try` address when one is likely (Antigua's ombudsman, Kiribati,
+Saint Lucia and St Vincent police, INDECOM, the UN rapporteurs on Eritrea and North Korea, the
+Cour pénale spéciale, Taiwan's human rights commission, Laos legal aid, the Sénat coutumier).
+
+Two addresses found on the way are now other sites and were not used: `nevis-nhcs.org` (the
+Nevis Historical and Conservation Society's old address) is a betting site, and
+`rmigovernment.org` is a betting site. `eha.gov.et`, the Ethiopian Heritage Authority entry
+already in the file, now answers with the title "Home - Restaurant Recipe": check it in round 10.
+
+**Guides.** Four countries added, each from the statute text itself: South Africa (National
+Heritage Resources Act 1999 s.35, 36, 38), Ireland (National Monuments Act 1930 s.26; 1994 Act
+s.14 and s.19), Norway (Kulturminneloven §§ 4, 8, 9, 12, 13, 28) and Sweden (Kulturmiljölag
+1988:950 ch. 2). Guides now cover 10 countries. Chile's Ley 17.288 was a candidate, but
+bcn.cl did not answer from the workspace.
