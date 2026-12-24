@@ -79,6 +79,30 @@ Round 6 (December 2026), Asia and the Pacific:
                     to about 5 km. The two MLIT PDFs are found by their link text on the MLIT page,
                     so a new edition is picked up. Needs pdftotext.
 
+Round 7 (December 2026), Australia:
+
+  au_wa_s18         Western Australia: the Minister for Aboriginal Affairs' decisions on notices
+                    under section 18 of the Aboriginal Heritage Act 1972 (consent to use land in a
+                    way that may harm an Aboriginal site), as published on wa.gov.au: the yearly
+                    lists of the Aboriginal Cultural Material Committee from 2010 to November 2023,
+                    and the lists under s.18(3), s.18(6A) and s.18B since then. Each row gives the
+                    applicant, the land, the purpose and the decision; there is no site geometry.
+                    Placed at the centre of the mining tenements named (DMIRS, through SLIP), else
+                    the locality or council named (Landgate, through SLIP), else Perth. The
+                    committee's list of reassessments of whether a place is a site is a site
+                    register and is left out. Needs pdfplumber, installed by remains.yml.
+  au_qld_chmp       Queensland: every cultural heritage management plan in the state's boundary
+                    layer (CC BY 4.0): project, sponsor, approval date, the Aboriginal or Torres
+                    Strait Islander party, and the plan area, whose centre is the mark. The party
+                    field also holds private names, postal addresses and phone numbers; only the
+                    names of groups are kept.
+  au_sa_s23         South Australia: applications to the Minister for Aboriginal Affairs for
+                    authorisation to damage, disturb or interfere with Aboriginal sites, objects or
+                    remains (Aboriginal Heritage Act 1988, s.23, often with s.21 and s.29). The page
+                    lists only the last twelve months, so each application is kept once seen
+                    (registers_read.json). Placed at the locality named (sa_places.json, from
+                    Wikidata), else Adelaide. A private person who applies is not named.
+
 If a source cannot be reached, its last good copy is kept, so one failure never empties
 the map. Run by .github/workflows/remains.yml before repair_records.py, which adds these
 records to remains.json.gz.
@@ -1506,12 +1530,501 @@ def jp_ainu_remains():
     return out
 
 
+# ---------------------------------------------------------------------------------------
+# Round 7 (December 2026), Australia: Western Australia, Queensland, South Australia
+# ---------------------------------------------------------------------------------------
+WA = "https://www.wa.gov.au"
+WA_PAGES = (WA + "/government/document-collections/aboriginal-cultural-heritage-committee",
+            WA + "/government/document-collections/aboriginal-cultural-material-committee")
+WA_PERTH = (-31.955833, 115.859722)       # Perth (Wikidata Q3183): the Minister and DPLH
+SLIP = "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services"
+_WA_DATE = (r"\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|"
+            r"November|December)\s+\d{4}")
+_WA_MONTH = re.compile(r"(?:January|February|March|April|May|June|July|August|September|October|"
+                       r"November|December)\s+\d{4}$", re.I)
+_WA_TEN = re.compile(r"\b(M|E|L|P|G|R)\s?(\d{2})\s?[/-]\s?(\d{1,5})\b")
+_WA_TEN_SA = re.compile(r"\b(ML|M|G|L)\s?(\d{1,4})\s?SA\b|\bMin(?:eral|ing) Lease\s?(\d{1,4})\s?SA\b|"
+                        r"\bAM\s?70/(\d{1,4})\b", re.I)
+_WA_STATUS = re.compile(r"Consent|Declined|No sites|Withdrawn|Pending|Awaiting|Permission to use", re.I)
+_WA_MINING = re.compile(r"\bmin(?:e|es|ing)\b|\bpits?\b|\bore\b|tailings|exploration|drilling|"
+                        r"quarry|lithium|gold|iron|nickel|mineral|tenement", re.I)
+_WA_WORKS = re.compile(r"\broads?\b|highway|bridge|rail|pipeline|water|drain|culvert|sewer|"
+                       r"power|transmission|fibre|cable|telecommunication|port\b|jetty|airport|"
+                       r"bus\b|freeway|fwy|wall", re.I)
+
+
+def _wa_pdfs():
+    """Every decisions PDF linked from the two committee pages, with its link text."""
+    out = []
+    for page in WA_PAGES:
+        s = get(page).decode("utf-8", "replace")
+        for href, text in re.findall(r'<a[^>]*href="(/system/files/[^"]+\.pdf)"[^>]*>([^<]+)', s):
+            # The committee's reassessments of whether a place is a site are a site register:
+            # left out (SOURCES.md, section 3a).
+            if re.search(r"decision", text, re.I) and not re.search(r"reassess", text, re.I):
+                out.append((WA + href, re.sub(r"\s*\(PDF[^)]*\)\s*$", "", text).strip()))
+    seen, uniq = set(), []
+    for u, t in out:
+        if u not in seen:
+            seen.add(u)
+            uniq.append((u, t))
+    return uniq
+
+
+def _wa_bands(pg):
+    """Row and column edges of the decisions table on one page: the thin black rules."""
+    def black(r):
+        c = r.get("non_stroking_color")
+        if isinstance(c, (list, tuple)):
+            return all(abs(v) < 0.05 for v in c) if c else True
+        return c in (0, 0.0, None)
+    rl = [r for r in pg.rects if black(r)] + list(pg.lines)
+    vs = [r for r in rl if r["x1"] - r["x0"] < 3 and r["bottom"] - r["top"] > 5]
+    hs = [r for r in rl if r["bottom"] - r["top"] < 3]
+    if not vs or not hs:
+        return None, None
+    x0, x1 = min(r["x0"] for r in vs), max(r["x0"] for r in vs)
+    cov = {}
+    for r in hs:
+        cov.setdefault(round(r["top"]), []).append((r["x0"], r["x1"]))
+    ys = []
+    for y, segs in cov.items():
+        tot, cur = 0, None
+        for a, b in sorted(segs):
+            a, b = max(a, x0), min(b, x1)
+            if b <= a:
+                continue
+            if cur and a <= cur[1]:
+                cur[1] = max(cur[1], b)
+            else:
+                tot += (cur[1] - cur[0]) if cur else 0
+                cur = [a, b]
+        tot += (cur[1] - cur[0]) if cur else 0
+        if tot > 0.9 * (x1 - x0):
+            ys.append(y)
+    rows = []
+    for y in sorted(ys):
+        if rows and y - rows[-1] < 4:
+            rows[-1] = y
+        else:
+            rows.append(y)
+    cols = []
+    for x in sorted(set(round(r["x0"]) for r in vs)):
+        if not cols or x - cols[-1] >= 8:
+            cols.append(x)
+    return rows, cols
+
+
+def _wa_rows(data):
+    """The decisions table of one PDF as rows of four cells."""
+    import io
+    import pdfplumber
+    out = []
+    with pdfplumber.open(io.BytesIO(data)) as pdf:
+        for pg in pdf.pages:
+            ys, cols = _wa_bands(pg)
+            if not ys or len(cols) < 5:
+                continue
+            words = pg.extract_words()
+            for a, b in zip(ys, ys[1:]):
+                cells = [[] for _ in range(len(cols) - 1)]
+                for w in words:
+                    cy, cx = (w["top"] + w["bottom"]) / 2, (w["x0"] + w["x1"]) / 2
+                    if a <= cy < b:
+                        for k in range(len(cols) - 1):
+                            if cols[k] <= cx < cols[k + 1]:
+                                cells[k].append(w)
+                                break
+                txt = [re.sub(r"\s+", " ", " ".join(w["text"] for w in sorted(
+                    c, key=lambda w: (round(w["top"]), w["x0"])))).strip() for c in cells]
+                if any(txt):
+                    out.append(txt[:3] + [" ".join(txt[3:])])
+    return out
+
+
+def _wa_decision(cell):
+    """-> (status, decided, published, rest)"""
+    m = re.search(r"(Consent[^0-9]*?|Declined|Consent declined|No sites|Withdrawn by applicant|"
+                  r"Permission to use (?:the )?land[^0-9]*|Pending[^0-9]*|Awaiting[^0-9]*)"
+                  r"(?=\s*\d|\s*$)", cell, re.I)
+    status = re.sub(r"\s+", " ", m.group(1)).strip(" .,") if m else ""
+    rest = cell[:m.start()].strip() if m else cell
+    dates = re.findall(_WA_DATE, cell)
+    pub = re.search(r"Published\s*(" + _WA_DATE + r")", cell)
+    decided = next((d for d in dates if not pub or d != pub.group(1)), "")
+    return status, decided, pub.group(1) if pub else "", rest
+
+
+def _wa_tenements(text):
+    out = []
+    for t, d, n in _WA_TEN.findall(text):
+        out.append("%s%s%05d" % (t.ljust(3), d, int(n)))
+    for t, n, n2, n3 in _WA_TEN_SA.findall(text):
+        # State-agreement leases: "ML 4SA" is a mineral lease (AML7000004), "M 270SA" and
+        # "AM70/270" a mining lease (AM 7000270); "Mining Lease 266SA" could be either.
+        t = t.upper() if t else ("M" if n3 else "")
+        for tt in ([t] if t else ["ML", "M"]):
+            out.append(("A" + tt).ljust(3) + "7%06d" % int(n or n2 or n3))
+    return sorted(set(out))
+
+
+def _arcgis_points(layer, where, key, extra=None):
+    """{value of key: (lat, lng)} for features matching where: the middle of each shape's box."""
+    out, offset = {}, 0
+    while True:
+        q = {"where": where, "outFields": key, "returnGeometry": "true", "outSR": "4326",
+             "maxAllowableOffset": "0.005", "geometryPrecision": "4", "f": "json",
+             "resultOffset": str(offset), "resultRecordCount": "1000"}
+        q.update(extra or {})
+        d = json.loads(get(layer + "/query?" + urllib.parse.urlencode(q)))
+        if "error" in d:
+            raise RuntimeError("arcgis: %s" % d["error"])
+        feats = d.get("features") or []
+        for f in feats:
+            g = f.get("geometry") or {}
+            pts = [p for ring in g.get("rings", []) for p in ring] or ([(g["x"], g["y"])] if "x" in g else [])
+            if not pts:
+                continue
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            k = str(f["attributes"].get(key, "")).strip()
+            box = out.setdefault(k, [min(xs), min(ys), max(xs), max(ys)])
+            box[:] = [min(box[0], min(xs)), min(box[1], min(ys)), max(box[2], max(xs)), max(box[3], max(ys))]
+        if not d.get("exceededTransferLimit") or not feats:
+            break
+        offset += len(feats)
+    return {k: (round((b[1] + b[3]) / 2, 4), round((b[0] + b[2]) / 2, 4)) for k, b in out.items()}
+
+
+def _wa_tenement_points(ids):
+    """Centres of the mining tenements named, live or dead, from DMIRS via SLIP."""
+    pts = {}
+    ids = sorted(ids)
+    for layer in (SLIP + "/Industry_and_Mining/MapServer/3", SLIP + "/Industry_and_Mining/MapServer/15"):
+        todo = [i for i in ids if i not in pts]
+        for k in range(0, len(todo), 60):
+            chunk = todo[k:k + 60]
+            where = " OR ".join("tenid LIKE '%s%%'" % c for c in chunk)
+            pts.update(_arcgis_points(layer, where, "tenid"))
+    return pts
+
+
+def _wa_places():
+    """WA localities and local-government areas (Landgate via SLIP, CC BY 4.0)."""
+    loc = _arcgis_points(SLIP + "/Boundaries/MapServer/16", "1=1", "name")
+    lga = _arcgis_points(SLIP + "/Boundaries/MapServer/14", "1=1", "name")
+    def lga_name(k):                     # "COOROW, SHIRE OF" -> "Shire of Coorow"
+        m = re.match(r"(.+?),\s*(SHIRE|CITY|TOWN) OF$", k.strip(), re.I)
+        return ("%s of %s" % (m.group(2).title(), m.group(1).title())) if m else k.title()
+    return ({k.lower(): (k.title(), p) for k, p in loc.items() if k},
+            {lga_name(k).lower(): (lga_name(k), p) for k, p in lga.items() if k})
+
+
+_WA_NOT_PLACE = {"bridge", "reserve", "river", "lake", "road", "lot", "plan", "beach", "hill", "hills",
+                 "park", "airport", "port", "central", "north", "south", "east", "west", "city",
+                 "the lakes", "the vines", "harbour", "forest", "range", "creek", "island"}
+
+
+_STREET = (r"(?:road|rd|street|st|boulevard|bvd|avenue|ave|terrace|tce|drive|dr|parade|pde|highway|hwy|"
+           r"track|lane|way|crescent|place|court|close|reserve)\b")
+
+
+def _find_place(text, names):
+    """The first name from names that the text gives as whole words, not as part of a street
+    name; at the same position the longer name wins."""
+    low = " " + re.sub(r"[^a-z0-9' -]+", " ", text.lower()) + " "
+    best = None
+    for n in names:
+        if n in _WA_NOT_PLACE or len(n) < 4 or (" %s " % n) not in low:
+            continue
+        for m in re.finditer(r"(?<= )%s(?= )" % re.escape(n), low):
+            # "Butler Boulevard" or "Murray Road" names a street, not the place.
+            if re.match(_STREET, low[m.end() + 1:]):
+                continue
+            if best is None or (m.start(), -len(n)) < best[0]:
+                best = ((m.start(), -len(n)), n)
+            break
+    return best[1] if best else None
+
+
+def au_wa_s18():
+    """Western Australia: the Minister's decisions on notices under section 18 of the Aboriginal
+    Heritage Act 1972 (consent to use land that may harm an Aboriginal site), 2010 to now, and on
+    amended consents (s.18(6A)) and changes of owner (s.18B)."""
+    pdfs = _wa_pdfs()
+    if len(pdfs) < 15:
+        raise RuntimeError("only %d decision lists found" % len(pdfs))
+    raw = []
+    for url, title in pdfs:
+        part = ("18(6A)" if re.search(r"18\s*\(6A\)", title) else "18B" if re.search(r"18\s*B", title)
+                else "18(3)")
+        month = ""
+        for cells in _wa_rows(get(url)):
+            app, land, purp, dec = cells
+            joined = " ".join(c for c in cells if c).strip()
+            if _WA_MONTH.match(joined):
+                month = joined
+                continue
+            if re.match(r"(?i)(APPLICANT|Recently received|No decisions?\b|Applicant\b|Date ownership|"
+                        r"Land subject to|Consent Grantee|Previous land holder)", joined):
+                continue
+            prev = raw[-1] if raw and raw[-1]["url"] == url else None
+            # A row cut by a page break goes on at the top of the next page: no decision of its
+            # own, and either no applicant or the tail of one.
+            if prev and not _WA_STATUS.search(dec) and (
+                    not app or re.match(r"(?:Ltd|Pty|Limited|Inc\b|Co\b|Corporation|[a-z(,&])", app)
+                    or not re.search(_WA_DATE, prev["dec"])):
+                for k, v in (("applicant", app), ("land", land), ("purpose", purp), ("dec", dec)):
+                    prev[k] = (prev[k] + " " + v).strip()
+                continue
+            raw.append(dict(applicant=app, land=land, purpose=purp, dec=dec, month=month,
+                            url=url, title=title, part=part))
+    tens = set()
+    for r in raw:
+        r["ten"] = _wa_tenements(r["land"])
+        tens.update(r["ten"])
+    tpts = _wa_tenement_points(tens)
+    loc, lga = _wa_places()
+    out, seen = [], {}
+    for r in raw:
+        status, decided, pub, before = _wa_decision(r["dec"])
+        purpose = (r["purpose"] + " " + before).strip() if before and not status.startswith(before) else r["purpose"]
+        purpose = re.sub(r"\s+", " ", purpose).strip()
+        land = re.sub(r"\s+", " ", r["land"]).strip()
+        app = re.sub(r"\s+", " ", r["applicant"]).strip()
+        if not (app or land or purpose):
+            continue
+        if r["part"] == "18(6A)":
+            orig = purpose
+            purpose = "change to the consent of %s" % orig if orig else "change to an earlier consent"
+        hits = [tpts[t] for t in r["ten"] if t in tpts]
+        if hits:
+            lat = round(sum(h[0] for h in hits) / len(hits), 4)
+            lng = round(sum(h[1] for h in hits) / len(hits), 4)
+            geo, lvl, where = "area", "tenement", ""
+        else:
+            n = _find_place(land, loc) or _find_place(purpose, loc)
+            if n:
+                where, (lat, lng) = loc[n][0], loc[n][1]
+                geo, lvl = "admin", "locality"
+            else:
+                n = _find_place(land + " " + app, lga)
+                if n:
+                    where, (lat, lng) = lga[n][0], lga[n][1]
+                    geo, lvl = "admin", "lga"
+                else:
+                    where, (lat, lng) = "", WA_PERTH
+                    geo, lvl = "admin", "none"
+        low = status.lower()
+        st = ("declined" if "declin" in low else "withdrawn" if "withdrawn" in low
+              else "pending" if re.search(r"pending|awaiting|unsigned", low)
+              else "amended" if "amend" in low else "no sites" if "no site" in low
+              else "consent" if low else "not stated")
+        text = " ".join((app, land, purpose))
+        trig = ("extraction" if r["ten"] or _WA_MINING.search(text) else
+                "infrastructure" if _WA_WORKS.search(text) else "development")
+        rec = {
+            "name": ("%s -- %s" % (app or "Applicant not named", purpose or "use of land"))[:230],
+            "kind": "harm-permit", "posture": "harm" if st in ("consent", "no sites", "amended") else "watch",
+            "trigger": trig, "country": "Australia", "region": "Western Australia",
+            "actor": app, "status": status or "not stated in the list", "decision": st,
+            "date": decided or r["month"], "published": pub, "section": r["part"],
+            "land": land[:400], "place": where, "tenements": len(r["ten"]),
+            "url": r["url"], "list_title": r["title"], "source": "au_wa_s18",
+            "lat": lat, "lng": lng, "geo": geo, "place_level": lvl,
+            "desc": ("Applicant: %s. Land: %s. Purpose: %s. Decision: %s%s."
+                     % (app or "not named", land[:300] or "not given", purpose or "not given",
+                        status or "not stated", (", " + decided) if decided else "")),
+            "lang": "en", "impact": 3}
+        key = (app.lower(), purpose.lower()[:80], land.lower()[:60], decided, r["part"])
+        seen[key] = rec          # a later list repeats an earlier one's row: keep the later
+    out = list(seen.values())
+    print("  au_wa_s18: %d lists, %d rows, %d decisions; placed by tenement %d, locality %d, "
+          "council %d, Perth %d" % (len(pdfs), len(raw), len(out),
+                                    sum(r["place_level"] == "tenement" for r in out),
+                                    sum(r["place_level"] == "locality" for r in out),
+                                    sum(r["place_level"] == "lga" for r in out),
+                                    sum(r["place_level"] == "none" for r in out)))
+    return out
+
+
+QLD_CHMP = ("https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/"
+            "CulturalHeritageBoundaries/MapServer/10")
+QLD_PAGE = ("https://www.qld.gov.au/firstnations/environment-land-use-native-title/cultural-heritage/"
+            "cultural-heritage-management-plans")
+_QLD_GROUP = re.compile(r"((?:[A-Z][\w'&/-]*\s+){0,5}[Pp]eoples?(?:\s*#\s*\d+)?(?:\s+Q[CG]\d+/\d+)?|"
+                        r"(?:[A-Z][\w'&-]*\s+){1,6}(?:Aboriginal Corporation|Elders in Council|"
+                        r"Elders Council|Land Council|Corporation|Limited|Ltd))")
+
+
+def _qld_party(t):
+    """The groups named as the Aboriginal party, without the private names, addresses and
+    phone numbers the field also holds."""
+    t = re.sub(r"\b(?:Mr|Mrs|Ms|Miss|Dr)\.?\s+[A-Z][\w'-]*(?:\s+[A-Z][\w'-]*){0,3}", " ", t or "")
+    t = re.sub(r"\b(?:c/-|c/o|C/-|C/O)\b.*?(?=;|$)", " ", t)
+    seen = []
+    for m in _QLD_GROUP.findall(t):
+        g = re.sub(r"\s+", " ", m).strip(" ,;:-")
+        g = re.sub(r"^(?:On|And|For|The|Behalf|Of|Part [AB]:?)\s+", "", g)
+        if len(g) > 6 and not re.match(r"(?i)(on|and|of|the|behalf|people)\b", g) and g not in seen:
+            seen.append(g)
+    return "; ".join(seen[:4])
+
+
+def au_qld_chmp():
+    """Queensland: every cultural heritage management plan approved under the Aboriginal and the
+    Torres Strait Islander Cultural Heritage Acts 2003 (CC BY 4.0)."""
+    out, offset = [], 0
+    while True:
+        q = {"where": "1=1", "outFields": "clh_number,project,sponsor,party,approved_date",
+             "returnGeometry": "true", "outSR": "4326", "maxAllowableOffset": "0.005",
+             "geometryPrecision": "4", "f": "json", "resultOffset": str(offset),
+             "resultRecordCount": "500"}
+        d = json.loads(get(QLD_CHMP + "/query?" + urllib.parse.urlencode(q)))
+        feats = d.get("features") or []
+        for f in feats:
+            a, g = f["attributes"], f.get("geometry") or {}
+            pts = [p for ring in g.get("rings", []) for p in ring]
+            if not pts:
+                continue
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            lat, lng = round((min(ys) + max(ys)) / 2, 4), round((min(xs) + max(xs)) / 2, 4)
+            proj = re.sub(r"\s+", " ", a.get("project") or "").strip()
+            stage = "proposed" if re.match(r"(?i)proposed", proj) else "approved"
+            proj = re.sub(r"(?i)^(?:approved|proposed)\s+chmp\s*[-:]\s*", "", proj)
+            ms = a.get("approved_date")
+            day = time.strftime("%d %B %Y", time.gmtime(ms / 1000)).lstrip("0") if ms else ""
+            sponsor = re.sub(r"\s+", " ", a.get("sponsor") or "").strip()
+            party = _qld_party(a.get("party"))
+            text = proj + " " + sponsor
+            trig = ("extraction" if re.search(r"\bmine|mining|coal|gas\b|lng|bauxite|quarry|"
+                                              r"petroleum|mineral|pipeline", text, re.I) else
+                    "infrastructure" if re.search(r"road|highway|bridge|rail|busway|airport|runway|"
+                                                  r"water|dam\b|power|transmission|port\b|"
+                                                  r"Main Roads|Transport", text, re.I) else
+                    "development")
+            out.append({
+                "name": ("%s -- cultural heritage management plan%s" % (proj or "Project not named",
+                         ", approved " + day[-4:] if day else " (" + stage + ")"))[:230],
+                "kind": "harm-permit", "posture": "harm", "trigger": trig,
+                "country": "Australia", "region": "Queensland",
+                "actor": sponsor, "party": party, "stage": stage, "ref": a.get("clh_number") or "",
+                "status": "approved" if stage == "approved" else "proposed",
+                "date": day, "url": QLD_PAGE, "source": "au_qld_chmp",
+                "lat": lat, "lng": lng, "geo": "area", "place_level": "plan area",
+                "desc": ("Project: %s. Sponsor: %s.%s%s%s"
+                         % (proj or "not named", sponsor or "not named",
+                            (" Aboriginal or Torres Strait Islander party: %s." % party) if party else "",
+                            (" Approved %s." % day) if day else "",
+                            (" Reference %s." % a["clh_number"]) if a.get("clh_number") else "")),
+                "lang": "en", "impact": 3})
+        if not d.get("exceededTransferLimit") or not feats:
+            break
+        offset += len(feats)
+    if len(out) < 300:
+        raise RuntimeError("only %d plans" % len(out))
+    print("  au_qld_chmp: %d plans, %d with an approval date" % (len(out), sum(bool(r["date"]) for r in out)))
+    return out
+
+
+SA_APPS = ("https://agd.sa.gov.au/aboriginal-affairs-and-reconciliation/aboriginal-heritage/"
+           "heritage-applications")
+SA_PLACES = "sa_places.json"            # locality -> [name, lat, lng, qid], Wikidata (CC0)
+SA_ADELAIDE = (-34.9275, 138.6)          # Adelaide (Wikidata Q5112): the Minister's office
+
+
+def _html_text(h):
+    import html as _h
+    t = re.sub(r"<br\s*/?>|</p>|</li>|</h\d>", "\n", h)
+    t = _h.unescape(re.sub(r"<[^>]+>", " ", t))
+    return re.sub(r"[ \t\xa0]+", " ", re.sub(r"\n\s*\n+", "\n", t)).strip()
+
+
+def au_sa_s23(prev, state):
+    """South Australia: applications to the Minister for Aboriginal Affairs for authorisation to
+    damage, disturb or interfere with Aboriginal sites, objects and remains (Aboriginal Heritage
+    Act 1988, s.23, often with s.21 and s.29). The page keeps only the last twelve months, so each
+    application is kept once seen, and its stage is updated while it is still listed."""
+    s = get(SA_APPS).decode("utf-8", "replace")
+    places = json.load(open(SA_PLACES, encoding="utf-8"))
+    cut = s.find("Previous applications")
+    starts = [m.start() for m in re.finditer(r'<li class="accordion__item"', s)]
+    items = [s[a:b] for a, b in zip(starts, starts[1:] + [len(s)])]
+    if len(items) < 3:
+        raise RuntimeError("only %d applications on the page" % len(items))
+    byname = {r["ref"]: r for r in prev}
+    seen = 0
+    for it in items:
+        pos = s.find(it)
+        title = _html_text(re.search(r"<button[^>]*>(.*?)</button>", it, re.S).group(1))
+        body = _html_text(it)
+        box = re.search(r'<div style="background[^"]*">(.*?)</div>', it, re.S)
+        box = box.group(1) if box else it
+        fields, cur = {}, None
+        for para in re.split(r"(?=<p\b)", box):     # the summary box at the top of the item
+            t = re.sub(r"\s+", " ", _html_text(para)).strip()
+            m = re.match(r"(Applicant|Project|Application Area|Application Type)\s*:\s*(.*)", t)
+            if m:
+                cur = m.group(1)
+                fields[cur] = m.group(2).strip()
+            elif cur and t:
+                fields[cur] = (fields[cur] + " " + t).strip()
+        def field(lbl):
+            return fields.get(lbl, "")
+        app, proj, area, typ = field("Applicant"), field("Project"), field("Application Area"), field("Application Type")
+        if not (app or proj):
+            continue
+        seen += 1
+        # A private person's name is not shown; companies, councils and agencies are.
+        private = bool(re.match(r"(?:Dr|Mr|Mrs|Ms|Miss)\.?\s|[A-Z]\.?\s+[A-Z][a-z]+$", app)) and not re.search(
+            r"Pty|Ltd|Limited|Council|Corporation|Inc\b|Department|Authority|Government|SA\b|Trust", app)
+        who = "A private landowner" if private else app
+        outcome = ""
+        m = re.search(r"On \d{1,2} \w+ \d{4},? the (?:Minister|Premier)[^.]*(?:grant|refus|declin|authoris)[^.]*\.", body)
+        if m:
+            outcome = m.group(0)
+        stage = ("granted" if re.search(r"grant|authorised", outcome) and not re.search(r"refus|declin|not grant", outcome)
+                 else "refused" if outcome else "open for consultation" if cut < 0 or pos < cut else "consultation closed")
+        text = " ".join((area, proj, title, body[:1500]))
+        first = re.search(r"has received an application[^.]*\.", body)
+        n = (_find_place(area, places) or _find_place(proj + " " + title, places)
+             or _find_place(first.group(0) if first else "", places))
+        if n:
+            pl = places[n]
+            lat, lng, where, lvl = pl[1], pl[2], pl[0], "locality"
+        else:
+            (lat, lng), where, lvl = SA_ADELAIDE, "", "none"
+        links = [u for u in re.findall(r'href="([^"]+\.pdf)"', it) if "Discovery-Protocols" not in u]
+        ref = re.sub(r"\s+", " ", (app + " | " + proj).lower()).strip()
+        old = byname.get(ref, {})
+        trig = ("extraction" if re.search(r"\bmine|mining|tailings|quarry|exploration", text, re.I) else
+                "infrastructure" if re.search(r"wind farm|battery|energy|nbn|road|wall|airport|stormwater|"
+                                              r"wetland|pipeline|rail|power", text, re.I) else "development")
+        byname[ref] = {
+            "name": ("%s -- %s" % (who, proj or title))[:230],
+            "kind": "harm-permit", "posture": "watch" if stage in ("open for consultation", "consultation closed", "refused") else "harm",
+            "trigger": trig, "country": "Australia", "region": "South Australia",
+            "actor": who, "status": stage, "ref": ref, "sections": typ[:120],
+            "first_seen": old.get("first_seen") or time.strftime("%Y-%m-%d"),
+            "outcome": outcome, "area": area[:400], "place": where,
+            "url": links[0] if links else SA_APPS, "page": SA_APPS, "source": "au_sa_s23",
+            "lat": lat, "lng": lng, "geo": "admin", "place_level": lvl,
+            "desc": ("Applicant: %s. Project: %s. Area: %s. Sections sought: %s.%s"
+                     % (who, proj or title, area[:300] or "not given", typ or "not given",
+                        (" " + outcome) if outcome else "")),
+            "lang": "en", "impact": 3}
+        state[ref] = time.strftime("%Y-%m-%d")
+    out = list(byname.values())
+    print("  au_sa_s23: %d applications on the page, %d kept in all" % (seen, len(out)))
+    return out
+
+
 SOURCES = {"cz_war_graves": cz_war_graves, "berlin_war_graves": berlin_war_graves,
            "fr_tombes_1870": fr_tombes_1870, "cl_cmn_actas": cl_cmn_actas,
            "mx_inah_salvamentos": mx_inah_salvamentos, "za_sahra_notices": za_sahra_notices,
            "il_hadashot": il_hadashot, "nz_tepapa_repatriations": nz_tepapa_repatriations,
-           "jp_ainu_remains": jp_ainu_remains}
-INCREMENTAL = {"cl_cmn_actas", "il_hadashot"}          # these add to what they found before
+           "jp_ainu_remains": jp_ainu_remains, "au_wa_s18": au_wa_s18, "au_qld_chmp": au_qld_chmp,
+           "au_sa_s23": au_sa_s23}
+INCREMENTAL = {"cl_cmn_actas", "il_hadashot", "au_sa_s23"}   # these add to what they found before
 
 
 def main():

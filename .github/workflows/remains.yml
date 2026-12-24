@@ -70,6 +70,10 @@ jobs:
       - name: Install pdftotext
         run: sudo apt-get install -y -q poppler-utils
 
+      # Western Australia's decision lists are tables; pdfplumber reads the cells.
+      - name: Install pdfplumber
+        run: pip install -q pdfplumber
+
       - name: Fetch official registers
         run: python -u harvest_registers.py
 

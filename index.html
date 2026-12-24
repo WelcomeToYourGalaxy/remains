@@ -1000,6 +1000,9 @@ var SOURCE_LABEL={
   'il_hadashot':'Israel excavation reports (Antiquities Authority)',
   'nz_tepapa_repatriations':'New Zealand returns of M\u0101ori and Moriori remains (Te Papa)',
   'jp_ainu_remains':'Japan, Ainu remains taken for study (government lists)',
+  'au_wa_s18':'Western Australia, consents to harm Aboriginal sites (section 18)',
+  'au_qld_chmp':'Queensland, cultural heritage management plans',
+  'au_sa_s23':'South Australia, applications to harm Aboriginal sites (section 23)',
   'doj_looting':'US prosecutions for grave looting (DOJ)',
   'nps_nagpra_grid':'US NAGPRA inventories','ckan_remains':'Open-data portals (CKAN)',
   'ods_remains':'Open-data portals (ODS)','geonode_remains':'Open-data portals (GeoNode)'};
@@ -1609,6 +1612,36 @@ function explain(r){
     w.act='Families who can name a person, and Ainu groups from the place the remains came from, can ask for them back. For remains now at the memorial, ask the Ainu policy office of the Hokkaido Bureau at Japan\u2019s Ministry of Land, Infrastructure, Transport and Tourism. For remains still at a museum or university, ask the institution.';
     w.from='Japan\u2019s government counts: the education ministry\u2019s survey of universities (April 2019), the Agency for Cultural Affairs\u2019 survey of museums (June 2022) and the transport ministry\u2019s count of remains at the memorial (in Japanese).';
     w.quote=r.desc?['What the counts say',r.desc]:null;
+  } else if(s==='au_wa_s18'){
+    var d=r.decision||'';
+    w.what=(r.section==='18(6A)'?'Western Australia\u2019s Minister for Aboriginal Affairs changed an earlier consent':
+      r.section==='18B'?'Western Australia\u2019s Minister for Aboriginal Affairs ruled on a consent after the land changed owner':
+      'A notice under section 18 of Western Australia\u2019s Aboriginal Heritage Act 1972, asking the Minister for Aboriginal Affairs for consent to use land in a way that may harm an Aboriginal site')
+      +'. Who asked: '+(r.actor||'not named')+'. The list records the decision as \u201c'+(r.status||'not stated')+'\u201d'+(r.date?', '+r.date:'')+'.';
+    w.means=(d==='declined'?'The Minister refused. Few notices on these lists were refused. ':
+      d==='pending'?'When this list was made, the decision was still waiting. Later lists may show the outcome. ':
+      d==='withdrawn'?'The applicant withdrew the notice before a decision. ':
+      d==='no sites'?'The list adds \u201cno sites\u201d. It does not explain the words; the department can say what was found. ':
+      'A section 18 consent is permission to damage or destroy what is there; without it, the same work would be an offence under section 17. Most notices are consented to, usually with conditions. ')
+      +'The rock shelters at Juukan Gorge, about 46,000 years old, were blasted in May 2020 under a section 18 consent given in 2013. A site can hold stone tools, art, scarred trees or burials; the list does not say which. Since November 2023 a new body, the Aboriginal Cultural Heritage Committee, advises the Minister, and native title parties, not only landowners, can ask the State Administrative Tribunal to review a decision.';
+    w.act='The list names the land by lot, plan or mining tenement. Ask the Department of Planning, Lands and Heritage for the notice and the conditions of the consent. Traditional Owners of the area can ask whether they were consulted, and since 2023 can seek review of a decision.';
+    w.from='The Minister\u2019s published lists of decisions on wa.gov.au: the Aboriginal Cultural Material Committee\u2019s yearly lists from 2010 to November 2023, and the lists required by section 18(3A) since then.';
+    w.quote=r.desc?['What the list says',r.desc]:null;
+  } else if(s==='au_qld_chmp'){
+    w.what=(r.stage==='proposed'?'A proposed':'An approved')+' cultural heritage management plan in Queensland, for '+(r.name.split(/\s--\s/)[0]||'a project')+'. Sponsor: '+(r.actor||'not named')+'.'
+      +(r.party?' Aboriginal or Torres Strait Islander party: '+r.party+'.':'');
+    w.means='A plan like this is an agreement between a land user (the sponsor) and the Traditional Owners, under Part 7 of Queensland\u2019s Aboriginal and Torres Strait Islander Cultural Heritage Acts of 2003. It sets out how the work will avoid or reduce harm to cultural heritage, and what happens to anything found. One must be made for any project that needs an environmental impact statement. Once approved, it is the basis on which the work goes ahead.';
+    w.act='The plan\u2019s reference number is in the text below. Ask the Queensland Government\u2019s Cultural Heritage Unit for the plan, or ask the Aboriginal party that endorsed it. Plans are agreements, so the party named can say whether it is being kept.';
+    w.from='Queensland\u2019s map layer of cultural heritage management plans (CC BY 4.0). It also lists private names and addresses for the Aboriginal party; this map shows only the names of groups. The link opens the Government\u2019s page on these plans.';
+    w.quote=r.desc?['What the layer says',r.desc]:null;
+  } else if(s==='au_sa_s23'){
+    w.what='An application to South Australia\u2019s Minister for Aboriginal Affairs for permission to damage, disturb or interfere with Aboriginal sites, objects or remains, for '+(r.name.split(/\s--\s/)[1]||'a project')+'. Who asked: '+(r.actor||'not named')+'. Stage: '+(r.status||'not stated')+'.';
+    w.means='Under section 23 of the Aboriginal Heritage Act 1988 this harm is an offence without the Minister\u2019s authorisation. Section 21 covers digging to uncover sites, objects or remains, and section 29 taking objects out of the state, for example to have them dated. Before deciding, the Minister must consult the State Aboriginal Heritage Committee and the Traditional Owners (section 13).'
+      +(r.outcome?' The page reports the outcome: '+r.outcome:'');
+    w.act=r.status==='open for consultation'?'Consultation is open. Traditional Owners and other Aboriginal people with an interest can make a submission to Aboriginal Affairs and Reconciliation; the link opens the consultation pack, with maps.'
+      :'Ask Aboriginal Affairs and Reconciliation for the decision and its conditions. The link opens the consultation pack, with maps.';
+    w.from='The South Australian Attorney-General\u2019s Department page of applications under the Act. It shows only the last twelve months, so this map keeps each application once seen. A private person who applies is not named here.';
+    w.quote=r.desc?['What the page says',r.desc]:null;
   } else if(s==='doj_looting'){
     w.what='The US Department of Justice announced a case about looted graves, human remains or antiquities.';
     w.means='Digging up graves on federal or tribal land, and trading in Native American remains, are crimes in the US. An indictment or a charge is an accusation; a plea or a sentence is an outcome. The headline above says which this was.';
@@ -1664,6 +1697,13 @@ function placeSay(r){
     :'The mark is on the city or region Te Papa\u2019s list names for the museum or university, not on the building.';
   if(r.source==='jp_ainu_remains') return r.list==='place'?'The mark is near the centre of the town or island the list names, moved on purpose to somewhere within about 5 km, because this map never shows where a grave is.'
     :r.geo==='exact'?'The mark is at the institution named.':'The mark is on the town or city the institution is in. The sources do not give the building.';
+  if(r.source==='au_wa_s18') return r.place_level==='tenement'?'The mark is at the centre of the mining tenements the list names, so the place itself may be some way off.'
+    :r.place_level==='locality'?'The mark is at the centre of the suburb or locality the list names ('+(r.place||'')+'), not at the site.'
+    :r.place_level==='lga'?'The mark is at the centre of the council area the list names ('+(r.place||'')+'), not at the site.'
+    :'The list names the land only by lot or plan number. The mark is in Perth, where the Minister decides.';
+  if(r.source==='au_qld_chmp') return 'The mark is at the centre of the area the plan covers, which can be large. It is not where any site or grave is.';
+  if(r.source==='au_sa_s23') return r.place_level==='locality'?'The mark is at the centre of the place the application names ('+(r.place||'')+'), not at the site.'
+    :'The application names no place this map could find. The mark is in Adelaide, where the Minister decides.';
   if(r.source==='berlin_war_graves') return 'The mark is at the cemetery. It does not show where in the cemetery the graves are.';
   if(r.source==='tribal_comments') return 'The mark is at the agency that received the comment, not at the place it is about.';
   if(r.source==='courtlistener') return 'The mark is at the court, not at the ground in dispute.';

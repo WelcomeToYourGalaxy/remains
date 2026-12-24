@@ -185,6 +185,11 @@ If DPLH ever publishes s.18 **consent decisions** as an open list — applicant,
 outcome, without site geometry — that is squarely in scope and should be added. It is
 the decisions that belong here, never the places.
 
+**Update, round 7 (2026-12-23): it does.** The Minister's decisions on s.18 notices are
+published on wa.gov.au as lists of applicant, land, purpose and decision, back to 2010, with no
+site geometry. They are now loaded as `au_wa_s18` (see Round 7). The register of places stays
+refused, and so does the committee's list of reassessments of whether a place is a site.
+
 ### NAGPRA notice families — now twelve, not four
 
 The Federal Register fetcher queried four notice families, all of which announce a
@@ -1144,8 +1149,8 @@ Sources that return even one row are replaced in full, as before.
 | Register | What blocks it |
 |---|---|
 | **NPS National NAGPRA tables** (`apps.cr.nps.gov/nagprapublic`) | **Now a discovery fetcher rather than a stub** — see below. The endpoint is still undocumented, but the harvester probes for it at run time instead of giving up. |
-| **Western Australia s.18 consents** (DPLH) | The WA equivalent of an AHIP. Spatial reuse has previously required written permission — the projects harvester rejected a WA DWER layer on the same ground. **Check the licence before the endpoint.** |
-| **Queensland CHMP register** | Published; no machine-readable endpoint located. |
+| **Western Australia s.18 consents** (DPLH) | **Loaded 2026-12-23** as `au_wa_s18`, from the Minister's published decision lists. See Round 7. |
+| **Queensland CHMP register** | **Loaded 2026-12-23** as `au_qld_chmp`, from the state's ArcGIS layer of plan boundaries. See Round 7. |
 | **Spain — Mapa integrado de localización de personas desaparecidas** | **Verified 2026-07 as not machine-readable.** The live search tool is georeferenced; the downloadable open-data release dates from 2017 and carries no coordinates at all. See below. |
 | **Ireland** — National Monuments excavation licences, excavations.ie | Public; neither confirmed as an API. |
 | **EAMENA** | MENA disturbance and looting, with geometry. Account-gated; reuse terms unchecked. |
@@ -1545,3 +1550,58 @@ Russia on the map's country shapes.
 | **South Korea, data.go.kr** | No list of excavation permits. "Small-scale excavation reports" (15088759) are PDFs under a no-modification licence. Statistics only on index.go.kr. |
 | **India, Indian Archaeology – A Review** | The ASI's old PDF addresses (`asi.nic.in/nmma_reviews/...`) answer 503; the new site does not list the volumes. |
 | **Japan, MEXT pages on regional returns** (Urakawa 2020, Kushiro 2024, remains from Australia 2022) | The lists of remains they offered are withdrawn ("公開は終了しました"); only the procedures remain. |
+
+## Round 7, 2026-12-23: United States, Canada and Australia
+
+Every US state already had records (ProPublica's holdings alone cover all 50), so the round went
+to Australia's missing states and to Canada. Australia went from 1,139 records to about 3,000;
+the three new sources below are all decisions on, or applications for, harm to Aboriginal
+heritage: the same kind of record as the NSW permits (`nsw_ahip`). No province of Canada checked
+publishes an open list of permits or decisions; Canada stays as it was (195 records, nearly all
+from Wikidata).
+
+| Source | Publisher | Licence or terms | Records | Placed |
+|---|---|---|---|---|
+| Ministerial decisions under s.18 of the Aboriginal Heritage Act 1972: the Aboriginal Cultural Material Committee's yearly lists, 2010 to Nov 2023, and the s.18(3), 18(6A) and 18B lists since | Western Australia, Department of Planning, Lands and Heritage, on `wa.gov.au` (two document collections, 21 PDFs) | wa.gov.au terms of use: reuse for non-commercial purposes with attribution. Publication is required by s.18(3A) | 1,342 decisions (1,160 consents, 117 "no sites", 20 amended, 13 declined, 27 pending, 4 withdrawn) | centre of the mining tenements named (530; DMIRS tenements, live and dead, through SLIP), else the locality (650) or council (36) named (Landgate, through SLIP), else Perth (126) |
+| Cultural heritage management plan boundaries | Queensland, Department of Aboriginal and Torres Strait Islander Partnerships: ArcGIS layer `Boundaries/CulturalHeritageBoundaries/MapServer/10` on `spatial-gis.information.qld.gov.au` | CC BY 4.0 (data.qld.gov.au, "Cultural Heritage Data - Queensland series") | 502 plans, 2004 to 2024 (466 approved, 36 proposed) | centre of the plan area |
+| Current applications under the Aboriginal Heritage Act 1988 (s.21, 23, 29) | South Australia, Attorney-General's Department, Aboriginal Affairs and Reconciliation (`agd.sa.gov.au/aboriginal-affairs-and-reconciliation/aboriginal-heritage/heritage-applications`) | No licence stated; public consultation page | 14 now. Kept once seen, because the page drops anything older than 12 months | locality named (`sa_places.json`: 2,707 South Australian localities, suburbs, towns, islands and mines from Wikidata, CC0), else Adelaide |
+
+**Western Australia.** `au_wa_s18` reads the two committee pages for every PDF whose link says
+"decisions", and reads each table with pdfplumber, cutting rows on the thin black rules (the
+peach shading in the old lists is a fill, not a rule, and is ignored). Rows cut by a page break
+are joined back. Each row gives the applicant, the land (lot, plan or tenement), the purpose and
+the decision with its date (since 2023 also the date published). Tenement numbers in the land
+text (`M 45/1083`, `E38/3127`, `ML 4SA`, `M 270SA`, `AM70/282`) are looked up in the DMIRS
+layers of live and dead tenements; the mark goes at the middle of their combined box. Otherwise
+the first locality, then council, named; place names followed by Road, Street and the like are
+skipped. The old yearly lists repeat some pending rows in the next year's list; duplicates are
+dropped, keeping the later. All are `harm-permit`; consents are `harm`, and refusals, pending
+and withdrawn notices `watch`. The committee's list of reassessments ("Not a Site under AHA",
+with place IDs and names) is a site register and is left out. The 18B list has no decisions yet.
+
+**Queensland.** `au_qld_chmp` reads all 502 plans with their geometry (simplified to about
+500 m) and marks the middle of each plan's box. The `party` field mixes the names of native
+title groups with the private names, postal addresses and phone numbers of individuals. Only
+group names are kept ("Jagera People #2", "... Aboriginal Corporation"); individuals' names and
+contact details are not published here. 105 plans keep no party name for that reason.
+
+**South Australia.** `au_sa_s23` is incremental (`INCREMENTAL`, state in `registers_read.json`):
+it reads the page each day, adds new applications and updates the stage of those still listed
+("open for consultation", "consultation closed", or the outcome when the page states one). One
+applicant is a private person; the record says "A private landowner" instead of the name.
+
+### Checked and not loaded
+
+| Source | Why not |
+|---|---|
+| **Australia, Office for the Arts, Indigenous Repatriation Program** | Publishes only national totals by holding country (1,735 ancestors from overseas as of 5 December 2024: 1,294 from the UK, 162 Germany, 160 USA, 54 Austria, 44 Sweden, 8 Czech Republic, 6 New Zealand, 5 Netherlands, 1 each Canada and Ireland), in an image description. No list of returns by institution. News items on arts.gov.au describe single returns in prose; a later round could read them. |
+| **Victoria, approved cultural heritage management plans and permits** | No open list on data.vic.gov.au: only areas of cultural heritage sensitivity and the boundaries of Registered Aboriginal Parties. The Victorian Aboriginal Heritage Register is a site register (refused). |
+| **Northern Territory, AAPA Authority Certificates** | The Authority Certificate Public Register can be inspected only on application through the AAPA Online Portal; copies are not allowed and nothing is published digitally. |
+| **Tasmania, Aboriginal heritage permits** | Routine disclosures give counts only. No list. |
+| **South Australia, geodata** (`location.sa.gov.au`) | Blocked from the workspace (CloudFront, by country). Places come from Wikidata instead. |
+| **Canada, British Columbia**, heritage inspection and alteration permits | Kept in APTS, open only to qualified archaeologists; the site inventory is restricted. |
+| **Canada, Quebec**, archaeological research permits | Released only on access-to-information requests (two in 2026 asked for the list). Not published. |
+| **Canada, Alberta** | The Listing of Historic Resources is a register of lands that hold or may hold sites: refused (section 3a). Permits are not listed. |
+| **Canada, Nova Scotia**, heritage research permits | Not published as a list. |
+| **Canada, Ontario**, burial-site declarations under the Funeral, Burial and Cremation Services Act | The Registrar's declarations go to the parties; no published list found. |
+| **Canada, the federal fund for searches at former residential schools** | Searches for missing children: left out under the rule against searches for the disappeared. |
