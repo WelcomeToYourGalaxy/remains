@@ -2182,9 +2182,6 @@ _ZERO_UPSTREAM = {
         "moved; the links have not caught up. Nothing to configure -- the Federal "
         "Register families already carry the notices, but not the per-institution "
         "counts of individuals still held, which is what this source is for.",
-    "sahris":
-        "UPSTREAM DOWN. sahris.sahra.org.za does not resolve. Not a JSON-path "
-        "problem: the host itself is unreachable.",
 }
 _ZERO_DISCOVERY = {}
 _ZERO_NEEDS_KEY_REAL = {
