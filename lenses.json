@@ -6224,6 +6224,50 @@
      ],
      "intent": "rule",
      "url": "https://www.paclii.org/"
+    },
+    {
+     "name": "Queensland Government, Aboriginal and Torres Strait Islander cultural heritage",
+     "note": "Explains Queensland's two cultural heritage Acts of 2003, including the duty of care owed to cultural heritage and cultural heritage management plans. Start here before work on land that may hold burials.",
+     "kind": "regulator",
+     "level": "state",
+     "serves": [
+      "AUS/Queensland"
+     ],
+     "intent": "stop",
+     "url": "https://www.qld.gov.au/firstnations/environment-land-use-native-title/cultural-heritage"
+    },
+    {
+     "name": "Aboriginal Affairs and Reconciliation (South Australia)",
+     "note": "Part of the Attorney-General's Department. Runs the Aboriginal Heritage Act 1988 and handles applications to disturb Aboriginal sites and remains under sections 21, 23 and 29.",
+     "kind": "regulator",
+     "level": "state",
+     "serves": [
+      "AUS/South Australia"
+     ],
+     "intent": "stop",
+     "url": "https://www.agd.sa.gov.au/aboriginal-affairs-and-reconciliation/aboriginal-heritage"
+    },
+    {
+     "name": "Aboriginal Areas Protection Authority (Northern Territory)",
+     "note": "Protects sacred sites and issues Authority Certificates for work near them. Its register of certificates can be inspected only on application.",
+     "kind": "regulator",
+     "level": "state",
+     "serves": [
+      "AUS/Northern Territory"
+     ],
+     "intent": "stop",
+     "url": "https://www.aapant.org.au/"
+    },
+    {
+     "name": "Aboriginal Heritage Tasmania",
+     "note": "Part of the Department of Natural Resources and Environment. Runs the Aboriginal Heritage Act 1975 and its permits; report Aboriginal remains found in Tasmania here.",
+     "kind": "regulator",
+     "level": "state",
+     "serves": [
+      "AUS/Tasmania"
+     ],
+     "intent": "stop",
+     "url": "https://www.aboriginalheritage.tas.gov.au/"
     }
    ]
   },
