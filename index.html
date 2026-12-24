@@ -749,7 +749,7 @@
   </div>
   <div class="pnl-body">
     <div class="wire-intro">
-      <p>This wire watches all of this in <b>21 languages across 39 locales</b>, worldwide.</p>
+      <p>This wire watches all of this in <b>39 languages</b>: 69 Google News editions, plus GDELT and BBC World Service for Persian, Urdu, Swahili and Amharic. Stories stay for 90 days.</p>
     </div>
 
     <select id="wireRegion" aria-label="Place"><option value="">Everywhere</option></select>
@@ -965,14 +965,17 @@ var WTOPIC_DESC={
 var RECORDS=[], META={}, showUnearth=true;
 var FAC={};                       /* id -> {rows, on, loading} */
 var WIRE=[], wireRegion='', wireTopics=new Set(), wireAge=0, wireSort='new', wireLang='';
-/* ISO 639-1 -> the language's own name, so a reader recognises it. The wire runs
-   21 languages across 39 locales; sorting by language groups the coverage that
-   only exists in one press. */
+/* ISO 639-1 -> the language's own name, so a reader recognises it. Since round 9
+   the wire reads 39 languages (69 Google News editions, plus GDELT and BBC World
+   Service for Persian, Urdu, Swahili and Amharic); sorting by language groups the
+   coverage that only exists in one press. */
 var LANG_NAME={en:'English',es:'Español',pt:'Português',fr:'Français',de:'Deutsch',
   it:'Italiano',nl:'Nederlands',sv:'Svenska',no:'Norsk',da:'Dansk',fi:'Suomi',
   pl:'Polski',ru:'Русский',uk:'Українська',tr:'Türkçe',el:'Ελληνικά',he:'עברית',
   ar:'العربية',ja:'日本語',ko:'한국어',zh:'中文',id:'Bahasa Indonesia',
-  hi:'हिन्दी',th:'ไทย',vi:'Tiếng Việt',cs:'Čeština',hu:'Magyar',ro:'Română'};
+  hi:'हिन्दी',th:'ไทย',vi:'Tiếng Việt',cs:'Čeština',hu:'Magyar',ro:'Română',
+  sr:'Srpski',bn:'বাংলা',ta:'தமிழ்',te:'తెలుగు',ml:'മലയാളം',mr:'मराठी',
+  ur:'اردو',fa:'فارسی',sw:'Kiswahili',am:'አማርኛ',ms:'Bahasa Melayu',tl:'Filipino'};
 function langName(c){ return c?(LANG_NAME[c]||c.toUpperCase()):'Unspecified'; }
 var LENSES=null, LENS_STATUS=null, lensISO='';
 var fKind=new Set(), fTrigger=new Set(), fScale=new Set(),

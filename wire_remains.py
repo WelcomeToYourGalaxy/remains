@@ -5,7 +5,7 @@ wire_remains.py  --  builds wire.json for the Unearthings Wire.
 
 RUN ENVIRONMENT: GitHub Actions (scheduled), NOT the build sandbox.
 OUTPUT: wire.json -- a TOP-LEVEL JSON ARRAY of
-        {name, title, link, date, sig, snippet, iso, region, topic}
+        {name, title, link, date, sig, topic, lang, [snippet], [iso], [region]}
 The map checks Array.isArray(...), so the output MUST be an array, not an object.
 
 Sibling of wire_harvest.py in the projects repo. Same two transports, both already
@@ -51,7 +51,8 @@ UA = {"User-Agent": "remains-map-wire/1.0 (+%s)" % CONTACT}
 WIRE_OUT = "wire.json"
 MAX_AGE_DAYS = int(os.environ.get("WIRE_MAX_AGE_DAYS", "90"))
 BUDGET_MIN = int(os.environ.get("WIRE_BUDGET_MIN", "80"))
-PER_QUERY = int(os.environ.get("WIRE_PER_QUERY", "20"))
+PER_QUERY = int(os.environ.get("WIRE_PER_QUERY", "100"))
+MAX_ITEMS = int(os.environ.get("WIRE_MAX_ITEMS", "4000"))
 
 _NET = {"gnews_ok": 0, "gnews_empty": 0, "gdelt_ok": 0, "gdelt_fail": 0,
         "feed_ok": 0, "feed_empty": 0}
@@ -66,53 +67,186 @@ def _flag(m):
 # ---------------------------------------------------------------------------
 # TOPIC VOCABULARY
 # ---------------------------------------------------------------------------
+# _fold() makes spelling differences match. It strips accents from Latin, Greek
+# and Cyrillic letters (so "exhumación" matches "exhumacion"), and the vowel marks
+# of Arabic and Hebrew, but it leaves every other script whole. The old version
+# stripped all combining marks and the ALLOW list held only romanised forms
+# ("ostanki", "rufat bashariya"), so no headline written in Cyrillic, Arabic,
+# Hebrew, Japanese or Korean script could ever match: those locales fetched 100
+# stories a run and kept none. Round 9 fixed both.
+_FOLD_MAP = str.maketrans({
+    "ı": "i", "ł": "l", "ø": "o", "æ": "ae", "đ": "d", "ß": "ss",
+    "\u00ad": None,                      # soft hyphen (Norwegian press uses it)
+    "\u200c": " ", "\u200d": None,       # Persian zero-width non-joiner -> space
+    "\u0640": None,                      # Arabic tatweel
+    "أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه",
+    "ک": "ك", "ی": "ي", "ۀ": "ه",          # Persian/Urdu letters -> one form
+})
+
+
+def _strip_mark(base, mark):
+    o = ord(mark)
+    return (base < 0x0530                       # Latin, Greek, Cyrillic, Armenian
+            or 0x0591 <= o <= 0x05C7            # Hebrew points
+            or 0x064B <= o <= 0x065F or o == 0x0670)   # Arabic harakat
+
+
 def _fold(s):
-    """Lowercase and strip accents so multilingual terms match reliably."""
+    """Lowercase; strip accents where spelling varies; keep other scripts whole."""
     s = unicodedata.normalize("NFKD", str(s or "").lower())
-    return "".join(c for c in s if not unicodedata.combining(c))
+    out, base = [], 0
+    for c in s:
+        if unicodedata.combining(c):
+            if _strip_mark(base, c):
+                continue
+        else:
+            base = ord(c)
+        out.append(c)
+    return unicodedata.normalize("NFC", "".join(out)).translate(_FOLD_MAP)
 
 
-# An item must contain at least one of these to be on-topic.
-ALLOW = [
-    # English
-    "human remains", "skeletal remains", "ancestral remains", "burial ground",
-    "burial site", "burial grounds", "unmarked grave", "unmarked graves",
-    "mass grave", "mass graves", "exhumation", "exhumed", "disinterment",
-    "reburial", "reburied", "repatriation", "repatriate", "repatriated",
-    "nagpra", "ancestral burial", "graveyard", "cemetery relocation",
-    "cemetery removal", "grave desecration", "desecration of graves",
-    "funerary objects", "remains returned", "return of remains",
-    "residential school burial", "unmarked burial", "ossuary", "necropolis",
-    "potter's field", "burial place", "grave robbing", "grave looting",
-    "looted graves", "tomb looting", "bones returned", "ancestors returned",
-    # Spanish / Portuguese
-    "restos humanos", "fosa comun", "fosas comunes", "exhumacion", "exhumaciones",
-    "cementerio", "sepultura", "sepulturas", "restos oseos", "osamentas",
-    "restos mortais", "cemiterio", "exumacao", "vala comum",
-    "desaparecidos", "restitucion de restos",
-    # French
-    "restes humains", "fosse commune", "fosses communes", "exhumation",
-    "cimetiere", "sepulture", "ossements", "restitution des restes",
-    # German / Dutch
-    "menschliche uberreste", "massengrab", "graberfeld", "friedhof",
-    "exhumierung", "gebeine", "ruckfuhrung menschlicher",
-    "menselijke resten", "massagraf", "begraafplaats", "opgraving",
-    # Italian
-    "resti umani", "fossa comune", "cimitero", "esumazione",
-    # Nordic / Polish / Ukrainian / Russian
-    "kvarlevor", "massgrav", "gravplats", "menneskelige levninger",
-    "szczatki ludzkie", "masowy grob", "cmentarz", "ekshumacja",
-    "ludski zalyshky", "masove pokhovannia", "ostanki",
-    # Turkish / Arabic / Indonesian / Japanese / Chinese
-    "insan kalintilari", "toplu mezar", "mezarlik",
-    "rufat bashariya", "maqbara jamaeia",
-    "kerangka manusia", "kuburan massal", "pemakaman",
-    "ikotsu", "iseki", "yizhi", "muzang", "wanrenkeng",
-]
-ALLOW = [_fold(a) for a in ALLOW]
+def _keep(s):
+    """Lowercase only, accents kept. For Vietnamese, where the accents ARE the
+    word: folded, "hài cốt" (remains) would match "hai cột" (two pillars)."""
+    return unicodedata.normalize("NFC", str(s or "").lower())
+
+
+# An item must contain at least one of these to be on-topic. Grouped by language
+# so each story can be stamped with the language whose words it actually uses.
+# A term in <angle brackets> must stand as a whole word (it is too short to match
+# safely inside other words); every other term matches anywhere.
+#
+# Round 9 added the native-script words for the languages the wire missed. Each was
+# checked against live Google News results in that language, against Wikidata's
+# labels for "mass grave", "exhumation", "cemetery", "human skeleton" and
+# "reburial", or against that language's Wikipedia. No word for "missing" or "the
+# disappeared" was added in any language: this wire does not search for them.
+ALLOW_BY_LANG = {
+    "en": ["human remains", "skeletal remains", "ancestral remains", "burial ground",
+           "burial site", "burial grounds", "unmarked grave", "unmarked graves",
+           "mass grave", "mass graves", "exhumation", "exhumed", "disinterment",
+           "reburial", "reburied", "repatriation", "repatriate", "repatriated",
+           "nagpra", "ancestral burial", "graveyard", "cemetery relocation",
+           "cemetery removal", "grave desecration", "desecration of graves",
+           "funerary objects", "remains returned", "return of remains",
+           "residential school burial", "unmarked burial", "ossuary", "necropolis",
+           "potter's field", "burial place", "grave robbing", "grave looting",
+           "looted graves", "tomb looting", "bones returned", "ancestors returned"],
+    "es": ["restos humanos", "fosa comun", "fosas comunes", "exhumacion", "exhumaciones",
+           "cementerio", "sepultura", "sepulturas", "restos oseos", "osamentas",
+           "desaparecidos", "restitucion de restos"],
+    "pt": ["restos mortais", "cemiterio", "exumacao", "exumacoes", "vala comum",
+           "valas comuns", "ossada", "ossadas"],
+    "fr": ["restes humains", "fosse commune", "fosses communes", "exhumation",
+           "cimetiere", "sepulture", "ossements", "restitution des restes"],
+    "de": ["menschliche uberreste", "massengrab", "graberfeld", "friedhof",
+           "exhumierung", "gebeine", "ruckfuhrung menschlicher"],
+    "nl": ["menselijke resten", "massagraf", "begraafplaats", "opgraving"],
+    "it": ["resti umani", "fossa comune", "cimitero", "esumazione"],
+    "sv": ["kvarlevor", "massgrav", "gravplats", "gravfalt", "kyrkogard", "benrester"],
+    "no": ["menneskelige levninger", "massegrav", "kirkegard", "gravfelt", "skjelett",
+           "gravsted"],
+    "da": ["menneskelige rester", "massegrav", "kirkegard", "skelet", "knogler",
+           "gravplads"],
+    "fi": ["ihmisen jaanteet", "jaanteet", "joukkohauta", "joukkohaud", "hautausmaa",
+           "luuranko", "luurangon"],
+    "pl": ["szczatki ludzkie", "szczatki", "masowy grob", "masowe groby", "cmentarz",
+           "ekshumacja", "ekshumacj", "pochowek", "cmentarzysk"],
+    "cs": ["lidske ostatky", "ostatky", "hromadny hrob", "exhumac", "hrbitov",
+           "kostry", "kostra", "lidske kosti"],
+    "hu": ["emberi maradvany", "tomegsir", "exhumal", "temeto", "csontvaz"],
+    "ro": ["ramasite umane", "ramasitele", "groapa comuna", "gropi comune", "exhumar",
+           "cimitir", "osemint", "reinhumar"],
+    "sr": ["posmrtni ostaci", "posmrtnih ostataka", "masovna grobnica",
+           "masovne grobnice", "ekshumacij", "grobl",
+           "посмртни остаци", "посмртних остатака", "масовна гробница",
+           "ексхумациј", "гробљ"],
+    "ru": ["останки", "эксгумац", "перезахорон", "массовое захоронение",
+           "массовых захоронений", "захоронени", "кладбищ", "могильник", "ostanki"],
+    "uk": ["останки", "ексгумац", "ексгумув", "перепохов", "масове поховання",
+           "масового поховання", "поховання", "кладовищ", "цвинтар",
+           "ludski zalyshky", "masove pokhovannia"],
+    "el": ["ανθρωπινα λειψανα", "λειψανα", "ανθρωπινα οστα", "<οστα>", "<οστων>",
+           "ομαδικος ταφος", "ομαδικου ταφου", "ομαδικοι ταφοι", "εκταφη",
+           "εκταφης", "νεκροταφει"],
+    "tr": ["insan kalintilari", "insan kemik", "toplu mezar", "mezarlik", "mezarlar",
+           "iskelet", "kafatas", "mezar nakl"],
+    "ar": ["رفات", "مقبره جماعيه", "مقابر جماعيه", "عظام بشريه", "هياكل عظميه",
+           "هيكل عظمي", "نبش قبر", "نبش القبور", "نبش المقابر", "اعاده دفن",
+           "استخراج رفات", "استخراج الجثث", "مقبره", "مقابر",
+           "rufat bashariya", "maqbara jamaeia"],
+    "he": ["עצמות אדם", "שרידי אדם", "שרידים אנושיים", "קבר אחים", "קברי אחים",
+           "בית קברות", "בית הקברות", "בתי קברות", "מערת קבורה", "קבורה מחדש",
+           "גלוסקמ", "אקסהומציה", "הוצאה מהקבר"],
+    "fa": ["گور دسته جمعي", "گورهاي دسته جمعي", "گورستان", "ارامستان", "نبش قبر",
+           "بقاياي اجساد", "بقاياي انساني", "خاكسپاري مجدد", "استخوان هاي انسان"],
+    "ur": ["اجتماعي قبر", "اجتماعي قبريں", "قبرستان", "انساني باقيات", "ڈھانچہ",
+           "ڈھانچے", "قبر كشائي"],
+    "hi": ["मानव अवशेष", "मानव कंकाल", "नरकंकाल", "नर कंकाल", "कंकाल",
+           "सामूहिक कब्र", "कब्रिस्तान", "कब्रगाह", "श्मशान"],
+    "bn": ["কঙ্কাল", "নরকঙ্কাল", "গণকবর", "কবরস্থান", "দেহাবশেষ", "শ্মশান"],
+    "ta": ["எலும்புக்கூடு", "எலும்புக்கூடுகள்", "மனித எச்சங்கள்", "மனித எலும்பு",
+           "புதைகுழி", "மயானம்", "கல்லறை", "இடுகாடு", "சுடுகாடு"],
+    "te": ["అస్థిపంజర", "సామూహిక సమాధి", "సమాధులు", "శ్మశాన"],
+    "ml": ["അസ്ഥികൂട", "ശ്മശാന", "കല്ലറ", "മനുഷ്യ അവശിഷ്ട"],
+    "mr": ["मानवी सांगाडा", "मानवी अवशेष", "स्मशान", "दफनभूमी", "कबरस्तान"],
+    "sw": ["makaburi ya halaiki", "kaburi la halaiki", "mabaki ya binadamu",
+           "mifupa ya binadamu", "mafuvu", "<fuvu>", "kuzikwa upya", "kufukuliwa",
+           "makaburi"],
+    "am": ["የጅምላ መቃብር", "መቃብር", "አጽም", "አፅም"],
+    "th": ["โครงกระดูก", "กระดูกมนุษย์", "หลุมศพ", "สุสาน", "ขุดศพ", "ป่าช้า", "ฝังศพ"],
+    "tl": ["mga labi", "libingan", "sementeryo", "simenteryo", "kalansay"],
+    "ms": ["rangka manusia", "tanah perkuburan", "perkuburan", "<kubur>",
+           "tengkorak manusia", "tulang manusia"],
+    "id": ["kerangka manusia", "kuburan massal", "pemakaman", "ekshumasi",
+           "pemindahan makam", "relokasi makam", "tulang manusia"],
+    "ja": ["人骨", "遺骨", "集団墓地", "集団埋葬", "改葬", "墓地", "埋葬", "墳墓",
+           "ikotsu", "iseki"],
+    "ko": ["유해 발굴", "유해발굴", "유해 봉환", "유해봉환", "유해 송환", "전사자 유해",
+           "유해 감식", "유골", "집단 매장", "집단매장", "암매장", "공동묘지", "매장지"],
+    "zh": ["遗骸", "遺骸", "遗骨", "遺骨", "尸骨", "屍骨", "骸骨", "人骨", "万人坑",
+           "萬人坑", "乱葬岗", "亂葬崗", "迁坟", "遷墳", "迁葬", "遷葬", "公墓", "墓地",
+           "墓葬", "坟场", "墳場", "yizhi", "muzang", "wanrenkeng"],
+}
+# Vietnamese is matched with its accents on (see _keep).
+ALLOW_EXACT = {
+    "vi": ["hài cốt", "mộ tập thể", "quy tập", "cải táng", "nghĩa trang", "nghĩa địa",
+           "bốc mộ", "xương người", "di cốt"],
+}
+
+
+def _compile_terms(terms, fold):
+    plain, words = [], []
+    for t in terms:
+        if t.startswith("<") and t.endswith(">"):
+            words.append(re.compile(r"(?<!\w)" + re.escape(fold(t[1:-1])) + r"(?!\w)"))
+        else:
+            plain.append(fold(t))
+    return plain, words
+
+
+_ALLOW_C = {k: _compile_terms(v, _fold) for k, v in ALLOW_BY_LANG.items()}
+_ALLOW_X = {k: _compile_terms(v, _keep) for k, v in ALLOW_EXACT.items()}
+ALLOW = [t for p, _ in _ALLOW_C.values() for t in p]      # kept for other scripts
+
+
+def langs_matched(text):
+    """Languages whose ALLOW words appear in the text, in table order."""
+    t, k, out = _fold(text), _keep(text), []
+    for lang, (plain, words) in _ALLOW_C.items():
+        if any(a in t for a in plain) or any(w.search(t) for w in words):
+            out.append(lang)
+    for lang, (plain, words) in _ALLOW_X.items():
+        if any(a in k for a in plain) or any(w.search(k) for w in words):
+            out.append(lang)
+    return out
+
 
 # Discovery spectacle + crime reporting: the two things that would otherwise
 # swamp this wire. Blocked even when an ALLOW term is present.
+# Round 9 added crime words for the new languages: the words for a murderer, a
+# murder case or a suspect, not the word for killing, which would also block
+# reporting on massacres and the mass graves they left.
 BLOCK = [
     "stunning discovery", "incredible discovery", "amazing discovery",
     "archaeologists stunned", "archaeologists amazed", "shocked archaeologists",
@@ -125,18 +259,31 @@ BLOCK = [
     "pet cemetery", "cemetery vandalised car", "zombie", "halloween",
     "video game", "netflix", "tv series", "movie review", "box office",
     "horoscope", "recipe", "football", "premier league", "nba", "nfl",
+    # Round 9, new languages
+    "убийца", "подозреваем", "вбивця", "підозрюван", "δολοφον",
+    "殺人事件", "死体遺棄", "容疑者", "살인 사건", "살인사건", "시신 유기", "용의자", "피의자",
+    "凶杀案", "兇殺案", "命案", "嫌疑人", "嫌犯", "凶手", "兇手",
+    "רצח", "החשוד", "جريمه قتل", "المشتبه به", "القاتل", "قاتل", "مظنون",
+    "हत्यारोपी", "हत्या के आरोपी", "हत्यारा", "हत्यारे", "मर्डर", "খুনি", "খুনের",
+    "கொலையாளி", "கொலை வழக்கு", "హంతకుడు", "హత్య కేసు", "കൊലപാതക", "मारेकरी", "खुनाचा",
+    "giết người", "nghi phạm", "hung thủ", "án mạng", "ฆาตกร", "ผู้ต้องสงสัย",
+    "suspek", "pinatay", "dibunuh", "pembunuhan", "tersangka", "cinayet", "zanli",
+    "vrazd", "<vrah>", "gyilkos", "<crima>", "ubistv", "убиств", "ubic", "<drap>",
+    "mistenkt", "<murha>",
+    "skeleton in the closet",
 ]
-BLOCK = [_fold(b) for b in BLOCK]
+_BLOCK_PLAIN, _BLOCK_WORDS = _compile_terms(BLOCK, _fold)
+_BLOCK_X = [_keep(b) for b in BLOCK]
 
 
 def matches(text):
-    t = _fold(text)
-    return any(a in t for a in ALLOW)
+    return bool(langs_matched(text))
 
 
 def blocked(text):
-    t = _fold(text)
-    return any(b in t for b in BLOCK)
+    t, k = _fold(text), _keep(text)
+    return (any(b in t for b in _BLOCK_PLAIN) or any(w.search(t) for w in _BLOCK_WORDS)
+            or any(b in k for b in _BLOCK_X))
 
 
 # Significance tiers -- what the map surfaces first. Not a truth claim, a triage.
@@ -303,6 +450,52 @@ _COUNTRY = {
  "MA": ["morocco", "moroccan"], "DZ": ["algeria"], "TN": ["tunisia"],
  "LY": ["libya"], "EG": ["egypt", "egyptian"],
 }
+# Country names in the languages the wire reads. Before round 9 only English names
+# were here, so most non-English stories carried no country at all (326 of 410).
+# Latin-script stems ending in "*" match the start of a word ("polsk*" finds
+# "polska", "polskie"); other scripts match anywhere unless written as a pattern
+# with "re:". Arabic "مصر" (Egypt) needs a pattern: the same letters begin
+# "مصرع" (death) and "مصرف" (bank).
+_COUNTRY_NATIVE = {
+ "ES": ["espana"], "US": ["estados unidos", "etats-unis", "美国", "美國", "미국"],
+ "BR": ["brasil"], "DE": ["deutschland", "allemagne", "alemania", "niemc*", "duitsland",
+        "germania", "tyskland", "ドイツ", "德国", "德國", "독일"],
+ "AT": ["osterreich"], "CH": ["schweiz", "suisse", "svizzera"], "IT": ["italia"],
+ "NL": ["nederland"], "BE": ["belgie", "belgique"], "PL": ["polsk*", "polsce", "pologne"],
+ "FR": ["frankreich", "francia"], "MA": ["maroc", "marruecos", "re:(?<!\\w)[وبل]?المغرب"],
+ "DZ": ["algerie", "الجزائر"], "TN": ["تونس"], "LY": ["ليبيا"],
+ "SE": ["sverige"], "NO": ["norge"], "DK": ["danmark"], "FI": ["suomi", "suomen"],
+ "CZ": ["cesk*", "cesko"], "HU": ["magyarorszag*"], "RS": ["srbij*", "србиј"],
+ "BA": ["bosn*", "босн"], "XK": ["kosov*", "косов"], "HR": ["hrvatsk*"],
+ "RU": ["росси", "росія", "росії", "россия"], "UA": ["украин", "україн"],
+ "BY": ["беларус", "білорус"], "GR": ["ελλαδ"], "CY": ["κυπρ"],
+ "TR": ["turkiye"], "JP": ["日本", "일본"], "KR": ["韓国", "韩国", "韓國", "한국"],
+ "KP": ["北朝鮮", "朝鲜", "북한"], "CN": ["中国", "中國", "중국"], "TW": ["台湾", "台灣", "대만"],
+ "IL": ["ישראל", "اسرائيل"], "PS": ["עזה", "غزه", "فلسطين", "الضفه الغربيه"],
+ "LB": ["לבנון", "لبنان"], "EG": ["re:(?<!\\w)[وبل]?مصر(?![\\u0621-\\u064A])", "مصري"],
+ "SY": ["سوريا", "سوريه", "السوري"], "IQ": ["العراق", "عراق"], "YE": ["اليمن"],
+ "SD": ["السودان"], "JO": ["الاردن"], "SA": ["السعوديه"], "IR": ["ايران"],
+ "AF": ["افغانستان"], "PK": ["پاكستان", "पाकिस्तान"],
+ "IN": ["भारत", "ভারত", "இந்தியா", "భారత", "ഇന്ത്യ", "بھارت"],
+ "BD": ["বাংলাদেশ", "बांग्लादेश"], "NP": ["नेपाल"], "LK": ["இலங்கை", "శ్రీలంక", "யாழ்ப்பாண"],
+ "ET": ["ኢትዮጵያ", "ትግራይ"], "VN": ["viet nam"], "TH": ["ไทย"], "KH": ["กัมพูชา", "campuchia"],
+ "MM": ["เมียนมา", "พม่า"], "PH": ["pilipinas"],
+}
+
+
+def _native_rx(pat):
+    if pat.startswith("re:"):
+        return re.compile(pat[3:])
+    if re.match(r"^[a-z .\-]+\*?$", pat):
+        star = pat.endswith("*")
+        return re.compile(r"(?<![a-z])" + re.escape(pat.rstrip("*"))
+                          + ("" if star else r"(?![a-z])"))
+    return re.compile(re.escape(_fold(pat)))
+
+
+_COUNTRY_NATIVE_RX = {iso: [_native_rx(p) for p in pats]
+                      for iso, pats in _COUNTRY_NATIVE.items()}
+
 _GLOBAL_HINT = ["united nations", " un ", "unesco", "european union", "icmp",
                 "international criminal court", "worldwide", "global"]
 
@@ -393,6 +586,9 @@ def _geo_tag(text):
     for iso, aliases in _COUNTRY.items():
         if any(_word_in(a.strip(), t) for a in aliases):
             hits.append(iso)
+    for iso, rxs in _COUNTRY_NATIVE_RX.items():
+        if iso not in hits and any(r.search(t) for r in rxs):
+            hits.append(iso)
     if len(hits) == 1:
         return hits[0], ""
     if not hits and any(g in t for g in _GLOBAL_HINT):
@@ -439,23 +635,40 @@ def _parse_rss(raw):
     return out
 
 
-def _feed_items(url):
-    try:
-        raw = _http(url)
-    except Exception as e:
-        print("    feed failed: %s (%s)" % (url[:70], str(e)[:50]))
+def _feed_items(url, retries=0):
+    """Fetch and parse a feed. Each item carries the feed's declared language as
+    _chlang. On a refusal (429, 503) or timeout, wait and try again `retries` times."""
+    raw = None
+    for attempt in range(retries + 1):
+        try:
+            raw = _http(url)
+            break
+        except Exception as e:
+            print("    feed failed: %s (%s)" % (url[:70], str(e)[:50]))
+            if attempt < retries:
+                time.sleep(15 * (attempt + 1))
+    if raw is None:
         return []
+    chlang = ""
+    m = re.search(rb"<language>\s*([A-Za-z_-]+)\s*</language>", raw[:4000])
+    if m:
+        chlang = m.group(1).decode("ascii", "ignore")
+    items = None
     if _HAVE_FP:
         try:
             d = feedparser.parse(raw)
-            return [{"title": e.get("title", ""), "link": e.get("link", ""),
-                     "summary": e.get("summary", ""),
-                     "published": e.get("published", e.get("updated", "")),
-                     "parsed": e.get("published_parsed") or e.get("updated_parsed")}
-                    for e in (d.entries or [])]
+            items = [{"title": e.get("title", ""), "link": e.get("link", ""),
+                      "summary": e.get("summary", ""),
+                      "published": e.get("published", e.get("updated", "")),
+                      "parsed": e.get("published_parsed") or e.get("updated_parsed")}
+                     for e in (d.entries or [])]
         except Exception:
-            pass
-    return _parse_rss(raw.decode("utf-8", "replace"))
+            items = None
+    if items is None:
+        items = _parse_rss(raw.decode("utf-8", "replace"))
+    for it in items:
+        it["_chlang"] = chlang
+    return items
 
 
 def _when(it):
@@ -488,69 +701,129 @@ def _too_old(date_iso):
 
 
 # --- Google News RSS --------------------------------------------------------
-_GNEWS_LOCALE = {
-    "US": ("en-US", "US"), "GB": ("en-GB", "GB"), "CA": ("en-CA", "CA"),
-    "AU": ("en-AU", "AU"), "NZ": ("en-NZ", "NZ"), "IE": ("en-IE", "IE"),
-    "ZA": ("en-ZA", "ZA"), "IN": ("en-IN", "IN"), "MX": ("es-419", "MX"),
-    "ES": ("es", "ES"), "AR": ("es-419", "AR"), "CO": ("es-419", "CO"),
-    "CL": ("es-419", "CL"), "PE": ("es-419", "PE"), "GT": ("es-419", "GT"),
-    "BR": ("pt-BR", "BR"), "PT": ("pt-PT", "PT"), "FR": ("fr", "FR"),
-    "DE": ("de", "DE"), "AT": ("de", "AT"), "CH": ("de", "CH"),
-    "IT": ("it", "IT"), "NL": ("nl", "NL"), "BE": ("nl", "BE"),
-    "PL": ("pl", "PL"), "UA": ("uk", "UA"), "RU": ("ru", "RU"),
-    "TR": ("tr", "TR"), "GR": ("el", "GR"), "SE": ("sv", "SE"),
-    "NO": ("no", "NO"), "DK": ("da", "DK"), "FI": ("fi", "FI"),
-    "ID": ("id", "ID"), "JP": ("ja", "JP"), "KR": ("ko", "KR"),
-    "PH": ("en-PH", "PH"), "IL": ("he", "IL"), "EG": ("ar", "EG"),
-}
+# One row per Google News edition: (label, hl, gl, ceid, query language).
+# Every row was tried from the build workspace on 24 December 2026 and returned
+# stories in its own language. Editions that do not exist were left out: Google
+# answers Swahili, Amharic, Persian and Urdu requests with an English feed, and a
+# Danish request with the Norwegian one. The English editions for Ethiopia and
+# Pakistan returned the same stories as other editions (a run kept 1 and 3 of
+# 100), and the Danish row kept none, so all three were removed in round 9.
+# Danish words stay in ALLOW for stories that arrive through GDELT.
+# Filipino has no edition of its own, but a Filipino query on the Philippine
+# edition returns Filipino-language stories, so it runs as its own row.
+_GNEWS_EDITIONS = [
+    # English
+    ("US", "en-US", "US", "US:en", "en"), ("GB", "en-GB", "GB", "GB:en", "en"),
+    ("CA", "en-CA", "CA", "CA:en", "en"), ("AU", "en-AU", "AU", "AU:en", "en"),
+    ("NZ", "en-NZ", "NZ", "NZ:en", "en"), ("IE", "en-IE", "IE", "IE:en", "en"),
+    ("ZA", "en-ZA", "ZA", "ZA:en", "en"), ("IN", "en-IN", "IN", "IN:en", "en"),
+    ("PH", "en-PH", "PH", "PH:en", "en"), ("KE", "en-KE", "KE", "KE:en", "en"),
+    ("NG", "en-NG", "NG", "NG:en", "en"), ("GH", "en-GH", "GH", "GH:en", "en"),
+    ("TZ", "en-TZ", "TZ", "TZ:en", "en"), ("UG", "en-UG", "UG", "UG:en", "en"),
+    ("ZW", "en-ZW", "ZW", "ZW:en", "en"), ("BW", "en-BW", "BW", "BW:en", "en"),
+    ("NA", "en-NA", "NA", "NA:en", "en"), ("SG", "en-SG", "SG", "SG:en", "en"),
+    ("MY", "en-MY", "MY", "MY:en", "en"),
+    # Spanish, Portuguese
+    ("MX", "es-419", "MX", "MX:es-419", "es"), ("ES", "es", "ES", "ES:es", "es"),
+    ("AR", "es-419", "AR", "AR:es-419", "es"), ("CO", "es-419", "CO", "CO:es-419", "es"),
+    ("CL", "es-419", "CL", "CL:es-419", "es"), ("PE", "es-419", "PE", "PE:es-419", "es"),
+    ("GT", "es-419", "GT", "GT:es-419", "es"),
+    ("BR", "pt-BR", "BR", "BR:pt-419", "pt"), ("PT", "pt-PT", "PT", "PT:pt-150", "pt"),
+    # Rest of Europe
+    ("FR", "fr", "FR", "FR:fr", "fr"), ("DE", "de", "DE", "DE:de", "de"),
+    ("AT", "de", "AT", "AT:de", "de"), ("CH", "de", "CH", "CH:de", "de"),
+    ("IT", "it", "IT", "IT:it", "it"), ("NL", "nl", "NL", "NL:nl", "nl"),
+    ("BE", "nl", "BE", "BE:nl", "nl"), ("PL", "pl", "PL", "PL:pl", "pl"),
+    ("CZ", "cs", "CZ", "CZ:cs", "cs"), ("HU", "hu", "HU", "HU:hu", "hu"),
+    ("RO", "ro", "RO", "RO:ro", "ro"), ("RS", "sr", "RS", "RS:sr", "sr"),
+    ("GR", "el", "GR", "GR:el", "el"), ("SE", "sv", "SE", "SE:sv", "sv"),
+    ("NO", "no", "NO", "NO:no", "no"), ("FI", "fi", "FI", "FI:fi", "fi"),
+    ("UA", "uk", "UA", "UA:uk", "uk"),
+    ("RU", "ru", "RU", "RU:ru", "ru"), ("TR", "tr", "TR", "TR:tr", "tr"),
+    # Middle East
+    ("IL", "he", "IL", "IL:he", "he"), ("EG", "ar", "EG", "EG:ar", "ar"),
+    ("SA", "ar", "SA", "SA:ar", "ar"), ("AE", "ar", "AE", "AE:ar", "ar"),
+    ("LB", "ar", "LB", "LB:ar", "ar"),
+    # South Asia
+    ("IN-hi", "hi", "IN", "IN:hi", "hi"), ("IN-bn", "bn", "IN", "IN:bn", "bn"),
+    ("BD", "bn", "BD", "BD:bn", "bn"), ("IN-ta", "ta", "IN", "IN:ta", "ta"),
+    ("IN-te", "te", "IN", "IN:te", "te"), ("IN-ml", "ml", "IN", "IN:ml", "ml"),
+    ("IN-mr", "mr", "IN", "IN:mr", "mr"),
+    # East and Southeast Asia
+    ("CN", "zh-CN", "CN", "CN:zh-Hans", "zh"), ("TW", "zh-TW", "TW", "TW:zh-Hant", "zh"),
+    ("HK", "zh-HK", "HK", "HK:zh-Hant", "zh"), ("JP", "ja", "JP", "JP:ja", "ja"),
+    ("KR", "ko", "KR", "KR:ko", "ko"), ("VN", "vi", "VN", "VN:vi", "vi"),
+    ("TH", "th", "TH", "TH:th", "th"), ("ID", "id", "ID", "ID:id", "id"),
+    ("MY-ms", "ms", "MY", "MY:ms", "ms"), ("PH-fil", "fil", "PH", "PH:fil", "tl"),
+]
 # Query per language. Kept short: Google News drops long boolean strings.
+# Words that pull in a different subject were left out of the query even where
+# they stay in ALLOW: Marathi "सांगाडा" alone also means a steel frame, Japanese
+# "墓地" alone brings city notices about cemetery plots.
 _GNEWS_Q = {
     "en": '("human remains" OR "burial ground" OR "mass grave" OR repatriation OR exhumation)',
     "es": '("restos humanos" OR "fosa comun" OR exhumacion OR cementerio)',
-    "pt": '("restos mortais" OR "vala comum" OR exumacao OR cemiterio)',
+    "pt": '("restos mortais" OR "vala comum" OR exumacao OR cemiterio OR ossada)',
     "fr": '("restes humains" OR "fosse commune" OR exhumation OR sepulture)',
     "de": '("menschliche Überreste" OR Massengrab OR Exhumierung OR Gräberfeld)',
     "it": '("resti umani" OR "fossa comune" OR esumazione OR cimitero)',
     "nl": '("menselijke resten" OR massagraf OR opgraving OR begraafplaats)',
     "pl": '("szczątki ludzkie" OR "masowy grób" OR ekshumacja OR cmentarz)',
-    "uk": '("людські залишки" OR "масове поховання" OR ексгумація)',
-    "ru": '("человеческие останки" OR "массовое захоронение" OR эксгумация)',
-    "tr": '("insan kalıntıları" OR "toplu mezar" OR mezarlık)',
-    "el": '("ανθρώπινα λείψανα" OR "ομαδικός τάφος")',
-    "sv": '("mänskliga kvarlevor" OR massgrav OR gravplats)',
-    "no": '("menneskelige levninger" OR massegrav)',
-    "da": '("menneskelige rester" OR massegrav)',
-    "fi": '("ihmisen jäänteet" OR joukkohauta)',
-    "id": '("kerangka manusia" OR "kuburan massal" OR pemakaman)',
-    "ja": '(人骨 OR 遺骨 OR 集団墓地)',
-    "ko": '(유해 OR 집단매장지 OR 봉환)',
-    "he": '("שרידים אנושיים" OR "קבר אחים")',
-    "ar": '("رفات بشرية" OR "مقبرة جماعية")',
+    "cs": '("lidské ostatky" OR "hromadný hrob" OR exhumace OR kostry)',
+    "hu": '("emberi maradványok" OR tömegsír OR exhumálás OR csontváz)',
+    "ro": '("rămășițe umane" OR "groapă comună" OR exhumare OR osemintele)',
+    "sr": '("posmrtni ostaci" OR "masovna grobnica" OR ekshumacija OR "посмртни остаци" OR ексхумација)',
+    "uk": '("людські останки" OR "масове поховання" OR ексгумація OR перепоховання OR останки)',
+    "ru": '("человеческие останки" OR "массовое захоронение" OR эксгумация OR перезахоронение OR останки)',
+    "tr": '("insan kalıntıları" OR "insan kemikleri" OR "toplu mezar" OR mezarlık)',
+    "el": '("ανθρώπινα λείψανα" OR "ομαδικός τάφος" OR εκταφή OR οστά)',
+    "sv": '("mänskliga kvarlevor" OR massgrav OR gravplats OR gravfält)',
+    "no": '("menneskelige levninger" OR massegrav OR kirkegård OR skjelett)',
+    "da": '("menneskelige rester" OR massegrav OR kirkegård OR knogler)',
+    "fi": '("ihmisen jäänteet" OR joukkohauta OR luuranko OR jäänteet)',
+    "id": '("kerangka manusia" OR "kuburan massal" OR pemakaman OR ekshumasi)',
+    "ms": '("rangka manusia" OR "tanah perkuburan" OR kubur OR "tulang manusia")',
+    "tl": '("mga labi" OR sementeryo OR libingan OR kalansay)',
+    "ja": '(人骨 OR 遺骨 OR 集団墓地 OR 改葬 OR 埋葬)',
+    "ko": '("유해 발굴" OR 유해발굴 OR 유골 OR 암매장 OR "유해 봉환")',
+    "zh": '(遗骸 OR 遺骸 OR 遗骨 OR 遺骨 OR 万人坑 OR 萬人坑 OR 尸骨 OR 屍骨)',
+    "vi": '("hài cốt" OR "mộ tập thể" OR "cải táng" OR "quy tập")',
+    "th": '(โครงกระดูก OR กระดูกมนุษย์ OR หลุมศพ OR ขุดศพ)',
+    "he": '("עצמות אדם" OR "קבר אחים" OR "בית קברות" OR "מערת קבורה" OR "שרידי אדם")',
+    "ar": '(رفات OR "مقبرة جماعية" OR "مقابر جماعية" OR "عظام بشرية" OR "نبش القبور")',
+    "hi": '("मानव अवशेष" OR कंकाल OR "सामूहिक कब्र" OR कब्रिस्तान)',
+    "bn": '(কঙ্কাল OR গণকবর OR কবরস্থান OR দেহাবশেষ)',
+    "ta": '(எலும்புக்கூடு OR புதைகுழி OR "மனித எச்சங்கள்" OR மயானம்)',
+    "te": '(అస్థిపంజరం OR "సామూహిక సమాధి" OR సమాధులు OR శ్మశానం)',
+    "ml": '(അസ്ഥികൂടം OR ശ്മശാനം OR കല്ലറ)',
+    "mr": '("मानवी सांगाडा" OR "मानवी अवशेष" OR स्मशान OR दफनभूमी)',
 }
 
 
-def _gnews(iso):
-    hl, gl = _GNEWS_LOCALE.get(iso, ("en-US", "US"))
-    lang = hl.split("-")[0]
-    q = _GNEWS_Q.get(lang, _GNEWS_Q["en"])
-    ceid = "%s:%s" % (gl, lang)
+def _norm_lang(code):
+    """Feed language code -> the two-letter code the map uses."""
+    c = str(code or "").strip().lower().replace("_", "-")
+    c = c.split("-")[0]
+    return {"iw": "he", "nb": "no", "nn": "no", "fil": "tl", "in": "id"}.get(c, c)
+
+
+def _gnews(row):
+    label, hl, gl, ceid, qlang = row
+    q = _GNEWS_Q.get(qlang, _GNEWS_Q["en"])
     url = ("https://news.google.com/rss/search?" + urllib.parse.urlencode(
         {"q": q + " when:%dd" % min(MAX_AGE_DAYS, 90), "hl": hl, "gl": gl,
          "ceid": ceid}))
-    items = _feed_items(url)
+    items = _feed_items(url, retries=2)
     if items:
         _NET["gnews_ok"] += 1
     else:
         _NET["gnews_empty"] += 1
-    # Stamp the language. This wire queries 39 locales in 21 languages, and the
-    # language was previously recoverable only by guessing from the source label.
-    # A reader who wants to know what the Spanish-language press is reporting --
-    # a different set of stories, not a translation of the English ones -- needs
-    # this to be a field.
+    # Take everything the feed returns (Google gives at most 100). Until round 9
+    # only the first 20 were kept, which is why no locale ever showed more.
     out = items[:PER_QUERY]
     for it in out:
-        it["_lang"] = lang
-    return out, "Google News (%s)" % gl
+        it["_qlang"] = qlang
+    return out, "Google News (%s)" % label
 
 
 # --- GDELT DOC 2.0 ---------------------------------------------------------
@@ -562,27 +835,53 @@ _GDELT_QUERIES = [
     '"unmarked graves" (school OR survey OR search)',
     '"ancestral remains" (museum OR university OR returned)',
 ]
+# Languages with no Google News edition of their own. GDELT searches the English
+# translation of what it reads, so an English query with sourcelang: returns
+# stories written in that language; ALLOW then checks the original words.
+_GDELT_LANG_Q = '("mass grave" OR "human remains" OR exhumation OR reburial OR cemetery)'
+_GDELT_LANGS = [("persian", "fa"), ("urdu", "ur"), ("swahili", "sw"),
+                ("amharic", "am"), ("tagalog", "tl")]
+_GDELT_LANGCODE = {"english": "en", "spanish": "es", "portuguese": "pt", "french": "fr",
+                   "german": "de", "italian": "it", "dutch": "nl", "polish": "pl",
+                   "russian": "ru", "ukrainian": "uk", "turkish": "tr", "arabic": "ar",
+                   "hebrew": "he", "persian": "fa", "urdu": "ur", "hindi": "hi",
+                   "bengali": "bn", "tamil": "ta", "telugu": "te", "malayalam": "ml",
+                   "marathi": "mr", "swahili": "sw", "amharic": "am", "chinese": "zh",
+                   "japanese": "ja", "korean": "ko", "vietnamese": "vi", "thai": "th",
+                   "indonesian": "id", "malay": "ms", "tagalog": "tl", "greek": "el",
+                   "czech": "cs", "hungarian": "hu", "romanian": "ro", "serbian": "sr",
+                   "croatian": "hr", "bosnian": "bs", "swedish": "sv", "norwegian": "no",
+                   "danish": "da", "finnish": "fi"}
+# GDELT allows one request every 5 seconds. Every call in the round 8 runs was
+# refused (429) because they came 1 second apart.
+_GDELT_GAP = 6.0
 
 
-def _gdelt(query, days=30, maxrec=40):
+def _gdelt(query, days=30, maxrec=75):
     url = _GDELT + "?" + urllib.parse.urlencode(
         {"query": query, "mode": "ArtList", "format": "json",
          "maxrecords": maxrec, "timespan": "%dd" % days, "sort": "DateDesc"})
-    try:
-        raw = _http(url, timeout=45)
-        data = json.loads(raw.decode("utf-8", "replace"))
-        _NET["gdelt_ok"] += 1
-    except Exception as e:
+    data = None
+    for attempt in range(3):
+        try:
+            raw = _http(url, timeout=45)
+            data = json.loads(raw.decode("utf-8", "replace"))
+            break
+        except Exception as e:
+            print("    gdelt failed: %s" % str(e)[:60])
+            time.sleep(_GDELT_GAP * (attempt + 2))
+    if data is None:
         _NET["gdelt_fail"] += 1
-        print("    gdelt failed: %s" % str(e)[:60])
         return []
+    _NET["gdelt_ok"] += 1
     out = []
     for a in (data.get("articles") or []):
         sd = str(a.get("seendate") or "")
         date = "%s-%s-%s" % (sd[0:4], sd[4:6], sd[6:8]) if len(sd) >= 8 else ""
         out.append({"title": a.get("title", ""), "link": a.get("url", ""),
                     "summary": "", "published": date, "_date": date,
-                    "_src": a.get("domain") or "GDELT"})
+                    "_src": a.get("domain") or "GDELT",
+                    "_chlang": _GDELT_LANGCODE.get(str(a.get("language") or "").lower(), "")})
     return out
 
 
@@ -623,8 +922,47 @@ CURATED = [
     ("Survival International", "https://www.survivalinternational.org/rss"),
 ]
 
+# BBC World Service in languages that have no Google News edition, or whose
+# Google edition is thin. These are general news feeds of 20-45 recent stories, so
+# most runs keep nothing from them; a story on this subject is kept when one
+# appears, and carried forward between runs (see main). Checked 24 December 2026:
+# each answered with current stories in its language. VOA's feeds were also
+# checked and have not been updated since March 2025, so they are not used.
+LANG_FEEDS = [
+    ("BBC Persian", "https://feeds.bbci.co.uk/persian/rss.xml", "fa"),
+    ("BBC Urdu", "https://feeds.bbci.co.uk/urdu/rss.xml", "ur"),
+    ("BBC Swahili", "https://feeds.bbci.co.uk/swahili/rss.xml", "sw"),
+    ("BBC Amharic", "https://feeds.bbci.co.uk/amharic/rss.xml", "am"),
+    ("BBC Arabic", "https://feeds.bbci.co.uk/arabic/rss.xml", "ar"),
+]
+
 
 # ---------------------------------------------------------------------------
+def _same_text(a, b):
+    """Google's snippet is usually just the headline again plus the outlet's name.
+    Leaving it out halves the file the map has to download."""
+    a, b = _fold(a)[:40], _fold(b)[:40]
+    return a.startswith(b[:30]) or b.startswith(a[:30])
+
+
+def _pick_lang(blob, it):
+    """The language a story is written in. The feed's own language wins when its
+    words are in the story; then the language the query was written in; then
+    whichever language's words matched. Locale is never used on its own: Google
+    sends a Danish request the Norwegian feed, and a Filipino query on the
+    Philippine edition brings back both Filipino and English stories."""
+    found = langs_matched(blob)
+    ch = _norm_lang(it.get("_chlang"))
+    q = it.get("_qlang") or ""
+    if ch and ch in found:
+        return ch
+    if q and q in found:
+        return q
+    if found:
+        return found[0]
+    return ch or q or ""
+
+
 def _mk(name, it, topic_default=None):
     title = clean(it.get("title"))
     if not title:
@@ -639,10 +977,12 @@ def _mk(name, it, topic_default=None):
     iso, region = _geo_tag(blob)
     rec = {"name": it.get("_src") or name, "title": title[:220],
            "link": it.get("link") or "", "date": date,
-           "sig": _sig(blob), "snippet": snippet,
-           "topic": topic_default or _topic(blob)}
-    if it.get("_lang"):
-        rec["lang"] = it["_lang"]
+           "sig": _sig(blob), "topic": topic_default or _topic(blob)}
+    if snippet and not _same_text(snippet, title):
+        rec["snippet"] = snippet
+    lang = _pick_lang(blob, it)
+    if lang:
+        rec["lang"] = lang
     if iso:
         rec["iso"] = iso
     if region:
@@ -662,29 +1002,34 @@ def collect():
             return
         seen.add(k); items.append(rec)
 
-    only = os.environ.get("WIRE_ONLY_ISO", "").upper().strip()
-    isos = [only] if only else list(_GNEWS_LOCALE.keys())
+    only = os.environ.get("WIRE_ONLY_ISO", "").strip()
+    rows = [r for r in _GNEWS_EDITIONS if not only or r[0] == only]
 
-    print("== Google News, %d locales ==" % len(isos))
-    for iso in isos:
+    print("== Google News, %d editions ==" % len(rows))
+    for row in rows:
         if time.time() > end:
-            _flag("budget passed during Google News (stopped at %s)" % iso); break
-        got, label = _gnews(iso)
+            _flag("budget passed during Google News (stopped at %s)" % row[0]); break
+        got, label = _gnews(row)
         n0 = len(items)
         for it in got:
             add(_mk(label, it))
-        print("  %-3s %-26s +%d" % (iso, label, len(items) - n0))
-        time.sleep(1.1)
+        print("  %-7s %-26s fetched %-4d kept %d" % (row[0], label, len(got), len(items) - n0))
+        time.sleep(2.0)
 
-    print("== GDELT, %d queries ==" % len(_GDELT_QUERIES))
-    for q in _GDELT_QUERIES:
+    print("== GDELT, %d queries + %d languages ==" % (len(_GDELT_QUERIES), len(_GDELT_LANGS)))
+    gq = [(q, None) for q in _GDELT_QUERIES] + \
+         [("%s sourcelang:%s" % (_GDELT_LANG_Q, name), code) for name, code in _GDELT_LANGS]
+    for q, code in gq:
         if time.time() > end:
             _flag("budget passed during GDELT"); break
         n0 = len(items)
-        for it in _gdelt(q):
+        got = _gdelt(q)
+        for it in got:
+            if code:
+                it["_qlang"] = code
             add(_mk("GDELT", it))
-        print("  %-52s +%d" % (q[:52], len(items) - n0))
-        time.sleep(1.0)
+        print("  %-60s fetched %-4d kept %d" % (q[-60:], len(got), len(items) - n0))
+        time.sleep(_GDELT_GAP)
 
     print("== curated feeds, %d ==" % len(CURATED))
     for name, url in CURATED:
@@ -703,14 +1048,72 @@ def collect():
         print("  %-22s fetched %-4d kept %d" % (name, len(got), kept))
         time.sleep(0.8)
 
+    print("== language feeds, %d ==" % len(LANG_FEEDS))
+    for name, url, code in LANG_FEEDS:
+        if time.time() > end:
+            _flag("budget passed during language feeds"); break
+        got = _feed_items(url, retries=1)
+        n0 = len(items)
+        for it in got:
+            it["_qlang"] = code
+            add(_mk(name, it))
+        if not got:
+            _flag("language feed returned nothing: %s" % name)
+        print("  %-22s fetched %-4d kept %d" % (name, len(got), len(items) - n0))
+        time.sleep(0.8)
+
     return items
+
+
+def _carry_forward(items):
+    """Keep stories from the last wire.json that this run did not fetch again, as
+    long as they are still inside the age window and still pass ALLOW and BLOCK.
+    Feeds only hold their latest stories, and GDELT is often down, so without this
+    a story vanished from the map the moment it scrolled off a feed. Returns how
+    many were carried."""
+    if not os.path.exists(WIRE_OUT):
+        return 0
+    try:
+        prior = json.load(open(WIRE_OUT, encoding="utf-8"))
+    except Exception:
+        return 0
+    if not isinstance(prior, list):
+        return 0
+    seen = {str(r.get("link", "")).split("?")[0].rstrip("/").lower() for r in items}
+    n = 0
+    for r in prior:
+        if not isinstance(r, dict) or not r.get("link") or not r.get("title"):
+            continue
+        k = str(r["link"]).split("?")[0].rstrip("/").lower()
+        if k in seen or not r.get("date") or _too_old(r["date"]):
+            continue
+        blob = r.get("title", "") + " " + (r.get("snippet") or "")
+        if blocked(blob) or not matches(blob):
+            continue
+        if not r.get("iso"):                 # place-tagging improved in round 9
+            iso, region = _geo_tag(blob)
+            if iso:
+                r["iso"] = iso
+                if region:
+                    r["region"] = region
+        if r.get("snippet") and _same_text(r["snippet"], r["title"]):
+            r.pop("snippet", None)
+        seen.add(k); items.append(r); n += 1
+    return n
 
 
 def main():
     t0 = time.time()
     items = collect()
+    fresh = len(items)
+    carried = _carry_forward(items)
     # newest first, high-significance ahead of low within the same day
     items.sort(key=lambda r: (r.get("date") or "", r.get("sig") or 0), reverse=True)
+    # Size limit, not a judgment on content: the newest stories are kept. Google's
+    # links are long and do not compress, so 4,000 stories is about 1 MB to download.
+    if len(items) > MAX_ITEMS:
+        print("  keeping the newest %d of %d stories" % (MAX_ITEMS, len(items)))
+        del items[MAX_ITEMS:]
 
     # anti-wipe: never replace a healthy wire with an empty one
     if len(items) < 5 and os.path.exists(WIRE_OUT):
@@ -733,7 +1136,13 @@ def main():
             by_iso[r["iso"]] = by_iso.get(r["iso"], 0) + 1
         by_topic[r.get("topic", "other")] = by_topic.get(r.get("topic", "other"), 0) + 1
     print("\n=== WIRE DIAGNOSTIC ===")
-    print("  items written:      %d" % len(items))
+    print("  items written:      %d (%d from this run, %d carried from earlier runs)"
+          % (len(items), fresh, carried))
+    by_lang = {}
+    for r in items:
+        by_lang[r.get("lang") or "?"] = by_lang.get(r.get("lang") or "?", 0) + 1
+    print("  by language (%d):   %s" % (len(by_lang), ", ".join(
+        "%s=%d" % kv for kv in sorted(by_lang.items(), key=lambda kv: -kv[1]))))
     print("  geo-tagged:         %d (%d countries)" % (placed, len(by_iso)))
     print("  by topic:           %s" % by_topic)
     print("  transports:         %s" % _NET)

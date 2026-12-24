@@ -778,7 +778,7 @@ outweighs every non-Anglophone country combined — not because more happens the
 because NSW publishes an ArcGIS layer of every permit.
 
 The correction is not a better crawler. It is a different class of source: the news
-wire (already 21 languages across 39 locales), court filings, NGO reporting and UN
+wire (39 languages since round 9), court filings, NGO reporting and UN
 submissions — none of which require a state to have built a database first. The
 portal federations are the largest already-built lever and have not yet completed a
 run; they are where Spain, France, Italy, Brazil, Mexico and Indonesia would come
@@ -1072,7 +1072,8 @@ wire emits, so the remaining 49 were completed by hand.
 
 
 
-Google News RSS across 39 locales in 21 languages, plus GDELT DOC 2.0 — both
+Google News RSS across 69 editions in 35 languages, plus GDELT DOC 2.0 and five BBC World
+Service language feeds (39 languages in all since round 9; see that section) — the first two
 transports already proven in the projects repo's wire. An item must contain a
 human-remains or burial term, and two things are blocked outright:
 
@@ -1631,3 +1632,76 @@ Heritage Resources Act 1999 s.35, 36, 38), Ireland (National Monuments Act 1930 
 s.14 and s.19), Norway (Kulturminneloven §§ 4, 8, 9, 12, 13, 28) and Sweden (Kulturmiljölag
 1988:950 ch. 2). Guides now cover 10 countries. Chile's Ley 17.288 was a candidate, but
 bcn.cl did not answer from the workspace.
+
+## Round 9 (2026-12-24): the wire's missing languages
+
+**What was wrong.** The wire carried 410 stories in 12 languages. Nine Google News editions
+(Ukraine, Russia, Greece, Denmark, Finland, Japan, Korea, Israel, Egypt) fetched 100 stories
+each run and kept none. Two causes in `wire_remains.py`: the topic words for those languages
+were only written in Latin letters ("ostanki", "rufat bashariya"), so no headline in Cyrillic,
+Arabic, Hebrew, Japanese or Korean script could match; and the folding step stripped every
+combining mark, and did not turn Turkish "ı" into "i", so "mezarlık" never matched "mezarlik".
+Each edition was also cut to its first 20 stories. All five GDELT calls were refused (HTTP 429)
+because they came one second apart; GDELT allows one every five seconds.
+
+**What changed.**
+- Folding now strips accents only from Latin, Greek and Cyrillic letters and the vowel marks
+  of Arabic and Hebrew, and leaves other scripts whole. Vietnamese is matched with its accents
+  on, because folded, "hài cốt" (remains) matches "hai cột" (two pillars).
+- `ALLOW` is now grouped by language (`ALLOW_BY_LANG`). New or completed: Russian, Ukrainian,
+  Greek, Turkish, Arabic, Hebrew, Persian, Urdu, Hindi, Bengali, Tamil, Telugu, Malayalam,
+  Marathi, Swahili, Amharic, Thai, Filipino, Malay, Japanese, Korean, Chinese, Vietnamese,
+  Czech, Hungarian, Romanian, Serbian/Croatian/Bosnian, Danish, Norwegian, Finnish. Each word
+  was checked against live Google News results in that language, against Wikidata's labels for
+  "mass grave", "exhumation", "cemetery", "human skeleton" and "reburial", or against that
+  language's Wikipedia (Swahili "makaburi ya halaiki", "mifupa ya binadamu", "kuzikwa upya";
+  Amharic "አፅም"; Persian "نبش قبر", "بقایای اجساد", "خاکسپاری مجدد"; Urdu "اجتماعی قبر").
+  No word for "missing" or "the disappeared" was added in any language.
+- Words left out of a query because they pull in another subject: Marathi "सांगाडा" alone
+  (also a steel frame), Japanese "墓地" alone (city notices about plots), Korean "유해" alone
+  (also means "harmful"), Turkish "iskelet" (software). Greek "οστά" must stand as a whole word
+  ("προστασία" contains the same letters).
+- `BLOCK` gained crime words for the new languages: the words for a murderer, a murder case or
+  a suspect, not the word for killing, which would also block reporting on massacres and the
+  graves they left.
+- Each story is stamped with the language its matching words are in, not the edition's: Google
+  sends a Danish request the Norwegian feed, and a Filipino query on the Philippine edition
+  brings back both Filipino and English stories.
+- Country names in the new languages were added for place-tagging (`_COUNTRY_NATIVE`). Arabic
+  "مصر" (Egypt) is matched as a pattern, because the same letters begin "مصرع" (death).
+- Every story an edition returns is kept (Google gives at most 100). Stories from the last
+  `wire.json` that a run does not fetch again are carried forward while they are under 90 days
+  old and still pass ALLOW and BLOCK, so a story no longer vanishes when it scrolls off a feed
+  or when GDELT is down. The wire keeps the newest 4,000 (about 1 MB; Google's links are long
+  and do not compress). Snippets that only repeat the headline are dropped.
+- GDELT calls are now six seconds apart and retried. Five GDELT queries were added for
+  languages with no Google edition: `sourcelang:persian`, `urdu`, `swahili`, `amharic`,
+  `tagalog`. GDELT timed out from the workspace and the cloud browser on 24 December, so these
+  are not yet confirmed to return anything.
+
+**Editions.** 69 rows in `_GNEWS_EDITIONS`, each tried from the workspace on 24 December and
+returning stories in its own language. New: Arabic for Saudi Arabia, the UAE and Lebanon;
+Chinese for China, Taiwan and Hong Kong; Hindi, Bengali, Tamil, Telugu, Malayalam and Marathi
+for India; Bengali for Bangladesh; Vietnamese, Thai, Malay, Filipino (query on the Philippine
+edition), Czech, Hungarian, Romanian, Serbian; English for Kenya, Nigeria, Ghana, Tanzania,
+Uganda, Zimbabwe, Botswana, Namibia, Singapore and Malaysia.
+
+**Refused or not available.**
+- Google News has no Swahili, Amharic, Persian, Urdu or Danish edition: the first four come
+  back as an English feed, Danish as the Norwegian one. The Denmark row was removed (a run kept
+  none of its stories). The English rows for Ethiopia and Pakistan returned the stories other
+  editions already had (a run kept 1 and 3 of 100) and were removed. Sri Lanka falls back to
+  the US edition and was not added.
+- Bing News RSS returned nothing for any of the four.
+- VOA's Amharic and Swahili feeds answer but have not been updated since March 2025.
+- BBC World Service feeds answer in Persian, Urdu, Swahili, Amharic and Arabic and were added
+  as `LANG_FEEDS`. They are general news, so most runs keep nothing from them; what they do
+  keep is carried forward. BBC also runs Hausa, Somali, Tigrinya, Afaan Oromoo, Pashto, Nepali,
+  Sinhala, Kinyarwanda, Yoruba, Igbo, Burmese, Kyrgyz and Uzbek feeds; those were not added
+  because their words have not been looked up.
+
+**Result of the test run (workspace, 24 December).** 3,464 stories in 36 languages (from 410 in
+12). 770 carry a country (75 countries). The twelve `CURATED` feeds again kept nothing; six
+of them returned no items at all (Hyperallergic, DPAA, CWGC, ICMP, IWGIA, Survival
+International). That is for round 10.
+
