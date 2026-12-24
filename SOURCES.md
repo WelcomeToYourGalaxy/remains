@@ -1776,7 +1776,7 @@ in the language it is written in. Stories carried over from earlier runs are sor
 they were under "Other".
 
 **Where the words come from.** None is invented.
-- Wikidata labels in each language for 51 subjects (genocide, war crime, massacre, war
+- Wikidata labels in each language for 57 subjects (genocide, war crime, massacre, war
   cemetery, the world wars, prisoner of war, soldier, repatriation, restitution, auction,
   smuggling, construction, bulldozer, quarry, mine, dam, demolition, vandalism, grave robbery,
   looting, theft, museum, university, protest, lawsuit, indigenous people and others). The
