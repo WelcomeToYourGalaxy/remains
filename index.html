@@ -1020,6 +1020,7 @@ var SOURCE_LABEL={
   'au_wa_s18':'Western Australia, consents to harm Aboriginal sites (section 18)',
   'au_qld_chmp':'Queensland, cultural heritage management plans',
   'au_sa_s23':'South Australia, applications to harm Aboriginal sites (section 23)',
+  'au_arts_returns':'Australia, ancestors returned from overseas (Office for the Arts)',
   'doj_looting':'US prosecutions for grave looting (DOJ)',
   'nps_nagpra_grid':'US NAGPRA inventories','ckan_remains':'Open-data portals (CKAN)',
   'ods_remains':'Open-data portals (ODS)','geonode_remains':'Open-data portals (GeoNode)'};
@@ -1601,6 +1602,14 @@ function explain(r){
     w.act='Open the report for the full account, plans and photographs. The Authority\u2019s archive holds the field records; quote the permit number.';
     w.from='Hadashot Arkheologiyot: Excavations and Surveys in Israel, the Israel Antiquities Authority\u2019s journal (hadashot-esi.org.il). Surveys are left out; only digs are on this map.';
     w.quote=r.desc?['The report\u2019s own words',r.desc]:null;
+  } else if(s==='au_arts_returns'){
+    w.what=(r.actor||'A museum or university')+' gave back '+(r.count!=null?nfmt(r.count)+' ':'')+'First Nations '+(r.count===1?'ancestor':'ancestors')
+      +' (the remains of Aboriginal or Torres Strait Islander people) to Australia'+(r.when?' in '+r.when:'')+'.'
+      +(r.shared&&r.total!=null?' It was one of '+r.shared+' holders in a return of '+nfmt(r.total)+' ancestors.':r.shared?' It was one of '+r.shared+' holders in the same return.':'');
+    w.means='Collectors and scientists took the remains of Aboriginal and Torres Strait Islander people from graves and other places, and museums, universities and private holders abroad kept them. The Australian Government asks for them back through its Indigenous Repatriation Program. Where the Traditional Custodians are known, they decide how their ancestors come home. Where they are not known, the Government keeps the ancestors in its care in Australia until they are. The Office says more than 1,810 ancestors have come home from 11 countries since 1990.';
+    w.act='To ask whether ancestors from your Country have come back, or are still held abroad, contact the Indigenous Repatriation Program at the Office for the Arts (arts.gov.au/repatriation).';
+    w.from='The \u201cInternational highlights\u201d page of the Office for the Arts (arts.gov.au), under \u201c'+(r.heading||'')+'\u201d. The page lists returns since 2010; it is a list of highlights, not of every return. It was read by hand on 24 December 2026, because the site refuses automated visits, so new returns appear here only when the list is read again.';
+    w.quote=r.desc?['What the page says, in short',r.desc]:null;
   } else if(s==='nz_tepapa_repatriations'&&r.list==='international'){
     w.what=(r.actor||'A museum or university')+' returned M\u0101ori or Moriori ancestral remains to Aotearoa New Zealand'+(r.date?' in '+r.date:'')+'. They went to Te Papa, the national museum, on their way home.';
     w.means='Collectors, scientists and dealers took the bones of M\u0101ori and Moriori dead, and toi moko (preserved tattooed heads), and sold or gave them to museums and universities abroad. Since May 2003 Te Papa has acted for the government in asking for them back, through its programme Karanga Aotearoa. Te Papa\u2019s list also includes returns made before the programme began. It does not say how many ancestors came back in each return.';
@@ -1709,6 +1718,9 @@ function placeSay(r){
     :'The notice names no place this map could find. The mark is at SAHRA\u2019s office in Cape Town.';
   if(r.source==='il_hadashot') return r.place_level==='grid'?'The report gives a grid reference. The mark has been moved on purpose, to somewhere within about 5 km of it, because this map never shows where a grave is.'
     :'The report gives no grid reference. The mark is near the Authority\u2019s office in Jerusalem, blurred like the rest.';
+  if(r.source==='au_arts_returns') return r.place_level==='institution'?'The mark is at the museum or university that gave the ancestors back. It is not where they were taken from or laid to rest.'
+    :r.place_level==='city'?'The mark is at the centre of the city the holder is in ('+(r.region||'')+'), not on a building. It is not where the ancestors were taken from or laid to rest.'
+    :'The page names no place for this holder. The mark is in Canberra, where the Office for the Arts is based.';
   if(r.source==='nz_tepapa_repatriations') return r.list==='domestic'?'The mark is at Te Papa in Wellington, which made the return. It is not where the ancestors were laid to rest.'
     :r.place_level==='institution'?'The mark is at the museum or university that gave the remains back.'
     :'The mark is on the city or region Te Papa\u2019s list names for the museum or university, not on the building.';
@@ -1764,6 +1776,7 @@ function popupHTML(r){
       return p[1]?'<a href="'+esc(p[1])+'" target="_blank" rel="noopener">'+esc(p[0])+'</a>':esc(p[0]);
     }).join('<br>')+'</div>';
   } else if(r.url) h+='<a class="plink" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open the original &rarr;</a>';
+  if(r.source==='au_arts_returns'&&r.release) h+='<a class="plink" href="'+esc(r.release)+'" target="_blank" rel="noopener">Open the government\u2019s media release &rarr;</a>';
   return h;
 }
 var _openTok=0;

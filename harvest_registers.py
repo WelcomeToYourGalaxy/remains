@@ -2018,12 +2018,56 @@ def au_sa_s23(prev, state):
     return out
 
 
+# ---------------------------------------------------------------------------
+# AUSTRALIA -- Office for the Arts, returns of ancestors from overseas
+# ---------------------------------------------------------------------------
+AU_ARTS = "au_arts_returns.json"        # read by hand from arts.gov.au (the site refuses
+                                        # automated visits), so nothing is fetched here
+_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+           "September", "October", "November", "December"]
+
+
+def au_arts_returns():
+    """The Office for the Arts' 'International highlights' page: each return of First Nations
+    ancestors from a museum, university or private holder abroad. One record per holder."""
+    d = json.load(open(AU_ARTS, encoding="utf-8"))
+    out = []
+    for e in d["returns"]:
+        when = ""
+        if e.get("date"):
+            y, m = e["date"].split("-")
+            when = "%s %s" % (_MONTHS[int(m) - 1], y)
+        for h in e["holders"]:
+            r = {"name": ("%s -- returned First Nations ancestors to Australia%s"
+                          % (h["name"], (", " + when) if when else ""))[:230],
+                 "kind": "repatriation", "posture": "redress", "trigger": "research",
+                 "country": e["country"], "region": h.get("city", ""),
+                 "url": d["page"], "source": "au_arts_returns",
+                 "lat": h["lat"], "lng": h["lng"],
+                 "geo": "exact" if h["level"] == "institution" else "admin",
+                 "place_level": h["level"], "actor": h["name"], "date": e.get("date", ""),
+                 "when": when, "heading": e["title"], "desc": e["say"], "lang": "en", "impact": 3}
+            if "count" in h:
+                r["count"] = h["count"]
+            if "total" in e:
+                r["total"] = e["total"]
+            if len(e["holders"]) > 1:
+                r["shared"] = len(e["holders"])
+            if e.get("release"):
+                r["release"] = e["release"]
+            out.append(r)
+    if len(out) < 55:
+        raise RuntimeError("list looks cut short: %d records" % len(out))
+    print("  au_arts_returns: %d returns, %d records (read by hand %s)" % (len(d["returns"]), len(out), d["read"]))
+    return out
+
+
 SOURCES = {"cz_war_graves": cz_war_graves, "berlin_war_graves": berlin_war_graves,
            "fr_tombes_1870": fr_tombes_1870, "cl_cmn_actas": cl_cmn_actas,
            "mx_inah_salvamentos": mx_inah_salvamentos, "za_sahra_notices": za_sahra_notices,
            "il_hadashot": il_hadashot, "nz_tepapa_repatriations": nz_tepapa_repatriations,
            "jp_ainu_remains": jp_ainu_remains, "au_wa_s18": au_wa_s18, "au_qld_chmp": au_qld_chmp,
-           "au_sa_s23": au_sa_s23}
+           "au_sa_s23": au_sa_s23, "au_arts_returns": au_arts_returns}
 INCREMENTAL = {"cl_cmn_actas", "il_hadashot", "au_sa_s23"}   # these add to what they found before
 
 
