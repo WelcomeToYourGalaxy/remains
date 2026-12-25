@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "tranche": 9,
-  "compiled": "2026-12-23",
+  "tranche": 10,
+  "compiled": "2026-12-24",
   "note": "Curated resource lenses for the unearthings map. Every entry names a real body or instrument. URLs are NOT live-checked in this file -- check_lenses.py verifies them and writes lenses_status.json, which the map reads to grey out anything that no longer resolves. An entry with no url carries a \"find\" string instead: the search that reaches it. That is deliberate; a guessed URL that 404s is worse than an honest search string, because it looks authoritative. \"try\" holds addresses that are likely but unconfirmed: the checker tests them and records each page title, and the map does not show them.",
   "coverage_warning": "Every country has a heritage office listed, and most have a human rights body and an ICOMOS committee. That is a starting point, not a full directory: regional offices, community organisations and local lawyers are thin outside the United States, Canada, Australia and the United Kingdom.",
   "blind_spot": "Erosion, permafrost thaw and wildfire unearth human remains with no permit, no applicant and no accountable party. Every register this map harvests is a consent or compliance regime, so none of them can see that. The climate lens is a partial answer; the dot layer has no answer at all, and that gap is structural rather than a matter of adding another feed.",
@@ -9,7 +9,8 @@
   "climate_removed": "The 'climate' lens was removed. Erosion, thaw and fire are not a research method you pick up; they are conditions on the ground. They are now three map layers instead, where they can be seen against the records rather than read about.",
   "intents": "Resources are grouped by INTENTION -- what you are trying to do -- rather than by lens. The lenses are a research taxonomy; intention is the reader's. Six intentions regroup entries across the twelve lenses, so 'stop a disturbance' gathers the regulator, the consultation duty and the injunction into one place instead of three.",
   "audit_2026_12_22": "Regional and national bodies had been tagged GLOBAL and appeared in every country (the Society for American Archaeology under Germany, for one). Each now lists only the countries it serves, or a group of countries defined under \"groups\". Every country now has at least its heritage office. Membership sources: ICC Assembly of States Parties; UN Treaty Collection IV-16; GANHRI accreditation chart, June 2026; ICOMOS national committees page; World Bank member list; ILO Convention 169 ratifications.",
-  "round8": "Round 8 (23 December 2026) added the police, ombudsman, human rights body, Indigenous body, legal aid or UN office for the 60 countries and territories that had only one resource. Each address was looked up and its page title read; where no site could be confirmed the entry carries a search string and, if one is likely, a 'try' address."
+  "round8": "Round 8 (23 December 2026) added the police, ombudsman, human rights body, Indigenous body, legal aid or UN office for the 60 countries and territories that had only one resource. Each address was looked up and its page title read; where no site could be confirmed the entry carries a search string and, if one is likely, a 'try' address.",
+  "round11": "Round 11 (24 December 2026) added a third resource for countries that had only a heritage office plus one other: mostly the police or the ministry in charge of them, and for a few an ombudsman, a law database or a UN body. Each address was looked up and its page title read; where no site could be confirmed the entry carries a search string and, if one is likely, a 'try' address."
  },
  "lenses": [
   {
@@ -6268,6 +6269,850 @@
      ],
      "intent": "stop",
      "url": "https://www.aboriginalheritage.tas.gov.au/"
+    },
+    {
+     "name": "Cos de Policia d'Andorra (Andorran Police)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "AND"
+     ],
+     "intent": "find",
+     "url": "https://www.policia.ad/"
+    },
+    {
+     "name": "Police républicaine",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "BEN"
+     ],
+     "intent": "find",
+     "url": "https://www.dgpr.bj/"
+    },
+    {
+     "name": "Police Nationale du Burkina Faso",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "BFA"
+     ],
+     "intent": "find",
+     "url": "https://www.police.gov.bf/"
+    },
+    {
+     "name": "Policie České republiky (Police of the Czech Republic)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "CZE"
+     ],
+     "intent": "find",
+     "url": "https://policie.gov.cz/"
+    },
+    {
+     "name": "Policía Nacional del Ecuador",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "ECU"
+     ],
+     "intent": "find",
+     "url": "https://www.policia.gob.ec/"
+    },
+    {
+     "name": "Polícia Judiciária",
+     "note": "The criminal investigation police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "GNB"
+     ],
+     "intent": "find",
+     "url": "https://www.pj.gw/"
+    },
+    {
+     "name": "Lögreglan (Icelandic Police)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "ISL"
+     ],
+     "intent": "find",
+     "url": "https://island.is/s/logreglan"
+    },
+    {
+     "name": "Israel Police",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "ISR"
+     ],
+     "intent": "find",
+     "url": "https://www.gov.il/he/departments/israel_police"
+    },
+    {
+     "name": "Arma dei Carabinieri",
+     "note": "One of the national police forces, with stations in most towns. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "ITA"
+     ],
+     "intent": "find",
+     "url": "https://www.carabinieri.it/"
+    },
+    {
+     "name": "Ministry of Internal Affairs",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "KGZ"
+     ],
+     "intent": "find",
+     "url": "https://mvd.gov.kg/"
+    },
+    {
+     "name": "Internal Security Forces",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "LBN"
+     ],
+     "intent": "find",
+     "url": "https://isf.gov.lb/"
+    },
+    {
+     "name": "Liberia National Police",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "LBR"
+     ],
+     "intent": "find",
+     "url": "https://lnp.gov.lr/"
+    },
+    {
+     "name": "Direction de la Sûreté Publique",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "MCO"
+     ],
+     "intent": "find",
+     "url": "https://www.gouv.mc/gouvernement-et-institutions/le-gouvernement/departement-de-l-interieur/direction-de-la-surete-publique"
+    },
+    {
+     "name": "Maldives Police Service",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "MDV"
+     ],
+     "intent": "find",
+     "url": "https://www.police.gov.mv/"
+    },
+    {
+     "name": "Police Nationale",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "MRT"
+     ],
+     "intent": "find",
+     "url": "https://www.police.gov.mr/"
+    },
+    {
+     "name": "Malawi Police Service",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "MWI"
+     ],
+     "intent": "find",
+     "url": "https://www.police.gov.mw/"
+    },
+    {
+     "name": "Royal Oman Police",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "OMN"
+     ],
+     "intent": "find",
+     "url": "https://www.rop.gov.om/"
+    },
+    {
+     "name": "Ministry of Interior",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "SDN"
+     ],
+     "intent": "find",
+     "url": "https://moi.gov.sd/"
+    },
+    {
+     "name": "Singapore Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "SGP"
+     ],
+     "intent": "find",
+     "url": "https://www.police.gov.sg/"
+    },
+    {
+     "name": "Sierra Leone Police",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "SLE"
+     ],
+     "intent": "find",
+     "url": "https://police.gov.sl/"
+    },
+    {
+     "name": "Ministry of Internal Affairs",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "TJK"
+     ],
+     "intent": "find",
+     "url": "https://mvd.tj/"
+    },
+    {
+     "name": "Trinidad and Tobago Police Service",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "TTO"
+     ],
+     "intent": "find",
+     "url": "https://www.ttps.gov.tt/"
+    },
+    {
+     "name": "Tanzania Police Force (Jeshi la Polisi)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "TZA"
+     ],
+     "intent": "find",
+     "url": "https://polisi.go.tz/"
+    },
+    {
+     "name": "Uganda Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "UGA"
+     ],
+     "intent": "find",
+     "url": "https://upf.go.ug/"
+    },
+    {
+     "name": "Ministry of Internal Affairs",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "UZB"
+     ],
+     "intent": "find",
+     "url": "https://gov.uz/en/iiv"
+    },
+    {
+     "name": "Vanuatu Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "VUT"
+     ],
+     "intent": "find",
+     "url": "https://police.gov.vu/"
+    },
+    {
+     "name": "Policia e Kosovës (Kosovo Police)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "XKX"
+     ],
+     "intent": "find",
+     "url": "https://www.kosovopolice.com/"
+    },
+    {
+     "name": "Corpo della Gendarmeria (Gendarmerie Corps)",
+     "note": "The police of Vatican City State. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "VAT"
+     ],
+     "intent": "find",
+     "url": "https://www.vaticanstate.va/it/le-direzioni/direzione-dei-servizi-di-sicurezza-e-protezione-civile/corpo-della-gendarmeria.html"
+    },
+    {
+     "name": "Ministère de l'Intérieur",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "COD"
+     ],
+     "intent": "find",
+     "url": "https://interieur.gouv.cd/"
+    },
+    {
+     "name": "Ministère de l'Intérieur et de la Décentralisation",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "COG"
+     ],
+     "intent": "find",
+     "url": "https://www.interieur.gouv.cg/"
+    },
+    {
+     "name": "Ministère de l'Intérieur, de la Sécurité et de la Décentralisation",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "GAB"
+     ],
+     "intent": "find",
+     "url": "https://interieur.gouv.ga/"
+    },
+    {
+     "name": "Ministère de la Sécurité et de la Protection Civile",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "GIN"
+     ],
+     "intent": "find",
+     "url": "https://mspc.gov.gn/"
+    },
+    {
+     "name": "Police Nationale du Burundi",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "BDI"
+     ],
+     "intent": "find",
+     "find": "Police Nationale du Burundi"
+    },
+    {
+     "name": "Ministry of Internal Affairs",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "BLR"
+     ],
+     "intent": "find",
+     "find": "Ministry of Internal Affairs of the Republic of Belarus",
+     "try": [
+      "https://www.mvd.gov.by/"
+     ]
+    },
+    {
+     "name": "Belize Police Department",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "BLZ"
+     ],
+     "intent": "find",
+     "find": "Belize Police Department",
+     "try": [
+      "https://www.police.gov.bz/"
+     ]
+    },
+    {
+     "name": "Barbados Police Service",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "BRB"
+     ],
+     "intent": "find",
+     "find": "Barbados Police Service",
+     "try": [
+      "https://barbadospolice.gov.bb/",
+      "https://www.barbadospoliceservice.gov.bb/"
+     ]
+    },
+    {
+     "name": "Ministry of Public Security",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "CHN"
+     ],
+     "intent": "find",
+     "find": "中华人民共和国公安部 Ministry of Public Security",
+     "try": [
+      "https://www.mps.gov.cn/"
+     ]
+    },
+    {
+     "name": "Ministerio del Interior",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "CUB"
+     ],
+     "intent": "find",
+     "find": "Ministerio del Interior Cuba MININT",
+     "try": [
+      "https://www.minint.gob.cu/"
+     ]
+    },
+    {
+     "name": "Policía Nacional",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "DOM"
+     ],
+     "intent": "find",
+     "find": "Policía Nacional República Dominicana",
+     "try": [
+      "https://www.policianacional.gob.do/"
+     ]
+    },
+    {
+     "name": "Direction Générale de la Sûreté Nationale (DGSN)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "DZA"
+     ],
+     "intent": "find",
+     "find": "Direction Générale de la Sûreté Nationale Algérie police",
+     "try": [
+      "https://www.algeriepolice.dz/"
+     ]
+    },
+    {
+     "name": "Ministry of Interior",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "EGY"
+     ],
+     "intent": "find",
+     "find": "Egypt Ministry of Interior",
+     "try": [
+      "https://www.moi.gov.eg/"
+     ]
+    },
+    {
+     "name": "Ghana Police Service",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "GHA"
+     ],
+     "intent": "find",
+     "find": "Ghana Police Service",
+     "try": [
+      "https://police.gov.gh/"
+     ]
+    },
+    {
+     "name": "The Gambia Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "GMB"
+     ],
+     "intent": "find",
+     "find": "The Gambia Police Force",
+     "try": [
+      "https://police.gov.gm/"
+     ]
+    },
+    {
+     "name": "Royal Grenada Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "GRD"
+     ],
+     "intent": "find",
+     "find": "Royal Grenada Police Force",
+     "try": [
+      "https://www.rgpf.gd/"
+     ]
+    },
+    {
+     "name": "Law Enforcement Command (FARAJA)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "IRN"
+     ],
+     "intent": "find",
+     "find": "فرماندهی انتظامی جمهوری اسلامی ایران",
+     "try": [
+      "https://police.ir/"
+     ]
+    },
+    {
+     "name": "National Police Service",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "KEN"
+     ],
+     "intent": "find",
+     "find": "National Police Service Kenya",
+     "try": [
+      "https://www.nationalpolice.go.ke/"
+     ]
+    },
+    {
+     "name": "Ministry of Public Security",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "LAO"
+     ],
+     "intent": "find",
+     "find": "Laos Ministry of Public Security",
+     "try": [
+      "https://www.laosecurity.gov.la/"
+     ]
+    },
+    {
+     "name": "Malta Police Force (Pulizija ta' Malta)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "MLT"
+     ],
+     "intent": "find",
+     "find": "Malta Police Force",
+     "try": [
+      "https://pulizija.gov.mt/"
+     ]
+    },
+    {
+     "name": "Polícia da República de Moçambique (PRM)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "MOZ"
+     ],
+     "intent": "find",
+     "find": "Polícia da República de Moçambique",
+     "try": [
+      "https://www.mint.gov.mz/"
+     ]
+    },
+    {
+     "name": "Namibian Police Force (NamPol)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "NAM"
+     ],
+     "intent": "find",
+     "find": "Namibian Police Force",
+     "try": [
+      "https://www.nampol.gov.na/"
+     ]
+    },
+    {
+     "name": "Police Nationale du Niger",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "NER"
+     ],
+     "intent": "find",
+     "find": "Police Nationale Niger",
+     "try": [
+      "https://www.interieur.gouv.ne/"
+     ]
+    },
+    {
+     "name": "Niue Police",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "NIU"
+     ],
+     "intent": "find",
+     "find": "Niue Police"
+    },
+    {
+     "name": "Poliția Română (Romanian Police)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "ROU"
+     ],
+     "intent": "find",
+     "find": "Poliția Română",
+     "try": [
+      "https://www.politiaromana.ro/"
+     ]
+    },
+    {
+     "name": "Ministry of Interior",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "SAU"
+     ],
+     "intent": "find",
+     "find": "Saudi Arabia Ministry of Interior",
+     "try": [
+      "https://www.moi.gov.sa/"
+     ]
+    },
+    {
+     "name": "Policía Nacional Civil (PNC)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "SLV"
+     ],
+     "intent": "find",
+     "find": "Policía Nacional Civil El Salvador",
+     "try": [
+      "https://www.pnc.gob.sv/"
+     ]
+    },
+    {
+     "name": "Somali Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "SOM"
+     ],
+     "intent": "find",
+     "find": "Somali Police Force",
+     "try": [
+      "https://police.gov.so/"
+     ]
+    },
+    {
+     "name": "Royal Eswatini Police Service",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "SWZ"
+     ],
+     "intent": "find",
+     "find": "Royal Eswatini Police Service",
+     "try": [
+      "https://www.police.gov.sz/"
+     ]
+    },
+    {
+     "name": "Seychelles Police Force",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "SYC"
+     ],
+     "intent": "find",
+     "find": "Seychelles Police Force",
+     "try": [
+      "https://www.police.gov.sc/"
+     ]
+    },
+    {
+     "name": "Ministry of Internal Affairs",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "TKM"
+     ],
+     "intent": "find",
+     "find": "Türkmenistanyň Içeri işler ministrligi"
+    },
+    {
+     "name": "Polícia Nacional de Timor-Leste (PNTL)",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "TLS"
+     ],
+     "intent": "find",
+     "find": "Polícia Nacional de Timor-Leste PNTL",
+     "try": [
+      "https://www.pntl.tl/"
+     ]
+    },
+    {
+     "name": "Zimbabwe Republic Police",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "police",
+     "level": "national",
+     "serves": [
+      "ZWE"
+     ],
+     "intent": "find",
+     "find": "Zimbabwe Republic Police",
+     "try": [
+      "https://www.zrp.gov.zw/"
+     ]
+    },
+    {
+     "name": "Løgtingsins umboðsmaður (Parliamentary Ombudsman)",
+     "note": "Takes complaints against government offices.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "FRO"
+     ],
+     "intent": "help",
+     "url": "https://www.lum.fo/"
+    },
+    {
+     "name": "Attorney General's Chambers",
+     "note": "The government's law office. Its website has a law library and BruLaw, its online law service. Start here to find which law protects a burial place.",
+     "kind": "database",
+     "level": "national",
+     "serves": [
+      "BRN"
+     ],
+     "intent": "rule",
+     "url": "https://www.agc.gov.bn/"
+    },
+    {
+     "name": "Depository of Laws (legislation.gov.bt)",
+     "note": "The government's online collection of Bhutan's laws. Start here to find which law protects a burial place.",
+     "kind": "database",
+     "level": "national",
+     "serves": [
+      "BTN"
+     ],
+     "intent": "rule",
+     "url": "https://legislation.gov.bt/"
+    },
+    {
+     "name": "Independent Investigative Mechanism for Myanmar (IIMM)",
+     "note": "A UN body that collects and keeps evidence of the most serious international crimes committed in Myanmar since 2011, for use in courts.",
+     "kind": "un",
+     "level": "national",
+     "serves": [
+      "MMR"
+     ],
+     "intent": "help",
+     "url": "https://iimm.un.org/"
+    },
+    {
+     "name": "Office of the Ombudsman",
+     "note": "Takes complaints against government offices. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "KNA"
+     ],
+     "intent": "help",
+     "find": "Office of the Ombudsman St Kitts and Nevis"
+    },
+    {
+     "name": "Office of the Parliamentary Commissioner",
+     "note": "The ombudsman. Takes complaints against government offices. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "LCA"
+     ],
+     "intent": "help",
+     "find": "Office of the Parliamentary Commissioner Saint Lucia"
+    },
+    {
+     "name": "St Vincent and the Grenadines National Trust",
+     "note": "A body set up by law to look after the country's historic places. Ask it about a threatened burial place. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "regulator",
+     "level": "national",
+     "serves": [
+      "VCT"
+     ],
+     "intent": "stop",
+     "find": "St Vincent and the Grenadines National Trust",
+     "try": [
+      "https://svgnationaltrust.org/"
+     ]
+    },
+    {
+     "name": "Cơ sở dữ liệu quốc gia về văn bản pháp luật (national database of legal documents)",
+     "note": "Vietnam's laws, free to read online. Start here to find which law protects a burial place. Its website could not be reached or confirmed on 24 December 2026.",
+     "kind": "database",
+     "level": "national",
+     "serves": [
+      "VNM"
+     ],
+     "intent": "rule",
+     "find": "Cơ sở dữ liệu quốc gia về văn bản pháp luật vbpl.vn",
+     "try": [
+      "https://vbpl.vn/"
+     ]
     }
    ]
   },
