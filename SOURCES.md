@@ -1885,3 +1885,26 @@ Barbados guess. Check these again on a later run before giving any of them a `ur
 body whose site or standing could be confirmed (each already has a UN body or commission).
 The Bahamas, Comoros, Equatorial Guinea, San Marino and São Tomé and Príncipe: the police or
 ombudsman is already listed and no other body was confirmed. Look these up one at a time.
+
+### Round 11, item 6: Victoria and the Northern Territory checked again (24 December 2026)
+
+Nothing added. Neither place publishes a list that could be loaded the way Queensland's is.
+
+**Victoria.** The state's open data catalogue (`discover.data.vic.gov.au`, searched through its
+API for "cultural heritage management plan", "aboriginal heritage" and "cultural heritage
+permit", and by listing all 25 datasets of the Department of Premier and Cabinet) still holds
+only three Aboriginal heritage datasets: Areas of Cultural Heritage Sensitivity, Registered
+Aboriginal Parties (RAP) Appointed Boundaries, and the old Cultural Heritage Management Regions.
+None lists approved plans or permits. The plans page on `firstpeoplesrelations.vic.gov.au` says
+notices and plans are lodged through ACHRIS, the register's own system, which needs an account.
+The Victorian Aboriginal Heritage Register is a site register and stays refused.
+
+**Northern Territory.** `data.nt.gov.au` returns no dataset for "authority certificate" or
+"sacred sites". AAPA's information sheet (`aapant.org.au/file/download/72`, file dated
+1 July 2026) says the Register of Authority Certificates is inspected on request for a
+specified area, electronically or at the Authority's offices, subject to commercial and
+secrecy exclusions, and that AAPA does not provide sacred site information in digital GIS
+format. Single certificates appear only as appendices to environmental impact documents on
+`ntepa.nt.gov.au`; that is not a list.
+
+Check again only if either government announces a published register.
