@@ -1824,3 +1824,26 @@ sources. First visit, data from this site only: 2.26 MB less on phone and comput
 
 `.github/workflows/wire_remains.py` deleted. It was an old copy (34 KB against 112 KB);
 `wire.yml` runs `wire_remains.py` from the top folder.
+
+### Round 11, item 4: four more guides (24 December 2026)
+
+Guides now cover 14 countries (17 guides). Each was written from the statute text on the
+official law site, current version:
+
+- **Finland**: Muinaismuistolaki 295/1963 on finlex.fi, last changed 27.6.2025/620. Sections
+  1, 2, 11 to 15, 20, 24, 25 a. The Act still names the "archaeological commission"; the
+  Finnish Heritage Agency replaced it in 1972 (HE 3/2004). A new law to replace this one was
+  proposed by a working group in 2023; it has not been passed.
+- **Denmark**: Museumsloven, LBK nr 1017 of 7 July 2025, on retsinformation.dk (no later
+  amendment). §§ 24, 25, 27, 29 e, 29 f, 29 j, 29 t to 29 x and the annex. Also read:
+  BEK nr 394 of 20 March 2026, made under Act no. 1097 of 15 September 2025, which switches
+  off §§ 27 and 29 of the Museum Act for 11 defence sites; several other 2026 orders under the
+  same Act do the same for other military projects.
+- **Taiwan**: Cultural Heritage Preservation Act on law.moj.gov.tw, amended to 1 July 2026
+  (民國115年7月1日). Articles 3, 13, 43, 46, 47, 51, 57, 58, 103, 106, 107. The Act has no
+  rule for graves as such; buried remains count as part of an archaeological site.
+- **Chile**: Ley 17.288 on bcn.cl (read in the cloud browser; the workspace gets 401 there),
+  version from 1 November 2026, last changed by Ley 21.850 of 17 October 2026. Articles 1, 21,
+  22, 26, 26 bis, 38, 44. Ley 21.850 rewrote article 26 (20-day deadline, deemed clearance)
+  and added 26 bis (minor interventions); neither applies to human remains or bones. The only
+  text not yet in force concerns nature sanctuaries (Ley 21.600).
