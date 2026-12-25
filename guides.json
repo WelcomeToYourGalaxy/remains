@@ -2,7 +2,7 @@
  "_meta": {
   "what": "Per-jurisdiction how-to guides, keyed to the same service areas as the resources, so they surface when you open that unit on the map.",
   "not_legal_advice": "This is a description of published procedure, not legal advice. Deadlines and offices change; verify before you rely on one.",
-  "count": 13,
+  "count": 17,
   "why_few": "Guides exist only where the statute itself was read. A thin guide that names the wrong office is worse than no guide, because somebody acts on it and loses a window."
  },
  "guides": [
@@ -368,6 +368,143 @@
    ],
    "watch": "A permit with an excavation condition under section 13 means the grave is dug up and recorded, and no longer stays in the ground.",
    "find": "Länsstyrelsen tillstånd fornlämning 2 kap 12 § kulturmiljölagen"
+  },
+  {
+   "serves": "FIN",
+   "title": "Finland — ancient graves are protected without any decision, and work must stop when one is found",
+   "hook": "Muinaismuistolaki (Antiquities Act) 295/1963, sections 1, 2, 11 to 15, 20, 24 and 25 a",
+   "when": "Any building, road or ground work that may touch an old grave or burial ground, and any find of one.",
+   "steps": [
+    {
+     "do": "Know what is protected automatically",
+     "how": "Section 1 protects ancient remains with no decision needed. Section 2 lists graves and burial grounds from pre-Christian times, even with no mark above ground, and ancient burial places that are not in a cemetery cared for by a parish. Section 20 protects wrecks thought to have sunk at least 100 years ago in the same way."
+    },
+    {
+     "do": "No one may disturb one without a permit",
+     "how": "Section 11: a permit to disturb (kajoamislupa) can be given only if the remains cause harm out of reasonable proportion to their importance. Section 11 a: the Finnish Heritage Agency (Museovirasto) decides. Section 11 b: it must first ask the landowner, the municipality and the region, and the Sámi Parliament (saamelaiskäräjät) for a site in the Sámi homeland."
+    },
+    {
+     "do": "Check before planning a public project",
+     "how": "Section 13: whoever plans a public road, railway, canal, airport, water regulation or similar public work, or a zoning plan, must find out in good time whether it may touch protected remains. If so, they must tell the heritage authority at once so the matter can be negotiated, and the landowner must be heard."
+    },
+    {
+     "do": "If a grave is found during work",
+     "how": "Section 14: work at that spot must stop at once, and whoever leads the work must tell the heritage authority without delay. Section 24: the report can also be made to the police, who must pass it on to the Finnish Heritage Agency. Section 23: the report must be handled as urgent.",
+     "deadline": "Stop at once; report without delay."
+    },
+    {
+     "do": "The developer pays",
+     "how": "Section 15: when a public or larger private project affects ancient remains, the developer pays for, or shares the cost of, the study or protection they need, unless that would be unreasonable."
+    },
+    {
+     "do": "Appeal a permit",
+     "how": "Section 25 a: decisions on a site's boundaries and on permits to disturb can be appealed to the administrative court (hallinto-oikeus). The Sámi Parliament can also appeal decisions about the Sámi homeland, and the Skolt village meeting decisions about the Skolt area."
+    }
+   ],
+   "watch": "The Act still names the 'archaeological commission' (muinaistieteellinen toimikunta); that body became the Finnish Heritage Agency in 1972. A permit to disturb under section 11 can end a grave's protection. Section 11 b lists who the agency must ask first; anyone else who wants a say should write to the agency early.",
+   "find": "Museovirasto kajoamislupa muinaismuistolaki 14 § ilmoitus"
+  },
+  {
+   "serves": "DNK",
+   "title": "Denmark — visible graves from before 1865 are protected, and work must stop when a grave is found",
+   "hook": "Museumsloven (Museum Act), consolidated text LBK no. 1017 of 7 July 2025, §§ 24, 25, 27, 29 e, 29 f, 29 j and 29 t to 29 x",
+   "when": "Any building or ground work that may touch an old grave or burial place, and any find of one. The Act does not apply in the Faroe Islands or Greenland (§ 45).",
+   "steps": [
+    {
+     "do": "Know what is protected automatically",
+     "how": "§ 29 e and the annex to the Act: burial mounds, cairns, stone graves, dolmens, passage graves, ship settings and abandoned churchyards are protected if they are visible on the ground and were made before 1865. No one may change their state. Warrior graves, and graves that are not visible, are protected only once the owner has been told of them. § 29 f: no ploughing, fertilising, planting or metal detecting on them or within 2 metres."
+    },
+    {
+     "do": "Ask the museum before work starts",
+     "how": "§ 25: the developer can ask the local cultural history museum for a statement before ground work begins. The museum must answer within 4 weeks, or 6 weeks if a larger preliminary survey is needed. § 24: the municipality must tell the museum when it grants a building permit."
+    },
+    {
+     "do": "If a grave is found during work",
+     "how": "§ 27: graves and burial places are part of the archaeological heritage. Work must stop as far as it affects the find, and the find must be reported at once to the minister of culture or the nearest state or state-recognised museum. The minister decides as soon as possible whether work can go on or must wait for an excavation.",
+     "deadline": "Report at once. Work may restart at the latest 1 year after the report, unless the minister moves to acquire the site."
+    },
+    {
+     "do": "The developer pays",
+     "how": "§ 27(4): whoever pays for the ground work pays for the excavation. § 27(5): the state pays instead when the cause is erosion or ordinary farming or forestry, or when the museum had said there was no risk."
+    },
+    {
+     "do": "Exceptions can be appealed",
+     "how": "§ 29 j: in special cases the minister can allow changes to a protected site, often on condition of an excavation paid by the applicant; requests go to the Agency for Culture and Palaces (Slots- og Kulturstyrelsen). §§ 29 t to 29 v: such a decision can be appealed to the Environment and Food Board of Appeal (Miljø- og Fødevareklagenævnet). Local associations with a substantial interest and national nature and environment groups may appeal. A timely appeal stops the permit being used. § 29 x: a court case must be brought within 6 months.",
+     "deadline": "Appeal within 4 weeks of the decision."
+    }
+   ],
+   "watch": "Act no. 1097 of 15 September 2025 lets the defence ministry set aside other laws for defence building. Orders made under it in 2026 switch off § 27 for named military projects (for example Order no. 394 of 20 March 2026, covering 11 defence sites). On those projects the duty to stop and report a find does not apply, and only the defence minister can appeal the decisions.",
+   "find": "Slots- og Kulturstyrelsen museumsloven § 27 anmeldelse fund fortidsminde"
+  },
+  {
+   "serves": "TWN",
+   "title": "Taiwan — a suspected archaeological site stops the work until a review committee decides",
+   "hook": "Cultural Heritage Preservation Act (文化資產保存法), as amended to 1 July 2026, articles 3, 13, 43, 46, 47, 51, 57, 58, 103, 106 and 107",
+   "when": "Any building or development work that turns up old human remains or other traces of past human life. The Act has no separate rule for graves: buried remains count when they are part of an archaeological site.",
+   "steps": [
+    {
+     "do": "Know what counts",
+     "how": "Article 3: an archaeological site (考古遺址) is a place holding objects or traces of past human life with historical, aesthetic, ethnological or anthropological value. Article 46: sites are designated at national, municipal or county level."
+    },
+    {
+     "do": "If something is found during work",
+     "how": "Article 57: when a suspected archaeological site is found during building or development, the work must stop and the municipal or county government must be told. The government must investigate and send the case to its review committee. The developer may not restart until the review is finished.",
+     "deadline": "Stop and report at once."
+    },
+    {
+     "do": "Government projects must check first",
+     "how": "Article 58: when a government agency plans a major building project, it must first survey the area for archaeological sites, listed sites and suspected sites, and tell the heritage authority of any it finds."
+    },
+    {
+     "do": "Anyone can report a site",
+     "how": "Article 43: the authority must survey regularly and accept reports from individuals and groups about places with archaeological value. After review, such places are listed and tracked. Article 47: the local government must guard a listed site from damage until designation is decided."
+    },
+    {
+     "do": "Digging needs a permit",
+     "how": "Article 51: only scholars, experts, or academic or professional bodies may dig a site, after review by the committee and approval by the authority. The excavator must file a report and publish it. Article 13: rules for Indigenous cultural heritage are made by the Ministry of Culture together with the central Indigenous peoples authority."
+    },
+    {
+     "do": "Penalties",
+     "how": "Article 103: damaging an archaeological site, or its objects or traces, carries 6 months to 5 years in prison and a fine of NT$500,000 to 20 million. Article 107: not reporting a suspected site that was found carries a fine of NT$100,000 to 1 million. Article 106: a developer who breaks article 57 can be fined NT$300,000 to 2 million, again until it complies, and ordered to stop work."
+    }
+   ],
+   "watch": "The Act protects remains as part of an archaeological site, not as graves. Whether a find is a 'suspected site' is for the local government and its review committee to decide, so report a find in writing under article 57 and keep a copy.",
+   "find": "疑似考古遺址 通報 文化資產保存法 第57條 文化局"
+  },
+  {
+   "serves": "CHL",
+   "title": "Chile — any find must be reported at once, and human remains always need the council's express approval",
+   "hook": "Ley 17.288 de Monumentos Nacionales, articles 1, 21, 22, 26, 26 bis, 38 and 44, as amended by Ley 21.850 of 17 October 2026",
+   "when": "Any work that turns up graves, bones or other archaeological remains, anywhere in Chile.",
+   "steps": [
+    {
+     "do": "Know what is protected by law alone",
+     "how": "Article 1 names Indigenous burial places and cemeteries, and other Indigenous remains, as national monuments. Article 21: archaeological places, ruins, sites and pieces belong to the State by law, with no decree needed."
+    },
+    {
+     "do": "If you find something",
+     "how": "Article 26: whoever finds ruins, sites, pieces or objects of historical, anthropological, archaeological or paleontological character during any activity must tell the Technical Secretariat of the Consejo de Monumentos Nacionales at once and protect the find. If that is needed to stop damage, work must halt in that specific area; it may go on elsewhere.",
+     "deadline": "Report at once."
+    },
+    {
+     "do": "What the council must do",
+     "how": "Article 26: the Secretariat can call Carabineros or the PDI to guard the find and can send staff within 5 working days. The council has 20 calendar days from the report to decide whether a permit is needed."
+    },
+    {
+     "do": "Human remains are treated differently",
+     "how": "Article 26: if the council does not answer within 20 days, the developer can ask for a certificate that ends the council's say. That certificate can never be given for finds of human remains or bones (restos humanos u osamentas); they always need the council's express approval. Article 26 bis: such finds can never count as a 'minor intervention'; work must stop at once and the council must be told."
+    },
+    {
+     "do": "Digging needs a permit",
+     "how": "Article 22: no one may dig for archaeological, anthropological or paleontological purposes without the council's permit, and the request must be backed by at least one professional archaeologist or paleontologist. Digging without one is fined 10 to 500 UTM (monthly tax units), and what was dug up is seized."
+    },
+    {
+     "do": "Anyone can take a breach to court",
+     "how": "Article 44: the law's fines, except those in article 38, are set by the local civil court at the council's request or through an acción popular, which anyone can bring. Not reporting a find is fined 5 to 200 UTM, and the builders or contractors in charge are jointly liable for the damage (article 26). Article 38: damaging a national monument carries prison (presidio menor, medium to maximum degree) and 50 to 200 UTM."
+    }
+   ],
+   "watch": "Since October 2026 (Ley 21.850) the council loses its say over most finds if it does not answer within 20 days, and 'minor interventions' can go ahead on an online notice alone. Neither rule applies to human remains or bones. If bones turn up, insist on the council's express approval before work goes on.",
+   "find": "Consejo de Monumentos Nacionales aviso hallazgo arqueológico artículo 26 Ley 17.288"
   }
  ]
 }
