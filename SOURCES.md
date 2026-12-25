@@ -1847,3 +1847,41 @@ official law site, current version:
   22, 26, 26 bis, 38, 44. Ley 21.850 rewrote article 26 (20-day deadline, deemed clearance)
   and added 26 bis (minor interventions); neither applies to human remains or bones. The only
   text not yet in force concerns nature sanctuaries (Ley 21.600).
+
+### Round 11, item 5: a third resource for countries that had two (24 December 2026)
+
+**Count before.** Leaving out group codes (`@...`) and state-level codes (`AUS/...`, `USA/...`),
+78 countries and territories had exactly two entries in `lenses.json`: the heritage office plus
+one other.
+
+**Added.** 69 entries, one for each of 69 of those countries (731 entries before, 800 now).
+- **Police, or the ministry in charge of them (61).** Chosen because every one of these
+  countries lacked it, and it is where found bones must be reported first.
+- **Other kinds, where the police were already listed (8):** the Faroese Parliamentary Ombudsman
+  (lum.fo), Brunei's Attorney General's Chambers (law library and BruLaw), Bhutan's Depository of
+  Laws (legislation.gov.bt), the UN's Independent Investigative Mechanism for Myanmar
+  (iimm.un.org, in place of the police), the ombudsman of St Kitts and Nevis, Saint Lucia's
+  Parliamentary Commissioner, the St Vincent and the Grenadines National Trust, and Vietnam's
+  national database of legal documents.
+
+**How each address was checked.** The page was fetched from the workspace and its title read
+(34 entries). Benin's `dgpr.bj` and Uzbekistan's `gov.uz/en/iiv` came from search results and were
+then fetched or read there. The Dominican Republic's police site was confirmed by the GitHub link
+check (title read), and Malta's in the cloud browser. That makes 38 entries with a confirmed
+address. The other 31 carry a search string; 26 of them also carry a `try` address for the link
+check, and 5 have none (Burundi, Niue, Turkmenistan police; St Kitts and Saint Lucia ombudsman).
+
+**Link check of 25 December (02:11 UTC) on the `try` addresses.** Certificate faulty: Gambia,
+Laos, Niger, Romania, Zimbabwe, St Vincent National Trust. Refuses automated visits: El Salvador,
+Vietnam. Answered but no title read: Ghana (`police.gov.gh`, redirects to `/en/`), Somalia.
+Timed out or server error: Belarus, Barbados, China (521), Cuba, Algeria, Egypt, Grenada (500),
+Iran, Kenya, Mozambique, Namibia, Saudi Arabia. Name not found: Belize (`police.gov.bz`),
+Eswatini (`police.gov.sz`), Seychelles (`police.gov.sc`), Timor-Leste (`pntl.tl`), and the second
+Barbados guess. Check these again on a later run before giving any of them a `url`.
+
+**Not used.** `myanmarpoliceforce.org` and `bahamasjudiciary.com` now lead to betting sites.
+
+**Still at two entries (9), and why.** Afghanistan, Eritrea, North Korea and Yemen: no further
+body whose site or standing could be confirmed (each already has a UN body or commission).
+The Bahamas, Comoros, Equatorial Guinea, San Marino and São Tomé and Príncipe: the police or
+ombudsman is already listed and no other body was confirmed. Look these up one at a time.

@@ -6706,17 +6706,14 @@
     },
     {
      "name": "Policía Nacional",
-     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
      "kind": "police",
      "level": "national",
      "serves": [
       "DOM"
      ],
      "intent": "find",
-     "find": "Policía Nacional República Dominicana",
-     "try": [
-      "https://www.policianacional.gob.do/"
-     ]
+     "url": "https://www.policianacional.gob.do/"
     },
     {
      "name": "Direction Générale de la Sûreté Nationale (DGSN)",
@@ -6832,17 +6829,14 @@
     },
     {
      "name": "Malta Police Force (Pulizija ta' Malta)",
-     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
      "kind": "police",
      "level": "national",
      "serves": [
       "MLT"
      ],
      "intent": "find",
-     "find": "Malta Police Force",
-     "try": [
-      "https://pulizija.gov.mt/"
-     ]
+     "url": "https://pulizija.gov.mt/"
     },
     {
      "name": "Polícia da República de Moçambique (PRM)",
