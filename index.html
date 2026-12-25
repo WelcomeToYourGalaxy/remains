@@ -519,6 +519,9 @@
         needs a Ministry of Justice licence, which is not published as open data.</li>
       <li><b>United States &mdash; institutions holding ancestors.</b> What each museum, university
         and agency has reported under NAGPRA, from ProPublica&rsquo;s Repatriation Database.</li>
+      <li><b>United States &mdash; remains still held.</b> The National NAGPRA Program&rsquo;s own
+        tables: the people each museum, university and agency has reported and not yet offered
+        back, and remains from federal land that no tribe has claimed.</li>
       <li><b>Peru &mdash; Culture Ministry decisions.</b> Published resolutions on excavations, on
         certificates that no remains are present, and on sending samples abroad.</li>
       <li><b>United States &mdash; prosecutions, court cases and comments.</b> Justice Department
@@ -1003,6 +1006,7 @@ var SOURCE_LABEL={
   'courtlistener':'US case law (CourtListener)',
   'tribal_comments':'Comments filed (Regulations.gov)',
   'propublica_holdings':'Institutions holding remains (NAGPRA/ProPublica)',
+  'us_nps_nagpra':'US, remains still held by museums and agencies (National NAGPRA)',
   'wikidata_burials':'Mass graves, ossuaries, cemeteries & memorials (Wikidata)',
   'wikidata_killings':'Massacres, execution sites & camps (Wikidata)',
   'wikidata_institutions':'Schools, laundries, asylums & orphanages (Wikidata)',
@@ -1602,6 +1606,23 @@ function explain(r){
     w.act='Open the report for the full account, plans and photographs. The Authority\u2019s archive holds the field records; quote the permit number.';
     w.from='Hadashot Arkheologiyot: Excavations and Surveys in Israel, the Israel Antiquities Authority\u2019s journal (hadashot-esi.org.il). Surveys are left out; only digs are on this map.';
     w.quote=r.desc?['The report\u2019s own words',r.desc]:null;
+  } else if(s==='us_nps_nagpra'){
+    var un=r.table==='unclaimed', rest=(r.count||0)-(r.affiliated||0);
+    if(un){
+      w.what=who+' has reported '+nfmt(r.count)+' Native American '+(r.count===1?'person':'people')+' whose remains were taken from federal land after 1990 and whom no tribe has claimed'
+        +(r.objects?', with '+nfmt(r.objects)+' burial and sacred objects':'')+'.';
+      w.means='A US law from 1990, NAGPRA, says remains found on federal or tribal land since then belong to the descendants or the tribe. When nobody claims them, the agency must list them with the National NAGPRA Program. They stay with the agency until a tribe or a descendant claims them.';
+      w.act='If you belong to a tribe that may be connected, write to the agency\u2019s NAGPRA contact and say you wish to claim or to consult. Contacts are in the \u201cNAGPRA Contacts\u201d table on the same site. Copy your Tribal Historic Preservation Officer.';
+      w.from='The \u201cUnclaimed Lists\u201d table of the National NAGPRA Program, US National Park Service (apps.cr.nps.gov/nagprapublic), read on '+(r.read||'')+'. The agency counted; no one outside has checked.';
+    } else {
+      w.what=who+' has reported the remains of at least '+nfmt(r.count)+' Native American '+(r.count===1?'person':'people')
+        +(r.objects?', and '+nfmt(r.objects)+' objects buried with them,':'')+' that it has not yet offered back. '
+        +(r.affiliated?'It links '+nfmt(r.affiliated)+' of them to a present-day tribe'+(rest>0?' and '+nfmt(rest)+' to none.':'.')
+                     :'It links none of them to a present-day tribe.');
+      w.means='A US law from 1990, NAGPRA, requires museums, universities and agencies to list the ancestors they hold and offer them back. The people counted here are still waiting: the holder has not finished talking with tribes, or has not published the notice that must come before a return. The number falls when a notice is published. The holder gives only the state and county the remains were taken from.';
+      w.act='If you belong to a tribe that may be connected, ask the holder\u2019s NAGPRA coordinator for its inventory and for consultation, and copy your Tribal Historic Preservation Officer. Contacts are in the \u201cNAGPRA Contacts\u201d table on the same site. Anyone can report a holder that is not complying to the National NAGPRA Program.';
+      w.from='The \u201cInventories\u201d table of the National NAGPRA Program, US National Park Service (apps.cr.nps.gov/nagprapublic), read on '+(r.read||'')+'. The holder counted; no one outside has checked. \u201cAt least\u201d is there because skeletons are often incomplete. Holders that never reported are not in the table.';
+    }
   } else if(s==='au_arts_returns'){
     w.what=(r.actor||'A museum or university')+' gave back '+(r.count!=null?nfmt(r.count)+' ':'')+'First Nations '+(r.count===1?'ancestor':'ancestors')
       +' (the remains of Aboriginal or Torres Strait Islander people) to Australia'+(r.when?' in '+r.when:'')+'.'
@@ -1718,6 +1739,11 @@ function placeSay(r){
     :'The notice names no place this map could find. The mark is at SAHRA\u2019s office in Cape Town.';
   if(r.source==='il_hadashot') return r.place_level==='grid'?'The report gives a grid reference. The mark has been moved on purpose, to somewhere within about 5 km of it, because this map never shows where a grave is.'
     :'The report gives no grid reference. The mark is near the Authority\u2019s office in Jerusalem, blurred like the rest.';
+  if(r.source==='us_nps_nagpra') return (r.place_level==='institution'?'The mark is at the museum or body that reported the remains.'
+    :r.place_level==='parent'?'The mark is at the university or body the holder belongs to, not on its own building.'
+    :r.place_level==='unit'?'The mark is at the park, forest, refuge or base that reported the remains. They may be stored somewhere else.'
+    :'This map has no checked location for this holder. The mark is at the middle of '+(r.region||'its state')+', not on a building.')
+    +' It is not where the people were taken from or buried.';
   if(r.source==='au_arts_returns') return r.place_level==='institution'?'The mark is at the museum or university that gave the ancestors back. It is not where they were taken from or laid to rest.'
     :r.place_level==='city'?'The mark is at the centre of the city the holder is in ('+(r.region||'')+'), not on a building. It is not where the ancestors were taken from or laid to rest.'
     :'The page names no place for this holder. The mark is in Canberra, where the Office for the Arts is based.';
@@ -1771,6 +1797,18 @@ function popupHTML(r){
   h+='<div class="q">What you can do</div><div class="say">'+glossTerms(esc(w.act))+'</div>';
   h+='<div class="q">Where the mark is</div><div class="say">'+esc(placeSay(r))+'</div>';
   h+='<div class="q">Where this comes from</div><div class="say">'+esc(w.from)+'</div>';
+  if(r.source==='us_nps_nagpra'&&r.origins&&r.origins.length){
+    var un2=r.table==='unclaimed', line=function(o){
+      var where=(o[1]?o[1]+', ':'')+(o[0]||(o[1]?'state not given':'Place not known'));
+      var t=esc(where)+': <b>'+nfmt(o[2])+'</b> '+(o[2]===1?'person':'people');
+      if(un2){ var ob=[[o[3],'objects buried with them'],[o[4],'other burial objects'],[o[5],'sacred objects'],[o[6],'objects owned by the whole tribe'],[o[7],'objects both sacred and owned by the tribe']]
+        .filter(function(x){return x[0];}).map(function(x){return nfmt(x[0])+' '+x[1];}); if(ob.length) t+=', '+ob.join(', '); }
+      else if(o[3]) t+=', '+nfmt(o[3])+' '+(o[3]===1?'object':'objects');
+      return t; };
+    var first=r.origins.slice(0,10).map(line).join('<br>'), more=r.origins.slice(10).map(line).join('<br>');
+    h+='<div class="q">Where they were taken from (county and state, as the table gives them)</div><div class="say">'+first
+      +(more?'<details><summary>Show '+nfmt(r.origins.length-10)+' more places</summary>'+more+'</details>':'')+'</div>';
+  }
   if(r.places&&r.places.length){
     h+='<div class="q">The places in this square</div><div class="say">'+r.places.map(function(p){
       return p[1]?'<a href="'+esc(p[1])+'" target="_blank" rel="noopener">'+esc(p[0])+'</a>':esc(p[0]);

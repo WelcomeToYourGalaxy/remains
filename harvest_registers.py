@@ -103,6 +103,16 @@ Round 7 (December 2026), Australia:
                     (registers_read.json). Placed at the locality named (sa_places.json, from
                     Wikidata), else Adelaide. A private person who applies is not named.
 
+Round 11 (December 2026), United States:
+
+  us_nps_nagpra     National NAGPRA Program (National Park Service): its Inventories and
+                    Unclaimed Lists tables. For each museum, university or federal agency, the
+                    number of Native American individuals and funerary objects it has reported
+                    and that still wait for consultation or public notice, with the state and
+                    county they were taken from (the table gives nothing finer). One record per
+                    holder per table. Placed at the holder when Wikidata has it
+                    (us_nps_places.json), else the middle of the holder's state.
+
 If a source cannot be reached, its last good copy is kept, so one failure never empties
 the map. Run by .github/workflows/remains.yml before repair_records.py, which adds these
 records to remains.json.gz.
@@ -2062,12 +2072,141 @@ def au_arts_returns():
     return out
 
 
+# ---------------------------------------------------------------------------
+# UNITED STATES -- National NAGPRA Program (National Park Service): Inventories
+# and Unclaimed Lists
+# ---------------------------------------------------------------------------
+NPS_NAGPRA = "https://apps.cr.nps.gov/nagprapublic/home/"   # lower case: "/Home/..." answers 404
+US_NPS_PLACES = "us_nps_places.json"    # holder -> [lat, lng, level, Wikidata item, label]; and
+                                        # the middle of each state (build_us_nps_places.py)
+
+
+def _nps_grid(endpoint, first_column, **filters):
+    """Every row of one table. The page's own grid asks the same way; -1 is its 'All' choice."""
+    form = {"draw": 1, "start": 0, "length": -1, "search[value]": "", "order[0][column]": 0,
+            "order[0][dir]": "asc", "columns[0][data]": first_column, "State": "", "Institution": ""}
+    form.update(filters)
+    last = None
+    for i in range(3):
+        try:
+            rq = urllib.request.Request(NPS_NAGPRA + endpoint, data=urllib.parse.urlencode(form).encode(),
+                                        headers=UA)
+            with urllib.request.urlopen(rq, timeout=240) as r:
+                d = json.loads(r.read())
+            if len(d["data"]) != d["recordsTotal"]:
+                raise RuntimeError("%d rows of %d" % (len(d["data"]), d["recordsTotal"]))
+            return d["data"]
+        except Exception as e:
+            last = e
+            print("  retry", i + 1, endpoint, e)
+            time.sleep(10 * (i + 1))
+    raise RuntimeError("unreachable: %s (%s)" % (endpoint, last))
+
+
+def _nps_name(s):
+    return re.sub(r"\s+", " ", s or "").strip()
+
+
+def _nps_state(s):
+    return _nps_name(s).title().replace(" Of ", " of ")
+
+
+def _nps_origin(state, county):
+    """The table writes 'ZUnknown' for not known and '-' for no county given."""
+    st = "" if state in ("ZUnknown", "-", "") else _nps_state(state)
+    co = "" if county in ("ZUnknown", "-", "") else _nps_name(county)
+    return st, co
+
+
+def us_nps_nagpra():
+    """National NAGPRA's two tables of remains still held. Inventories: for each museum or
+    federal agency, the Native American individuals and funerary objects it has reported and
+    that still wait for consultation or public notice, by the state and county they were
+    taken from. Unclaimed Lists: remains and objects removed from federal land after 1990
+    that no tribe has claimed. One record per holder per table, at the holder."""
+    n = lambda v: num(v) or 0
+    inv = _nps_grid("getinventories", "State", InventoryType="Both")
+    aff = _nps_grid("getinventories", "State", InventoryType="CulturallyAssociated")
+    unc = _nps_grid("getunclaimedlists", "Institution")
+    if len(inv) < 5000:
+        raise RuntimeError("inventories look cut short: %d rows" % len(inv))
+    book = json.load(open(US_NPS_PLACES, encoding="utf-8"))
+    places, centres = book["places"], book["states"]
+    today = time.strftime("%Y-%m-%d")
+    unplaced = set()
+
+    def base(holder, state, table, page):
+        p = places.get(holder + " | " + state)
+        if p:
+            lat, lng, level = p[0], p[1], p[2]
+        elif state in centres:
+            lat, lng, level = centres[state][0], centres[state][1], "state"
+            unplaced.add(holder + " | " + state)
+        else:
+            return None
+        return {"kind": "holding", "posture": "watch", "trigger": "law", "country": "United States",
+                "region": state, "held_by": holder, "actor": holder, "source": "us_nps_nagpra",
+                "url": NPS_NAGPRA + page, "table": table, "lat": lat, "lng": lng,
+                "geo": "exact" if level in ("institution", "parent") else "admin",
+                "place_level": level, "read": today, "lang": "en"}
+
+    def impact(c):
+        return 5 if c >= 1000 else 4 if c >= 100 else 3 if c >= 10 else 2
+
+    out = []
+    affiliated = {}
+    for r in aff:
+        k = (_nps_name(r["Institution"]), _nps_state(r["State"]))
+        affiliated[k] = affiliated.get(k, 0) + n(r["MNI"])
+    holders = {}
+    for r in inv:
+        k = (_nps_name(r["Institution"]), _nps_state(r["State"]))
+        h = holders.setdefault(k, {})
+        o = _nps_origin(r["GeoOrigin"], r["County"])
+        h[o] = [h.get(o, [0, 0])[0] + n(r["MNI"]), h.get(o, [0, 0])[1] + n(r["AFO"])]
+    for (holder, state), origins in sorted(holders.items()):
+        rec = base(holder, state, "inventory", "inventory")
+        if not rec:
+            continue
+        people = sum(v[0] for v in origins.values())
+        rec.update({"name": ("%s -- Native American remains reported and not yet offered back" % holder)[:230],
+                    "count": people, "objects": sum(v[1] for v in origins.values()),
+                    "affiliated": affiliated.get((holder, state), 0),
+                    "origins": [[st, co, v[0], v[1]] for (st, co), v in
+                                sorted(origins.items(), key=lambda kv: (-kv[1][0], kv[0]))],
+                    "impact": impact(people)})
+        out.append(rec)
+    lists = {}
+    for r in unc:
+        k = (_nps_name(r["Institution"]), _nps_state(r["State"]))
+        lists.setdefault(k, []).append(r)
+    for (holder, state), rows in sorted(lists.items()):
+        rec = base(holder, state, "unclaimed", "unclaimedlist")
+        if not rec:
+            continue
+        people = sum(n(r["MNI"]) for r in rows)
+        rec.update({"name": ("%s -- remains from federal land that no tribe has claimed" % holder)[:230],
+                    "count": people,
+                    "objects": sum(n(r["AFO"]) + n(r["UFO"]) + n(r["SO"]) + n(r["OCP"]) + n(r["SOAndOCP"]) for r in rows),
+                    "origins": [[state, _nps_origin("", r["County"])[1], n(r["MNI"]), n(r["AFO"]), n(r["UFO"]),
+                                 n(r["SO"]), n(r["OCP"]), n(r["SOAndOCP"])] for r in rows],
+                    "impact": impact(people)})
+        out.append(rec)
+    print("  us_nps_nagpra: %d inventory rows, %d holders, %d individuals; %d unclaimed rows; %d records"
+          % (len(inv), len(holders), sum(r["count"] for r in out if r["table"] == "inventory"), len(unc), len(out)))
+    if unplaced:
+        print("  us_nps_nagpra: %d holders have no place in %s and sit at the middle of their state"
+              % (len(unplaced), US_NPS_PLACES))
+    return out
+
+
 SOURCES = {"cz_war_graves": cz_war_graves, "berlin_war_graves": berlin_war_graves,
            "fr_tombes_1870": fr_tombes_1870, "cl_cmn_actas": cl_cmn_actas,
            "mx_inah_salvamentos": mx_inah_salvamentos, "za_sahra_notices": za_sahra_notices,
            "il_hadashot": il_hadashot, "nz_tepapa_repatriations": nz_tepapa_repatriations,
            "jp_ainu_remains": jp_ainu_remains, "au_wa_s18": au_wa_s18, "au_qld_chmp": au_qld_chmp,
-           "au_sa_s23": au_sa_s23, "au_arts_returns": au_arts_returns}
+           "au_sa_s23": au_sa_s23, "au_arts_returns": au_arts_returns,
+           "us_nps_nagpra": us_nps_nagpra}
 INCREMENTAL = {"cl_cmn_actas", "il_hadashot", "au_sa_s23"}   # these add to what they found before
 
 

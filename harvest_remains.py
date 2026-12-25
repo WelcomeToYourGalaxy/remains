@@ -2175,13 +2175,6 @@ _ZERO_NEEDS_KEY = {}
 # there is no path to set and nothing to discover. They stay in the roster because
 # the endpoints are correct and will start producing the day the hosts return.
 _ZERO_UPSTREAM = {
-    "nps_nagpra_grid":
-        "UPSTREAM DOWN. apps.cr.nps.gov/nagprapublic returns 404 for every table, "
-        "in a browser as well as here, while nps.gov/subjects/nagpra/databases.htm "
-        "(updated 2026-06-09) still links to all seven. The NPS app is gone or "
-        "moved; the links have not caught up. Nothing to configure -- the Federal "
-        "Register families already carry the notices, but not the per-institution "
-        "counts of individuals still held, which is what this source is for.",
 }
 _ZERO_DISCOVERY = {}
 _ZERO_NEEDS_KEY_REAL = {
@@ -3743,7 +3736,8 @@ def main():
         ("eamena", fetch_eamena),
         ("colombia_ubpd", fetch_colombia_ubpd),
         ("mexico_cnb", fetch_mexico_cnb),
-        ("nps_nagpra_grid", fetch_nps_nagpra_grid),
+        # nps_nagpra_grid retired 2026-12-24: the tables are back at /nagprapublic/home/...
+        # (lower case) and are read by us_nps_nagpra in harvest_registers.py.
         ("uk_moj_licences", fetch_uk_moj_licences),
         ("icmp", fetch_icmp),
         ("projects_crossfeed", fetch_projects_crossfeed),
