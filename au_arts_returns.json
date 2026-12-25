@@ -1,0 +1,857 @@
+{
+ "page": "https://www.arts.gov.au/what-we-do/cultural-heritage/indigenous-repatriation/international-repatriation/international-highlights",
+ "read": "2026-12-24",
+ "note": "Read by hand from the page above. The site refuses automated visits, so this file is not refreshed by the daily job. 'say' is a plain summary of what the page states. Coordinates are Wikidata (CC0); 'wd' is the item.",
+ "returns": [
+  {
+   "date": "2026-12",
+   "country": "Germany",
+   "title": "17 First Nations ancestors return to Australia from Germany",
+   "holders": [
+    {
+     "name": "University of Cologne",
+     "city": "Cologne",
+     "lat": 50.9281,
+     "lng": 6.9286,
+     "level": "institution",
+     "wd": "Q54096"
+    },
+    {
+     "name": "University of Freiburg",
+     "city": "Freiburg im Breisgau",
+     "lat": 47.9942,
+     "lng": 7.8469,
+     "level": "institution",
+     "wd": "Q153987"
+    },
+    {
+     "name": "Berlin Society for Anthropology, Ethnology and Prehistory",
+     "city": "Berlin",
+     "lat": 52.5167,
+     "lng": 13.3833,
+     "level": "city",
+     "wd": "Q821530"
+    }
+   ],
+   "say": "Seventeen ancestors were handed over at the Australian Embassy in Berlin on 10 December 2026. The Darumbal community of Rockhampton, Queensland received two: one from the University of Cologne and one from the University of Freiburg. The Menang community of Albany, Western Australia received six from the Berlin Society, and the Kaurna community of Adelaide received one from the Society. The Australian Government took into its care eight ancestors whose Traditional Custodians are not known; the page does not say which holder each of these came from.",
+   "total": 17,
+   "release": "https://minister.infrastructure.gov.au/node/8168"
+  },
+  {
+   "date": "2025-12",
+   "country": "Germany",
+   "title": "First Nations ancestors return home from Cologne, Germany",
+   "holders": [
+    {
+     "name": "University of Cologne",
+     "city": "Cologne",
+     "lat": 50.9281,
+     "lng": 6.9286,
+     "level": "institution",
+     "wd": "Q54096",
+     "count": 2
+    }
+   ],
+   "say": "On 4 December 2025 the University of Cologne returned two ancestors, one taken from Waluwarra Country in Queensland and one from Dja Dja Wurrung Country in Victoria. Dja Dja Wurrung representatives travelled to Cologne. The Waluwarra ancestor went into the Australian Government's care at the community's request and was welcomed in Brisbane. It was the university's first return to Australia.",
+   "total": 2
+  },
+  {
+   "date": "2025-06",
+   "country": "Japan",
+   "title": "10 First Nations ancestors returned in first repatriation from Japan",
+   "holders": [
+    {
+     "name": "University of Tokyo",
+     "city": "Tokyo",
+     "lat": 35.7134,
+     "lng": 139.7623,
+     "level": "institution",
+     "wd": "Q7842"
+    },
+    {
+     "name": "National Museum of Nature and Science, Tokyo",
+     "city": "Tokyo",
+     "lat": 35.7163,
+     "lng": 139.7765,
+     "level": "institution",
+     "wd": "Q74940"
+    },
+    {
+     "name": "Kyoto University",
+     "city": "Kyoto",
+     "lat": 35.0262,
+     "lng": 135.7808,
+     "level": "institution",
+     "wd": "Q336264",
+     "count": 2
+    }
+   ],
+   "say": "On 11 June 2025 three Japanese institutions returned ten ancestors, the first return from Japan. The page says the University of Tokyo agreed to return the seven ancestors it held, one of them a Kaurna Old Person taken from Adelaide. Kyoto University returned two ancestors taken from Western Australia, received by the Bardi and Jawi community (Dampier Peninsula) and the Yawuru community (Broome). The University of Tokyo and the National Museum of Nature and Science also returned seven ancestors into the Australian Government's care. The page does not give a separate number for the National Museum of Nature and Science.",
+   "total": 10,
+   "release": "https://minister.infrastructure.gov.au/burke/media-release/ten-first-nations-ancestors-welcomed-home-first-repatriation-japan"
+  },
+  {
+   "date": "2025-04",
+   "country": "United Kingdom",
+   "title": "36 Queensland Aboriginal ancestors returned from the Natural History Museum, London",
+   "holders": [
+    {
+     "name": "Natural History Museum, London",
+     "city": "London",
+     "lat": 51.4961,
+     "lng": -0.1761,
+     "level": "institution",
+     "wd": "Q309388",
+     "count": 36
+    }
+   ],
+   "say": "On 10 April 2025 the Natural History Museum in London returned 36 Aboriginal ancestors from Queensland. Representatives of the Woppaburra, Warrgamay and Wuthathi communities travelled to London; the Yadhaigana community met their ancestors in Brisbane. Wuthathi Elders laid their ancestors to rest on Country in September 2025.",
+   "total": 36,
+   "release": "https://www.arts.gov.au/news/media-release-36-first-nations-ancestors-welcomed-home-united-kingdom"
+  },
+  {
+   "date": "2025-03",
+   "country": "United Kingdom",
+   "title": "Ancestors returned to representatives from the Tasmanian Aboriginal Centre",
+   "holders": [
+    {
+     "name": "University of Aberdeen",
+     "city": "Aberdeen",
+     "lat": 57.165,
+     "lng": -2.1,
+     "level": "institution",
+     "wd": "Q270532",
+     "count": 1
+    },
+    {
+     "name": "Pitt Rivers Museum, University of Oxford",
+     "city": "Oxford",
+     "lat": 51.7586,
+     "lng": -1.255,
+     "level": "institution",
+     "wd": "Q1456119",
+     "count": 5
+    }
+   ],
+   "say": "On 21 March 2025 the University of Aberdeen handed one ancestor to representatives of the Tasmanian Aboriginal Centre. On 24 March 2025 the Pitt Rivers Museum at the University of Oxford returned five ancestors to the Centre in a private ceremony."
+  },
+  {
+   "date": "2024-12",
+   "country": "Germany",
+   "title": "Five ancestors returned home from Germany",
+   "holders": [
+    {
+     "name": "Prussian Cultural Heritage Foundation",
+     "city": "Berlin",
+     "lat": 52.5067,
+     "lng": 13.3552,
+     "level": "institution",
+     "wd": "Q685171",
+     "count": 3
+    },
+    {
+     "name": "State Museum of Nature and People Oldenburg",
+     "city": "Oldenburg",
+     "lat": 53.1337,
+     "lng": 8.2195,
+     "level": "institution",
+     "wd": "Q1802381",
+     "count": 2
+    }
+   ],
+   "say": "On 5 December 2024, at a ceremony at the Ethnological Museum in Berlin, the Prussian Cultural Heritage Foundation returned three ancestors: two Ugaram Le Omasker ancestors to representatives from Ugar (Stephen Island) in the Torres Strait, and one into the Australian Government's care. The State Museum of Nature and People Oldenburg returned two ancestors into the Government's care.",
+   "total": 5,
+   "release": "https://minister.infrastructure.gov.au/burke/media-release/five-first-nations-ancestors-returned-home-germany"
+  },
+  {
+   "date": "2024-11",
+   "country": "United States",
+   "title": "Fourteen ancestors returned home from four California collecting Institutions",
+   "holders": [
+    {
+     "name": "Fowler Museum at the University of California, Los Angeles",
+     "city": "Los Angeles",
+     "lat": 34.0728,
+     "lng": -118.443,
+     "level": "institution",
+     "wd": "Q7864026",
+     "count": 3
+    },
+    {
+     "name": "Natural History Museum of Los Angeles County",
+     "city": "Los Angeles",
+     "lat": 34.017,
+     "lng": -118.2888,
+     "level": "institution",
+     "wd": "Q2502709",
+     "count": 2
+    },
+    {
+     "name": "Phoebe A. Hearst Museum of Anthropology",
+     "city": "Berkeley",
+     "lat": 37.8697,
+     "lng": -122.255,
+     "level": "institution",
+     "wd": "Q7186647",
+     "count": 5
+    },
+    {
+     "name": "Oakland Museum of California",
+     "city": "Oakland",
+     "lat": 37.7986,
+     "lng": -122.2636,
+     "level": "institution",
+     "wd": "Q877714",
+     "count": 4
+    }
+   ],
+   "say": "On 7 November 2024, at a ceremony at the Fowler Museum, four Californian institutions returned fourteen ancestors. A Ngarrindjeri representative from South Australia received one. One Wamba Wemba ancestor from Victoria went into the Australian Government's care at the community's request, and the Government took into its care twelve ancestors known only to a region, a state or Australia. The number from each museum comes from the Office's news item of 8 November 2024 (arts.gov.au/news/first-nations-ancestors-returning-home-california).",
+   "total": 14,
+   "release": "https://minister.infrastructure.gov.au/burke/media-release/fourteen-first-nations-ancestors-returned-home-california"
+  },
+  {
+   "date": "2024-08",
+   "country": "New Zealand",
+   "title": "Six ancestors returned from Aotearoa New Zealand's North Island",
+   "holders": [
+    {
+     "name": "Auckland War Memorial Museum",
+     "city": "Auckland",
+     "lat": -36.8606,
+     "lng": 174.7778,
+     "level": "institution",
+     "wd": "Q758657",
+     "count": 5
+    },
+    {
+     "name": "University of Auckland",
+     "city": "Auckland",
+     "lat": -36.8502,
+     "lng": 174.7695,
+     "level": "institution",
+     "wd": "Q492467",
+     "count": 1
+    }
+   ],
+   "say": "On 28 August 2024 the Auckland War Memorial Museum and the University of Auckland returned six ancestors. The Dambeemangaddee community of Collier Bay, Western Australia received one and laid their ancestor to rest that September. One went into the Australian Government's care at the request of the Wamba Wemba community of Barham, New South Wales, and four more known only to a state or to Australia also went into its care. The number from each holder comes from the Office's news item of 29 August 2024 (arts.gov.au/news/first-nations-ancestors-return-home-aotearoa-new-zealand).",
+   "total": 6,
+   "release": "https://minister.infrastructure.gov.au/burke/media-release/six-first-nations-ancestors-returning-home"
+  },
+  {
+   "date": "2023-11",
+   "country": "United States",
+   "title": "Fourteen ancestors returned home from the Smithsonian Institution, National Museum of Natural History, Washington DC",
+   "holders": [
+    {
+     "name": "Smithsonian National Museum of Natural History",
+     "city": "Washington, D.C.",
+     "lat": 38.8913,
+     "lng": -77.0259,
+     "level": "institution",
+     "wd": "Q148554",
+     "count": 14
+    }
+   ],
+   "say": "On 30 November 2023 the Smithsonian's National Museum of Natural History returned 14 ancestors. The Eastern Maar community in Victoria received five, the Ngarrindjeri community of South Australia one and the Yawuru community of Western Australia one. Two Wamba Wemba ancestors from Victoria went into the Australian Government's care at the community's request, with five more known only to a region or state. The Ngarrindjeri ancestor has been returned to Country.",
+   "total": 14,
+   "release": "https://minister.infrastructure.gov.au/burke/media-release/repatriation-first-nations-ancestors-smithsonian"
+  },
+  {
+   "date": "2023-10",
+   "country": "Austria",
+   "title": "Ancestors returned home from the Austrian Academy of Sciences and the University of Vienna",
+   "holders": [
+    {
+     "name": "Austrian Academy of Sciences",
+     "city": "Vienna",
+     "lat": 48.2089,
+     "lng": 16.3771,
+     "level": "institution",
+     "wd": "Q299015"
+    },
+    {
+     "name": "University of Vienna",
+     "city": "Vienna",
+     "lat": 48.2131,
+     "lng": 16.3597,
+     "level": "institution",
+     "wd": "Q165980"
+    }
+   ],
+   "say": "Six ancestors were returned at a ceremony hosted by the Austrian Academy of Sciences and the University of Vienna. Three went to representatives of the Dharawal, Wotjobaluk and Ngiyampaa Nations. A Yuin Nation ancestor went into the Australian Government's care at the community's request, with two more known only to a state. The Wotjobaluk ancestor was laid to rest on Country in August 2024 and the Yuin ancestor in November 2024. The page does not say how many came from each of the two holders.",
+   "total": 6,
+   "release": "https://minister.infrastructure.gov.au/burke/media-release/first-nations-ancestors-coming-home-vienna"
+  },
+  {
+   "date": "2023-10",
+   "country": "United Kingdom",
+   "title": "Ancestors returned home from the Oxford University Museum of Natural History and Pitt Rivers Museum, United Kingdom",
+   "holders": [
+    {
+     "name": "Oxford University Museum of Natural History",
+     "city": "Oxford",
+     "lat": 51.759,
+     "lng": -1.2564,
+     "level": "institution",
+     "wd": "Q1760005",
+     "count": 6
+    },
+    {
+     "name": "Pitt Rivers Museum, University of Oxford",
+     "city": "Oxford",
+     "lat": 51.7586,
+     "lng": -1.255,
+     "level": "institution",
+     "wd": "Q1456119",
+     "count": 5
+    }
+   ],
+   "say": "Eleven ancestors were returned at a joint ceremony in Oxford. From the Oxford University Museum of Natural History, three went to community representatives (Far West Coast, South Australia; Wadawurrung, Victoria; Wiradjuri, Bathurst, New South Wales); one Ngadjuri ancestor and two known only to New South Wales and Queensland went into the Australian Government's care. From the Pitt Rivers Museum, two went to representatives of the Metropolitan Local Aboriginal Land Council (New South Wales) and the Ngarrindjeri community; two Erub Island ancestors and one other went into the Government's care. The Ngarrindjeri ancestor was laid to rest in November 2023.",
+   "total": 11,
+   "release": "https://minister.infrastructure.gov.au/burke/media-release/first-nations-ancestors-return-home-uk"
+  },
+  {
+   "date": "2022-11",
+   "country": "Germany",
+   "title": "Ancestors returned home from State Ethnographic Collections, Saxony",
+   "holders": [
+    {
+     "name": "State Ethnographic Collections of Saxony",
+     "city": "Leipzig",
+     "lat": 51.3369,
+     "lng": 12.3886,
+     "level": "institution",
+     "wd": "Q876610",
+     "count": 6
+    }
+   ],
+   "say": "At a ceremony hosted by the Grassi Museum in Leipzig, five ancestors were returned to representatives of the Gannagal, Worimi, Awabakal and Mutthi Mutthi communities of New South Wales. One more went into the Australian Government's care. The Worimi Nation returned their ancestor to Country on 19 December 2022.",
+   "total": 6,
+   "release": "https://minister.infrastructure.gov.au/burke/media-release/returning-first-nations-ancestors-back-country"
+  },
+  {
+   "date": "2022-11",
+   "country": "United Kingdom",
+   "title": "Aboriginal and Torres Strait Islander ancestors returned home from the United Kingdom",
+   "holders": [
+    {
+     "name": "Oxford University Museum of Natural History",
+     "city": "Oxford",
+     "lat": 51.759,
+     "lng": -1.2564,
+     "level": "institution",
+     "wd": "Q1760005"
+    },
+    {
+     "name": "Pitt Rivers Museum, University of Oxford",
+     "city": "Oxford",
+     "lat": 51.7586,
+     "lng": -1.255,
+     "level": "institution",
+     "wd": "Q1456119"
+    }
+   ],
+   "say": "Eighteen ancestors were returned at a ceremony hosted jointly by the Oxford University Museum of Natural History and the Pitt Rivers Museum. One Old Person from the Lake Hawdon and Guichen Bay area of South Australia went to a representative of the South East First Nations. Seventeen went into the Australian Government's care. The page does not say how many came from each museum.",
+   "total": 18,
+   "release": "https://minister.infrastructure.gov.au/burke/media-release/aboriginal-and-torres-strait-islander-ancestors-returned-home-united-kingdom"
+  },
+  {
+   "date": "2022-07",
+   "country": "United States",
+   "title": "Ancestors return home from the United States of America",
+   "holders": [
+    {
+     "name": "Smithsonian National Museum of Natural History",
+     "city": "Washington, D.C.",
+     "lat": 38.8913,
+     "lng": -77.0259,
+     "level": "institution",
+     "wd": "Q148554",
+     "count": 25
+    }
+   ],
+   "say": "At a ceremony at the Smithsonian's National Museum of Natural History, two ancestors were returned to representatives of the Narungga Nation (Yorke Peninsula) and the Kaurna Nation (Adelaide), South Australia, and 23 went into the Australian Government's care while their Traditional Custodians are traced. The Narungga community returned their ancestor to Country in October 2022.",
+   "total": 25,
+   "release": "https://webarchive.nla.gov.au/awa/20221109115948/https:/minister.infrastructure.gov.au/burke/media-release/aboriginal-and-torres-strait-islander-ancestors-return-home"
+  },
+  {
+   "date": "2019-11",
+   "country": "Germany",
+   "title": "45 ancestors returned from Saxony, Germany",
+   "holders": [
+    {
+     "name": "State Ethnographic Collections of Saxony",
+     "city": "Leipzig",
+     "lat": 51.3406,
+     "lng": 12.3747,
+     "level": "city",
+     "wd": "Q2324337",
+     "count": 45
+    }
+   ],
+   "say": "The State Ethnographic Collections of Saxony returned the remains of 45 ancestors. Representatives of the Gunaikurnai (Victoria), Ngarrindjeri (South Australia) and Menang (Western Australia) communities travelled to Germany to bring their ancestors home.",
+   "total": 45,
+   "release": "https://webarchive.nla.gov.au/awa/20190508233627/https:/www.minister.communications.gov.au/minister/mitch-fifield/news/record-number-indigenous-ancestors-returned-germany"
+  },
+  {
+   "date": "2019-04",
+   "country": "Germany",
+   "title": "Five German collecting institutions return ancestors",
+   "holders": [
+    {
+     "name": "Five Continents Museum, Munich",
+     "city": "Munich",
+     "lat": 48.1375,
+     "lng": 11.5855,
+     "level": "institution",
+     "wd": "Q454217"
+    },
+    {
+     "name": "Linden-Museum Stuttgart",
+     "city": "Stuttgart",
+     "lat": 48.7825,
+     "lng": 9.1703,
+     "level": "institution",
+     "wd": "Q454416"
+    },
+    {
+     "name": "University of Freiburg",
+     "city": "Freiburg im Breisgau",
+     "lat": 47.9942,
+     "lng": 7.8469,
+     "level": "institution",
+     "wd": "Q153987"
+    },
+    {
+     "name": "Martin Luther University Halle-Wittenberg",
+     "city": "Halle",
+     "lat": 51.4866,
+     "lng": 11.9684,
+     "level": "institution",
+     "wd": "Q32120"
+    },
+    {
+     "name": "State Ethnographic Collections of Saxony",
+     "city": "Leipzig",
+     "lat": 51.3406,
+     "lng": 12.3747,
+     "level": "city",
+     "wd": "Q2324337"
+    }
+   ],
+   "say": "Three ceremonies across Germany marked the return of more than 53 ancestors from five holders: the Five Continents Museum in Munich, the Linden-Museum Stuttgart, the University of Freiburg, Martin Luther University Halle and the State Ethnographic Collections of Saxony. The Gimuy Walubara Yidindji community of Cairns, Queensland received their Ancestral King from the Munich museum. The Yawuru community of Broome, Western Australia received 15 ancestors. The rest went into the Australian Government's care. The page does not say how many came from each holder.",
+   "release": "https://webarchive.nla.gov.au/awa/20190511144841/http:/pandora.nla.gov.au/pan/154916/20190512-0046/www.minister.communications.gov.au/minister/mitch-fifield/news/record-number-indigenous-ancestors-returned-germany.html"
+  },
+  {
+   "date": "2019-03",
+   "country": "United Kingdom",
+   "title": "The Natural History Museum in London returns South Australian Old People",
+   "holders": [
+    {
+     "name": "Natural History Museum, London",
+     "city": "London",
+     "lat": 51.4961,
+     "lng": -0.1761,
+     "level": "institution",
+     "wd": "Q309388"
+    }
+   ],
+   "say": "The Natural History Museum in London returned more than 30 South Australian Old People (the linked media release is titled \"37 ancestral remains returned to Australia from United Kingdom\"). Narungga representatives received their Old Person in London. The rest went into the Australian Government's care. In July 2019 Kaurna people received their Old People in Canberra and reburied them on Country; in July 2023 the Far West Coast community returned their ancestors to Country. Returns to the Ngarrindjeri and Flinders Ranges communities were still to be arranged.",
+   "release": "https://webarchive.nla.gov.au/awa/20190411155708/http://pandora.nla.gov.au/pan/154916/20190412-0144/www.minister.communications.gov.au/minister/mitch-fifield/news/37-ancestral-remains-returned-australia.html"
+  },
+  {
+   "date": "2018-08",
+   "country": "Sweden",
+   "title": "Sweden returns eight ancestors to Australia",
+   "holders": [
+    {
+     "name": "Lund University",
+     "city": "Lund",
+     "lat": 55.7058,
+     "lng": 13.1933,
+     "level": "institution",
+     "wd": "Q218506"
+    },
+    {
+     "name": "Karolinska Institute",
+     "city": "Solna",
+     "lat": 59.3489,
+     "lng": 18.0267,
+     "level": "institution",
+     "wd": "Q219564"
+    }
+   ],
+   "say": "Two ceremonies in Sweden marked the return of eight ancestors held at Lund University and the Karolinska Institute. All eight came back in the Australian Government's care. One, a Kaurna Old Person, was then returned to Kaurna Traditional Custodians and reburied on Country in Adelaide, with another Kaurna ancestor returned earlier from Austria. Seven stayed in care while their communities are traced. The page does not say how many came from each holder.",
+   "total": 8
+  },
+  {
+   "date": "2017-10",
+   "country": "Canada",
+   "title": "A landmark return from Canada",
+   "holders": [
+    {
+     "name": "A private collector in Vancouver",
+     "city": "Vancouver",
+     "lat": 49.2608,
+     "lng": -123.1139,
+     "level": "city",
+     "wd": "Q24639",
+     "count": 1
+    }
+   ],
+   "say": "A private collector based in Vancouver returned a female Wardandi ancestor from the Margaret River region of Western Australia. The handover was at the Australian High Commission in Ottawa. It was the first return from Canada supported by the Australian Government. The Wardandi community returned her to Country in May 2020.",
+   "total": 1,
+   "release": "https://webarchive.nla.gov.au/awa/20180326141107/http:/pandora.nla.gov.au/pan/154916/20180327-0031/www.minister.communications.gov.au/mitch_fifield/news/repatriation_of_australian_indigenous_ancestors.html"
+  },
+  {
+   "date": "2017-10",
+   "country": "Germany",
+   "title": "Second German repatriation for 2017",
+   "holders": [
+    {
+     "name": "State Museum of Hannover",
+     "city": "Hanover",
+     "lat": 52.3655,
+     "lng": 9.7401,
+     "level": "institution",
+     "wd": "Q314082",
+     "count": 1
+    }
+   ],
+   "say": "The State Museum of Hannover returned a female ancestor to her community, the Lama Lama family group of Port Stewart, Queensland. The community laid her to rest on Country in November 2017.",
+   "total": 1,
+   "release": "https://webarchive.nla.gov.au/awa/20180326141107/http://pandora.nla.gov.au/pan/154916/20180327-0031/www.minister.communications.gov.au/mitch_fifield/news/repatriation_of_australian_indigenous_ancestors.html"
+  },
+  {
+   "date": "2017-03",
+   "country": "Germany",
+   "title": "Three ancestors return from Germany",
+   "holders": [
+    {
+     "name": "Berlin Society for Anthropology, Ethnology and Prehistory",
+     "city": "Berlin",
+     "lat": 52.5167,
+     "lng": 13.3833,
+     "level": "city",
+     "wd": "Q821530",
+     "count": 1
+    },
+    {
+     "name": "Senckenberg Research Institute and Natural History Museum, Frankfurt",
+     "city": "Frankfurt",
+     "lat": 50.1175,
+     "lng": 8.6517,
+     "level": "institution",
+     "wd": "Q706441",
+     "count": 1
+    },
+    {
+     "name": "Charité University Hospital, Berlin",
+     "city": "Berlin",
+     "lat": 52.5269,
+     "lng": 13.3772,
+     "level": "institution",
+     "wd": "Q162684",
+     "count": 1
+    }
+   ],
+   "say": "At a ceremony at the Australian Embassy in Berlin, three German holders each returned one ancestor. The Berlin Society for Anthropology, Ethnology and Prehistory returned King Ng:tja (Barry Clarke) of far north Queensland to his descendants in the Ngadjon-Jii community, who reinterred him on Country in May 2021. The Senckenberg institute in Frankfurt returned an unnamed ancestor to Traditional Custodians from the Clarence River region of New South Wales. The Charité in Berlin returned an unnamed Queensland ancestor into the Australian Government's care.",
+   "total": 3,
+   "release": "https://webarchive.nla.gov.au/awa/20170504142619/http://pandora.nla.gov.au/pan/154916/20170505-0000/www.minister.communications.gov.au/mitch_fifield/news/first_australians_ancestral_remains_return_to_country.html"
+  },
+  {
+   "date": "2016-10",
+   "country": "United Kingdom",
+   "title": "Ancestors return home from the United Kingdom",
+   "holders": [
+    {
+     "name": "Royal Pavilion and Museums, Brighton",
+     "city": "Brighton",
+     "lat": 50.8224,
+     "lng": -0.1377,
+     "level": "institution",
+     "wd": "Q62364"
+    },
+    {
+     "name": "University of Birmingham",
+     "city": "Birmingham",
+     "lat": 52.4506,
+     "lng": -1.9306,
+     "level": "institution",
+     "wd": "Q223429"
+    },
+    {
+     "name": "Birmingham Museum and Art Gallery",
+     "city": "Birmingham",
+     "lat": 52.4803,
+     "lng": -1.9036,
+     "level": "institution",
+     "wd": "Q1799857"
+    },
+    {
+     "name": "University of Cambridge",
+     "city": "Cambridge",
+     "lat": 52.2054,
+     "lng": 0.1132,
+     "level": "institution",
+     "wd": "Q35794"
+    }
+   ],
+   "say": "At a ceremony in London, four holders returned 13 ancestors to Traditional Owners and representatives from Western Australia and South Australia and to the Advisory Committee for Indigenous Repatriation: the Royal Pavilion and Museums Brighton, the University of Birmingham, the Birmingham Museum and Art Gallery and the University of Cambridge. The page does not say how many came from each holder.",
+   "total": 13,
+   "release": "https://webarchive.nla.gov.au/awa/20170501155027/http:/www.minister.communications.gov.au/mitch_fifield/news/repatriation_of_australian_indigenous_ancestral_remains"
+  },
+  {
+   "date": "2015-11",
+   "country": "United Kingdom",
+   "title": "Dunghutti ancestor returns home after 55 years",
+   "holders": [
+    {
+     "name": "Hampshire Cultural Trust",
+     "city": "Winchester",
+     "lat": 51.0633,
+     "lng": -1.3086,
+     "level": "city",
+     "wd": "Q172157",
+     "count": 1
+    }
+   ],
+   "say": "The Hampshire Cultural Trust in Winchester handed over the remains of an ancestor taken from Kempsey, New South Wales to the United Kingdom in the 1960s. Dunghutti representatives from Kempsey took their ancestor home to Country.",
+   "total": 1,
+   "release": "https://webarchive.nla.gov.au/awa/20190317085418/https://www.minister.communications.gov.au/minister/mitch-fifield/news/aboriginal-ancestral-remains-return-home-uk"
+  },
+  {
+   "date": "2015-06",
+   "country": "United States",
+   "title": "Traditional custodians bring Aboriginal ancestral remains home from the USA",
+   "holders": [
+    {
+     "name": "A private holder in the United States",
+     "city": "",
+     "lat": -35.2931,
+     "lng": 149.1269,
+     "level": "none",
+     "wd": "Q3114",
+     "count": 1
+    }
+   ],
+   "say": "A private holder in the United States returned the remains of a New South Wales ancestor to Traditional Custodians. The ancestor was returned to Country on the north coast of New South Wales. The page does not say where in the United States the holder was.",
+   "total": 1,
+   "release": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id:%22media/pressrel/3925384%22"
+  },
+  {
+   "date": "",
+   "country": "Germany",
+   "title": "Second return of ancestral remains from Germany",
+   "holders": [
+    {
+     "name": "Charité University Hospital, Berlin",
+     "city": "Berlin",
+     "lat": 52.5269,
+     "lng": 13.3772,
+     "level": "institution",
+     "wd": "Q162684",
+     "count": 15
+    }
+   ],
+   "say": "The Charité University Hospital in Berlin returned the remains of 14 ancestors to representatives of communities in Western Australia and the Torres Strait Islands. In a separate ceremony it returned a Robbins Island ancestor to Traditional Custodians of Tasmania, who reburied the ancestor on Country. It was the Charité's second return. The page gives no date for it; it is listed between the returns of June 2014 and June 2015.",
+   "release": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id:%22media/pressrel/3281590%22"
+  },
+  {
+   "date": "2014-06",
+   "country": "United States",
+   "title": "Field Museum Chicago returns ancestors to community",
+   "holders": [
+    {
+     "name": "Field Museum of Natural History, Chicago",
+     "city": "Chicago",
+     "lat": 41.8663,
+     "lng": -87.617,
+     "level": "institution",
+     "wd": "Q1122595",
+     "count": 3
+    }
+   ],
+   "say": "Tasmanian Aboriginal representatives travelled to Chicago to receive three ancestors from the Field Museum of Natural History. The museum had acquired the remains in 1958 with a collection gathered in the late 19th century.",
+   "total": 3
+  },
+  {
+   "date": "2013-04",
+   "country": "Germany",
+   "title": "Australian ancestral remains return home from Germany",
+   "holders": [
+    {
+     "name": "Charité University Hospital, Berlin",
+     "city": "Berlin",
+     "lat": 52.5269,
+     "lng": 13.3772,
+     "level": "institution",
+     "wd": "Q162684",
+     "count": 33
+    }
+   ],
+   "say": "The Charité University Hospital in Berlin returned 33 ancestors, the first return from Germany through the Indigenous Repatriation Program. They were from communities in South Australia, Queensland, New South Wales and Western Australia. Eleven were returned to community at a ceremony in far north Queensland.",
+   "total": 33
+  },
+  {
+   "date": "2012-12",
+   "country": "Czech Republic",
+   "title": "Moravian Museum in Brno returns remains to Arnhem Land",
+   "holders": [
+    {
+     "name": "Moravian Museum, Brno",
+     "city": "Brno",
+     "lat": 49.1914,
+     "lng": 16.6083,
+     "level": "institution",
+     "wd": "Q1348579",
+     "count": 8
+    }
+   ],
+   "say": "The Moravian Museum in Brno returned eight ancestors belonging to six communities in Arnhem Land. The page says these were the only known Australian Indigenous ancestral remains held in the Czech Republic.",
+   "total": 8
+  },
+  {
+   "date": "2012-09",
+   "country": "United States",
+   "title": "A New South Wales ancestor returns home from Washington",
+   "holders": [
+    {
+     "name": "Harvard Peabody Museum of Archaeology and Ethnology",
+     "city": "Cambridge, Massachusetts",
+     "lat": 42.3782,
+     "lng": -71.1148,
+     "level": "institution",
+     "wd": "Q1249027",
+     "count": 1
+    }
+   ],
+   "say": "The Harvard Peabody Museum of Archaeology and Ethnology returned a known ancestor from New South Wales, held since the late 19th century. The ancestor was returned to Country. The page places the museum in Washington D.C.; the museum is in Cambridge, Massachusetts (Wikidata Q1249027), and the mark is there.",
+   "total": 1
+  },
+  {
+   "date": "2012-06",
+   "country": "United States",
+   "title": "USA returns two Australian Indigenous ancestors",
+   "holders": [
+    {
+     "name": "Stanford University",
+     "city": "Stanford",
+     "lat": 37.4275,
+     "lng": -122.1703,
+     "level": "institution",
+     "wd": "Q41506",
+     "count": 2
+    }
+   ],
+   "say": "Stanford University in California returned two ancestors. They were placed in the temporary care of the National Museum of Australia while their communities are traced.",
+   "total": 2
+  },
+  {
+   "date": "2011-06",
+   "country": "United Kingdom",
+   "title": "United Kingdom committed to the repatriation of Australian Indigenous ancestral remains",
+   "holders": [
+    {
+     "name": "Glasgow Museums",
+     "city": "Glasgow",
+     "lat": 55.8611,
+     "lng": -4.25,
+     "level": "city",
+     "wd": "Q4093",
+     "count": 3
+    },
+    {
+     "name": "National Museums Liverpool",
+     "city": "Liverpool",
+     "lat": 53.4078,
+     "lng": -2.9892,
+     "level": "institution",
+     "wd": "Q1967497",
+     "count": 1
+    }
+   ],
+   "say": "Glasgow Museums returned three ancestors and National Museums Liverpool returned one mummified ancestor. They were placed in the temporary care of the National Museum of Australia while a community of origin and a resting place are found.",
+   "total": 4
+  },
+  {
+   "date": "2011-06",
+   "country": "Austria",
+   "title": "Austria returns Australian Indigenous ancestral remains to New South Wales, Queensland and the Northern Territory",
+   "holders": [
+    {
+     "name": "Austrian Academy of Sciences",
+     "city": "Vienna",
+     "lat": 48.2089,
+     "lng": 16.3771,
+     "level": "institution",
+     "wd": "Q299015"
+    },
+    {
+     "name": "Pathology and Anatomy Museum, Vienna",
+     "city": "Vienna",
+     "lat": 48.2083,
+     "lng": 16.3725,
+     "level": "city",
+     "wd": "Q1741"
+    }
+   ],
+   "say": "Thirty ancestors were returned from the Austrian Academy of Sciences and the Pathology and Anatomy Museum in Vienna. They were handed back to five Traditional Owners and custodians from New South Wales, Queensland and the Northern Territory. The page does not say how many came from each holder.",
+   "total": 30
+  },
+  {
+   "date": "2011-03",
+   "country": "United Kingdom",
+   "title": "More than 130 remains repatriated from the UK to the Torres Strait",
+   "holders": [
+    {
+     "name": "Natural History Museum, London",
+     "city": "London",
+     "lat": 51.4961,
+     "lng": -0.1761,
+     "level": "institution",
+     "wd": "Q309388"
+    }
+   ],
+   "say": "The Natural History Museum in London announced it would return more than 130 Torres Strait Islander ancestors to their communities. After the announcement it returned three ancestors, and another 19 in November 2011. The page says other returns will follow as communities are ready.",
+   "release": "https://formerministers.dss.gov.au/13919/single-largest-return-of-torres-strait-islander-remains/"
+  },
+  {
+   "date": "2010-10",
+   "country": "United Kingdom",
+   "title": "Torres Strait Islander ancestral remains return from Liverpool",
+   "holders": [
+    {
+     "name": "National Museums Liverpool",
+     "city": "Liverpool",
+     "lat": 53.4078,
+     "lng": -2.9892,
+     "level": "institution",
+     "wd": "Q1967497",
+     "count": 1
+    }
+   ],
+   "say": "National Museums Liverpool returned the remains of a young Torres Strait Islander child to Traditional Custodians. The ancestor was returned to Erub (Darnley Island) in the Torres Strait.",
+   "total": 1
+  },
+  {
+   "date": "2010-07",
+   "country": "United States",
+   "title": "Smithsonian returns ancestors to the Northern Territory",
+   "holders": [
+    {
+     "name": "Smithsonian National Museum of Natural History",
+     "city": "Washington, D.C.",
+     "lat": 38.8913,
+     "lng": -77.0259,
+     "level": "institution",
+     "wd": "Q148554",
+     "count": 9
+    }
+   ],
+   "say": "The Smithsonian's National Museum of Natural History returned nine ancestors to representatives of communities in Arnhem Land. They had been taken from their burial places during the 1948 American-Australian Scientific Expedition to Arnhem Land.",
+   "total": 9,
+   "release": "http://www.formerministers.dss.gov.au/14083/indigenous-traditional-owners-to-bring-home-remains-from-the-united-states/"
+  }
+ ]
+}

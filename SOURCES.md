@@ -1595,7 +1595,7 @@ applicant is a private person; the record says "A private landowner" instead of 
 
 | Source | Why not |
 |---|---|
-| **Australia, Office for the Arts, Indigenous Repatriation Program** | Publishes only national totals by holding country (1,735 ancestors from overseas as of 5 December 2024: 1,294 from the UK, 162 Germany, 160 USA, 54 Austria, 44 Sweden, 8 Czech Republic, 6 New Zealand, 5 Netherlands, 1 each Canada and Ireland), in an image description. No list of returns by institution. News items on arts.gov.au describe single returns in prose; a later round could read them. |
+| **Australia, Office for the Arts, Indigenous Repatriation Program** | Loaded in round 11 (see "Round 11, item 7"). In round 7 only the national totals were read. |
 | **Victoria, approved cultural heritage management plans and permits** | No open list on data.vic.gov.au: only areas of cultural heritage sensitivity and the boundaries of Registered Aboriginal Parties. The Victorian Aboriginal Heritage Register is a site register (refused). |
 | **Northern Territory, AAPA Authority Certificates** | The Authority Certificate Public Register can be inspected only on application through the AAPA Online Portal; copies are not allowed and nothing is published digitally. |
 | **Tasmania, Aboriginal heritage permits** | Routine disclosures give counts only. No list. |
@@ -1908,3 +1908,54 @@ format. Single certificates appear only as appendices to environmental impact do
 `ntepa.nt.gov.au`; that is not a list.
 
 Check again only if either government announces a published register.
+
+### Round 11, item 7: Australia, returns of ancestors from overseas (24 December 2026)
+
+**Source.** The Office for the Arts' page "International highlights"
+(`arts.gov.au/what-we-do/cultural-heritage/indigenous-repatriation/international-repatriation/international-highlights`).
+It has 35 entries, from July 2010 to December 2026. Each names the museum, university or
+private holder that gave ancestors back, the month, and usually the number and the
+communities that received them. It is a list of highlights, not of every return.
+
+**How it was read.** `arts.gov.au` refuses automated visits: the workspace got an empty
+reply and the cloud browser got "Your request has been blocked" (403). The web reader holds
+only a 2025 copy with one entry. With the user's approval the page was opened once in the
+user's own Chrome on 24 December 2026 and read by hand into `au_arts_returns.json`. There
+is no fetcher. `au_arts_returns()` in harvest_registers.py only reads that file, so the
+daily job keeps the records but never adds new returns. To update: open the page in a
+browser, add the new entries to the file by hand, and run
+`REGISTERS_ONLY=au_arts_returns python3 harvest_registers.py` then `python3 repair_records.py`.
+
+**What is on the map.** 60 records, one per holder per return (source `au_arts_returns`,
+kind `repatriation`). The mark is at the holder (Wikidata coordinates, item number in the
+file under `wd`), not where the ancestors were taken from or laid to rest. Five holders
+have no building on Wikidata or none named on the page and sit on their city: the Berlin
+Society for Anthropology, Ethnology and Prehistory, the Hampshire Cultural Trust
+(Winchester), Glasgow Museums, Vienna's Pathology and Anatomy Museum, and the private
+collector in Vancouver. The State Ethnographic Collections of Saxony are on the Grassi
+Museum in Leipzig for the 2022 return, which that museum hosted, and on Leipzig for the
+two 2019 returns. The private holder in the United States (June 2015) has no place on the
+page; the mark is in Canberra and the popup says so.
+
+**Numbers.** `count` is set only where the page gives that holder's own number (or its
+parts add up to it). Where a return had several holders and the page gives only the total,
+the popup shows the total and says the holder's share is not stated. Two splits come from
+the Office's own news items, as its search-result text shows them, not from the highlights
+page: California, November 2024 (Fowler 3, Natural History Museum of Los Angeles County 2,
+Hearst 5, Oakland 4) and Auckland, August 2024 (museum 5, university 1). The record text
+says so.
+
+**Left as the page has it, with a note.**
+- The Charité's second return has no date on the page. The record has no date and says the
+  entry sits between June 2014 and June 2015.
+- The page places the Harvard Peabody Museum in "Washington D.C.". The mark is at the
+  museum in Cambridge, Massachusetts (Wikidata Q1249027), and the record says so.
+- March 2019: the page says "over 30" Old People; the linked release is titled "37
+  ancestral remains". No count is set; the text gives both.
+- April 2019: "over 53" ancestors from five German holders, with no split.
+- March 2011: the Natural History Museum's announcement of more than 130 Torres Strait
+  Islander ancestors, with 3 and then 19 returned. No count is set.
+
+**Not used.** Names of living community representatives and their quoted words. The
+"Domestic highlights" and news pages were not read: the approval was for this one page.
+The Office's totals page gives about 1,819 ancestors returned as of 10 December 2026.
