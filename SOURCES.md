@@ -2205,3 +2205,14 @@ Bystřice nad Pernštejnem and Jaroměř carry the same register number.
 it to `REPORTS`, run the build, read every entry that speaks of remains and add lines to
 `HAND` where the dead are moved, then
 `REGISTERS_ONLY=cz_mo_decisions python3 harvest_registers.py` and `python3 repair_records.py`.
+
+### Round 11, item 12: Hadashot's address checked (25 December 2026)
+
+**No change.** The old address, `www.hadashot-esi.org.il`, still answers: it now forwards to
+`hadashot.iaa.org.il`, and the three pages the harvester reads (the volume list, each volume's
+list of reports, each report) load there in the same form as before. 44 volumes and 4,667
+reports are listed; all 4,667 have been read (769 kept as records), so nothing is waiting.
+`publications.iaa.org.il` is up but does not carry Hadashot yet. `HA` in
+harvest_registers.py stays as it is. If the forward ever stops, set `HA` to
+`https://hadashot.iaa.org.il/` first; move to `publications.iaa.org.il` only once the reports
+appear there.
