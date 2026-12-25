@@ -87,11 +87,8 @@ Expect these to be zero, by design — they are the documented pending roster an
 prints its own reason: `wa_section18`, `qld_chmp`, `spain_fosas`, `ireland_excavation`,
 `eamena`, `colombia_ubpd`, `mexico_cnb`, `nps_nagpra_grid`, `uk_moj_licences`, `icmp`.
 
-`nps_nagpra_grid` is the exception: it is no longer a stub but a **discovery fetcher**.
-Read what it prints. Either it says `FOUND Inventory -> ...` and the source is live, or
-it tells you to open the network tab on `apps.cr.nps.gov/nagprapublic/Home/Inventory`
-and set `NPS_GRID_PATHS` in `remains.yml` to the URL the grid actually calls. No code
-change needed either way.
+`nps_nagpra_grid` was retired on 2026-12-24. The NPS tables are back and are read by
+`us_nps_nagpra` in `harvest_registers.py` (SOURCES.md, "Round 11, item 8").
 
 Investigate if any of these is zero: `nagpra_notices`, `nsw_ahip`,
 `us_burial_reviews`. Those are the verified feeds; a zero there means an endpoint moved
@@ -196,12 +193,8 @@ closed is information. Replace it when you know what replaced it.
 In rough order of value:
 
 1. **Work the link-check output** — redirects into `lenses.json`, then anything `gone`.
-2. **Confirm or supply the NPS NAGPRA endpoint.** The fetcher now probes for it, so
-   check run 1's log first. If it found nothing, open the network tab on
-   `apps.cr.nps.gov/nagprapublic/Home/Inventory` and paste the grid's URL into
-   `NPS_GRID_PATHS`. This is worth doing early: it carries per-institution counts of
-   individuals still held, which nothing else does, and it fills the `holding` record
-   type that currently has no source.
+2. **NPS NAGPRA tables: done 2026-12-24.** Read by `us_nps_nagpra` in
+   `harvest_registers.py`; nothing to configure.
 3. **Check the WA DPLH spatial licence.** If reuse is permitted, s.18 consents are the
    second-largest harm-permit feed after NSW.
 4. **Prune `CURATED`** once the wire has run a few times.

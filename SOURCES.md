@@ -1149,7 +1149,7 @@ Sources that return even one row are replaced in full, as before.
 
 | Register | What blocks it |
 |---|---|
-| **NPS National NAGPRA tables** (`apps.cr.nps.gov/nagprapublic`) | **Now a discovery fetcher rather than a stub** — see below. The endpoint is still undocumented, but the harvester probes for it at run time instead of giving up. |
+| **NPS National NAGPRA tables** (`apps.cr.nps.gov/nagprapublic`) | **Loaded 2026-12-24** as `us_nps_nagpra` (Inventories and Unclaimed Lists). See "Round 11, item 8". The notes below on the discovery fetcher are history. |
 | **Western Australia s.18 consents** (DPLH) | **Loaded 2026-12-23** as `au_wa_s18`, from the Minister's published decision lists. See Round 7. |
 | **Queensland CHMP register** | **Loaded 2026-12-23** as `au_qld_chmp`, from the state's ArcGIS layer of plan boundaries. See Round 7. |
 | **Spain — Mapa integrado de localización de personas desaparecidas** | **Verified 2026-07 as not machine-readable.** The live search tool is georeferenced; the downloadable open-data release dates from 2017 and carries no coordinates at all. See below. |
@@ -1959,3 +1959,50 @@ says so.
 **Not used.** Names of living community representatives and their quoted words. The
 "Domestic highlights" and news pages were not read: the approval was for this one page.
 The Office's totals page gives about 1,819 ancestors returned as of 10 December 2026.
+
+### Round 11, item 8: United States, National NAGPRA's own tables (24 December 2026)
+
+**Source.** The National NAGPRA Program's public database, run by the National Park Service
+(`apps.cr.nps.gov/nagprapublic`). It was down from August 2026; it is back. Its pages now
+live at lower-case addresses (`/nagprapublic/home/inventory`); the old `/Home/Inventory`
+answers 404, which is why the discovery fetcher kept finding nothing. Each table is filled by
+a POST to `/home/get...` (`getinventories`, `getunclaimedlists`). The request must carry
+`columns[0][data]`, or the reply is empty. `length=-1` is the page's own "All" choice.
+The workspace reaches it directly.
+
+**What is loaded** (`us_nps_nagpra` in harvest_registers.py, 473 records, kind `holding`):
+- **Inventories**: 11,684 rows, 460 museums, universities and agencies, 75,200 individuals and
+  538,834 associated funerary objects "reported in inventories and still pending consultation
+  and/or public notice". One record per holder. The rows (holder, state and county of origin)
+  are added up per county and shown in the popup. The count linked to a present-day tribe
+  comes from the table's own "Culturally Affiliated" filter (3,779 of the 75,200).
+- **Unclaimed Lists**: 17 rows, 13 federal agency units. One record per unit, rows kept as they are.
+
+**Where the marks are.** At the holder, never at the place of origin (the table gives only
+state and county, and those are text in the popup). `us_nps_places.json` holds a Wikidata
+point for 269 holders: the museum itself (`institution`), the university it belongs to
+(`parent`), or the park, forest, refuge or base (`unit`). `build_us_nps_places.py` made it:
+exact English label or alias, in the United States, inside the state the table gives, one
+item only. The matches were read through by hand; wrong ones were removed (a town for a
+campus, "State of Indiana", the Madison campus for Milwaukee) and the rules tightened. The
+other 200 holders (Army Corps districts, BLM state offices, county societies not on
+Wikidata) sit at the middle of their state, and the popup says so. Wikidata began refusing
+calls (429, then 500) before a second pass with a looser tie rule could finish; rerunning
+the builder on another day may place a few dozen more.
+
+**Kept out.** The NAGPRA Contacts table (names, phone numbers and emails of staff). The
+Summaries, Notices, Notices of Intended Disposition and Grants tables were not loaded:
+notices already come from the Federal Register (`nagpra_notices`); the others have no
+counts of people. They are open and could be added.
+
+**Retired.** `fetch_nps_nagpra_grid` in harvest_remains.py is out of the daily roster.
+
+**Found on the way, not changed: `propublica_holdings` is partly wrong.** Each ProPublica
+state page has several tables: (1) institutions located in the state, (2) institutions
+anywhere that hold remains taken from the state, (3) tribes, (4) counties of origin. The
+fetcher reads every table as if it were the first. So about 2,200 of its 4,163 records are
+counties shown as holders ("Parke County ... holding the remains of"), and others are
+out-of-state museums placed in the wrong state with only that state's share (Harvard under
+Indiana). ProPublica's data is also dated 6 January 2025. Seen in the cloud browser on
+24 December 2026 (the workspace gets 403). Fix when the user says which way: keep only
+table 1, or retire the source now that the NPS tables are loaded.
