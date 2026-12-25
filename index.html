@@ -1014,6 +1014,7 @@ var SOURCE_LABEL={
   'wikidata_institutions':'Schools, laundries, asylums & orphanages (Wikidata)',
   'curated_remains_use':'Bodies taken for science (checked by hand)',
   'cz_war_graves':'Czech register of war graves (Ministry of Defence)',
+  'cz_mo_decisions':'Czech Republic, decisions on moving or removing war graves (Ministry of Defence)',
   'berlin_war_graves':'Berlin graves of victims of war and tyranny',
   'fr_tombes_1870':'France, military graves of 1870\u201371 (Archives nationales)',
   'peru_cultura':'Peru Culture Ministry decisions (gob.pe)',
@@ -1639,6 +1640,30 @@ function explain(r){
       +'If you find bones or a grave in Turkey, leave them and tell the nearest museum or the village headman within three days.';
     w.from='Meeting agendas (toplantı gündemleri) that the regional conservation councils publish on korumakurullari.ktb.gov.tr, a site of Turkey\u2019s Ministry of Culture and Tourism, in Turkish. Kept: items that name a grave, cemetery, tomb or ancient burial ground. Left out: items that only add a site to the register or redraw its boundary, the map sheet, block and parcel numbers, and agendas published as scanned pictures, which cannot be read by machine.';
     w.quote=r.desc?['The agenda\u2019s own words, in Turkish',r.desc]:null;
+  } else if(s==='cz_mo_decisions'){
+    var asked={'new':'to set up a new war grave or memorial','move':'to move a war grave or memorial','change':'to change a war grave or memorial',
+      'move-change':'to move and change a war grave or memorial','removal':'to remove a war grave or memorial',
+      'returned':'about a war grave; the request was incomplete','other':'for a ruling about a war grave or memorial'}[r.asked]||'about a war grave or memorial';
+    w.what='The Czech Ministry of Defence\u2019s report for '+(r.date||'the year')+' describes a request '+asked+', under the heading \u201c'+(r.heading||'')+'\u201d'
+      +(r.region&&r.place_level!=='none'?' ('+r.region+')':'')+'. '
+      +(r.status?'The ministry\u2019s answer: '+r.status+'. ':'')
+      +(k==='exhumation'?'It concerns the dead themselves: remains are to be lifted or moved, or must be before anything else is done. '
+        :k==='reinterment'?'It concerns the dead themselves: remains that were found are to be buried in this grave. ':'')
+      +'The map sorted it by the report\u2019s headings and wording; the report\u2019s own words are below.';
+    w.means='In Czech law a \u201cwar grave\u201d is a grave that holds people who died in war, or a memorial to them, such as a plaque or a monument, where no one is buried (Act 122/2004, section 2). '
+      +'The owner may move it, remove it or change it beyond upkeep only with the ministry\u2019s written consent, and a new one needs that consent too (section 3). Doing it without consent can bring a fine of up to 100,000 crowns (section 5). '
+      +(r.asked==='removal'?'Here the request was to remove one.'
+        :k!=='war-grave'?''
+        :r.asked==='move'||r.asked==='move-change'?'Here the request was to move one, most often a plaque or monument and not the dead.'
+        :r.asked==='new'?'Here the request was to set one up. The ministry refuses when the plaque or monument does not recall people who died in war.'
+        :r.asked==='returned'?'Here the ministry sent the request back because it could not decide on what it was given.'
+        :r.asked==='change'?'Here the request was to change one, for example its wording or its stone.':'')
+      +(r.remains&&k==='war-grave'?' The report speaks of buried remains in this entry; read its words to see whether they are touched.':'');
+    w.act='Open the report at the page shown and find the heading \u201c'+(r.heading||'')+'\u201d. '
+      +(r.numbers?'The register number'+(r.numbers.indexOf(',')>0?'s':'')+' the report gives: '+r.numbers+'. The ministry\u2019s public register is at evidencevh.mo.gov.cz. ':'')
+      +'If a war grave near you is to be moved or removed, or already has been without consent, write to the ministry\u2019s department for war veterans and war graves, and to the municipal office that keeps the local list of war graves.';
+    w.from='The yearly reports on the care of war graves published by the Czech Ministry of Defence (valecnehroby.mo.gov.cz), section \u201cSpr\u00e1vn\u00ed \u0159\u00edzen\u00ed souvisej\u00edc\u00ed s p\u00e9\u010d\u00ed o v\u00e1le\u010dn\u00e9 hroby\u201d, in Czech. Read: the reports for 2023, 2024 and 2025. The report for 2022 is a scan and was not read. A report describes the decisions; it is not the decisions themselves.';
+    w.quote=r.desc?['The report\u2019s own words, in Czech',r.desc]:null;
   } else if(s==='us_nps_nagpra'){
     var un=r.table==='unclaimed', rest=(r.count||0)-(r.affiliated||0);
     if(un){
@@ -1762,6 +1787,8 @@ function placeSay(r){
     :'The mark is at the building where the remains were held, used or shown. It is not a grave.';
   if(r.source==='wikidata_killings'&&r.geo!=='coarsened') return 'The mark is where Wikidata places it. It is not a known grave.';
   if(r.source==='fr_tombes_1870') return 'The source places each file on its commune, not on the graves. The map blurs that point as well, to within about 5 km.';
+  if(r.source==='cz_mo_decisions') return r.place_level==='none'?'The heading and the register number in the report point to different parts of the country, so this map does not guess. The mark is in Prague, where the ministry sits.'
+    :'The mark shows only the municipality the report names (the point Wikidata gives for it, or for the cadastre named), moved to somewhere within about 5 km. It is not at the grave or memorial.';
   if(r.source==='cl_cmn_actas') return r.place_level==='comuna'?'The mark is at the centre of the comuna the minutes name, not at the place itself.'
     :r.place_level==='region'?'The minutes name only a region. The mark is at its capital.'
     :'The minutes name no comuna or region. The mark is at the council’s office in Santiago.';

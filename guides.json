@@ -474,7 +474,7 @@
   {
    "serves": "CHL",
    "title": "Chile — any find must be reported at once, and human remains always need the council's express approval",
-   "hook": "Ley 17.288 de Monumentos Nacionales, articles 1, 21, 22, 26, 26 bis, 38 and 44, as amended by Ley 21.850 of 17 October 2026",
+   "hook": "Ley 17.288 de Monumentos Nacionales, articles 1, 21, 22, 26, 26 bis, 38 and 44, as amended by Ley 21.850 of 17 October 2026; Resolución Exenta 379 of the Consejo de Monumentos Nacionales, 24 July 2026",
    "when": "Any work that turns up graves, bones or other archaeological remains, anywhere in Chile.",
    "steps": [
     {
@@ -497,6 +497,10 @@
     {
      "do": "Digging needs a permit",
      "how": "Article 22: no one may dig for archaeological, anthropological or paleontological purposes without the council's permit, and the request must be backed by at least one professional archaeologist or paleontologist. Digging without one is fined 10 to 500 UTM (monthly tax units), and what was dug up is seized."
+    },
+    {
+     "do": "Who may dig where there are human remains",
+     "how": "Resolución Exenta 379 of the council (24 July 2026) sets what a physical anthropologist must show to be a co-holder of an excavation permit: a degree or doctorate in physical anthropology with training in archaeology, a thesis or recent publications on human remains from archaeological sites, and at least 36 weeks of fieldwork. It follows a council agreement of 30 August 2023: this applies only where human remains are certain to be at the site, the anthropologist answers only for the remains, and an archaeologist must hold the permit for everything else. A physical anthropologist cannot hold a survey (prospección) permit."
     },
     {
      "do": "Anyone can take a breach to court",
