@@ -1766,7 +1766,20 @@ function popupHTML(r){
   } else if(r.url) h+='<a class="plink" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open the original &rarr;</a>';
   return h;
 }
-function openRecord(r){ openEntry('record', KIND_LABEL[r.kind]||'Record', popupHTML(r)); }
+var _openTok=0;
+function openRecord(r){
+  var tok=++_openTok, title=KIND_LABEL[r.kind]||'Record';
+  if(!SPLIT||r._full){ openEntry('record', title, popupHTML(r)); return; }
+  openEntry('record', title, '<div class="pk">'+esc(clipped(recHeading(r)))+'</div><div class="say">Fetching this record&hellip;</div>');
+  needDetail(r).then(function(full){
+    if(tok!==_openTok) return;
+    if(full) openEntry('record', KIND_LABEL[full.kind]||'Record', popupHTML(full));
+    else openEntry('record', title, '<div class="say">The map was updated while this page was open, and this record changed. The marks have been refreshed: open it again from the map.</div>');
+  }).catch(function(){
+    if(tok!==_openTok) return;
+    openEntry('record', title, '<div class="say">This record could not be fetched. Check the connection and open it again.</div>');
+  });
+}
 
 /* The coverage sentence is worked out from the records loaded, so it cannot go stale. */
 function coverageText(){
@@ -1833,6 +1846,7 @@ function openEntry(kind,title,html){
   document.getElementById('entryBody').scrollTop=0;
 }
 function closeEntry(){
+  if(typeof _openTok!=='undefined') _openTok++;   /* a record still being fetched must not reopen the panel */
   document.getElementById('entryPanel').classList.remove('open');
   document.getElementById('entryBody').innerHTML='';
   if(typeof gbSelect==='function') gbSelect(null);
@@ -1936,7 +1950,8 @@ function buildFilters(){
     inclUndated=this.checked; render();};
   var qi=document.getElementById('q'),t;
   qi.oninput=function(){clearTimeout(t);var v=qi.value.trim().toLowerCase();
-    t=setTimeout(function(){query=v;render();},200);};
+    t=setTimeout(function(){query=v;render();
+      if(v&&SPLIT&&!(ALLDETAIL&&ALLDETAIL.done)) needAllDetail().then(function(){ ALLDETAIL.done=1; if(query) render(); });},200);};
 }
 
 /* ---------------------------------------------------------------- render */
@@ -3029,16 +3044,79 @@ function loadLenses(){
 }
 
 /* ---------------------------------------------------------------- records */
+/* SPLIT is set when the page started from remains_core.json.gz. Then each record
+   holds only its start fields until its detail file has been read. */
+var SPLIT=null, WHOLE=null;
+function fetchWhole(){
+  if(!WHOLE) WHOLE=fetch('remains.json.gz',{cache:'no-cache'}).then(parseGz)
+    .catch(function(){
+      return fetch('remains.json',{cache:'no-cache'}).then(function(r){
+        if(!r.ok)return Promise.reject('http '+r.status); return r.json();});
+    });
+  return WHOLE;
+}
+function recKey(r){ return [r.source,r.name,r.lat,r.lng,r.date||''].join('|'); }
+/* The start file and the detail files no longer match (the daily update landed
+   while this page was open), or a detail file did not arrive. Read the whole
+   file and swap it in. Resolves to the record that matches `want`, or null. */
+function useWhole(want){
+  var key=want?recKey(want):null;
+  return fetchWhole().then(function(d){
+    var rows=((d&&d.records)?d.records:(Array.isArray(d)?d:[]))
+      .filter(function(r){return r&&r.lat!=null&&r.lng!=null;});
+    if(!rows.length) return Promise.reject('empty');
+    SPLIT=null; DATA=d; RECORDS=rows; META=(d&&d._meta)?d._meta:META;
+    buildFilters(); keyCounts(); coverageText(); render();
+    if(!key) return null;
+    for(var i=0;i<rows.length;i++) if(recKey(rows[i])===key) return rows[i];
+    return null;
+  });
+}
+function detailChunk(c){
+  if(!SPLIT.got[c]) SPLIT.got[c]=fetch('remains_detail_'+(c<10?'0':'')+c+'.json.gz',{cache:'no-cache'})
+    .then(parseGz).then(function(d){
+      if(!SPLIT) return;
+      if(!d||d.stamp!==SPLIT.stamp||!d.records) return Promise.reject('stale');
+      for(var j=0;j<RECORDS.length;j++){ var r=RECORDS[j], x=d.records[r._i-d.from];
+        if(r._i>=d.from&&x&&!r._full){ for(var k in x) r[k]=x[k]; r._full=1; } }
+    });
+  return SPLIT.got[c];
+}
+/* Resolves to the record with every field filled in. */
+function needDetail(r){
+  if(!SPLIT||r._full||r._i==null) return Promise.resolve(r);
+  return detailChunk(Math.floor(r._i/SPLIT.per)).then(function(){ return r; })
+    .catch(function(){ return useWhole(r); });
+}
+/* The search box also reads who holds the remains, who is responsible, the
+   status and the description, which are in the detail files: fetch them all
+   the first time someone searches, then draw again. */
+var ALLDETAIL=null;
+function needAllDetail(){
+  if(!SPLIT) return Promise.resolve();
+  if(!ALLDETAIL){ var ps=[]; for(var c=0;c<SPLIT.chunks;c++) ps.push(detailChunk(c));
+    ALLDETAIL=Promise.all(ps).catch(function(){ return useWhole(null); }); }
+  return ALLDETAIL;
+}
 function load(){
   /* cache:'no-cache' asks the server every time whether the file changed (it
      answers 304 if not), so a reader always gets the latest harvest but does not
      download 3 MB again on every visit. The old Date.now() buster forced that. */
-  var bust='';
-  fetch('remains.json.gz',{cache:'no-cache'}).then(parseGz)
-    .catch(function(){
-      return fetch('remains.json',{cache:'no-cache'}).then(function(r){
-        if(!r.ok)return Promise.reject('http '+r.status); return r.json();});
+  /* First the small start file (remains_core.json.gz: only the fields needed to
+     draw, filter, count and list). The rest of each record is fetched when a
+     record is opened or a search is typed -- see needDetail(). If the start file
+     is missing, the whole remains.json.gz is read as before. */
+  fetch('remains_core.json.gz',{cache:'no-cache'}).then(parseGz)
+    .then(function(c){
+      if(!c||!c.cols||!c.cols.lat) return Promise.reject('no columns');
+      var keys=Object.keys(c.cols), n=c.n||c.cols.lat.length, rows=new Array(n);
+      for(var i=0;i<n;i++){ var r={_i:i};
+        for(var k=0;k<keys.length;k++){ var v=c.cols[keys[k]][i]; if(v!=null) r[keys[k]]=v; }
+        rows[i]=r; }
+      SPLIT={stamp:c.stamp,per:c.per,chunks:c.chunks,got:{}};
+      return {_meta:c._meta,records:rows};
     })
+    .catch(function(){ SPLIT=null; return fetchWhole(); })
     .then(function(d){
       DATA=d;
       RECORDS=(d&&d.records)?d.records:(Array.isArray(d)?d:[]);

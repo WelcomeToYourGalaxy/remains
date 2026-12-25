@@ -76,7 +76,7 @@ jobs:
         # So: take the remote exactly as it is, drop our freshly built file on top,
         # commit that. Survives deletes, concurrent edits and unrelated commits.
         env:
-          FILES: "remains.json.gz wikidata_sites.json.gz remains_set_aside.json.gz"
+          FILES: "remains.json.gz remains_core.json.gz remains_detail_*.json.gz wikidata_sites.json.gz remains_set_aside.json.gz"
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

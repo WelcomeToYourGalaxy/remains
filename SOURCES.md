@@ -1801,3 +1801,26 @@ opening hours), ancient finds and crime finds. No topic exists for those, and no
 - Tamil and Telugu stories about a dinosaur skeleton sold at auction are on the wire under
   "Trade in remains". The English block words ("dinosaur", "fossil") have no checked Tamil or
   Telugu match yet.
+
+### Round 11, item 2: a lighter first visit (24 December 2026)
+
+No source changed. `remains.json.gz` (3 MB) used to load whole at the start. It is still the
+master copy the harvest reads and writes, but the map now starts from `remains_core.json.gz`
+(about 0.72 MB): the 13 fields needed to draw the marks, fill the filters and counts, list
+records by country and search names. The other fields sit in 40 files,
+`remains_detail_00` to `_39` (about 50 KB each). The map fetches one when a record is opened,
+and all 40 the first time someone types in the search box.
+
+`split_records.py` writes these files; `repair_records.py` runs it as its last step, and both
+harvest workflows commit them. The start file and the detail files carry the same stamp. If
+they differ (the page was open across a daily update) or the start file is missing, the map
+reads `remains.json.gz` as before.
+
+Checked on old and new pages side by side: same 40,482 records, same filter counts, same
+search results for five words, and the same popup text for three records from each of the 31
+sources. First visit, data from this site only: 2.26 MB less on phone and computer.
+
+### Round 11, item 3: cleanup
+
+`.github/workflows/wire_remains.py` deleted. It was an old copy (34 KB against 112 KB);
+`wire.yml` runs `wire_remains.py` from the top folder.
