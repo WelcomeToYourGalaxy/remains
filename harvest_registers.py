@@ -113,6 +113,16 @@ Round 11 (December 2026), United States:
                     holder per table. Placed at the holder when Wikidata has it
                     (us_nps_places.json), else the middle of the holder's state.
 
+  jp_nabunken       Nara National Research Institute for Cultural Properties, 全国文化財総覧
+                    (Comprehensive Database of Archaeological Site Reports): the site summaries
+                    that its own search returns for 人骨 (human bone), one record per summary,
+                    with the site type, age, features and finds as the summary gives them. The
+                    site answers about one page a minute and refuses faster reading, so a set
+                    number of result pages is read each day (registers_read.json keeps the
+                    place). Marks are on the town, city or ward named in the address
+                    (jp_places.json, from Wikidata), else the prefecture: never at the site.
+                    The site's own coordinates and its WebGIS are not read.
+
 If a source cannot be reached, its last good copy is kept, so one failure never empties
 the map. Run by .github/workflows/remains.yml before repair_records.py, which adds these
 records to remains.json.gz.
@@ -2200,14 +2210,169 @@ def us_nps_nagpra():
     return out
 
 
+# ---------------------------------------------------------------- Round 11: Japan, site reports
+
+NABUNKEN = "https://sitereports.nabunken.go.jp"
+NB_FIND = "/en/search-site/p/%d?all=%%E4%%BA%%BA%%E9%%AA%%A8&sort=id"      # 人骨, oldest entry first
+# The database's own fixed words for kind of site and for age, in plain English.
+NB_TYPE = {"集落": "settlement", "洞穴": "cave", "貝塚": "shell midden", "宮都": "palace or capital",
+           "官衙": "government office", "城館": "castle or fortified house", "交通": "road or crossing",
+           "窯": "kiln", "田畑": "fields", "製塩": "salt works", "製鉄": "iron works",
+           "その他の生産遺跡": "other workplace", "墓": "graves", "古墳": "burial mound",
+           "横穴": "tunnel tomb", "祭祀": "ritual site", "境界": "boundary", "社寺": "shrine or temple",
+           "散布地": "scatter of finds", "その他": "other"}
+NB_AGE = {"旧石器": "Palaeolithic", "縄文": "Jomon", "弥生": "Yayoi", "古墳": "Kofun", "飛鳥白鳳": "Asuka",
+          "奈良": "Nara", "平安": "Heian", "鎌倉": "Kamakura", "南北朝": "Nanboku-cho", "室町": "Muromachi",
+          "戦国": "Sengoku", "安土桃山": "Azuchi-Momoyama", "江戸": "Edo", "明治": "Meiji", "大正": "Taisho",
+          "昭和": "Showa", "続縄文": "Epi-Jomon", "擦文": "Satsumon", "オホーツク": "Okhotsk", "アイヌ": "Ainu",
+          "グスク": "Gusuku", "古代(細分不明)": "ancient", "中世(細分不明)": "medieval",
+          "近世(細分不明)": "early modern", "近代(細分不明)": "modern", "不明": "age not known"}
+
+
+def _nb_place(addr, places):
+    """Address -> (code, level). Prefecture first, then the town, city or ward named after it."""
+    pref = next((c for c, v in places.items() if c.endswith("000") and addr.startswith(v[0])), None)
+    if not pref:
+        return None, "none"
+    rest = addr[len(places[pref][0]):]
+    best = None
+    for c, v in places.items():
+        if c[:2] != pref[:2] or c == pref or (v[0].endswith("区") and c[:3] != "131"):
+            continue                                  # wards come second, except Tokyo's 23
+        i = rest.find(v[0])
+        if 0 <= i <= 6 and (best is None or (i, -len(v[0])) < best[0]):   # a district name (郡) may come first
+            best = ((i, -len(v[0])), c)
+    if not best:
+        return pref, "prefecture"
+    city = best[1]
+    after = rest[best[0][0] + len(places[city][0]):]
+    for c, v in places.items():                      # a ward of that city, if the address names one
+        if v[0].endswith("区") and c[:3] == city[:3] and 0 < int(c) - int(city) < 30 and after.startswith(v[0]):
+            return c, "ward"
+    return city, "municipality"
+
+
+def _nb_day(p):
+    """19920501-19920531 -> 1992-05-01 to 1992-05-31. Anything odd is given as written."""
+    def one(x):
+        if not re.fullmatch(r"(1[5-9]|20)\d{6}", x):
+            return None
+        return "-".join(q for q in (x[:4], x[4:6], x[6:]) if q != "00")
+    a = [one(x) for x in p.split("-")]
+    return " to ".join(dict.fromkeys(a)) if a and all(a) else p
+
+
+def nb_items(html, places):
+    out = []
+    for blk in html.split('<div class="document_list_item">')[1:]:
+        m = re.search(r'class="list_title"><a href="/en/search-site/p/\d+/item/(\d+)[^"]*">([\s\S]*?)</a>', blk)
+        if not m:
+            continue
+        rid, title = m.group(1), _html_text(m.group(2))
+        f = re.findall(r'<div class="fields"[^>]*>([\s\S]*?)</div>', blk)
+        addr = _html_text(f[0]) if f else ""
+        pub = _html_text(f[1]).rsplit(" - ", 1)[0].strip() if len(f) > 1 and "Research Period" not in f[1] else ""
+        per = _html_text((re.search(r"Research Period</span>\s*:\s*([^<]*)", blk) or [0, ""])[1])
+        sets, cur = [], {}
+        for k, v in re.findall(r"<tr>\s*<td>(Site Type|Main Age|Main Features|Main Foundings|Remark)</td>\s*"
+                               r"<td>([\s\S]*?)</td>\s*</tr>", blk):
+            vals = [x for x in (_html_text(d) for d in re.split(r"</div>", v)) if x]
+            if k == "Site Type":
+                cur = {}
+                sets.append(cur)
+            cur[k] = vals
+        code, level = _nb_place(addr, places)
+        if not code or not title:
+            continue
+        pl = places[code]
+        pref = places[code[:2] + "000"]
+        types = list(dict.fromkeys(t for s in sets for t in s.get("Site Type", [])))
+        ages = list(dict.fromkeys(t for s in sets for t in s.get("Main Age", [])))
+        lines = []
+        for s in sets:
+            bits = [lab + " " + "、".join(s[k]) for k, lab in (("Site Type", "種別"), ("Main Age", "時代"),
+                    ("Main Features", "遺構"), ("Main Foundings", "遺物"), ("Remark", "特記")) if s.get(k)]
+            if bits:
+                lines.append(" / ".join(bits))
+        where = (pref[1] or pref[0]) if level == "prefecture" else "%s, %s" % (pl[1] or pl[0], pref[1] or pref[0])
+        r = {"name": ("%s -- dig summary that mentions human bone (%s)" % (title[:120], where))[:230],
+             "name_local": title, "kind": "excavation", "posture": "harm", "trigger": "unknown",
+             "country": "Japan", "region": pref[1] or pref[0], "url": "%s/en/%s" % (NABUNKEN, rid),
+             "source": "jp_nabunken", "lat": pl[2], "lng": pl[3], "geo": "admin", "place_level": level,
+             "place": pl[1] or pl[0], "actor": pub, "report": rid,     # the street address is not carried over
+             "site_types": [NB_TYPE.get(t, t) for t in types], "ages": [NB_AGE.get(t, t) for t in ages],
+             "in_summary": any("人骨" in x for x in [title] + lines),
+             "desc": " ‖ ".join(lines)[:900], "lang": "ja", "impact": 2}
+        if per:
+            r["dug"] = _nb_day(per)
+        out.append(r)
+    return out
+
+
+def jp_nabunken(prev, state):
+    """Reads the next few result pages each run. state['page'] = next page to read;
+    state[report|site] = 1 for every summary already kept."""
+    places = json.load(open("jp_places.json", encoding="utf-8"))
+    limit = int(os.environ.get("NB_MAX_PAGES", "40"))
+    wait = float(os.environ.get("NB_WAIT", "60"))
+    budget = float(os.environ.get("NB_MINUTES", "45")) * 60      # never hold the daily job longer
+    page, out, read, t0, refused = int(state.get("page", 1)), list(prev), 0, time.time(), 0
+    # Once the whole list has been read, only its two ends are read each day: new entries
+    # go to one end or the other (the order of sort=id has not been confirmed).
+    ends = [1, page] if state.get("done") else None
+    while read < limit and time.time() - t0 < budget:
+        if ends is not None:
+            if not ends:
+                break
+            page = ends[0]
+        try:
+            with urllib.request.urlopen(urllib.request.Request(NABUNKEN + NB_FIND % page, headers=UA),
+                                        timeout=90) as resp:
+                html = resp.read().decode("utf-8", "replace")
+        except Exception as e:                # 429: "access is concentrated, try again later"
+            refused += 1
+            print("  jp_nabunken: page %d refused (%s)" % (page, str(e)[:50]), flush=True)
+            time.sleep(wait * 2)
+            continue
+        m = re.search(r"([\d,]+)\s*Item", _html_text(html))
+        if m:
+            state["total"] = int(m.group(1).replace(",", ""))
+        items = nb_items(html, places)
+        new = 0
+        for r in items:
+            key = r["report"] + "|" + r["name_local"]
+            if key not in state:
+                state[key] = 1
+                out.append(r)
+                new += 1
+        read += 1
+        print("  jp_nabunken: page %d, %d summaries, %d new" % (page, len(items), new), flush=True)
+        if ends is not None:
+            ends.pop(0)
+            time.sleep(wait)
+            continue
+        last = 'href="/en/search-site/p/%d?' % (page + 1) not in html
+        if not items or last:                 # the end of the list
+            state["done"] = 1
+            break
+        page += 1
+        state["page"] = page
+        time.sleep(wait)
+    page = int(state.get("page", page))
+    print("  jp_nabunken: %d kept of %s the search lists; next page %d; %d pages read, %d refusals, %d min"
+          % (len(out), state.get("total", "?"), page, read, refused, (time.time() - t0) / 60))
+    return out
+
+
 SOURCES = {"cz_war_graves": cz_war_graves, "berlin_war_graves": berlin_war_graves,
            "fr_tombes_1870": fr_tombes_1870, "cl_cmn_actas": cl_cmn_actas,
            "mx_inah_salvamentos": mx_inah_salvamentos, "za_sahra_notices": za_sahra_notices,
            "il_hadashot": il_hadashot, "nz_tepapa_repatriations": nz_tepapa_repatriations,
            "jp_ainu_remains": jp_ainu_remains, "au_wa_s18": au_wa_s18, "au_qld_chmp": au_qld_chmp,
            "au_sa_s23": au_sa_s23, "au_arts_returns": au_arts_returns,
-           "us_nps_nagpra": us_nps_nagpra}
-INCREMENTAL = {"cl_cmn_actas", "il_hadashot", "au_sa_s23"}   # these add to what they found before
+           "us_nps_nagpra": us_nps_nagpra,
+           "jp_nabunken": jp_nabunken}
+INCREMENTAL = {"cl_cmn_actas", "il_hadashot", "au_sa_s23", "jp_nabunken"}   # these add to what they found before
 
 
 def main():

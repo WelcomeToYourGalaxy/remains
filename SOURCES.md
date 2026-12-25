@@ -2006,3 +2006,60 @@ out-of-state museums placed in the wrong state with only that state's share (Har
 Indiana). ProPublica's data is also dated 6 January 2025. Seen in the cloud browser on
 24 December 2026 (the workspace gets 403). Fix when the user says which way: keep only
 table 1, or retire the source now that the NPS tables are loaded.
+
+### Round 11, item 8, closed: `propublica_holdings` retired (24 December 2026)
+
+The user chose to retire it. 4,163 records removed; 36,852 left. `fetch_propublica_holdings`
+is out of the roster in harvest_remains.py, and repair_records.py drops any old rows
+(`RETIRED`). The `holding` kind now comes from `us_nps_nagpra` (473 records) and Wikidata.
+
+**What was lost.** ProPublica gave, per institution, how many people had been "made available
+for return". The NPS Inventories table carries only those still waiting. The NPS Notices table
+(open, not loaded) and the Federal Register notices already on the map (`nagpra_notices`) are
+the government's record of what has been offered back, but neither is a per-holder total.
+
+### Round 11, item 9: Japan, Nabunken's 全国文化財総覧 (24 December 2026)
+
+**It answers now, in spells.** `sitereports.nabunken.go.jp` gave 200 to the workspace for
+about ten minutes (five pages, 45 to 60 seconds apart), then 429 ("現在アクセスが集中しております")
+to every call for the next half hour, 60 to 240 seconds apart, and to the cloud browser too.
+The refusal is the server saying it is busy, not a block on one visitor. Ten summaries were
+read on the first day.
+
+**What is read.** The Site Summary search (`/en/search-site/p/N?all=人骨&sort=id`): the site
+abstracts the database's own search returns for 人骨 (human bone). 4,176 on 24 December, ten
+a page. Source `jp_nabunken`, kind `excavation`, one record per summary: site name, kind of
+site, age, features and finds as the summary gives them (Japanese, quoted), the body that filed
+it, the dig dates, and a link to the report (`/en/<report number>`).
+
+**Slow by design.** `jp_nabunken(prev, state)` reads up to `NB_MAX_PAGES` result pages a run
+(default 40), `NB_WAIT` seconds apart (default 60), for at most `NB_MINUTES` (default 45), and
+keeps its place in registers_read.json (`page`). A refused page is tried again after two waits.
+About 420 pages in all: two weeks of daily runs at best, longer if the server stays busy. Once
+the last page is reached (`done`), each run reads only page 1 and the last page, for new
+entries. The first page of `sort=id` began at report 148047, so the order is not simply
+oldest report first; every summary is keyed by report number and site name, so nothing is
+kept twice.
+
+**Two things not yet known.** (1) The page links show "100" as the last page, so the search
+may stop at 1,000 results. If the reader sticks at page 100, split the search by prefecture.
+(2) Directories list an OAI-PMH address for the database (`/api/oai/request`); not tried. It
+may be a kinder way to read, but it serves reports, and the summaries may not be in it.
+
+**Link form.** `https://sitereports.nabunken.go.jp/en/<report number>` (seen in search results
+for report 91443; the site's own citation form is the same without `/en`).
+
+**Placement.** On the city, town or ward named in the address, at the point Wikidata gives for it (`jp_places.json`:
+1,967 places with a local-government code, from Wikidata, CC0), else on the prefecture. Never at
+the site. The street address in the summary is not carried over. The item pages (which hold
+coordinates) and the 文化財総覧WebGIS are not read: the WebGIS is a site register (section 3a).
+
+**Not done.** The other 143,000 summaries (no mention of human bone) are not loaded: this map
+is about human remains, and the whole set is close to a register of sites. A search for 墓
+(grave) or 古墳 (burial mound) as site type would add tens of thousands of sites with no bones
+reported; left for the user to decide.
+
+**Law, read on laws.e-gov.go.jp (文化財保護法, 325AC0100000214):** article 92, research digs
+need 30 days' notice; article 93, digging for building work on known buried-heritage land
+needs 60 days' notice and a recording dig can be ordered first; article 96, a finder must
+leave the site as it is and report without delay.
