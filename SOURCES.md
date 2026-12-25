@@ -2063,3 +2063,71 @@ reported; left for the user to decide.
 need 30 days' notice; article 93, digging for building work on known buried-heritage land
 needs 60 days' notice and a recording dig can be ordered first; article 96, a finder must
 leave the site as it is and report without delay.
+
+### Round 11, item 10: Turkey, agendas of the regional conservation councils (24 December 2026)
+
+| Source | Publisher | Licence or terms | Records | Placed |
+|---|---|---|---|---|
+| Meeting agendas (kurul toplantı gündemleri) of the 35 Kültür Varlıklarını Koruma Bölge Kurulu | Turkey, Ministry of Culture and Tourism (`korumakurullari.ktb.gov.tr`) | No licence stated. Public agendas; the map keeps the district, the date, the item number and the subject line, and links to the file | 2,122 agenda items, 2015 to 2026 | centre of the district the row names (Wikidata), never the parcel |
+
+**What it is.** Each council lists, before every meeting, the files it will rule on: province,
+district, map sheet, block, parcel, subject, owner, site grade, who sent it, file number.
+`tr_koruma_kurullari` (harvest_registers.py) keeps one record for every row whose subject names
+a burial place or the dead: mezar, mezarlık, kabir, hazire, şehitlik, türbe, kümbet, nekropol,
+tümülüs, lahit, iskelet, kurgan, sanduka, mozole, ostotek, khamosorion, yatır, insan kemiği,
+dolmen, fethi kabir, naaş, cenaze. A burial word that is part of a street, quarter or hill name
+(Türbe Mahallesi, Mezarlıktepe Höyüğü) does not count.
+
+**The crawl.** `/site-agaci` lists every council's agenda pages (129). Those link year, month or
+meeting pages (about 1,400), and those link the files under `/Eklenti/` (5,834: 5,604 PDF, 194
+.xlsx, 36 .xls). Çanakkale and Kocaeli serve the PDF itself at a page address (71 more). A file
+address answers 302 to a short-lived address on `s3.ktb.gov.tr`. 25 councils publish files; 10
+have an empty agenda page (Antalya, Aydın, Bursa, Diyarbakır, Eskişehir, Gaziantep, Kars,
+Kütahya, Sivas, Trabzon). The site resets about one connection in ten: retry.
+
+**Read.** 5,905 files, about 108,800 agenda rows. pdfplumber reads the ruled tables; the header
+row (İli, İlçesi, Konusu) gives the columns. **2,073 files are scans with no readable table**
+(most of Kayseri before 2019, Şanlıurfa, Istanbul councils 2 to 6 in part, Samsun, Mardin in
+part). They are marked `-1` in registers_read.json and are not on the map. No OCR was tried:
+Turkish table scans read badly, and a misread parcel or place name would be an invented fact.
+A few Samsun files carry a poor text layer; their 12 records show the words as the file gives
+them.
+
+**Left out on purpose.**
+- **1,714 rows that only register a site, redraw its boundary, set its protection group or
+  update its file** (tescil, sit sınırı, korunma alanı belirlenmesi, tescil fişi). That is
+  register upkeep, and section 3a keeps registers of sites off this map. A row that registers a
+  site *and* reports illegal digging there is kept.
+- **The councils' registration decisions** (tescil kararları, 193 pages on the same site): a
+  register of sites. Not read.
+- Map sheet, block and parcel numbers, the owner column and the file number. A name in brackets
+  after "yeni mezar projesi" (a new grave for a named person) is dropped.
+
+**How rows are sorted** (by wording, in this order; the popup says so and shows the Turkish):
+illegal digging or damage (kaçak kazı, izinsiz kazı, define, tahribat) 404, `looting`; moving
+graves or the dead (taşınma, nakil, fethi kabir) 50, `exhumation`; a grave or remains that came
+to light (ortaya çıkan) 40, `discovery`; a dig (kurtarma kazısı, sondaj kazısı, kazı izni) 43,
+`excavation`; work at a cemetery or tomb 878, `burial-works`; building or other work at an
+ancient burial ground 261 and other matters naming a burial place 446, both `review`.
+Known misfires: "kazı evi" (dig house) and foundation digging read as a dig; a few rows about
+trees or signs at a cemetery read as works.
+
+**Placement.** `tr_places.json`: the 81 provincial capitals and 985 district names with the
+point Wikidata gives (district items, P31 Q1147395 and subclasses; 33 districts missing there
+were added from the Wikidata item of the district's town, each checked by province). "Merkez"
+is the provincial capital. 2,065 records are on a district, 13 on a provincial capital (district
+not matched), 44 on the council's city (old Kayseri and Erzurum agendas with no province column
+match).
+
+**Daily.** The job reads `/site-agaci`, then only this year's pages (last year's too in January
+and February): about 2.5 minutes. Up to `TR_MAX_NEW` new files (default 150) are read, for at
+most `TR_MINUTES` (default 30). `TR_ALL=1` crawls every year. `TR_CACHE` points at a folder of
+files saved earlier (the backfill used it). The workflow now installs openpyxl and xlrd.
+
+**Law, read on mevzuat.gov.tr (2863 sayılı Kültür ve Tabiat Varlıklarını Koruma Kanunu):**
+article 4, a finder must report within three days to the nearest museum, the village headman
+or the local governor; article 6 lists rock-cut cemeteries, tumuli, necropoleis, cemeteries and
+hazire among protected immovable property; article 9, no building or physical change against a
+council decision; article 50, no treasure-hunting licence at protected places, sites or
+cemeteries; article 74, digging without a permit to find cultural property, two to five years
+in prison.

@@ -71,8 +71,9 @@ jobs:
         run: sudo apt-get install -y -q poppler-utils
 
       # Western Australia's decision lists are tables; pdfplumber reads the cells.
+      # Turkey's council agendas are PDF tables too; a few are Excel files (openpyxl, xlrd).
       - name: Install pdfplumber
-        run: pip install -q pdfplumber
+        run: pip install -q pdfplumber openpyxl xlrd
 
       - name: Fetch official registers
         run: python -u harvest_registers.py
