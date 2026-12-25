@@ -60,8 +60,9 @@ Round 5 (December 2026), Africa and the Middle East:
                     cemetery. Surveys are left out. Each report gives an Israeli grid
                     reference; it is converted and then blurred to about 5 km, and removed
                     from the quoted text. Only reports not read before are downloaded
-                    (registers_read.json). The journal says it is moving to
-                    publications.iaa.org.il; when it does, HA needs the new address.
+                    (registers_read.json). The old address now forwards to
+                    hadashot.iaa.org.il (checked 25 December 2026). The journal says it is
+                    moving to publications.iaa.org.il; when it does, HA needs the new address.
 
 Round 6 (December 2026), Asia and the Pacific:
 
