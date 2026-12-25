@@ -3745,7 +3745,10 @@ def main():
         ("courtlistener", fetch_courtlistener),
         ("tribal_comments", fetch_tribal_comments),
         ("sahris", fetch_sahris),
-        ("propublica_holdings", fetch_propublica_holdings),
+        # propublica_holdings retired 2026-12-24 (user's choice): its fetcher read all four
+        # tables on each state page as one, so counties showed as holders. The government's
+        # own tables are read by us_nps_nagpra in harvest_registers.py. repair_records.py
+        # drops any old rows (RETIRED).
         ("peru_cultura", fetch_peru_cultura),
         ("doj_looting", fetch_doj_looting),
     ]
