@@ -1024,6 +1024,7 @@ var SOURCE_LABEL={
   'nz_tepapa_repatriations':'New Zealand returns of M\u0101ori and Moriori remains (Te Papa)',
   'jp_ainu_remains':'Japan, Ainu remains taken for study (government lists)',
   'jp_nabunken':'Japan, dig summaries that mention human bone (Nabunken)',
+  'tr_koruma_kurullari':'Turkey, conservation council agendas (Culture Ministry)',
   'au_wa_s18':'Western Australia, consents to harm Aboriginal sites (section 18)',
   'au_qld_chmp':'Queensland, cultural heritage management plans',
   'au_sa_s23':'South Australia, applications to harm Aboriginal sites (section 23)',
@@ -1621,6 +1622,23 @@ function explain(r){
       +'If you find bones or a site yourself in Japan, the law says to leave them as they are and report without delay (article 96).';
     w.from='全国文化財総覧, the Comprehensive Database of Archaeological Site Reports in Japan, run by the Nara National Research Institute for Cultural Properties (sitereports.nabunken.go.jp). These are the site summaries its own search returns for 人骨. The database often turns visitors away as too busy, so this list is read a little each day and is not complete yet.';
     w.quote=r.desc?['The summary\u2019s own words (Japanese)',r.desc]:null;
+  } else if(s==='tr_koruma_kurullari'){
+    var t=(r.name.split(/\s--\s/)[0]||'').replace(/,.*$/,''); t=t.charAt(0).toLowerCase()+t.slice(1);
+    w.what='An item on the meeting agenda of one of Turkey\u2019s regional conservation councils ('+(r.actor||'Kültür Varlıklarını Koruma Bölge Kurulu')+')'
+      +(r.date?', '+(r.date.length>4?'meeting of ':'')+r.date:'')+'. It is about '+(t||'a burial place')+(r.place?' in '+r.place:'')+'. '
+      +'The map sorted it by its wording; the council\u2019s own words are below.';
+    w.means=(k==='looting'?'Someone dug or damaged a grave, tomb or burial mound without leave, and the council was asked to rule on it. In Turkey, digging without a permit to find cultural property is a crime: two to five years in prison (Law 2863, article 74). Treasure hunting may never be licensed in a cemetery or at a protected site (article 50).'
+      :k==='exhumation'?'It concerns moving graves, a cemetery or the dead. Where the place is protected, this needs the council\u2019s decision first.'
+      :k==='discovery'?'A grave or remains came to light, often during building or repair work. Finds must be reported within three days to the nearest museum, the village headman or the local governor (Law 2863, article 4). The council then decides what happens to the place.'
+      :k==='excavation'?'It concerns a dig at a burial place: a request to dig, a rescue dig ahead of building, or the result of one.'
+      :k==='burial-works'?'It concerns building, repair or other work at a cemetery, a tomb or a martyrs\u2019 cemetery that is protected, or next to one.'
+      :/work at an ancient/.test(r.name)?'Someone wants to build, lay a line, split land or do other work at or beside an ancient burial ground: a necropolis, a burial mound (tumulus) or rock-cut tombs.'
+      :'The council was asked to rule on a matter that names a grave, cemetery, tomb or ancient burial ground.')
+      +' Cemeteries, tumuli, necropoleis and rock-cut tombs are protected by law in Turkey (Law 2863, article 6), and nothing may be built or changed there against a council decision (article 9). An agenda shows what the council was asked, not what it decided.';
+    w.act='Open the agenda at the page shown and find the item by its number. It gives the file number (Dosya No); quote it when you write to the council or to the provincial museum. The decision itself is not in the agenda: ask the council for it. '
+      +'If you find bones or a grave in Turkey, leave them and tell the nearest museum or the village headman within three days.';
+    w.from='Meeting agendas (toplantı gündemleri) that the regional conservation councils publish on korumakurullari.ktb.gov.tr, a site of Turkey\u2019s Ministry of Culture and Tourism, in Turkish. Kept: items that name a grave, cemetery, tomb or ancient burial ground. Left out: items that only add a site to the register or redraw its boundary, the map sheet, block and parcel numbers, and agendas published as scanned pictures, which cannot be read by machine.';
+    w.quote=r.desc?['The agenda\u2019s own words, in Turkish',r.desc]:null;
   } else if(s==='us_nps_nagpra'){
     var un=r.table==='unclaimed', rest=(r.count||0)-(r.affiliated||0);
     if(un){
@@ -1754,6 +1772,9 @@ function placeSay(r){
     :'The notice names no place this map could find. The mark is at SAHRA\u2019s office in Cape Town.';
   if(r.source==='il_hadashot') return r.place_level==='grid'?'The report gives a grid reference. The mark has been moved on purpose, to somewhere within about 5 km of it, because this map never shows where a grave is.'
     :'The report gives no grid reference. The mark is near the Authority\u2019s office in Jerusalem, blurred like the rest.';
+  if(r.source==='tr_koruma_kurullari') return r.place_level==='district'?'The mark is at the centre of the district the agenda names, not at the place itself. This map never shows where a grave is.'
+    :r.place_level==='province'?'The district in the agenda could not be matched. The mark is at the capital of the province it names.'
+    :'The agenda names no province or district that could be matched. The mark is at the city where the council sits.';
   if(r.source==='jp_nabunken') return r.place_level==='prefecture'?'The mark shows only the prefecture, because the town in the address could not be matched (many old towns have merged). It is not at the dig.'
     :'The mark is on the '+(r.place_level==='ward'?'ward':'town or city')+' named in the address (the point Wikidata gives for it), not at the dig. This map never shows where a grave is.';
   if(r.source==='us_nps_nagpra') return (r.place_level==='institution'?'The mark is at the museum or body that reported the remains.'

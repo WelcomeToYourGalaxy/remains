@@ -123,6 +123,17 @@ Round 11 (December 2026), United States:
                     (jp_places.json, from Wikidata), else the prefecture: never at the site.
                     The site's own coordinates and its WebGIS are not read.
 
+  tr_koruma_kurullari  Turkey, the regional conservation councils (Kültür Varlıklarını Koruma
+                    Bölge Kurulları, Ministry of Culture and Tourism): their meeting agendas,
+                    which are tables of province, district, parcel and subject. One record per
+                    agenda item whose subject names a grave, cemetery, tomb or ancient burial
+                    ground. Items that only register a site or redraw its boundary are left
+                    out (register upkeep; SOURCES.md 3a), and so are the registration decisions
+                    (tescil kararları) the same site publishes. Marks are at the centre of the
+                    district the row names (tr_places.json, from Wikidata), never on the
+                    parcel; sheet, block and parcel numbers are not kept. Agendas published as
+                    scans cannot be read. New files are read each day, newest first.
+
 If a source cannot be reached, its last good copy is kept, so one failure never empties
 the map. Run by .github/workflows/remains.yml before repair_records.py, which adds these
 records to remains.json.gz.
@@ -2364,6 +2375,391 @@ def jp_nabunken(prev, state):
     return out
 
 
+# ---------------------------------------------------------------------------
+# TURKEY -- regional conservation councils (Kültür Varlıklarını Koruma Bölge Kurulları):
+# meeting agendas
+# ---------------------------------------------------------------------------
+TRK = "https://korumakurullari.ktb.gov.tr"
+TR_PLACES = "tr_places.json"
+
+
+def trlow(s):
+    return (s or "").replace("İ", "i").replace("I", "ı").lower().replace("i̇", "i")
+
+
+def tr_key(s):
+    """Fold Turkish letters and drop everything but a-z: 'KDZ. EREĞLİ' -> 'kdzeregli'."""
+    import unicodedata
+    s = trlow(s)
+    for a, b in (("ı", "i"), ("ğ", "g"), ("ü", "u"), ("ş", "s"), ("ö", "o"), ("ç", "c"), ("â", "a"), ("î", "i"), ("û", "u")):
+        s = s.replace(a, b)
+    return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode())
+
+
+# A burial word that is part of a street, quarter or hill name is not a burial place.
+_TR_ADDR = re.compile(r"(?:mezarl[ıi][kğ]\w*|türbe\w*|şehitli[kğ]\w*|kümbet\w*|mezar\w*|tümülüs\w*|hazire\w*|yatır\w*)\s*"
+                      r"(?:sok|sk\b|cad|cd\b|mah|mh\b|mevki|köy|yolu\b|bulvar|meydan|durağı|parkı)\w*"
+                      r"|mezarl[ıi]k(?:tepe|altı|üstü|yanı|arkası|başı|önü|içi|dere|bayır|kaya|sırt)\w*"
+                      r"|(?:kümbet|türbe|mezar|şehitlik|lahit)(?:li|köy|tepe|dere|ören|yaka|alan|üstü|altı)\w*")
+# Words for a burial place or the dead: grave, cemetery, tomb, tomb tower, martyrs' cemetery,
+# mosque graveyard, necropolis, tumulus, sarcophagus, skeleton, kurgan, cenotaph, mausoleum,
+# ossuary, saint's tomb, human bone, dolmen, opening a grave, body, funeral.
+_TR_BURIAL = re.compile(r"mezar|\bkabir|\bkabr[iı]|kabristan|hazire|şehitli[kğ]|türbe|k[üu][mn]bet|nekropol|tümülüs|\blahit|\blahd[iı]"
+                        r"|iskelet|\bkurgan|sanduka|mozole|ostotek|khamosor|\byatır(?:ı|ın|lar\w*)?\b|insan kemi|\bdolmen"
+                        r"|fethi ?kabir|feth-i kabir|\bnaaş|cenaze")
+_TR_ANCIENT = re.compile(r"nekropol|tümülüs|\blahit|\blahd[iı]|iskelet|\bkurgan|ostotek|khamosor|insan kemi|\bdolmen"
+                         r"|kaya (?:oyma )?(?:oda )?mezar|oda mezar|anıt ?mezar|höyük")
+_TR_LOOT = re.compile(r"kaçak\s*kaz|izinsiz\s*kaz|kaçak\s*hafr|izinsiz\s*hafr|\bdefine|tahrip edil|tahribat|kaçak\s*sondaj"
+                      r"|yasa ?dışı\s*kaz|izinsiz (?:uygulama|müdahale|inşa)")
+_TR_STONE = re.compile(r"mezar ?taş\w*|şahide\w*")
+_TR_MOVE = re.compile(r"(?:mezar|kabir|kabr|cenaze|naaş|şehit|hazire|lahit|sanduka|iskelet|kemik)\w*\s+(?:[\w'’.-]+\s+){0,4}?"
+                      r"(?:taşınma(?!z)|taşıma|nakl[ei]|nakil|kaldırıl)|fethi ?kabir|feth-i kabir|mezar aç")
+_TR_NOT_MOVE = re.compile(r"ağaç|k?orunma alan|koruma alan|tescil")
+_TR_FOUND = re.compile(r"ortaya çık|açığa çık|rastlan")
+_TR_DIG = re.compile(r"kurtarma kaz|sondaj kaz|arkeolojik kaz|araştırma kaz|temizlik kaz|bilimsel kaz|kazı (?:izn|çalışma|taleb|istem|ve )"
+                     r"|kazısı(?:nın)? (?:yapıl|değerlendir|taleb|istem|sonuç)|kazı sonuç")
+# An item that only registers a site, redraws its boundary or updates its file is register
+# upkeep, and stays off the map (SOURCES.md, section 3a).
+_TR_REGACT = re.compile(r"tescil(?!li)|sayısallaştır|koordinatlandır|sınır\w* (?:belirlen|güncellen|yeniden|tespit|düzelt|revize|değiş)"
+                        r"|k?orunma alan\w* (?:\w+ )?(?:belirlen|tespit|sınır|güncellen)|koruma grub|fiş\w* |envanter|tespit"
+                        r"|sit (?:statüsü|derecesi|sınır)|derece\w* (?:belirlen|değiş|yeniden)|geçiş dönemi|koruma amaçlı imar plan"
+                        r"|kadastro güncelle|olarak revize|kapsamında değerlendir")
+_TR_WORKS = re.compile(r"yık[ıt]|hafriyat|inşa|yapım|yapıl(?:ması|an|acak|mak)|proje|restor|onarım|rölöve|restitüsyon|düzenleme"
+                       r"|\bhat\b|hatt[ıi]|\byol|baraj|maden|oca[kğ]|santral|boru|kanal|ifraz|tevhi[dt]|satış|kira|tahsis|temizli|bakım"
+                       r"|ruhsat|yapılanma|uygulama|kesim|\bdefin\b|gömü|dikim|sulama|\bges\b|\bres\b|istasyon|duvar"
+                       r"|aydınlatma|tabela|zarar|yangın|çök|yıkıl|sondaj|jeoradar|jeofizik|toplulaştırma|çit\b|montaj"
+                       r"|imar|direk|\benh\b|elektrik|trafo|tesis\b|tesisi|drenaj|peyzaj|kamulaştır|ağaç")
+_TR_ACTION = re.compile(r"kaçak|izinsiz|tahrip edil|tahribat|\bdefine|" + _TR_WORKS.pattern)
+_TR_DEV = re.compile(r"\byol|otoyol|\bhat\b|hatt[ıi]|baraj|maden|oca[kğ]|santral|boru|kanal|\bges\b|\bres\b|istasyon|imar|inşa|yapılanma"
+                     r"|sulama|regülatör|toplulaştırma|kentsel dönüşüm|konut|otopark")
+_TR_PARCEL = re.compile(r"(?:\b\d[\d/,.\-–\s]*(?:ve\s+\d[\d/,.\-–\s]*)?(?:no(?:'|’)?lu|numaralı|sayılı|nolu)?\s*)?"
+                        r"\b(ada|parsel|pafta)(lar\w*|ler\w*|de|da|deki|daki|in|ın|i|ı|e|a)?\b"
+                        r"(?:\s*(?:no|numarası|sayılı)?\s*[:.]?\s*\d[\d/,.\-–]*(?:\s*(?:,|ve)\s*\d[\d/,.\-–]*)*)?", re.I)
+_TR_DATE = re.compile(r"(?<!\d)(\d{1,2})\s*[./]\s*(\d{1,2})\s*[./]\s*((?:19|20)\d\d)(?!\d)")
+
+
+def tr_clean(konu):
+    """The subject as written, without map sheet, block and parcel numbers."""
+    t = _TR_PARCEL.sub(lambda m: m.group(1) + (m.group(2) or ""), konu)
+    t = re.sub(r"\b(?:ada|parsel|pafta)\w*(?:\s*(?:,|/|:|ve|nolu)?\s*(?:ada|parsel|pafta)\w*)+",
+               lambda m: m.group(0).split()[-1].lstrip(",/:"), t, flags=re.I)
+    # "Yeni mezar projesi (name)": a new grave for a named person. The name is not kept.
+    t = re.sub(r"(yeni\s+(?:mezar|kabir)\w*(?:\s+(?:projesi|yapımı|uygulaması|talebi))?)\s*\([^)]*\)", r"\1", t, flags=re.I)
+    return re.sub(r"\s+", " ", t).strip(" ,;-")
+
+
+def tr_classify(konu):
+    """-> None (names no burial place), 'register' (only registers a site), or
+    (kind, posture, what, trigger), by the item's own wording."""
+    low = trlow(konu)
+    bare = _TR_ADDR.sub(" ", low)
+    if not _TR_BURIAL.search(bare):
+        return None
+    moved = _TR_MOVE.search(_TR_STONE.sub(" ", low))
+    if moved and _TR_NOT_MOVE.search(moved.group(0)):
+        moved = None
+    dug = _TR_DIG.search(low)
+    if _TR_REGACT.search(low) and not (_TR_ACTION.search(low) or moved or dug or _TR_FOUND.search(low)):
+        return "register"
+    dev = "development" if _TR_DEV.search(low) else "unknown"
+    if _TR_LOOT.search(low):
+        return "looting", "unlawful", "illegal digging or damage at a burial place", "looting"
+    if moved:
+        return "exhumation", "harm", "moving graves or the dead", dev
+    if _TR_FOUND.search(low):
+        return "discovery", "watch", "a grave or remains that came to light", dev
+    if dug:
+        return "excavation", "harm", "a dig at a burial place", "research" if dev == "unknown" else dev
+    if not _TR_WORKS.search(low):
+        return "review", "watch", "a matter that names a burial place", dev
+    if _TR_ANCIENT.search(bare):
+        return "review", "watch", "building or other work at an ancient burial ground", dev
+    return "burial-works", "watch", "work at a cemetery or tomb", dev
+
+
+def tr_places():
+    pl = json.load(open(TR_PLACES, encoding="utf-8"))
+    pl["_key"] = {tr_key(p): p for p in pl["prov"]}
+    pl["dist"] = {p: [(n, tr_key(n), a, b) for n, a, b in d] for p, d in pl["dist"].items()}
+    return pl
+
+
+def tr_place(il, ilce, places, fallback):
+    """-> (lat, lng, label, level): the district centre, else the provincial capital.
+    fallback: provinces to try when the row names none."""
+    ki, kd = tr_key(il), tr_key(ilce)
+    prov = places["_key"].get(ki)
+    if not prov and len(ki) >= 4:
+        for k, p in places["_key"].items():       # 'KARAB ÜK', 'Mersin ili'
+            if ki.startswith(k) or (k.startswith(ki) and len(ki) >= 5):
+                prov = p
+                break
+    for p in ([prov] if prov else list(fallback)):
+        best = None
+        for name, key, lat, lng in places["dist"].get(p, []):
+            if kd.startswith(key) and (best is None or len(key) > len(best[1])):
+                best = (name, key, lat, lng)
+        if best:
+            return best[2], best[3], "%s, %s" % (best[0], p), "district"
+        if prov and (kd.startswith("merkez") or kd.startswith(tr_key(p))):
+            c = places["prov"][p]                 # the central district: the provincial capital
+            return c[1], c[2], "%s (centre), %s" % (c[0], p) if c[0] != p else "%s (centre)" % p, "district"
+    if prov:
+        c = places["prov"][prov]
+        return c[1], c[2], prov, "province"
+    return None
+
+
+def _tr_cell(x):
+    return re.sub(r"\s+", " ", str(x if x is not None else "")).strip()
+
+
+def _tr_header(row):
+    """Column numbers of province, district and subject, if this is the header row."""
+    low = [trlow(c).replace(" ", "") for c in row]
+    il = [i for i, c in enumerate(low) if c in ("ili", "il")]
+    ilce = [i for i, c in enumerate(low) if c in ("ilçesi", "ilçe", "ilcesi")]
+    konu = [i for i, c in enumerate(low) if c.startswith("konu")]
+    if ilce and konu:
+        return (il[0] if il else None, ilce[0], konu[0], len(row))
+    return None
+
+
+def tr_rows(data):
+    """One agenda file (PDF, .xlsx or .xls) -> ([{il, ilce, konu, page, no}], heading text).
+    Raises if the file has no readable table (a scan)."""
+    import io
+    tabs, head = [], ""
+    if data[:2] == b"PK":
+        import openpyxl
+        for ws in openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True).worksheets:
+            rows = [list(r) for r in ws.iter_rows(values_only=True)]
+            head += " ".join(_tr_cell(c) for r in rows[:6] for c in r if c) + " "
+            w = max((len(r) for r in rows), default=0)
+            tabs.append((1, [r + [None] * (w - len(r)) for r in rows]))
+    elif data[:4] == b"\xd0\xcf\x11\xe0":
+        import xlrd
+        for ws in xlrd.open_workbook(file_contents=data).sheets():
+            rows = [ws.row_values(i) for i in range(ws.nrows)]
+            head += " ".join(_tr_cell(c) for r in rows[:6] for c in r if c) + " "
+            tabs.append((1, rows))
+    else:
+        import pdfplumber
+        with pdfplumber.open(io.BytesIO(data)) as pdf:
+            for i, pg in enumerate(pdf.pages):
+                if i == 0:
+                    head = (pg.extract_text() or "")[:1500]
+                tabs.append((i + 1, [r for t in pg.extract_tables() for r in t]))
+    out, cols = [], None
+    for page, rows in tabs:
+        for row in rows:
+            row = [_tr_cell(c) for c in row]
+            h = _tr_header(row)
+            if h:
+                cols = h
+                continue
+            if not cols or len(row) != cols[3]:
+                continue
+            il, ilce, konu, _ = cols
+            if len(row[konu]) < 4:
+                continue
+            out.append({"il": row[il] if il is not None else "", "ilce": row[ilce], "konu": row[konu],
+                        "page": page, "no": row[0]})
+    return out, head[:1500]
+
+
+def _tr_date(*texts):
+    for t in texts:
+        for m in _TR_DATE.finditer(t or ""):
+            if 1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(1)) <= 31 and 2000 <= int(m.group(3)) <= time.gmtime().tm_year:
+                return "%s-%02d-%02d" % (m.group(3), int(m.group(2)), int(m.group(1)))
+    for t in texts:
+        for m in re.finditer(r"(?<!\d)(20[012]\d)(?!\d)", t or ""):
+            if int(m.group(1)) <= time.gmtime().tm_year:
+                return m.group(1)
+    return ""
+
+
+def tr_items(rows, head, path, council, trail, places):
+    """The rows of one agenda that name a burial place, as map records. -> (records, register_only)"""
+    short = re.sub(r"\s+", " ", council.split(" Kültür")[0]).strip()
+    when = _tr_date(head, trail)
+    seen = {}
+    for r in rows:                              # provinces this agenda names, most frequent first
+        p = places["_key"].get(tr_key(r["il"]))
+        if p:
+            seen[p] = seen.get(p, 0) + 1
+    home = places["_key"].get(tr_key(short.split(" ")[0]))
+    fallback = sorted(seen, key=lambda p: -seen[p]) or ([home] if home else [])
+    out, reg = [], 0
+    for r in rows:
+        c = tr_classify(r["konu"])
+        if c is None:
+            continue
+        if c == "register":
+            reg += 1
+            continue
+        kind, posture, what, trig = c
+        pl = tr_place(r["il"], r["ilce"], places, fallback)
+        if not pl and home:
+            cap = places["prov"][home]
+            pl = (cap[1], cap[2], "", "council")
+        if not pl:
+            continue
+        lat, lng, where, level = pl
+        no = r["no"] if re.fullmatch(r"\d{1,3}", r["no"] or "") else ""
+        name = "%s%s -- Turkey, %s conservation council, agenda%s%s" % (
+            what[0].upper() + what[1:], (", " + where) if where else "", short,
+            (" of " + when) if when else "", (", item " + no) if no else "")
+        rec = {"name": name[:230], "kind": kind, "posture": posture, "trigger": trig, "country": "Turkey",
+               "region": where.split(", ")[-1] if where else "", "place": where,
+               "url": TRK + path + ("#page=%d" % r["page"] if r["page"] > 1 else ""),
+               "source": "tr_koruma_kurullari", "lat": round(lat, 4), "lng": round(lng, 4), "geo": "admin",
+               "place_level": level, "actor": short + " Kültür Varlıklarını Koruma Bölge Kurulu",
+               "date": when, "desc": tr_clean(r["konu"])[:600], "lang": "tr",
+               "impact": 3 if kind in ("looting", "exhumation") else 2}
+        if no:
+            rec["item"] = int(no)
+        out.append(rec)
+    return out, reg
+
+
+_TR_LINK = re.compile(r"""href=["']([^"']+)["'][^>]*>(.*?)</a>""", re.S)
+
+
+def _tr_get(path, tries=5):
+    """One page or file from the councils' site. A local folder can stand in (TR_CACHE, for the backfill)."""
+    import hashlib
+    cache = os.environ.get("TR_CACHE")
+    if cache:
+        p = os.path.join(cache, hashlib.md5(path.encode()).hexdigest())
+        if os.path.exists(p):
+            return open(p, "rb").read()
+        if os.environ.get("TR_CACHE_ONLY"):
+            raise RuntimeError("not in the cache")
+    last = None
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(TRK + urllib.parse.quote(path, safe="/?,=&%:"),
+                                                               headers=UA), timeout=120) as r:
+                return r.read()
+        except Exception as e:                    # the site resets about one connection in ten
+            last = e
+            time.sleep(4 * (i + 1))
+    raise RuntimeError("unreachable: %s (%s)" % (path[:70], str(last)[:60]))
+
+
+def _tr_links(page):
+    import html as _h
+    out = []
+    for h, x in _TR_LINK.findall(page.decode("utf-8", "replace")):
+        h = _h.unescape(h)
+        if h.startswith(TRK):
+            h = h[len(TRK):]
+        out.append((h, re.sub(r"\s+", " ", _h.unescape(re.sub("<.*?>", "", x))).strip()))
+    return out
+
+
+def tr_agenda_files(years=None):
+    """Every agenda file the councils' site links: {file path: (council, link texts down to the file)}.
+    /site-agaci lists each council's agenda pages; those link month or meeting pages; those link
+    the files under /Eklenti/. years: read only pages for these years (None: all)."""
+    from concurrent.futures import ThreadPoolExecutor
+    tree = _tr_get("/site-agaci").decode("utf-8", "replace")
+    nav = set(re.findall(r"href='(/TR-\d+)/", tree))
+    import html as _h
+
+    def wanted(text):
+        ys = re.findall(r"(?<!\d)((?:19|20)\d\d)(?!\d)", text)
+        return not years or not ys or any(int(y) in years for y in ys)
+    level, council = [], ""
+    for h, x in re.findall(r"href='(/TR-\d+/[^']*)'[^>]*>(.*?)</a>", tree, flags=re.S):
+        x = re.sub(r"\s+", " ", _h.unescape(re.sub("<.*?>", "", x))).strip()
+        if "koruma-bolge-kurulu-mudurlugu" in h and "Bölge Kurulu Müdürlüğü" in x and not re.search(r"hakk|yönerge|esas", trlow(x)):
+            council = x.split(" Müdürlüğü")[0]
+        elif re.search(r"g[üu]ndem", x, re.I) and council and wanted(x):
+            level.append((h, council, x))
+    if len(level) < 30:
+        raise RuntimeError("only %d agenda pages in the site tree" % len(level))
+    files, seen, failed = {}, set(), 0
+
+    def one(job):
+        try:
+            return job, _tr_get(job[0])
+        except Exception:
+            return job, None
+    for _ in range(4):
+        nxt = []
+        with ThreadPoolExecutor(4) as ex:
+            for (h, c, trail), page in ex.map(one, level):
+                if page is None:
+                    failed += 1
+                    continue
+                if page[:4] in (b"%PDF", b"PK\x03\x04", b"\xd0\xcf\x11\xe0"):
+                    files.setdefault(h, (c, trail))      # some councils serve the agenda itself at a page address
+                    continue
+                for l, x in _tr_links(page):
+                    if "/Eklenti/" in l:
+                        files.setdefault(l, (c, trail + " | " + x))
+                    m = re.match(r"(/TR-\d+)/", l)
+                    if m and m.group(1) not in nav and l not in seen and wanted(x):
+                        seen.add(l)
+                        nxt.append((l, c, trail + " | " + x))
+        level = nxt
+        if not level:
+            break
+    print("  tr_koruma_kurullari: %d agenda files listed; %d page(s) could not be read" % (len(files), failed), flush=True)
+    return files
+
+
+def tr_koruma_kurullari(prev, state):
+    """Reads only the agenda files not read before. state[file] = records kept
+    (-1: a scan or a layout with no readable table)."""
+    from concurrent.futures import ThreadPoolExecutor
+    places = tr_places()
+    now = time.gmtime()
+    years = None if os.environ.get("TR_ALL") else {now.tm_year} | ({now.tm_year - 1} if now.tm_mon <= 2 else set())
+    files = tr_agenda_files(years)
+    todo = sorted((f for f in files if f not in state),
+                  key=lambda f: -int((re.search(r"/(?:Eklenti/|TR-)(\d+)", f) or [0, 0])[1]))     # newest first
+    limit = int(os.environ.get("TR_MAX_NEW", "150"))
+    budget = float(os.environ.get("TR_MINUTES", "30")) * 60
+    print("  tr_koruma_kurullari: %d not read yet, reading up to %d" % (len(todo), limit), flush=True)
+    out, reg, scans, rows_read, t0 = list(prev), 0, 0, 0, time.time()
+
+    def read(f):
+        if time.time() - t0 > budget:
+            return f, None, "out of time"
+        try:
+            return f, _tr_get(f), ""
+        except Exception as e:
+            return f, None, str(e)[:80]
+    with ThreadPoolExecutor(8) as ex:
+        for f, data, err in ex.map(read, todo[:limit]):
+            if data is None:
+                if err != "out of time":
+                    print("  tr_koruma_kurullari: could not read", f[:70], err, flush=True)
+                continue
+            try:
+                rows, head = tr_rows(data)
+            except Exception:
+                rows, head = [], ""
+            if not rows:
+                state[f] = -1
+                scans += 1
+                continue
+            council, trail = files[f]
+            got, r = tr_items(rows, head, f, council, trail, places)
+            state[f] = len(got)
+            out += got
+            reg += r
+            rows_read += len(rows)
+    print("  tr_koruma_kurullari: %d agenda rows read; %d kept in all; left out %d item(s) that only register "
+          "a site or redraw its boundary; %d file(s) were scans with no readable table"
+          % (rows_read, len(out), reg, scans), flush=True)
+    return out
+
+
 SOURCES = {"cz_war_graves": cz_war_graves, "berlin_war_graves": berlin_war_graves,
            "fr_tombes_1870": fr_tombes_1870, "cl_cmn_actas": cl_cmn_actas,
            "mx_inah_salvamentos": mx_inah_salvamentos, "za_sahra_notices": za_sahra_notices,
@@ -2371,8 +2767,8 @@ SOURCES = {"cz_war_graves": cz_war_graves, "berlin_war_graves": berlin_war_grave
            "jp_ainu_remains": jp_ainu_remains, "au_wa_s18": au_wa_s18, "au_qld_chmp": au_qld_chmp,
            "au_sa_s23": au_sa_s23, "au_arts_returns": au_arts_returns,
            "us_nps_nagpra": us_nps_nagpra,
-           "jp_nabunken": jp_nabunken}
-INCREMENTAL = {"cl_cmn_actas", "il_hadashot", "au_sa_s23", "jp_nabunken"}   # these add to what they found before
+           "jp_nabunken": jp_nabunken, "tr_koruma_kurullari": tr_koruma_kurullari}
+INCREMENTAL = {"cl_cmn_actas", "il_hadashot", "au_sa_s23", "jp_nabunken", "tr_koruma_kurullari"}   # these add to what they found before
 
 
 def main():
