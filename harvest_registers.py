@@ -134,6 +134,13 @@ Round 11 (December 2026), United States:
                     parcel; sheet, block and parcel numbers are not kept. Agendas published as
                     scans cannot be read. New files are read each day, newest first.
 
+  cz_mo_decisions   Czech Republic, Ministry of Defence: what it decided each year on requests
+                    to set up, move, change or remove a war grave (annual reports on the care
+                    of war graves, 2023 to 2025; the 2022 report is a scan and is not read).
+                    Nothing is fetched here: build_cz_mo_decisions.py reads the report PDFs
+                    by hand-run and writes cz_mo_decisions.json. Marks are on the municipality
+                    or cadastre the report names (Wikidata's point), blurred to about 5 km.
+
 If a source cannot be reached, its last good copy is kept, so one failure never empties
 the map. Run by .github/workflows/remains.yml before repair_records.py, which adds these
 records to remains.json.gz.
@@ -2759,6 +2766,49 @@ def tr_koruma_kurullari(prev, state):
           % (rows_read, len(out), reg, scans), flush=True)
     return out
 
+# ---------------------------------------------------------------------------
+# CZECH REPUBLIC -- Ministry of Defence, decisions on requests to set up, move,
+# change or remove a war grave (annual reports on the care of war graves)
+# ---------------------------------------------------------------------------
+CZ_MO = "cz_mo_decisions.json"          # written by build_cz_mo_decisions.py from the report PDFs
+_CZ_ASKED = {"new": "A new war grave or memorial", "move": "Moving a war grave or memorial",
+             "change": "Changing a war grave or memorial",
+             "move-change": "Moving and changing a war grave or memorial",
+             "removal": "Removing a war grave or memorial",
+             "returned": "A request about a war grave", "other": "A ruling about a war grave or memorial"}
+
+
+def cz_mo_decisions():
+    """One record per decision the ministry describes in its annual report. Czech law calls
+    a memorial plaque a 'war grave' too; the record says which the report says it is."""
+    d = json.load(open(CZ_MO, encoding="utf-8"))
+    out = []
+    for e in d["decisions"]:
+        kind = e["kind"]
+        name = "%s%s -- %s, Czech defence ministry %s" % (
+            _CZ_ASKED[e["asked"]], (": " + e["decided"]) if e["decided"] else "", e["place"], e["year"])
+        r = {"name": name[:230], "kind": kind,
+             "posture": ("harm" if kind == "exhumation" and e["decided"].startswith("approved")
+                         else "redress" if kind == "reinterment" else "watch"),
+             "trigger": "development" if e["building"] else "unknown",
+             "country": "Czech Republic", "region": e["town"],
+             "url": d["reports"][e["year"]] + "#page=%d" % e["page"], "source": "cz_mo_decisions",
+             "lat": e["lat"], "lng": e["lng"], "geo": "coarsened", "place_level": e["level"],
+             "actor": "Ministerstvo obrany České republiky", "date": e["year"],
+             "asked": e["asked"], "heading": e["place"], "page": e["page"],
+             "desc": e["text"], "lang": "cs", "impact": 3 if kind == "exhumation" else 2}
+        if e["decided"]:
+            r["status"] = e["decided"]
+        if e["remains"]:
+            r["remains"] = True
+        if e["numbers"]:
+            r["numbers"] = ", ".join(e["numbers"])
+        out.append(r)
+    if len(out) < 140:    # three reports gave 143
+        raise RuntimeError("list looks cut short: %d records" % len(out))
+    print("  cz_mo_decisions: %d decisions from %d reports (built %s)" % (len(out), len(d["reports"]), d["read"]))
+    return out
+
 
 SOURCES = {"cz_war_graves": cz_war_graves, "berlin_war_graves": berlin_war_graves,
            "fr_tombes_1870": fr_tombes_1870, "cl_cmn_actas": cl_cmn_actas,
@@ -2767,7 +2817,8 @@ SOURCES = {"cz_war_graves": cz_war_graves, "berlin_war_graves": berlin_war_grave
            "jp_ainu_remains": jp_ainu_remains, "au_wa_s18": au_wa_s18, "au_qld_chmp": au_qld_chmp,
            "au_sa_s23": au_sa_s23, "au_arts_returns": au_arts_returns,
            "us_nps_nagpra": us_nps_nagpra,
-           "jp_nabunken": jp_nabunken, "tr_koruma_kurullari": tr_koruma_kurullari}
+           "jp_nabunken": jp_nabunken, "tr_koruma_kurullari": tr_koruma_kurullari,
+           "cz_mo_decisions": cz_mo_decisions}
 INCREMENTAL = {"cl_cmn_actas", "il_hadashot", "au_sa_s23", "jp_nabunken", "tr_koruma_kurullari"}   # these add to what they found before
 
 

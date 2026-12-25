@@ -181,7 +181,7 @@ REGISTER_SOURCES = {"cz_war_graves", "berlin_war_graves", "fr_tombes_1870",
                     "cl_cmn_actas", "mx_inah_salvamentos", "za_sahra_notices", "il_hadashot",
                     "nz_tepapa_repatriations", "jp_ainu_remains", "au_wa_s18", "au_qld_chmp",
                     "au_sa_s23", "au_arts_returns", "us_nps_nagpra", "jp_nabunken",
-                    "tr_koruma_kurullari"}
+                    "tr_koruma_kurullari", "cz_mo_decisions"}
 BLUR_KINDS = {"war-grave", "mass-grave", "pauper-burial", "catacombs"}
 
 

@@ -1405,7 +1405,7 @@ whatever the fetcher did.
 | **Poland, register of archaeological monuments** (NID, dataset 210) | A register of archaeological site locations. Refused on policy (section 3a). |
 | **Mecklenburg-Vorpommern, Kriegsgräberstätten in M-V** (587 sites) | The metadata lists a viewing (WMS) service only. No download route found. Pending. |
 | **Slovenia, register of war graves** | Public by regulation (Pravilnik o registru vojnih grobišč, art. 3), but no machine-readable copy found. Pending. |
-| **Czech Ministry of Defence, consents to remove war graves** | Its annual report has a section on requests to remove war graves, which would be decisions this map is built for. The PDF could not be opened from here. Worth checking by hand. |
+| **Czech Ministry of Defence, consents to remove war graves** | Loaded on 25 December 2026 as `cz_mo_decisions`; see "Round 11, item 11". |
 
 ## Round 4, 2026-12-23: Latin America
 
@@ -2131,3 +2131,77 @@ hazire among protected immovable property; article 9, no building or physical ch
 council decision; article 50, no treasure-hunting licence at protected places, sites or
 cemeteries; article 74, digging without a permit to find cultural property, two to five years
 in prison.
+
+### Round 11, item 11: Chile's council resolutions and the Czech ministry's report (25 December 2026)
+
+**Chile, `/jsonapi/node/resolucion`: read, nothing loaded as records.** The address answers
+(about a minute a page). It holds 15 resolutions, 2019 to 2026, not the council's case
+decisions: procedure manuals, calls for owners' opinions on new protected zones, standing
+permissions for repairs in two protected zones, the close of the Indigenous consultation on
+the Los Lagos hydroelectric project (Resolución Exenta 865 of 2025; it speaks of
+archaeological finds and names no remains), and digital stamping of plans. All 15 files were
+downloaded and searched for words for remains, burials, graves and cemeteries. One of them is
+a scan (Resolución 1 of 2019); its text copy from the Diario Oficial was read instead. Only
+one resolution concerns the dead: **Resolución Exenta 379 of 24 July 2026**, which sets what a
+physical anthropologist must show to be co-holder of an excavation permit where human remains
+are certain to be present. It is a rule, not a case, so it is not a mark on the map (the same
+rule as for the minutes: `_CMN_PROCEDURAL`). It was added to Chile's guide in guides.json as a
+step. The council's case decisions stay in the minutes (`cl_cmn_actas`).
+
+**Czech Republic, Ministry of Defence: loaded.**
+
+| Source | Publisher | Licence or terms | Records | Placed |
+|---|---|---|---|---|
+| Decisions on requests to set up, move, change or remove a war grave, 2023 to 2025 | Czech Ministry of Defence, department for war veterans and war graves: yearly reports "Péče o válečné hroby" (`valecnehroby.mo.gov.cz/metodiky-dokumenty-publikace`), section "Správní řízení související s péčí o válečné hroby" | No licence stated. Public reports of a state body; the map keeps up to 900 characters of each entry and links to the page of the PDF | 143 (35, 44, 64) | the municipality or cadastre the entry names, blurred to about 5 km |
+
+**What the reports hold.** Under Act 122/2004 Sb. a "war grave" is a grave with remains or a
+place of remembrance (a plaque or monument). Moving one, removing one or changing it beyond
+upkeep needs the ministry's written consent, and so does a new one (section 3(2)); doing it
+without consent is an offence with a fine of up to 100,000 crowns (section 5). Each report
+lists the year's decisions place by place. The handoff spoke only of the removals; the section
+holds every kind, and all are loaded: new 53, moved 40, changed 23, moved and changed 16,
+removed 5, other rulings 4, sent back as incomplete 2. Answers: approved 109, approved after
+the fact 13, refused 8, no consent needed 6, sent back 2, one move approved with its change
+refused, one applicant who was not the owner, 3 with no yes or no.
+
+**Kinds.** Most entries are plaques and monuments, so they are `war-grave` (136). Seven were
+read by eye and marked because the dead themselves are concerned (`HAND` in the build script):
+`exhumation` for Praha 6 Břevnov 2024 (remains of Prussian soldiers to a new ossuary, for a
+boiler house), Náchod 2024 (a grave moved 20 m for the I/33 bypass), Praha 3 crypt 2025
+(remains lifted for repairs and study at the National Museum, to be returned), Sobůlky 2025
+(a grave opened to sort two soldiers' bones), Miroslav 2023 (urns to go to the cemetery; sent
+back) and Olešnice 2023 (removal of four German soldiers' graves refused until the remains are
+exhumed); `reinterment` for Hlučín 2024 (remains found at Darkovice buried in an existing
+grave). Posture is `harm` only for an approved exhumation.
+
+**How it is read.** Nothing is fetched daily. `build_cz_mo_decisions.py` is run by hand: it
+reads the three PDFs with pdfplumber, tells headings, place names, body text and photo captions
+apart by font (set per year in `REPORTS`), and writes `cz_mo_decisions.json`;
+`cz_mo_decisions()` in harvest_registers.py only reads that file. What was asked comes from the
+headings the entry stands under; the answer from the sub-heading and the opening words. One
+answer was corrected by eye (`DECIDED`: Praha 3, 2023, upkeep that needs no consent).
+
+**Placing.** By the cadastre ("katastrální území") and municipality ("obec") the entry itself
+names, matched whole against Wikidata's lists of Czech municipalities (Q5153359) and cadastres
+(Q20871353); the queries are in the script. Where a name is shared by villages far apart, the
+first two digits of the register number (the region) decide; where nothing decides, no place is
+given. A first try matched names against the register's own place list (the CENIA service) and
+put three villages in the wrong district (Rudka, Vrhaveč, Hrobice), which is why Wikidata's
+full names are used. Every placement was then checked against the region digits. One entry has
+no place: "Hodějovice" (2025), where the only village of that name is in Pelhřimov but the
+register number in the text (CZE6215) belongs to South Moravia; its mark is in Prague and the
+popup says why. One point was set by hand (`EXTRA`: Bohuslavice nad Úpou, a cadastre of
+Trutnov, Q110726563). All marks are blurred to the 5 km square, because the reports do not
+always say whether a place holds remains.
+
+**Not read.** The report for 2022 is a scan (62 pictures of pages, no text), and this workspace
+has no Czech reading software for scans; nothing earlier is published on the page. The
+ministry's parcel numbers stay in the quoted text as the report prints them; names of the dead
+on memorials are in the report and are public. One slip in the 2024 report is kept as printed:
+Bystřice nad Pernštejnem and Jaroměř carry the same register number.
+
+**Next year.** When the report for 2026 appears: download it, run
+`python3 build_cz_mo_decisions.py --fonts 2026 FIRST LAST` in the folder to see its fonts, add
+it to `REPORTS`, run the build, read every entry that speaks of remains and add lines to
+`HAND` where the dead are moved, then
+`REGISTERS_ONLY=cz_mo_decisions python3 harvest_registers.py` and `python3 repair_records.py`.
