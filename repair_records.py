@@ -95,6 +95,9 @@ MEMORIALS = """SELECT ?x ?xLabel ?c ?coLabel ?adLabel ?evLabel WHERE {
   ?ev wdt:P31/wdt:P279* ?k . ?x wdt:P547 ?ev ; wdt:P625 ?c .
 """
 BAD = {"wikidata_graves", "institution_investigations"}
+# Sources taken off the map. Old rows are dropped here so a cached copy cannot bring them back.
+# propublica_holdings (retired 2026-12-24): replaced by us_nps_nagpra, the government's own tables.
+RETIRED = {"propublica_holdings"}
 
 # Portal datasets that hold something other than burial places.
 NOT_BURIAL = re.compile(r"toilet|bancs publics|overlay zone|plantations", re.I)
@@ -284,6 +287,9 @@ def main():
         s = r.get("source")
         if s in BAD:
             hit("wrong Wikidata category, discarded")
+            continue
+        if s in RETIRED:
+            hit("retired source dropped")
             continue
         if s in REBUILT or s in REGISTER_SOURCES or s == "curated_remains_use":
             continue                       # rebuilt below
