@@ -380,3 +380,11 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # Last step: write the small start file and the detail files the map loads
+    # (see split_records.py). A failure here must not lose the harvest: the map
+    # falls back to remains.json.gz when the split files are missing or stale.
+    try:
+        import split_records
+        split_records.main(FILE)
+    except Exception as e:
+        print("split_records failed:", e)
