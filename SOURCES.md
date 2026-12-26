@@ -2216,3 +2216,52 @@ reports are listed; all 4,667 have been read (769 kept as records), so nothing i
 harvest_registers.py stays as it is. If the forward ever stops, set `HA` to
 `https://hadashot.iaa.org.il/` first; move to `publications.iaa.org.il` only once the reports
 appear there.
+
+### Round 11, item 13: Wikidata sub-categories (25 December 2026)
+
+**Added: 52 sub-categories, 2,838 new places** (2,863 records now carry a narrower name;
+a few were already on the map under a parent category). Records: 38,967 before, 41,805 after.
+Nothing already on the map was lost.
+
+How it was checked. For each of the 26 categories in `CLASSES` (repair_records.py), Wikidata
+was asked for every sub-category below it (`wdt:P279+`) and how many items with coordinates
+each holds, then for the items not already caught by an exact category, with names and
+countries, and the doubtful ones were read one by one. The whole-world subclass walk answered
+in one go this time, so no country-by-country split was needed. The daily query does not walk
+the tree: each category is read with an exact list of its chosen sub-categories (`VALUES ?k`),
+so it costs the same number of calls as before.
+
+What came in (largest first): Commonwealth War Graves Commission cemeteries 2,045; France's
+nécropoles nationales 234; graves of soldiers of the 1453 conquest of Istanbul (nimelceyş
+kabri) 173; military plots in town cemeteries (carré militaire) 106; Stalags 31; United States
+national cemeteries 29; gallows hills 25; subcamps 18; Italian military ossuary-shrines 18;
+school massacres 17; internment camps in France 16; Japan's national Hansen's disease
+sanatoria 13; camps for Roma and Sinti 12; and 37 smaller groups (NKVD special camps, Nazi
+"euthanasia" killing centres, Xinjiang re-education facilities, cholera pits, lunatic asylums,
+Oflags, Frontstalags, Choeung Ek and others). The full list with numbers is `SUBCLASSES` in
+repair_records.py.
+
+Each keeps its parent's kind, so blurring and popups follow the existing rules: mass graves
+(cholera pits, polyandria), massacres and execution sites are blurred to about 5 km (73
+records); camps, institutions and war cemeteries are not. Italy's military ossuary-shrines
+(sacrari) sit under ossuary and war cemetery on Wikidata; they are read as war cemeteries
+(signposted public memorials), not blurred. The popup gains one line: "Wikidata files it more
+narrowly as: ...". New record field `subcls`; it goes to the detail files.
+
+Left out, and why:
+- **Clandestine detention and torture centres** (`Q8343784`, `Q58854609`, `Q2944950`; 245
+  places, mostly Argentina, Chile and Uruguay). Many are where the disappeared were held. The
+  user chose to leave them out (25 December 2026).
+- **Necropolises and old burial grounds** under "former cemetery" (`Q200141`, `Q63883691` and
+  ten narrower kinds; about 1,556 places, Latvia 322, Spain 296, Italy 200, Turkey 165, Romania
+  165). These are archaeological sites, 861 of them designated heritage sites on Wikidata;
+  the map never loads registers of archaeological sites.
+- **Events under "pogrom"** (135 sub-categories, 15 items): Holocaust transports, an expulsion
+  of 1670, a memorial school. They are events placed at a station or town, not places.
+- **"Sack"** under massacre (47): the plunder of a city (Rome 1527, Baghdad 1258). The death
+  toll varies from few to very many; the category does not say killing.
+- **"Transit camp"** under prisoner-of-war camp (7): mixes refugee reception centres and
+  returnee camps (Marienfelde, Gronenfelde) with one POW transit camp.
+- **"Tent camp"** (2): army camps in the United States.
+- With no new items today, but listed so they come in when Wikidata adds some: military
+  cemetery in Israel, foundling hospital.

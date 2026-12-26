@@ -87,6 +87,66 @@ CLASSES = {  # an item in two categories is kept under the first: specific ones 
     "Q160645":    ("care-institution", "orphanage", False, I),
     "Q210999":    ("care-institution", "psychiatric hospital", False, I),
 }
+# Sub-categories (round 11, item 13). Wikidata files many items under a narrower category
+# than the ones above. Each line: sub-category number -> (the category above it is read
+# with, its plain name). The record keeps the parent's kind and name, so the popup stays
+# the same, and shows the narrower name as well (field `subcls`). Each was looked up on
+# wikidata.org (P279 chain checked) and its items read before it was added. Left out on
+# purpose, with reasons, in SOURCES.md "Round 11, item 13".
+SUBCLASSES = {
+    "Q5104305":   ("Q734271",  "cholera pit"),
+    "Q57083925":  ("Q734271",  "polyandrion (ancient mass grave of war dead)"),
+    "Q21175615":  ("Q3199915", "school massacre"),
+    "Q124612203": ("Q3199915", "massacre of civilians"),
+    "Q5533440":   ("Q3199915", "genocidal massacre"),
+    "Q1492017":   ("Q2151479", "gallows hill"),
+    "Q104901283": ("Q2151479", "Nazi \u201ceuthanasia\u201d killing centre"),
+    "Q687191":    ("Q2151479", "scaffold"),
+    "Q1340590":   ("Q2151479", "killing field"),
+    "Q137805406": ("Q2151479", "hanging tree"),
+    "Q55118208":  ("Q328468",  "internment camp for Roma and Sinti"),
+    "Q15644358":  ("Q328468",  "Nazi labour camp"),
+    "Q678820":    ("Q328468",  "youth concentration camp"),
+    "Q125852444": ("Q328468",  "Nazi forced-labour site"),
+    "Q1719244":   ("Q152081",  "subcamp"),
+    "Q461741":    ("Q152081",  "NKVD special camp"),
+    "Q2432369":   ("Q152081",  "Japanese internment camp in the Dutch East Indies"),
+    "Q37501518":  ("Q152081",  "Japanese-American incarceration camp"),
+    "Q728934":    ("Q152081",  "black site"),
+    "Q15732640":  ("Q152081",  "North Korean prison camp (kyo-hwa-so)"),
+    "Q83859074":  ("Q152081",  "women's camp"),
+    "Q141902137": ("Q152081",  "British concentration camp"),
+    "Q708586":    ("Q1070290", "Stalag"),
+    "Q3089253":   ("Q1070290", "Frontstalag"),
+    "Q469364":    ("Q1070290", "Oflag"),
+    "Q23785728":  ("Q1070290", "German navy prisoner-of-war camp"),
+    "Q2935245":   ("Q5996900", "internment camp in France"),
+    "Q142410592": ("Q5996900", "Xinjiang re-education facility (tier 1)"),
+    "Q142410603": ("Q5996900", "Xinjiang re-education facility (tier 2)"),
+    "Q142416785": ("Q5996900", "Xinjiang re-education facility (tier 4)"),
+    "Q142311841": ("Q5996900", "Ilag (German camp for interned civilians)"),
+    "Q14750991":  ("Q1707610", "Commonwealth War Graves Commission cemetery"),
+    "Q19951362":  ("Q1707610", "French national war cemetery (n\u00e9cropole nationale)"),
+    "Q135476985": ("Q1707610", "grave of a soldier of the 1453 conquest of Istanbul"),
+    "Q1516659":   ("Q1707610", "United States national cemetery"),
+    "Q25377388":  ("Q1707610", "military plot in a town cemetery (carr\u00e9 militaire)"),
+    "Q133040655": ("Q1707610", "military cemetery in Israel"),
+    "Q66424110":  ("Q1707610", "military ossuary-shrine"),
+    "Q97367384":  ("Q1707610", "French military cemetery abroad"),
+    "Q58485216":  ("Q1707610", "foreign military cemetery kept by France"),
+    "Q56250229":  ("Q1707610", "foreign war cemetery in Ukraine"),
+    "Q2305029":   ("Q1707610", "Soviet war cemetery in Germany"),
+    "Q11421213":  ("Q1406569", "national Hansen's disease sanatorium (Japan)"),
+    "Q5442725":   ("Q628155",  "female factory (convict women's workhouse)"),
+    "Q3644180":   ("Q160645",  "orphanage hospital"),
+    "Q12156440":  ("Q160645",  "casa de misericordia (poorhouse and orphanage)"),
+    "Q5474633":   ("Q160645",  "foundling hospital"),
+    "Q25447442":  ("Q160645",  "baby home (dom rebyonka)"),
+    "Q1516931":   ("Q210999",  "lunatic asylum"),
+    "Q7164193":   ("Q210999",  "Pennsylvania state hospital"),
+    "Q2539416":   ("Q210999",  "forensic psychiatric centre"),
+    "Q3886617":   ("Q210999",  "prison psychiatric hospital"),
+}
 REBUILT = {B, K, I}
 # Places Wikidata says commemorate (P547) an event that is a massacre or a genocide.
 # Memorials are built to be visited, so they are not blurred.
@@ -130,8 +190,13 @@ def blur(v):
 
 def fetch_sites():
     out = {}
-    jobs = [(q, v, "SELECT ?x ?xLabel ?c ?coLabel ?adLabel ?t ?dead WHERE { "
-                   "?x wdt:P31 wd:%s ; wdt:P625 ?c ." % q) for q, v in CLASSES.items()]
+    sub_of = {}
+    for s, (p, _) in SUBCLASSES.items():
+        sub_of.setdefault(p, []).append(s)
+    jobs = [(q, v, "SELECT ?x ?xLabel ?c ?coLabel ?adLabel ?t ?dead ?k WHERE { "
+                   "VALUES ?k { %s } ?x wdt:P31 ?k ; wdt:P625 ?c ."
+                   % " ".join("wd:" + k for k in [q] + sub_of.get(q, [])))
+            for q, v in CLASSES.items()]
     jobs.append(("P547", ("memorial", "memorial to a massacre or genocide", False, B), MEMORIALS))
     for q, (kind, label, coarse, source), head in jobs:
         rows = sparql(head + """
@@ -160,6 +225,9 @@ def fetch_sites():
                  "lat": blur(lat) if coarse else round(lat, 4),
                  "lng": blur(lng) if coarse else round(lng, 4),
                  "geo": "coarsened" if coarse else "exact", "impact": 3, "wd": q}
+            k = g("k").rsplit("/", 1)[-1]
+            if k in SUBCLASSES:
+                r["subcls"] = SUBCLASSES[k][1]
             if g("evLabel") and not re.fullmatch(r"Q\d+", g("evLabel")):
                 r["event"] = g("evLabel")[:160]
             # When it happened (massacres) or began (camps, institutions): the year only.

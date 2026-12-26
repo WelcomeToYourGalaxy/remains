@@ -1845,6 +1845,7 @@ function popupHTML(r){
   h+='<div class="q">What this is</div><div class="say">'+glossTerms(esc(w.what))+'</div>';
   var f='', c=countryOf(r), where=[r.region,c].filter(function(x,i,a){return x&&a.indexOf(x)===i;}).join(', ');
   if(where) f+='<div class="kv"><span>Where:</span> '+esc(where)+'</div>';
+  if(r.subcls) f+='<div class="kv"><span>Wikidata files it more narrowly as:</span> '+esc(r.subcls)+'</div>';
   if(r.held_by) f+='<div class="kv"><span>Who holds the remains:</span> '+esc(r.held_by)+'</div>';
   if(r.actor&&r.actor!==r.held_by&&r.actor!==r.name&&r.source!=='berlin_war_graves') f+='<div class="kv"><span>Responsible:</span> '+esc(r.actor)+'</div>';
   if(r.date) f+='<div class="kv"><span>Date on the record:</span> '+esc(r.date)+'</div>';
