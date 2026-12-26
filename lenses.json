@@ -1,7 +1,7 @@
 {
  "_meta": {
   "tranche": 10,
-  "compiled": "2026-12-24",
+  "compiled": "2026-12-25",
   "note": "Curated resource lenses for the unearthings map. Every entry names a real body or instrument. URLs are NOT live-checked in this file -- check_lenses.py verifies them and writes lenses_status.json, which the map reads to grey out anything that no longer resolves. An entry with no url carries a \"find\" string instead: the search that reaches it. That is deliberate; a guessed URL that 404s is worse than an honest search string, because it looks authoritative. \"try\" holds addresses that are likely but unconfirmed: the checker tests them and records each page title, and the map does not show them.",
   "coverage_warning": "Every country has a heritage office listed, and most have a human rights body and an ICOMOS committee. That is a starting point, not a full directory: regional offices, community organisations and local lawyers are thin outside the United States, Canada, Australia and the United Kingdom.",
   "blind_spot": "Erosion, permafrost thaw and wildfire unearth human remains with no permit, no applicant and no accountable party. Every register this map harvests is a consent or compliance regime, so none of them can see that. The climate lens is a partial answer; the dot layer has no answer at all, and that gap is structural rather than a matter of adding another feed.",
@@ -7107,6 +7107,39 @@
      "try": [
       "https://vbpl.vn/"
      ]
+    },
+    {
+     "name": "International Committee of the Red Cross in Afghanistan",
+     "note": "The Red Cross delegation in Afghanistan. Ask it for help tracing a missing relative. The Red Cross also advises authorities on handling and identifying the dead.",
+     "kind": "institution",
+     "level": "national",
+     "serves": [
+      "AFG"
+     ],
+     "intent": "find",
+     "url": "https://www.icrc.org/en/where-we-work/afghanistan"
+    },
+    {
+     "name": "International Committee of the Red Cross in Yemen",
+     "note": "The Red Cross delegation in Yemen. Ask it for help tracing a missing relative. The Red Cross also advises authorities on handling and identifying the dead.",
+     "kind": "institution",
+     "level": "national",
+     "serves": [
+      "YEM"
+     ],
+     "intent": "find",
+     "url": "https://www.icrc.org/en/where-we-work/yemen"
+    },
+    {
+     "name": "UN Human Rights Office in Seoul",
+     "note": "A UN office set up to monitor and document human rights in North Korea. It gathers accounts from people who have left the country.",
+     "kind": "un",
+     "level": "national",
+     "serves": [
+      "PRK"
+     ],
+     "intent": "help",
+     "url": "https://seoul.ohchr.org/"
     }
    ]
   },

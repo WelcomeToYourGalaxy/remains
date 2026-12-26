@@ -2418,3 +2418,18 @@ reading: discovery on federal or tribal land is 43 CFR 10.5 and civil penalties 
 from 1 July 2023 to 15 November 2023 (not "five weeks"); New South Wales is no longer
 "half this map". The 629 country entries use a few fixed sentences and were left as they
 are.
+
+**Resources (round 13).** Three entries added (803 in all), each with its page title read
+from the workspace: the Red Cross delegations in Afghanistan and Yemen, and the UN Human
+Rights Office in Seoul for North Korea. Six countries still have two entries: The Bahamas,
+Comoros, Eritrea, Equatorial Guinea, San Marino, São Tomé and Príncipe (candidates tried:
+`cndhl.km` has a faulty certificate, `cndhge.org` and `justica.gov.st` did not answer; the
+Bahamas National Trust and San Marino's Polizia Civile answered but do not deal with
+burial places). The 21 links that never answer GitHub were opened again from the
+workspace, with other spellings of each address, and two in the cloud browser:
+`solomons.gov.sb` and `icomos-armenia.org` answered; the other 19 refused or timed out
+from every place tried. No sign was found that any office has moved, so none was changed.
+All 64 `try` addresses were opened from the workspace: 12 answered, 8 of them with a
+"checking your browser" page or an error, and none with a page title that confirms the
+office, so all stay as `try`. Confirming these needs a browser on an ordinary home
+connection.
