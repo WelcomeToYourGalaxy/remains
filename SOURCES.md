@@ -2339,3 +2339,33 @@ reach the map through news stories on the wire.
   certificate, 47 gave no answer. None was newly confirmed, so the 26 from item 5 stay as
   `try`.
 - The full result for every address is in `lenses_status.json`.
+
+## Round 12 (25 December 2026): construction layer and map changes
+
+**Construction and development projects (new layer).** The projects of the sister
+Live Global Project Map (`WelcomeToYourGalaxy/local-map`): 400,076 on the day it was
+added, from that map's own feeds (permits, environmental reviews, open-data portals,
+OpenStreetMap building sites, World Bank, IATI, Land Matrix, Global Energy Monitor,
+EMODnet). Nothing was filtered out.
+
+- Close in (zoom 7 and up) the map reads that map's published tiles
+  (`welcometoyourgalaxy.github.io/local-map/projects/index.json` and
+  `projects/tiles/t_*.json`, 5-degree squares). The details in an opened box are read
+  from those tiles, so they are as current as that map.
+- Far out it draws `construction_overview.json.gz`: one real project location per
+  0.1 degree square (61,612 squares), written by `build_construction.py`.
+  `repair_records.py` runs it as its last step, and `remains.yml` commits the file.
+- Only locations are kept in this repository. That map's country guides, write-ups,
+  wire, courthouses and other layers were not brought over (user's choice).
+- `value_usd` is not shown in the box: some feeds give it in other currencies or
+  units (Chile's figures run to 10^15).
+- Projects marked `precise: false` by that map say in their box that the place is
+  only rough.
+- This layer is separate from the two record feeds that already came from that map
+  (`projects_crossfeed`, `projects_on_burial_ground`), which are unchanged.
+
+**"Registers not on the map yet" list in the page.** Three entries were removed
+because they are loaded now: the NPS National NAGPRA tables, Western Australia's
+section 18 consents and Queensland's management plans. Colombia's UBPD and Mexico's
+CNB registry moved to a new line, "Left out on purpose", in keeping with the rule
+against searches for the disappeared.
