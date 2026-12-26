@@ -2429,7 +2429,7 @@ burial places). The 21 links that never answer GitHub were opened again from the
 workspace, with other spellings of each address, and two in the cloud browser:
 `solomons.gov.sb` and `icomos-armenia.org` answered; the other 19 refused or timed out
 from every place tried. No sign was found that any office has moved, so none was changed.
-All 64 `try` addresses were opened from the workspace: 12 answered, 8 of them with a
-"checking your browser" page or an error, and none with a page title that confirms the
-office, so all stay as `try`. Confirming these needs a browser on an ordinary home
+All 64 `try` addresses were opened from the workspace: 12 answered, 11 of them with a
+"checking your browser" page or an error and one with no title, so none confirms its
+office and all stay as `try`. Confirming these needs a browser on an ordinary home
 connection.
