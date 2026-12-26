@@ -2369,3 +2369,52 @@ because they are loaded now: the NPS National NAGPRA tables, Western Australia's
 section 18 consents and Queensland's management plans. Colombia's UBPD and Mexico's
 CNB registry moved to a new line, "Left out on purpose", in keeping with the rule
 against searches for the disappeared.
+
+## Round 13 (25 December 2026)
+
+**Wire.** "dinosaur" and "fossil" are no longer block words (user's choice): stories about
+them stay on the wire. Twenty language feeds were added to `LANG_FEEDS` to stand in for
+GDELT's empty searches: Persian (DW, RFI, Etilaatroz, Hasht-e Subh), Urdu (DW, Express,
+Jang, Independent Urdu), Swahili (DW, RFI, Mwananchi, Taifa Leo, Habari Leo, Global
+Publishers, UN News), Amharic (Fana) and Tagalog (Pilipino Star Ngayon, Remate, Radyo
+Pilipinas, Pinoy Weekly). Each answered on 25 December with stories dated 24 to 26
+December. A test read 353 stories and kept none: these are general news feeds, so they
+add a story only when one on this subject appears. Feeds tried and not used are named in
+the comment above the list.
+
+**Australia, returns by Australian museums (new source `au_arts_domestic`).** The Office
+for the Arts' "Domestic repatriation" page, read in the user's own browser on 25 December
+(the site refuses automated visits). It gives highlights for seven museums for the years
+2023-24, 2024-25 and 2025-26. 16 records: one per museum per year wherever the highlight
+speaks of ancestors (7 report a return or reburial; 9 report research, talks or approvals
+with no return yet). Highlights that speak only of objects are left out. The mark is at the
+museum (OpenStreetMap). The file is `au_arts_domestic.json`; to add a year, read the page
+in a browser and add entries by hand, then run
+`REGISTERS_ONLY=au_arts_domestic python3 harvest_registers.py` and `python3 repair_records.py`.
+The page links to one more page, "Museum Grants repatriations 2023-24 to 2025-26", which
+was not opened.
+
+**United States, holders at state centres.** 96 of the 200 were placed, from OpenStreetMap's
+place search (Nominatim), because Wikidata refused every call for 25 minutes. Each match
+was read by hand and 20 were rejected (wrong town or wrong body: for example "Cayuga
+Museum" matched a nature centre in Ithaca, and the Bureau of Land Management's state
+offices matched unrelated state buildings). 104 holders stay at the middle of their state:
+84 of them are districts or whole departments with no single place (Army Corps districts,
+"U.S. Dept. of Interior, BIA"), and the rest found no sure match.
+
+**Czech Republic, the 2022 report.** 25 decisions added (167 in all). The scan's pages 15
+to 20 were read by machine (tesseract with the Czech language file, fetched from
+github.com/tesseract-ocr/tessdata_best), cut into entries by hand and compared with the
+page pictures. They are kept in `cz_mo_2022.json`, which `build_cz_mo_decisions.py` now
+merges in. "Kladruby" has no district in the report, so it has no place. Not entries: four
+"other" requests the report counts without describing, and an opinion on moving the
+monument of the 49th infantry regiment at Plotiště for the D35 road.
+
+**Guides and resource notes, wording.** The nine older guides (two US, New South Wales,
+Western Australia, England, Scotland, New Zealand, Canada, Spain) and 140 notes in the
+twelve topic lists were rewritten in plain sentences. Three facts were corrected while
+reading: discovery on federal or tribal land is 43 CFR 10.5 and civil penalties are 43 CFR
+10.11 (the section list on ecfr.gov was read); Western Australia's 2021 Act was in force
+from 1 July 2023 to 15 November 2023 (not "five weeks"); New South Wales is no longer
+"half this map". The 629 country entries use a few fixed sentences and were left as they
+are.

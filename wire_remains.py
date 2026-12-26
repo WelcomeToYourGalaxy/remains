@@ -250,7 +250,7 @@ def langs_matched(text):
 BLOCK = [
     "stunning discovery", "incredible discovery", "amazing discovery",
     "archaeologists stunned", "archaeologists amazed", "shocked archaeologists",
-    "treasure hoard", "gold hoard", "shipwreck", "dinosaur", "fossil",
+    "treasure hoard", "gold hoard", "shipwreck",
     "mummy curse", "aliens", "ancient aliens", "lost city of",
     "murder victim", "murder suspect", "homicide", "manslaughter",
     "serial killer", "missing woman", "missing man", "missing teen",
@@ -1568,6 +1568,33 @@ LANG_FEEDS = [
     ("BBC Swahili", "https://feeds.bbci.co.uk/swahili/rss.xml", "sw"),
     ("BBC Amharic", "https://feeds.bbci.co.uk/amharic/rss.xml", "am"),
     ("BBC Arabic", "https://feeds.bbci.co.uk/arabic/rss.xml", "ar"),
+    # Added 25 December 2026, to stand in for GDELT, whose searches in these
+    # languages return almost nothing. Each answered that day with stories dated
+    # 24 to 26 December, in its language. Tried and not used: ISNA, IRNA, Tasnim,
+    # Dawn News Urdu, Ethiopian Reporter, Addis Admass, Addis Standard, Abante
+    # (refused or did not answer); Radio Zamaneh, Radio Farda, DW Amharic, Ethiopia
+    # Insider (empty feed); Tuko Swahili (last story July 2026); Bandera and
+    # Pang-Masa (show business).
+    ("DW Persian", "https://rss.dw.com/rdf/rss-per-all", "fa"),
+    ("RFI Persian", "https://www.rfi.fr/fa/rss", "fa"),
+    ("Etilaatroz (Afghanistan)", "https://www.etilaatroz.com/feed/", "fa"),
+    ("Hasht-e Subh (Afghanistan)", "https://8am.media/fa/feed/", "fa"),
+    ("DW Urdu", "https://rss.dw.com/rdf/rss-urd-all", "ur"),
+    ("Express (Pakistan)", "https://www.express.pk/feed/", "ur"),
+    ("Jang (Pakistan)", "https://jang.com.pk/rss/1/1", "ur"),
+    ("Independent Urdu", "https://www.independenturdu.com/rss.xml", "ur"),
+    ("DW Kiswahili", "https://rss.dw.com/rdf/rss-kis-all", "sw"),
+    ("RFI Kiswahili", "https://www.rfi.fr/sw/rss", "sw"),
+    ("Mwananchi (Tanzania)", "https://www.mwananchi.co.tz/mw/rss.xml", "sw"),
+    ("Taifa Leo (Kenya)", "https://taifaleo.nation.co.ke/feed", "sw"),
+    ("Habari Leo (Tanzania)", "https://habarileo.co.tz/feed/", "sw"),
+    ("Global Publishers (Tanzania)", "https://globalpublishers.co.tz/feed/", "sw"),
+    ("UN News Kiswahili", "https://news.un.org/feed/subscribe/sw/news/all/rss.xml", "sw"),
+    ("Fana (Ethiopia)", "https://www.fanabc.com/feed/", "am"),
+    ("Pilipino Star Ngayon", "https://www.philstar.com/rss/pilipino-star-ngayon/bansa", "tl"),
+    ("Remate (Philippines)", "https://remate.ph/feed/", "tl"),
+    ("Radyo Pilipinas", "https://radyopilipinas.ph/feed/", "tl"),
+    ("Pinoy Weekly", "https://pinoyweekly.org/feed/", "tl"),
 ]
 
 

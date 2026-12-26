@@ -27,7 +27,9 @@ script prints the fonts of a page range with --fonts YEAR FIRST LAST), run, then
 output: every entry that speaks of remains must be checked by eye and, if remains are
 lifted, moved or reburied, given a line in HAND.
 
-The 2022 report is a scan (pictures of pages, no text) and is not read.
+The 2022 report is a scan (pictures of pages, no text). This script does not read it:
+its 25 decisions are in cz_mo_2022.json, read from the scan by machine and by eye on
+25 December 2026, and are merged in when this script writes its output.
 """
 import json, os, re, sys, collections
 
@@ -306,10 +308,15 @@ def main(folder):
                     "remains": bool(REMAINS.search(e["text"])), "numbers": e["numbers"],
                     "building": bool(re.search(r"výstavb|stavb[ayu]|demolic|rekonstrukc|obchvat|silnic|novostavb|revitaliz", e["text"], re.I)),
                     "text": e["text"][:900] + ("…" if len(e["text"]) > 900 else "")})
+    reports = {y: REPORTS[y]["url"] for y in sorted(REPORTS)}
+    if os.path.exists("cz_mo_2022.json"):          # the scanned year, read separately
+        y22 = json.load(open("cz_mo_2022.json", encoding="utf-8"))
+        out = y22["decisions"] + out
+        reports = dict({"2022": y22["url"]}, **reports)
     doc = {"page": "https://valecnehroby.mo.gov.cz/metodiky-dokumenty-publikace",
-           "reports": {y: REPORTS[y]["url"] for y in sorted(REPORTS)},
+           "reports": reports,
            "read": __import__("datetime").date.today().isoformat(),
-           "note": "Written by build_cz_mo_decisions.py from the ministry's annual reports. Do not edit by hand.",
+           "note": "Written by build_cz_mo_decisions.py from the ministry's annual reports. Do not edit by hand. The 2022 entries come from cz_mo_2022.json (read from a scan), which the script merges in.",
            "decisions": out}
     json.dump(doc, open("cz_mo_decisions.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("%d decisions written; %d with no place found (mark at Prague): %s" % (len(out), len(unplaced), unplaced))

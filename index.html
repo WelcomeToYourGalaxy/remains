@@ -1059,6 +1059,7 @@ var SOURCE_LABEL={
   'au_qld_chmp':'Queensland, cultural heritage management plans',
   'au_sa_s23':'South Australia, applications to harm Aboriginal sites (section 23)',
   'au_arts_returns':'Australia, ancestors returned from overseas (Office for the Arts)',
+  'au_arts_domestic':'Australia, ancestors returned by Australian museums (Office for the Arts)',
   'doj_looting':'US prosecutions for grave looting (DOJ)',
   'nps_nagpra_grid':'US NAGPRA inventories','ckan_remains':'Open-data portals (CKAN)',
   'ods_remains':'Open-data portals (ODS)','geonode_remains':'Open-data portals (GeoNode)'};
@@ -1740,7 +1741,7 @@ function explain(r){
     w.act='Open the report at the page shown and find the heading \u201c'+(r.heading||'')+'\u201d. '
       +(r.numbers?'The register number'+(r.numbers.indexOf(',')>0?'s':'')+' the report gives: '+r.numbers+'. The ministry\u2019s public register is at evidencevh.mo.gov.cz. ':'')
       +'If a war grave near you is to be moved or removed, or already has been without consent, write to the ministry\u2019s department for war veterans and war graves, and to the municipal office that keeps the local list of war graves.';
-    w.from='The yearly reports on the care of war graves published by the Czech Ministry of Defence (valecnehroby.mo.gov.cz), section \u201cSpr\u00e1vn\u00ed \u0159\u00edzen\u00ed souvisej\u00edc\u00ed s p\u00e9\u010d\u00ed o v\u00e1le\u010dn\u00e9 hroby\u201d, in Czech. Read: the reports for 2023, 2024 and 2025. The report for 2022 is a scan and was not read. A report describes the decisions; it is not the decisions themselves.';
+    w.from='The yearly reports on the care of war graves published by the Czech Ministry of Defence (valecnehroby.mo.gov.cz), section \u201cSpr\u00e1vn\u00ed \u0159\u00edzen\u00ed souvisej\u00edc\u00ed s p\u00e9\u010d\u00ed o v\u00e1le\u010dn\u00e9 hroby\u201d, in Czech. Read: the reports for 2022 to 2025. The 2022 report is a scan, so its text was read by machine and compared with the pages; a word may be misread. A report describes the decisions; it is not the decisions themselves.';
     w.quote=r.desc?['The report\u2019s own words, in Czech',r.desc]:null;
   } else if(s==='us_nps_nagpra'){
     var un=r.table==='unclaimed', rest=(r.count||0)-(r.affiliated||0);
@@ -1759,6 +1760,13 @@ function explain(r){
       w.act='If you belong to a tribe that may be connected, ask the holder\u2019s NAGPRA coordinator for its inventory and for consultation, and copy your Tribal Historic Preservation Officer. Contacts are in the \u201cNAGPRA Contacts\u201d table on the same site. Anyone can report a holder that is not complying to the National NAGPRA Program.';
       w.from='The \u201cInventories\u201d table of the National NAGPRA Program, US National Park Service (apps.cr.nps.gov/nagprapublic), read on '+(r.read||'')+'. The holder counted; no one outside has checked. \u201cAt least\u201d is there because skeletons are often incomplete. Holders that never reported are not in the table.';
     }
+  } else if(s==='au_arts_domestic'){
+    w.what=(r.returned?(r.actor||'A museum')+' returned First Nations ancestors (the remains of Aboriginal or Torres Strait Islander people) to their communities in the year '+(r.when||'')+'.'
+      :(r.actor||'A museum')+' worked towards returning First Nations ancestors (the remains of Aboriginal or Torres Strait Islander people) in the year '+(r.when||'')+'. The Office reports no return for that year.');
+    w.means='Eight major Australian museums hold ancestors and secret sacred objects taken from Aboriginal and Torres Strait Islander communities. The Australian Government pays them, through yearly museum grants, to find out where each came from and to return them to their Traditional Custodians. Each museum runs its own returns. The Office estimates that more than 3,850 ancestors have gone back to the care of their communities, and says seven museums returned 642 ancestors in the last three years.';
+    w.act='To ask whether this museum holds ancestors from your Country, or how to claim them, write to the museum\u2019s own repatriation staff. For the program as a whole, write to the Office for the Arts at repatriation@arts.gov.au.';
+    w.from='The \u201cDomestic repatriation\u201d page of the Office for the Arts (arts.gov.au), highlights for '+(r.heading||'the year')+'. It is a list of highlights, not of every return. Highlights that speak only of objects are left out of this map. The page was read by hand on 25 December 2026, because the site refuses automated visits, so later years appear here only when it is read again.';
+    w.quote=r.desc?['What the page reports, in short',r.desc]:null;
   } else if(s==='au_arts_returns'){
     w.what=(r.actor||'A museum or university')+' gave back '+(r.count!=null?nfmt(r.count)+' ':'')+'First Nations '+(r.count===1?'ancestor':'ancestors')
       +' (the remains of Aboriginal or Torres Strait Islander people) to Australia'+(r.when?' in '+r.when:'')+'.'
@@ -1865,7 +1873,7 @@ function placeSay(r){
     :'The mark is at the building where the remains were held, used or shown. It is not a grave.';
   if(r.source==='wikidata_killings'&&r.geo!=='coarsened') return 'The mark is where Wikidata places it. It is not a known grave.';
   if(r.source==='fr_tombes_1870') return 'The source places each file on its commune, not on the graves. The map blurs that point as well, to within about 5 km.';
-  if(r.source==='cz_mo_decisions') return r.place_level==='none'?'The heading and the register number in the report point to different parts of the country, so this map does not guess. The mark is in Prague, where the ministry sits.'
+  if(r.source==='cz_mo_decisions') return r.place_level==='none'?'The report does not make clear which place this is, so this map does not guess. The mark is in Prague, where the ministry sits.'
     :'The mark shows only the municipality the report names (the point Wikidata gives for it, or for the cadastre named), moved to somewhere within about 5 km. It is not at the grave or memorial.';
   if(r.source==='cl_cmn_actas') return r.place_level==='comuna'?'The mark is at the centre of the comuna the minutes name, not at the place itself.'
     :r.place_level==='region'?'The minutes name only a region. The mark is at its capital.'
@@ -1887,6 +1895,7 @@ function placeSay(r){
     :r.place_level==='unit'?'The mark is at the park, forest, refuge or base that reported the remains. They may be stored somewhere else.'
     :'This map has no checked location for this holder. The mark is at the middle of '+(r.region||'its state')+', not on a building.')
     +' It is not where the people were taken from or buried.';
+  if(r.source==='au_arts_domestic') return 'The mark is at the museum. It is not where the ancestors were taken from or laid to rest.';
   if(r.source==='au_arts_returns') return r.place_level==='institution'?'The mark is at the museum or university that gave the ancestors back. It is not where they were taken from or laid to rest.'
     :r.place_level==='city'?'The mark is at the centre of the city the holder is in ('+(r.region||'')+'), not on a building. It is not where the ancestors were taken from or laid to rest.'
     :'The page names no place for this holder. The mark is in Canberra, where the Office for the Arts is based.';

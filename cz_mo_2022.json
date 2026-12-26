@@ -1,0 +1,428 @@
+{
+ "url": "https://valecnehroby.mo.gov.cz/sites/valecnehroby/files/dokumenty/nesmazatelna-stranka/vz_vh_2022_komprese_250dpi.pdf",
+ "read": "2026-12-25",
+ "note": "The 2022 report is a scan with no text. Its pages 15 to 20 were read by machine (tesseract, Czech) on 25 December 2026, cut into entries by hand, and compared with the page pictures: register numbers on page 18 and the Rudolfov entry were checked by eye, the rest was read for sense. Places are the municipality named, from OpenStreetMap's place search, blurred to the 5 km square like the other years. 'Kladruby' has no district in the report and several villages share the name, so it has no place. The report also mentions four 'other' requests without describing them, and an opinion on moving the monument of the 49th infantry regiment at Plotiště for the D35 road; none of these is an entry.",
+ "decisions": [
+  {
+   "year": "2022",
+   "page": 15,
+   "place": "Jaroměř",
+   "town": "Jaroměř",
+   "level": "municipality",
+   "lat": 50.375,
+   "lng": 15.925,
+   "asked": "change",
+   "decided": "refused",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE5206-4246",
+    "CZE5206-4245"
+   ],
+   "building": false,
+   "text": "Ministerstvo nevydalo souhlas s provedením jiné změny v případě návrhu na odstranění sochy Rudoarmějce z pomníku CZE5206-4246 v Jaroměři. Pomník, věnovaný památce padlých na poli cti a slávy, tvoří socha doplněná pamětní deskou s textem: „1945 * 1981 DUKLA POLE CTI A SLÁVY“. Pamětní deska spolu se sochou tvoří jeden celek a doplňuje VH CZE5206-4245 v jeho blízkosti, který tvoří šest pamětních desek se jmény obětí fašismu (86 obětí). Ministerstvo svůj nesouhlas s provedením jiné změny VH zdůvodnilo poukázáním na skutečnost, že by pomník po změně provedené dle předložené dokumentace již neodpovídal ustanovení dle § 2 odst. 2 zákona o VH, jelikož by nepřipomínal válečné události a oběti, které zahynuly v důsledku aktivní účasti ve vojenské operaci nebo v důsledku válečného zajetí, anebo oběti osob, které zahynuly v důsledku účasti v odboji nebo ve vojenské operaci v době války. Realizací navrhovaných změn by ve skutečnosti došlo ke zrušení VH."
+  },
+  {
+   "year": "2022",
+   "page": 16,
+   "place": "Mankovice",
+   "town": "Mankovice",
+   "level": "municipality",
+   "lat": 49.625,
+   "lng": 17.875,
+   "asked": "change",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE8116-57132"
+   ],
+   "building": false,
+   "text": "Vydán souhlas na CZE8116-57132 — původně pomník v Mankovicích, věnovaný místním občanům (23 osob), kteří padli v první světové válce, a který byl v roce 1960 přebudován na památník osvobození Rudou armádou. Pomník bude zrestaurován a v rámci možností uveden do původního vzhledu. Na pomník bude umístěna pamětní deska se jmény padlých v první světové válce a pamětní deska se jmény vojáků Rudé armády, padlých při osvobozování obce Mankovice."
+  },
+  {
+   "year": "2022",
+   "page": 16,
+   "place": "Přibyslav",
+   "town": "Přibyslav",
+   "level": "municipality",
+   "lat": 49.575,
+   "lng": 15.725,
+   "asked": "change",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE6102-27006"
+   ],
+   "building": true,
+   "text": "Vydán souhlas na CZE6102-27006 - pomník v Přibyslavi, připomínajícího památku padlých, kteří v období 1914 až 1945 položili život za svobodu naší země. Jiná změna VH (PM) spočívala v odstranění sochy vojáka Rudé armády, která je součástí VH. Ministerstvo vydalo souhlas na dobu určitou do 31. 12. 2023. Do tohoto termínu vlastník VH, Město Přibyslav, uvede VH do původního stavu, nebo požádá ministerstvo o vydání písemného souhlasu s provedením jiné změny VH, než je jeho údržba a úprava. Důvodem odstranění sochy z VH je její celková rekonstrukce, která bude provedena v sochařském ateliéru. Socha bude následně uložena do depozitu a její další využití bude řešeno v rámci realizace připravovaného projektu revitalizace náměstí."
+  },
+  {
+   "year": "2022",
+   "page": 17,
+   "place": "Praha",
+   "town": "Praha",
+   "level": "municipality",
+   "lat": 50.075,
+   "lng": 14.425,
+   "asked": "other",
+   "decided": "",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE0007-18946",
+    "CZE0007-56656",
+    "CZE0002-56567"
+   ],
+   "building": false,
+   "text": "Žádost o zařazení pietního místa do seznamu válečných hrobů Místa popisovaná v žádosti však již evidence zahrnuje. Jednalo se o tato PM: * Pomník s bustou před školou TGM na Ortenově náměstí v Praze 7. Pomník byl zaevidován již 8. 2. 2008 pod číslem CZE0007-18946. * Pamětní deska s bustou ve vstupní hale v Obchodní akademii v Jablonského ulici v Praze 7. Deska byla zaevidována již 2. 2. 2022 pod číslem CZE0007-56656. * Vzpomínková destička v chodníku,v ohybu Resslovy a Václavské ulice v Praze 2. Deska byla zaevidovaná již 27. 1. 2022 pod číslem CZE0002-56567."
+  },
+  {
+   "year": "2022",
+   "page": 17,
+   "place": "Zdice",
+   "town": "Zdice",
+   "level": "municipality",
+   "lat": 49.925,
+   "lng": 13.975,
+   "asked": "move",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE2102-2949"
+   ],
+   "building": false,
+   "text": "CZE2102-2949 - malý kamenný pomník s pamětní deskou ve Zdicích, věnovaný obětem druhé světové války. Skutečnost, že se pomník nacházel na veřejně nepřístupném, oploceném místě, bez možnosti provádění pietních aktů a jeho údržby, zdůvodňuje jeho přemístění."
+  },
+  {
+   "year": "2022",
+   "page": 17,
+   "place": "Vsetín",
+   "town": "Vsetín",
+   "level": "municipality",
+   "lat": 49.325,
+   "lng": 17.975,
+   "asked": "move",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE7212-1132"
+   ],
+   "building": false,
+   "text": "CZE7212-1132 - pomník ve Vsetíně se jmény 55 zaměstnanců Zbrojovky Vsetín, obětí druhé světové války. Důvodem přemístění pomníku bylo umístění pomníku na důstojnější místo."
+  },
+  {
+   "year": "2022",
+   "page": 17,
+   "place": "Kojetice",
+   "town": "Kojetice",
+   "level": "municipality",
+   "lat": 50.225,
+   "lng": 14.525,
+   "asked": "move",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE2117-1893"
+   ],
+   "building": true,
+   "text": "CZE2117-1893 — kamenný pomník se dvěma pamětními deskami v Kojeticích, věnovaný obětem první a druhé světové války. Důvodem přemístění pomníku byla realizace projektu na stavbu nové silnice ke hřbitovu. Při přemístění pomníku zůstane zachována jeho stávající podoba a bezprostřední okolí pomníku bude pietně upraveno."
+  },
+  {
+   "year": "2022",
+   "page": 17,
+   "place": "Dobříš",
+   "town": "Dobříš",
+   "level": "municipality",
+   "lat": 49.775,
+   "lng": 14.175,
+   "asked": "move",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE2107-26799"
+   ],
+   "building": false,
+   "text": "CZE2107-26799 — PM, žulový pomník se sochou ženy držící dítě v náruči, který se nachází v Dobříši, věnovaný památce padlých v první světové válce. Důvodem přemístění VH byl návrat pomníku na své původní místo na nově zrekonstruované Komenského náměstí. Pomník bude umístěn na důstojnější místo, snáze přístupné veřejnosti."
+  },
+  {
+   "year": "2022",
+   "page": 18,
+   "place": "Brněnec",
+   "town": "Brněnec",
+   "level": "municipality",
+   "lat": 49.625,
+   "lng": 16.525,
+   "asked": "move",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE5312-41790"
+   ],
+   "building": false,
+   "text": "CZE5312-41790 — opukový náhrobek v Brněnci, který se původně nacházel na hrobu vojáka Aloise Kargera, padlého v prusko-rakouské válce 1866. Původní ostatky vojáka byly již v roce 1867 exhumovány a náhrobek byl v minulosti několikrát přemístěn. Nyní se nachází v rohu zatravněného soukromého pozemku obce Brněnec. Náhrobek bude šetrně opraven a přemístěn ke kapličce na obecní pozemek. Důvodem přemístění VH je nalezení důstojného, bezpečnějšího a esteticky vhodnějšího místa. Současné umístění VH je zcela nevhodné, jelikož VH se nachází v těsné blízkosti míst užívaných k podnikání a skladování materiálu."
+  },
+  {
+   "year": "2022",
+   "page": 18,
+   "place": "Prusice",
+   "town": "Prusice",
+   "level": "municipality",
+   "lat": 49.975,
+   "lng": 14.875,
+   "asked": "move",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE2122-2615"
+   ],
+   "building": false,
+   "text": "CZE2122-2615 - pomník v Prusicích, věnovaný památce občanů obce padlých v první světové válce. Důvodem přemístění pomníku byla skutečnost, že se pomník nachází v bezprostřední blízkosti dětského hřiště a v důsledku provozu na hřišti je narušena důstojnost PM. Obec proto zvolila vhodnější lokaci k instalaci pomníku vedle stávající zvoničky a lípy."
+  },
+  {
+   "year": "2022",
+   "page": 18,
+   "place": "Postoloprty",
+   "town": "Postoloprty",
+   "level": "municipality",
+   "lat": 50.375,
+   "lng": 13.725,
+   "asked": "move",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE4207-172"
+   ],
+   "building": false,
+   "text": "CZE4207-172 — pomník v obci Postoloprty, věnovaný památce obětí boje proti fašismu, se nachází na židovském hřbitově. Důvodem přemístění pomníku shledáváme skutečnost, že se pomník nachází na veřejnosti nepřístupném místě. Po přemístění pomníku ze židovského hřbitova na obecní pozemek bude tento volně přístupný za účelem vzdání úcty nebo provedení prací souvisejících s péčí o VH."
+  },
+  {
+   "year": "2022",
+   "page": 18,
+   "place": "Studnice",
+   "town": "Studnice",
+   "level": "municipality",
+   "lat": 50.425,
+   "lng": 16.075,
+   "asked": "move",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE5209-53602"
+   ],
+   "building": false,
+   "text": "CZE5209-53602 — pomník sestavený z menších kamenných dílů a z pamětní desky, věnovaný památce obětí první světové války. Pomník bude přemístěn na obecní náves obce Studnice. Původní pylon VH bude při přemístění na nové místo nahrazen pískovcovým pomníkem. Důvodem přemístění pomníku je jeho opětovné navrácení na původní návesní místo, z něhož byl pomník v minulosti přemístěn na současné místo u Sokolovny."
+  },
+  {
+   "year": "2022",
+   "page": 18,
+   "place": "Načeradec",
+   "town": "Načeradec",
+   "level": "municipality",
+   "lat": 49.625,
+   "lng": 14.925,
+   "asked": "move",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE2125-2520"
+   ],
+   "building": false,
+   "text": "CZE2125-2520 — kamenný pomník s bronzovou pamětní deskou v obci Načeradec, věnovaný obětem první světové války. Důvodem přemístění pomníku byl fakt, že obecní škola v Pravěticích, před kterou byl pomník v roce 1928 zřízen, byla uzavřena a následně prodána soukromému vlastníkovi jako rekreační objekt. V současnosti je pomník veřejnosti nepřístupný. Přesunutím pomníku na nové místo k lípě republiky dojde k jeho opětovnému zpřístupnění."
+  },
+  {
+   "year": "2022",
+   "page": 19,
+   "place": "Brumov-Bylnice",
+   "town": "Brumov-Bylnice",
+   "level": "municipality",
+   "lat": 49.075,
+   "lng": 18.025,
+   "asked": "move",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE7209-969"
+   ],
+   "building": false,
+   "text": "CZE7209-969 — pamětní deska v Brumově-Bylnici, věnovaná památce železničního zaměstnance Josefa Sourala, umučeného v koncentračním táboře. Pamětní deska byla přemístěna na sousední budovu železniční stanice v Bylnici. Důvodem přemístění pamětní desky bylo její současné nevhodné umístění v sousedství nádoby na odpadky, umývadla a dalšího příslušenství železniční stanice."
+  },
+  {
+   "year": "2022",
+   "page": 19,
+   "place": "Praha 4",
+   "town": "Praha",
+   "level": "municipality",
+   "lat": 50.075,
+   "lng": 14.425,
+   "asked": "move",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE0004-28875"
+   ],
+   "building": true,
+   "text": "CZE0004-28875 — pomník věnovaný památce barikádníků padlých v pražském Podolí v květnu 1945. Pomník byl přemístěn v rámci stávajícího pozemku do centrální části nástupní plochy do školy. Důvodem přemístění pomníku byla celková revitalizace parku na Nedvědově náměstí, zejména prostoru do školního parteru a vstupu do ZŠ."
+  },
+  {
+   "year": "2022",
+   "page": 19,
+   "place": "Ostrovec-Lhotka",
+   "town": "Ostrovec-Lhotka",
+   "level": "municipality",
+   "lat": 49.925,
+   "lng": 13.775,
+   "asked": "move",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE3211-5789"
+   ],
+   "building": true,
+   "text": "CZE3211-5789 — pomník v Ostrovci-Lhotce, věnovaný památce obětí první a druhé světové války. Při přemístění VH byl změněn jeho tvar, jména padlých zůstala zachována. Důvodem přemístění pomníku byla plánovaná revitalizace návsi zahrnující bezprostřední okolí přemístěného VH."
+  },
+  {
+   "year": "2022",
+   "page": 19,
+   "place": "Kejžlice",
+   "town": "Kejžlice",
+   "level": "municipality",
+   "lat": 49.575,
+   "lng": 15.375,
+   "asked": "new",
+   "decided": "approved after the fact",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [],
+   "building": false,
+   "text": "VH, pamětní deska na velkém přírodním kameni věnovaná k uctění památky obětí druhé světové války, byl zřízen na návsi u kapličky, na pozemku parcelní číslo 127/50, katastrální území Kejžlice, obec Kejžlice. Souhlas byl vydán dodatečně."
+  },
+  {
+   "year": "2022",
+   "page": 19,
+   "place": "Otaslavice",
+   "town": "Otaslavice",
+   "level": "municipality",
+   "lat": 49.375,
+   "lng": 17.075,
+   "asked": "new",
+   "decided": "approved after the fact",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [],
+   "building": false,
+   "text": "VH, pamětní deska věnovaná památce skupiny pilotů z bitvy o Británii, která si již na počátku války v Polsku vysloužila přezdívku Český čtyřlístek, a jehož členem byl rodák z obce Otaslavice plukovník in memoriam Josef František, byl zřízen na zdi budovy Muzea Josefa Františka v Otaslavicích čp. 345, na pozemku parcelní číslo 406, katastrální území Otaslavice, obec Otaslavice. Souhlas byl vydán dodatečně."
+  },
+  {
+   "year": "2022",
+   "page": 20,
+   "place": "Ohrobec",
+   "town": "Ohrobec",
+   "level": "municipality",
+   "lat": 49.925,
+   "lng": 14.425,
+   "asked": "new",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [],
+   "building": false,
+   "text": "VH, pomník věnovaný památce kapitána Carla R. Alfreda, amerického pilota sestřeleného dne 16. 4. 1945, byl zřízen nedaleko místa nálezu sestřeleného vraku letadla u křižovatky ulic Spojovací a Oblouková, v obci Ohrobec."
+  },
+  {
+   "year": "2022",
+   "page": 20,
+   "place": "Vlčková",
+   "town": "Vlčková",
+   "level": "municipality",
+   "lat": 49.325,
+   "lng": 17.775,
+   "asked": "new",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [],
+   "building": false,
+   "text": "VH, pamětní deska k uctění památky občanů obce Vlčková, padlých v první a druhé světové válce, byl zřízen na fasádě hasičské zbrojnice, na pozemku parcelní číslo 196, v obci Vlčková."
+  },
+  {
+   "year": "2022",
+   "page": 20,
+   "place": "Praha 4",
+   "town": "Praha",
+   "level": "municipality",
+   "lat": 50.075,
+   "lng": 14.425,
+   "asked": "new",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [],
+   "building": false,
+   "text": "VH, pamětní deska k uctění památky obětí z řad policejní odbojové skupiny, příslušníků tehdejšího 50. policejního revíru v Nuslích, byl zřízen na fasádě domu čp. 972/2 v ulici U Plynárny, Praha."
+  },
+  {
+   "year": "2022",
+   "page": 20,
+   "place": "Bousín",
+   "town": "Bousín",
+   "level": "municipality",
+   "lat": 49.475,
+   "lng": 16.875,
+   "asked": "new",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [],
+   "building": false,
+   "text": "VH, pomník k uctění památky občanů obcí Repechy a Bousín, padlých v první a druhé světové válce, bude zřízen u zvoničky na návsi obce Bousín."
+  },
+  {
+   "year": "2022",
+   "page": 20,
+   "place": "Kladruby",
+   "town": "",
+   "level": "none",
+   "lat": 50.075,
+   "lng": 14.425,
+   "asked": "new",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [],
+   "building": false,
+   "text": "VH, pomník věnovaný památce kladrubského rodáka, vojína Rudolfa Kohna, v obci Kladruby."
+  },
+  {
+   "year": "2022",
+   "page": 20,
+   "place": "Rudolfov",
+   "town": "Rudolfov",
+   "level": "municipality",
+   "lat": 48.975,
+   "lng": 14.525,
+   "asked": "removal",
+   "decided": "approved",
+   "kind": "war-grave",
+   "remains": false,
+   "numbers": [
+    "CZE3102-42591"
+   ],
+   "building": false,
+   "text": "Souhlasné stanovisko bylo vydáno na CZE3102-42591 v Rudolfově – náhrobek nad civilním rodinným hrobem, na kterém je, kromě jmen pohřbených v hrobě, připomenuta i památka vojáka Františka Urycha, padlého v roce 1918 na neznámém místě na bojišti první světové války. Ostatky padlého vojáka se v uvedeném civilním hrobě nenacházejí. Důvodem zrušení VH je rekonstrukce stávajícího náhrobku nad rodinným hrobem. Na náhrobku budou po rekonstrukci uvedena pouze příjmení rodin, jejichž příslušníci jsou nebo budou v hrobě skutečně pohřbeni. Jméno padlého vojáka Františka Urycha, narozeného 18. 8. 1895, padlého roku 1918 na neznámém místě, bude doplněno na PM věnované památce padlých v první světové válce."
+  }
+ ]
+}
