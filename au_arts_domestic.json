@@ -1,7 +1,7 @@
 {
  "page": "https://www.arts.gov.au/what-we-do/cultural-heritage/indigenous-repatriation/domestic-repatriation",
  "read": "2026-12-25",
- "note": "Read by hand from the page above, in a browser, because the site refuses automated visits; this file is not refreshed by the daily job. One entry per museum per financial year (July to June) wherever the page's highlight for that museum speaks of ancestors. Highlights that speak only of objects are left out. 'say' is a plain summary of what the page states. 'count' is set only where the entry gives one number of people. Coordinates are from OpenStreetMap (ODbL); 'osm' is the element. The Western Australian Museum's point is the stop named after it on Beaufort Street, beside the building.",
+ "note": "Read by hand from the page above, in a browser, because the site refuses automated visits; this file is not refreshed by the daily job. One entry per museum per financial year (July to June) wherever the page's highlight for that museum speaks of ancestors. Highlights that speak only of objects are left out. 'say' is a plain summary of what the page states. 'count' is set only where the entry gives one number of people. Coordinates are from OpenStreetMap (ODbL); 'osm' is the element. The Western Australian Museum's point is the stop named after it on Beaufort Street, beside the building. 'table' is the number of ancestors the Office's second page, 'Museum Grants—Repatriations, 2023–24 to 2025–26' (table_page), counts as returned by that museum in that year; it was read by hand on 26 December 2026. Where the entry had no single number, 'count' takes the table's. One entry (Queensland Museum, 2024-25) is marked returned on the table's word alone.",
  "museums": {
   "Australian Museum": {
    "lat": -33.8743,
@@ -51,106 +51,129 @@
    "year": "2025-26",
    "museum": "Australian Museum",
    "returned": true,
-   "say": "One Waluwarra ancestor was transferred to Traditional Custodians. The same entry lists objects returned or identified, which are not counted here.",
-   "count": 1
+   "say": "One Waluwarra ancestor was transferred to Traditional Custodians. The same entry lists objects returned or identified, which are not counted here. The Office’s table of grant-funded returns counts one ancestor returned by this museum in this year.",
+   "count": 1,
+   "table": 1
   },
   {
    "year": "2025-26",
    "museum": "Queensland Museum",
    "returned": false,
-   "say": "Community members identified 18 Iman ancestors and 93 Iman objects in the museum, and research into where they came from began. No return is reported yet.",
-   "count": 18
+   "say": "Community members identified 18 Iman ancestors and 93 Iman objects in the museum, and research into where they came from began. No return is reported yet. The Office’s table of grant-funded returns counts no ancestors returned by this museum in this year.",
+   "count": 18,
+   "table": 0
   },
   {
    "year": "2025-26",
    "museum": "Western Australian Museum",
    "returned": false,
-   "say": "The museum kept up talks on the return of ancestors from Cossack and Karratha. No return is reported yet, and no number is given."
+   "say": "The museum kept up talks on the return of ancestors from Cossack and Karratha. No return is reported yet, and no number is given. The Office’s table of grant-funded returns counts no ancestors returned by this museum in this year.",
+   "table": 0
   },
   {
    "year": "2025-26",
    "museum": "South Australian Museum",
    "returned": true,
-   "say": "246 Ngarrindjeri ancestors and two Wirangu ancestors were transferred to Traditional Custodians. 105 Kaurna ancestors, transferred earlier, were returned to Country. The Irrwanyere Aboriginal Corporation returned one ancestor to Country."
+   "say": "246 Ngarrindjeri ancestors and two Wirangu ancestors were transferred to Traditional Custodians. 105 Kaurna ancestors, transferred earlier, were returned to Country. The Irrwanyere Aboriginal Corporation returned one ancestor to Country. The Office’s table of grant-funded returns counts 249 ancestors returned by this museum in this year.",
+   "table": 249,
+   "count": 249
   },
   {
    "year": "2025-26",
    "museum": "Tasmanian Museum and Art Gallery",
    "returned": false,
-   "say": "The museum confirmed where four ancestors came from. No return is reported yet.",
-   "count": 4
+   "say": "The museum confirmed where four ancestors came from. No return is reported yet. The Office’s table of grant-funded returns counts no ancestors returned by this museum in this year.",
+   "count": 4,
+   "table": 0
   },
   {
    "year": "2024-25",
    "museum": "Australian Museum",
    "returned": false,
-   "say": "The museum consulted Galiwin’ku elders on the return of ancestors and objects and worked on a plan for their return to Country. It finished research on two Ngarrindjeri ancestors from South Australia and gave the report to Ngarrindjeri Elders, ahead of a later transfer."
+   "say": "The museum consulted Galiwin’ku elders on the return of ancestors and objects and worked on a plan for their return to Country. It finished research on two Ngarrindjeri ancestors from South Australia and gave the report to Ngarrindjeri Elders, ahead of a later transfer. The Office’s table of grant-funded returns counts no ancestors returned by this museum in this year.",
+   "table": 0
   },
   {
    "year": "2024-25",
    "museum": "Queensland Museum",
-   "returned": false,
-   "say": "The museum finished research into where all the Bigambul ancestors and secret sacred objects it holds came from. They are to be packed for a later return to Country. No number is given."
+   "returned": true,
+   "say": "The museum finished research into where all the Bigambul ancestors and secret sacred objects it holds came from. They are to be packed for a later return to Country. No number is given. The Office’s table of grant-funded returns counts 11 ancestors returned by this museum in this year; the highlight does not describe that return.",
+   "table": 11,
+   "count": 11
   },
   {
    "year": "2024-25",
    "museum": "Western Australian Museum",
    "returned": true,
-   "say": "Eight Mirning ancestors were handed to staff of the Department of Planning, Lands and Heritage in early March 2025 and reburied by Mirning Traditional Owners. One Menang ancestor was transferred to Menang Traditional Owners and reburied in May 2025. Talks went on about the return of an ancestor from Cossack.",
-   "count": 9
+   "say": "Eight Mirning ancestors were handed to staff of the Department of Planning, Lands and Heritage in early March 2025 and reburied by Mirning Traditional Owners. One Menang ancestor was transferred to Menang Traditional Owners and reburied in May 2025. Talks went on about the return of an ancestor from Cossack. The Office’s table of grant-funded returns counts 9 ancestors returned by this museum in this year.",
+   "count": 9,
+   "table": 9
   },
   {
    "year": "2024-25",
    "museum": "Museums Victoria",
    "returned": true,
-   "say": "80 Barengi Gadjin ancestors and one grave good were reburied on Country in August 2024.",
-   "count": 80
+   "say": "80 Barengi Gadjin ancestors and one grave good were reburied on Country in August 2024. The Office’s table of grant-funded returns counts 80 ancestors returned by this museum in this year.",
+   "count": 80,
+   "table": 80
   },
   {
    "year": "2024-25",
    "museum": "South Australian Museum",
    "returned": true,
-   "say": "67 ancestors were approved for return under five claims, from the Nauo, Ngadjuri Nation, Dieri and Irrwanyere Aboriginal Corporations and the Larrakia Development Corporation. They stay at the museum while each group plans the return to Country. The Irrwanyere Aboriginal Corporation reburied one ancestor on Country. The reburial of 123 Kaurna and 9 Dieri ancestors was planned for October 2025, and work went on towards a resting place for Ngarrindjeri ancestors."
+   "say": "67 ancestors were approved for return under five claims, from the Nauo, Ngadjuri Nation, Dieri and Irrwanyere Aboriginal Corporations and the Larrakia Development Corporation. They stay at the museum while each group plans the return to Country. The Irrwanyere Aboriginal Corporation reburied one ancestor on Country. The reburial of 123 Kaurna and 9 Dieri ancestors was planned for October 2025, and work went on towards a resting place for Ngarrindjeri ancestors. The Office’s table of grant-funded returns counts 211 ancestors returned by this museum in this year.",
+   "table": 211,
+   "count": 211
   },
   {
    "year": "2024-25",
    "museum": "Tasmanian Museum and Art Gallery",
    "returned": true,
-   "say": "In October 2024 the museum returned eight hair samples from Tasmanian Aboriginal people to the Tasmanian Aboriginal Centre. Seven of the eight were from known ancestors."
-  },
-  {
-   "year": "2023-24",
-   "museum": "Australian Museum",
-   "returned": true,
-   "say": "The museum returned one ancestor to the Worimi Community. It also researched where several other ancestors came from and finished work to store a number of ancestors and objects properly.",
-   "count": 1
-  },
-  {
-   "year": "2023-24",
-   "museum": "Queensland Museum",
-   "returned": false,
-   "say": "The museum consulted on the possible return of one ancestor to Sydney. No return is reported.",
-   "count": 1
-  },
-  {
-   "year": "2023-24",
-   "museum": "South Australian Museum",
-   "returned": true,
-   "say": "The museum helped return two ancestors to the Warlpiri community and rebury 70 Kaurna ancestors at Wangayarta, in Smithfield Memorial Park. It confirmed where 96 ancestors and 22 objects came from, and made progress towards a Ngarrindjeri resting place."
-  },
-  {
-   "year": "2023-24",
-   "museum": "Western Australian Museum",
-   "returned": false,
-   "say": "The museum considered where eight Mirning ancestors should finally be reburied, and held talks with the Martu Community. No return is reported for this year.",
+   "say": "In October 2024 the museum returned eight hair samples from Tasmanian Aboriginal people to the Tasmanian Aboriginal Centre. Seven of the eight were from known ancestors. The Office’s table of grant-funded returns counts 8 ancestors returned by this museum in this year.",
+   "table": 8,
    "count": 8
   },
   {
    "year": "2023-24",
+   "museum": "Australian Museum",
+   "returned": true,
+   "say": "The museum returned one ancestor to the Worimi Community. It also researched where several other ancestors came from and finished work to store a number of ancestors and objects properly. The Office’s table of grant-funded returns counts one ancestor returned by this museum in this year.",
+   "count": 1,
+   "table": 1
+  },
+  {
+   "year": "2023-24",
+   "museum": "Queensland Museum",
+   "returned": false,
+   "say": "The museum consulted on the possible return of one ancestor to Sydney. No return is reported. The Office’s table of grant-funded returns counts no ancestors returned by this museum in this year.",
+   "count": 1,
+   "table": 0
+  },
+  {
+   "year": "2023-24",
+   "museum": "South Australian Museum",
+   "returned": true,
+   "say": "The museum helped return two ancestors to the Warlpiri community and rebury 70 Kaurna ancestors at Wangayarta, in Smithfield Memorial Park. It confirmed where 96 ancestors and 22 objects came from, and made progress towards a Ngarrindjeri resting place. The Office’s table of grant-funded returns counts 72 ancestors returned by this museum in this year.",
+   "table": 72,
+   "count": 72
+  },
+  {
+   "year": "2023-24",
+   "museum": "Western Australian Museum",
+   "returned": false,
+   "say": "The museum considered where eight Mirning ancestors should finally be reburied, and held talks with the Martu Community. No return is reported for this year. The Office’s table of grant-funded returns counts no ancestors returned by this museum in this year.",
+   "count": 8,
+   "table": 0
+  },
+  {
+   "year": "2023-24",
    "museum": "Museums Victoria",
    "returned": false,
-   "say": "The timing of the return of 80 Barenji Gadjin ancestors was agreed. No return is reported for this year.",
-   "count": 80
+   "say": "The timing of the return of 80 Barenji Gadjin ancestors was agreed. No return is reported for this year. The Office’s table of grant-funded returns counts no ancestors returned by this museum in this year.",
+   "count": 80,
+   "table": 0
   }
- ]
+ ],
+ "table_page": "https://www.arts.gov.au/what-we-do/cultural-heritage/indigenous-repatriation/domestic-repatriation/museum-grants-repatriations-2023-24-2025-26",
+ "table_read": "2026-12-26"
 }

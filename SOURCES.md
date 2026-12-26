@@ -2528,3 +2528,64 @@ folder is a leftover; nothing was changed.
 link check). The other `try` addresses, the 23 silent links and the Office for the
 Arts page "Museum Grants repatriations" were not opened: the user said yes, but
 their Chrome was not connected.
+
+## Round 16 (26 December 2026)
+
+**Links opened in the user's own Chrome** (their yes, 25 December; one page title read
+per address, nothing else). 63 `try` addresses and 23 links that never answer the link
+check.
+
+Confirmed and given their address (title read, or for Antigua the page text):
+Antigua and Barbuda ombudsman (ombudsman.gov.ag), UN rapporteurs on Eritrea and North
+Korea (ohchr.org), Jamaica INDECOM, Taiwan's National Human Rights Commission, China's
+Ministry of Public Security, Romania's police (politiaromana.ro), El Salvador's PNC,
+Zimbabwe Republic Police (zrp.gov.zw), Vietnam's law database (vbpl.vn). With Ghana
+(round 15) that is 11. 42 entries (53 `try` addresses) are still unconfirmed.
+
+Not confirmed from a home connection either:
+- No such name: minculturas.gob.bo, parcsgabon.ga, mict.gov.la, doa.gov.ly,
+  museumpng.gov.pg, snicha.gov.sc, snicha.sc, sasa.so, sasa.gov.so, cultura.gov.tl (both),
+  ncclhr.org.ly, nccl.ly, cndhmali.com, cps-rca.cf, rslpf.com, police.gov.bz,
+  barbadospoliceservice.gov.bb, police.gov.sz, police.gov.sc, pntl.tl,
+  comisionnacionaldebusqueda.gob.mx, ino.ba.
+- No answer: moic.gov.af (both), anpn.ga, micat.gov.la, mota.ps, senat-coutumier.nc,
+  mvd.gov.by, barbadospolice.gov.bb, algeriepolice.dz, moi.gov.eg, police.ir,
+  nationalpolice.go.ke, mint.gov.mz, moi.gov.sa. minint.gob.cu reset the connection.
+- Faulty certificate: culture.gouv.ml, www.mota.ps, laosecurity.gov.la, nampol.gov.na,
+  interieur.gouv.ne, svgnationaltrust.org. vfarhang.tj (both): SSL error.
+- Answers, but not with the office's page: rsvgpf.gov.vc forwards to the St Vincent
+  government's A to Z index; rgpf.gd loads with no title; police.gov.gm 403;
+  police.gov.so 503; gob.mx/cnb 404; atlas.patrimoines.culture.fr "Service en
+  maintenance"; legislation.nsw.gov.au stops at a "Just a moment" check (left alone).
+
+The 23 silent links:
+- Work from a home connection (kept as they are): icomos-uk.org, shabait.com,
+  solomons.gov.sb, canada.icomos.org, cmp-cyprus.org, dcceew.gov.au, entc.org.sz,
+  icomos-armenia.org, arts.gov.au. They refuse or drop automated visits only.
+- Moved: slunatrust.org now forwards to saintlucianationaltrust.com (title "Saint Lucia
+  National Trust"). Entry updated.
+- No answer from home either: kons.gov.ba, archaeology.gov.lk, ajbh.hu, cndh.org.dz,
+  culture.gov.bh, culture.gov.ru, doa.gov.jo, heritage.moc.gov.sa, uhrc.ug, dpe.gob.ec,
+  iancp.nc, mcth.ir. mora.gov.mm: no such name. Nothing removed: one evening from one
+  connection does not show an office has gone.
+
+**Australia, the Office's table of museum returns.** The page "Museum Grants—Repatriations,
+2023–24 to 2025–26" was read in the user's Chrome on 26 December. It is one table:
+ancestors and secret sacred objects returned by seven museums in each of three years
+(642 ancestors in all; South Australian Museum 532, Museums Victoria 80, Queensland
+Museum 11, Western Australian Museum 9, Tasmanian Museum and Art Gallery 8, Australian
+Museum 2, MAGNT 0). No new records: every museum and year with ancestors already had one.
+Each of the 16 `au_arts_domestic` records now states the table's number (field `table`).
+Five records gain a count from it. Queensland Museum 2024-25 changes from "work towards"
+to "returned" (11 ancestors) on the table's word; its highlight describes research only.
+The South Australian Museum's highlight for 2025-26 adds up to 248 and the table says
+249; the record states both.
+
+**local-map, ArcGIS Hub feed (user's yes).** `opendata.arcgis.com/api/v3/datasets`
+answers 410. `fetch_arcgis_hub` now searches `hub.arcgis.com/api/search/v1/collections/
+dataset/items` (same search words, same five pages of 100). That search lists items, most
+of them a whole service, so `_hub_datasets()` opens each service and takes the layers
+named like the search word, or its first layer. Test on two search words: 336 items, and
+32 of the first 34 layers answered with features in degrees. Not run end to end here (the
+privacy guard refuses commands that run the harvester); the next daily harvest is the
+first full run. Check its log line "arcgis hub: N permit items discovered".
