@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25T02:11:02Z",
+ "checked": "2026-12-26T00:22:29Z",
  "entries": {
   "http://belgium-icomos.org": {
    "code": 200,
@@ -7,10 +7,10 @@
    "title": "ICOMOS Belgium-Belgique-België"
   },
   "http://dsvh.gov.vn/": {
-   "code": 0,
-   "fails": 1,
-   "note": "The read operation timed out",
-   "state": "dead"
+   "code": 200,
+   "final": "https://dsvh.gov.vn/",
+   "note": "resolves to a different URL",
+   "state": "redirect"
   },
   "http://iananu.org.ua/": {
    "code": 200,
@@ -26,7 +26,7 @@
   },
   "http://kons.gov.ba/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -51,7 +51,7 @@
   },
   "http://www.archaeology.gov.lk/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -86,7 +86,7 @@
   },
   "http://www.icomos-uk.org": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -162,7 +162,7 @@
   },
   "https://ajbh.hu/web/ajbh-en/how-can-you-complain-to-the-ombudsman-": {
    "code": 0,
-   "fails": 3,
+   "fails": 4,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -343,7 +343,7 @@
   },
   "https://cndh.org.dz/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -384,7 +384,7 @@
   },
   "https://culture.gov.bh/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -397,7 +397,7 @@
   },
   "https://culture.gov.ru/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -449,7 +449,7 @@
   },
   "https://dgabap.cultura.gov.it/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -469,7 +469,7 @@
   },
   "https://doa.gov.jo/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -584,7 +584,7 @@
   },
   "https://heritage.moc.gov.sa/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -741,7 +741,8 @@
    "code": 200,
    "final": "https://inra.public.lu/fr.html",
    "note": "resolves to a different URL",
-   "state": "redirect"
+   "state": "redirect",
+   "title": "INRA - Luxembourg"
   },
   "https://interieur.gouv.cd/": {
    "code": 200,
@@ -964,7 +965,7 @@
   },
   "https://mspc.gov.gn/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -975,7 +976,7 @@
   },
   "https://mvd.gov.kg/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1181,9 +1182,10 @@
    "title": "Home - Office of the Ombudsman"
   },
   "https://ombudsman.tj/": {
-   "code": 200,
-   "state": "ok",
-   "title": "ВАКОЛАТДОР ОИД БА ҲУҚУҚИ ИНСОН ДАР ҶУМҲУРИИ ТОҶИКИСТОН"
+   "code": 0,
+   "fails": 1,
+   "note": "<urlopen error [Errno -3] Temporary failure in name resolution>",
+   "state": "dead"
   },
   "https://ombudsman.uz/": {
    "code": 200,
@@ -1234,7 +1236,7 @@
   },
   "https://police.gov.sl/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1250,7 +1252,7 @@
   },
   "https://policie.gov.cz/": {
    "code": 503,
-   "fails": 1,
+   "fails": 2,
    "note": "HTTP 503",
    "state": "dead"
   },
@@ -1265,6 +1267,11 @@
    "title": "Saqqaa | Kalaallit Nunaata Politiivi"
   },
   "https://projects.propublica.org/repatriation-nagpra-database/": {
+   "code": 403,
+   "note": "server refuses automated requests",
+   "state": "blocked"
+  },
+  "https://pulizija.gov.mt/": {
    "code": 403,
    "note": "server refuses automated requests",
    "state": "blocked"
@@ -1308,7 +1315,7 @@
   },
   "https://shabait.com/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1319,7 +1326,7 @@
   },
   "https://slunatrust.org/": {
    "code": 502,
-   "fails": 4,
+   "fails": 5,
    "note": "HTTP 502",
    "state": "dead"
   },
@@ -1335,7 +1342,7 @@
   },
   "https://solomons.gov.sb/": {
    "code": 307,
-   "fails": 4,
+   "fails": 5,
    "note": "HTTP 307",
    "state": "dead"
   },
@@ -1385,7 +1392,7 @@
   },
   "https://uhrc.ug/contact-us/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -1429,9 +1436,10 @@
    "title": "Code of Ethics – World Archaeological Congress"
   },
   "https://www.aacai.com.au/": {
-   "code": 200,
-   "state": "ok",
-   "title": "Home - AACAI"
+   "code": 0,
+   "fails": 1,
+   "note": "The read operation timed out",
+   "state": "dead"
   },
   "https://www.aapant.org.au/": {
    "code": 200,
@@ -1521,7 +1529,7 @@
   },
   "https://www.arts.gov.au/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "The read operation timed out",
    "state": "dead"
   },
@@ -1576,7 +1584,7 @@
   },
   "https://www.canada.icomos.org": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1621,7 +1629,7 @@
   },
   "https://www.cmp-cyprus.org/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1777,7 +1785,7 @@
   },
   "https://www.dcceew.gov.au/parks-heritage/heritage": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "The read operation timed out",
    "state": "dead"
   },
@@ -1807,9 +1815,10 @@
    "title": "Defensoría del Pueblo de Colombia - Defensoría"
   },
   "https://www.dgpr.bj/": {
-   "code": 200,
-   "state": "ok",
-   "title": "Direction Générale de la Police Républicaine – Patrie – Honneur – Loyauté"
+   "code": 0,
+   "fails": 1,
+   "note": "<urlopen error timed out>",
+   "state": "dead"
   },
   "https://www.dhr.go.cr/": {
    "code": 200,
@@ -1823,7 +1832,7 @@
   },
   "https://www.dpe.gob.ec/": {
    "code": 0,
-   "fails": 3,
+   "fails": 4,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -1856,7 +1865,7 @@
   },
   "https://www.entc.org.sz/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -1914,9 +1923,10 @@
    "title": "Cemeteries and Crematoria"
   },
   "https://www.fhradc.org.fj/": {
-   "code": 200,
-   "state": "ok",
-   "title": "Home - FHRADC"
+   "code": 500,
+   "fails": 1,
+   "note": "HTTP 500",
+   "state": "dead"
   },
   "https://www.fijimuseum.org.fj/": {
    "code": 200,
@@ -2140,7 +2150,7 @@
   },
   "https://www.iancp.nc/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -2178,7 +2188,7 @@
   },
   "https://www.icomos-armenia.org": {
    "code": 503,
-   "fails": 4,
+   "fails": 5,
    "note": "HTTP 503",
    "state": "dead"
   },
@@ -2199,10 +2209,9 @@
    "title": "Aktualności"
   },
   "https://www.icomos-serbia.com": {
-   "code": 0,
-   "fails": 3,
-   "note": "<urlopen error timed out>",
-   "state": "dead"
+   "code": 200,
+   "state": "ok",
+   "title": "ICOMOS Srbija Nacionalni Komitet"
   },
   "https://www.icomos-sg.org": {
    "code": 200,
@@ -2459,7 +2468,8 @@
   },
   "https://www.knchr.org/": {
    "code": 200,
-   "state": "ok"
+   "state": "ok",
+   "title": "Kenya National Commission on Human Rights"
   },
   "https://www.komnasham.go.id/": {
    "code": 403,
@@ -2551,7 +2561,7 @@
   },
   "https://www.mcc.gov.mg/": {
    "code": 0,
-   "fails": 1,
+   "fails": 2,
    "note": "<urlopen error [Errno -3] Temporary failure in name resolution>",
    "state": "dead"
   },
@@ -2569,7 +2579,7 @@
   },
   "https://www.mcth.ir/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
@@ -2577,7 +2587,8 @@
    "code": 200,
    "final": "https://www.culture.gov.cy:443/dmculture/da/da.nsf/DMLindex_gr/DMLindex_gr?OpenDocument",
    "note": "resolves to a different URL",
-   "state": "redirect"
+   "state": "redirect",
+   "title": "Τμήμα Αρχαιοτήτων - Αρχική Σελίδα"
   },
   "https://www.medeniyet.gov.tm/": {
    "code": 200,
@@ -2666,14 +2677,15 @@
   },
   "https://www.mora.gov.mm/": {
    "code": 0,
-   "fails": 4,
+   "fails": 5,
    "note": "<urlopen error timed out>",
    "state": "dead"
   },
   "https://www.mot.gov.zm/": {
-   "code": 200,
-   "state": "ok",
-   "title": "FIRIP - Empowering Every Zambian through Financial Access"
+   "code": 503,
+   "fails": 1,
+   "note": "HTTP 503",
+   "state": "dead"
   },
   "https://www.mpr.gob.es/memoriademocratica/mapa-de-fosas/Paginas/index.aspx": {
    "code": 200,
@@ -2727,7 +2739,7 @@
   },
   "https://www.nature.com/articles/s41586-021-04008-x": {
    "code": 503,
-   "fails": 1,
+   "fails": 2,
    "note": "HTTP 503",
    "state": "dead"
   },
@@ -2821,10 +2833,9 @@
    "title": "National human Rights commission Nepal"
   },
   "https://www.nhri.no/": {
-   "code": 0,
-   "fails": 1,
-   "note": "<urlopen error timed out>",
-   "state": "dead"
+   "code": 200,
+   "state": "ok",
+   "title": "Norges institusjon for menneskerettigheter | Norges institusjon for menneskerettigheter"
   },
   "https://www.nigeriarights.gov.ng/": {
    "code": 200,
@@ -2865,8 +2876,7 @@
   },
   "https://www.nps.gov/subjects/nagpra/grants.htm": {
    "code": 200,
-   "state": "ok",
-   "title": "Grants - Native American Graves Protection and Repatriation Act (U.S. National Park Service)"
+   "state": "ok"
   },
   "https://www.nps.gov/subjects/nagpra/index.htm": {
    "code": 200,
@@ -2880,7 +2890,8 @@
   },
   "https://www.nps.gov/subjects/nagpra/the-law.htm": {
    "code": 200,
-   "state": "ok"
+   "state": "ok",
+   "title": "The Law - Native American Graves Protection and Repatriation Act (U.S. National Park Service)"
   },
   "https://www.npu.cz/": {
    "code": 200,
@@ -3055,19 +3066,19 @@
   },
   "https://www.palaugov.pw/": {
    "code": 502,
-   "fails": 1,
+   "fails": 2,
    "note": "HTTP 502",
    "state": "dead"
   },
   "https://www.palaugov.pw/executive-branch/ministries/justice/": {
    "code": 502,
-   "fails": 2,
+   "fails": 3,
    "note": "HTTP 502",
    "state": "dead"
   },
   "https://www.pamiatky.sk/": {
    "code": 0,
-   "fails": 2,
+   "fails": 3,
    "note": "Remote end closed connection without response",
    "state": "dead"
   },
@@ -3172,6 +3183,11 @@
    "code": 403,
    "note": "server refuses automated requests",
    "state": "blocked"
+  },
+  "https://www.policianacional.gob.do/": {
+   "code": 200,
+   "state": "ok",
+   "title": "Inicio – Policía Nacional de la República Dominicana"
   },
   "https://www.polis.gov.bn/": {
    "code": 200,
@@ -3293,10 +3309,11 @@
    "title": "Saamelaiskäräjät"
   },
   "https://www.sametinget.se/": {
-   "code": 0,
-   "fails": 3,
-   "note": "<urlopen error timed out>",
-   "state": "dead"
+   "code": 200,
+   "final": "https://sametinget.se/",
+   "note": "resolves to a different URL",
+   "state": "redirect",
+   "title": "Hem - Sametinget.se"
   },
   "https://www.sbah.gov.iq/": {
    "code": 200,
@@ -3438,12 +3455,12 @@
   }
  },
  "tally": {
-  "blocked": 67,
+  "blocked": 68,
   "cert": 13,
-  "dead": 37,
-  "find-only": 83,
-  "ok": 418,
-  "redirect": 108
+  "dead": 38,
+  "find-only": 81,
+  "ok": 416,
+  "redirect": 110
  },
  "tries": {
   "http://atlas.patrimoines.culture.fr/": {
@@ -3544,7 +3561,8 @@
    "code": 200,
    "final": "https://police.gov.gh/en/",
    "note": "resolves to a different URL",
-   "state": "redirect"
+   "state": "redirect",
+   "title": "Ghana Police Service – …a world class police service!"
   },
   "https://police.gov.gm/": {
    "code": 0,
@@ -3552,19 +3570,16 @@
    "state": "cert"
   },
   "https://police.gov.so/": {
-   "code": 200,
-   "state": "ok"
+   "code": 503,
+   "fails": 1,
+   "note": "HTTP 503",
+   "state": "dead"
   },
   "https://police.ir/": {
    "code": 0,
    "fails": 1,
    "note": "<urlopen error timed out>",
    "state": "dead"
-  },
-  "https://pulizija.gov.mt/": {
-   "code": 403,
-   "note": "server refuses automated requests",
-   "state": "blocked"
   },
   "https://sasa.so/": {
    "code": 0,
@@ -3585,7 +3600,7 @@
   "https://vfarhang.tj/": {
    "code": 0,
    "fails": 1,
-   "note": "<urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1018)>",
+   "note": "<urlopen error [Errno -3] Temporary failure in name resolution>",
    "state": "dead"
   },
   "https://www.algeriepolice.dz/": {
@@ -3596,8 +3611,9 @@
   },
   "https://www.anpn.ga/": {
    "code": 0,
-   "note": "security certificate faulty or incomplete",
-   "state": "cert"
+   "fails": 1,
+   "note": "<urlopen error timed out>",
+   "state": "dead"
   },
   "https://www.barbadospoliceservice.gov.bb/": {
    "code": 0,
@@ -3626,7 +3642,7 @@
   "https://www.ino.ba/": {
    "code": 0,
    "fails": 1,
-   "note": "<urlopen error timed out>",
+   "note": "<urlopen error [Errno -3] Temporary failure in name resolution>",
    "state": "dead"
   },
   "https://www.interieur.gouv.ne/": {
@@ -3654,7 +3670,7 @@
   "https://www.minint.gob.cu/": {
    "code": 0,
    "fails": 1,
-   "note": "<urlopen error timed out>",
+   "note": "<urlopen error [Errno 104] Connection reset by peer>",
    "state": "dead"
   },
   "https://www.mint.gov.mz/": {
@@ -3761,11 +3777,6 @@
    "note": "<urlopen error [Errno -2] Name or service not known>",
    "state": "dead"
   },
-  "https://www.policianacional.gob.do/": {
-   "code": 200,
-   "state": "ok",
-   "title": "Inicio – Policía Nacional de la República Dominicana"
-  },
   "https://www.politiaromana.ro/": {
    "code": 0,
    "note": "security certificate faulty or incomplete",
@@ -3809,7 +3820,7 @@
   "https://www.vfarhang.tj/": {
    "code": 0,
    "fails": 1,
-   "note": "<urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1018)>",
+   "note": "<urlopen error [Errno -3] Temporary failure in name resolution>",
    "state": "dead"
   },
   "https://www.zrp.gov.zw/": {
