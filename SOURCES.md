@@ -2433,3 +2433,40 @@ All 64 `try` addresses were opened from the workspace: 12 answered, 11 of them w
 "checking your browser" page or an error and one with no title, so none confirms its
 office and all stay as `try`. Confirming these needs a browser on an ordinary home
 connection.
+
+
+## Round 14 (26 December 2026)
+
+**Construction layer: own copy, rebuilt every three hours.** The note under Round 12
+("close in the map reads that map's published tiles") no longer holds. A count showed
+why: local-map's `projects/tiles/` folder is not rebuilt by its harvests. It held
+401,100 projects from an older harvest, and 145,947 projects of the 25 December harvest
+were missing from it. So close in, this map was showing an old list.
+
+- `build_construction.py` now reads local-map's harvest file (`projects.json.gz`) and
+  writes `construction_overview.json.gz` (far out) and `construction/` (every project,
+  in squares of 5 degrees, cut to 1 or 0.2 degrees where crowded; 1,516 squares).
+- `.github/workflows/construction.yml` runs it every three hours and commits only when
+  the harvest file has changed. `repair_records.py` and `remains.yml` no longer touch
+  these files. local-map itself is still only read.
+- Count on 25 December: 400,076 projects listed, 394,685 on the map. 5,391 are left
+  off because their feeds give the location in a map grid (metres), not latitude and
+  longitude: ckan_ie 4,261, ods_fr 805, arcgis_discovered 272, ckan_ca 27, arcgis_hub 22,
+  gem_fossil 4. Turning the numbers back into latitude and longitude was tried and put
+  French rows in the Netherlands, so nothing was converted. The repair belongs in
+  local-map's harvester.
+- Kept per project: name, type, feed, place, status, company, size, dates, description,
+  link, and that map's 1 to 5 scale. `value_usd` is still left out. `acres` and `miles`
+  are left out because `size` already states them (checked: no row has one without it).
+- Marks open at every zoom now, on the globe and the flat map. A far-out mark holds
+  only a location; opening it reads its square and shows the project at that spot.
+
+**Japan, Nabunken.** After two daily runs: 49 summaries of 4,176, next page 6. The
+server answered 429 to 22 of 24 calls in the last run, and the OAI-PMH address answers
+429 too. Nothing to change; it will fill slowly.
+
+**Resources.** Third entry added for Comoros (the national human rights commission;
+it has no website, so a search string) and San Marino (the parliament's law archive,
+page title read). 805 entries. Still at two: The Bahamas, Eritrea, Equatorial Guinea,
+São Tomé and Príncipe. The Bahamas passed an Ombudsman Act in 2024; no office site
+could be found, so it was not added.

@@ -10,7 +10,8 @@
   "intents": "Resources are grouped by INTENTION -- what you are trying to do -- rather than by lens. The lenses are a research taxonomy; intention is the reader's. Six intentions regroup entries across the twelve lenses, so 'stop a disturbance' gathers the regulator, the consultation duty and the injunction into one place instead of three.",
   "audit_2026_12_22": "Regional and national bodies had been tagged GLOBAL and appeared in every country (the Society for American Archaeology under Germany, for one). Each now lists only the countries it serves, or a group of countries defined under \"groups\". Every country now has at least its heritage office. Membership sources: ICC Assembly of States Parties; UN Treaty Collection IV-16; GANHRI accreditation chart, June 2026; ICOMOS national committees page; World Bank member list; ILO Convention 169 ratifications.",
   "round8": "Round 8 (23 December 2026) added the police, ombudsman, human rights body, Indigenous body, legal aid or UN office for the 60 countries and territories that had only one resource. Each address was looked up and its page title read; where no site could be confirmed the entry carries a search string and, if one is likely, a 'try' address.",
-  "round11": "Round 11 (24 December 2026) added a third resource for countries that had only a heritage office plus one other: mostly the police or the ministry in charge of them, and for a few an ombudsman, a law database or a UN body. Each address was looked up and its page title read; where no site could be confirmed the entry carries a search string and, if one is likely, a 'try' address."
+  "round11": "Round 11 (24 December 2026) added a third resource for countries that had only a heritage office plus one other: mostly the police or the ministry in charge of them, and for a few an ombudsman, a law database or a UN body. Each address was looked up and its page title read; where no site could be confirmed the entry carries a search string and, if one is likely, a 'try' address.",
+  "round14": "Round 14 (26 December 2026) added a third resource for Comoros (the national human rights commission; no website, so a search string) and San Marino (the parliament's law archive; page title read)."
  },
  "lenses": [
   {
@@ -7140,6 +7141,28 @@
      ],
      "intent": "help",
      "url": "https://seoul.ohchr.org/"
+    },
+    {
+     "name": "Commission Nationale des Droits de l’Homme et des Libertés (CNDHL)",
+     "note": "The national human rights commission, set up by law in 2011 and changed in 2023. It takes complaints about breaches of rights. Its office is in Moroni. No website could be found on 26 December 2026.",
+     "kind": "complaint",
+     "level": "national",
+     "serves": [
+      "COM"
+     ],
+     "intent": "help",
+     "find": "Commission Nationale des Droits de l'Homme et des Libertés Comores CNDHL Moroni"
+    },
+    {
+     "name": "Archivio Leggi, Decreti e Regolamenti (Consiglio Grande e Generale)",
+     "note": "The parliament’s free online archive of San Marino’s laws, decrees and regulations. Start here to find which law protects a burial place.",
+     "kind": "database",
+     "level": "national",
+     "serves": [
+      "SMR"
+     ],
+     "intent": "help",
+     "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti.html"
     }
    ]
   },
