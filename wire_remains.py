@@ -1499,14 +1499,17 @@ def _gdelt(query, days=30, maxrec=75):
         {"query": query, "mode": "ArtList", "format": "json",
          "maxrecords": maxrec, "timespan": "%dd" % days, "sort": "DateDesc"})
     data = None
-    for attempt in range(3):
+    # Round 11: GDELT is up but answers 429 to about half of all calls, from GitHub
+    # and elsewhere, however far apart they are. Five tries, waiting 15, 30, 45, 60 s.
+    for attempt in range(5):
         try:
             raw = _http(url, timeout=45)
             data = json.loads(raw.decode("utf-8", "replace"))
             break
         except Exception as e:
             print("    gdelt failed: %s" % str(e)[:60])
-            time.sleep(_GDELT_GAP * (attempt + 2))
+            if attempt < 4:
+                time.sleep(15 * (attempt + 1))
     if data is None:
         _NET["gdelt_fail"] += 1
         return []

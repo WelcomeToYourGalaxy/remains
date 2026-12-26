@@ -394,7 +394,7 @@ Theatre (1868 skull order, the Modoc heads of 1873); the Musée de l'Homme (Sara
 Baartman); the University of Oslo (Mons Somby and Aslak Hætta); the Tasmanian Museum
 (William Lanne and Truganini); and the five Japanese leprosy sanatoria where the 2005
 inquiry found preserved fetuses and newborns (the sixth place, the Leprosy Research
-Center in Tokyo, is named in the text but has no Wikidata location, so it has no mark).
+Center in Tokyo, got its mark on 25 December 2026; see "Round 11, item 14").
 
 Corrections made while checking: Hætta's skull went to the University of Copenhagen in
 1856, not Oslo; sources differ on whether Baartman's remains were on display until 1974
@@ -2265,3 +2265,74 @@ Left out, and why:
 - **"Tent camp"** (2): army camps in the United States.
 - With no new items today, but listed so they come in when Wikidata adds some: military
   cemetery in Israel, foundling hospital.
+
+### Round 11, item 14: the Leprosy Research Center in Tokyo gets its mark (25 December 2026)
+
+The sixth place named by the 2005 inquiry had no mark because it has no Wikidata entry with a
+location. Wikidata was searched again by its Japanese and English names: still no entry.
+
+A government source does place it. The Geospatial Information Authority of Japan (GSI,
+国土地理院) runs a place-name search (`msearch.gsi.go.jp/address-search/AddressSearch?q=...`).
+Asked for ハンセン病研究センター it returns one named place, 国立感染症研究所ハンセン病研究センター, in
+Higashimurayama (city code 13213) at 35.76858 N, 139.49984 E. Asked for the address instead
+(東京都東村山市青葉町4-2-1) it returns a point 50 m away. The address comes from the health
+ministry's outline of the Japan Institute for Health Security, which lists the site as its
+Tama campus. The center stands beside Tama Zenshoen, which already has a mark.
+
+The inquiry's chapter (the linked PDF) was read again to confirm the center is one of the six
+places. It says the center held two specimens, dissected in 1951 and 1956, with no record
+that explains why.
+
+One record added to `remains_use.json`, in the same group as the five sanatoria, so it shares
+their popup text. It has no `place` number; the new field `place_src` names GSI. It is an
+institution, not a burial place, so the mark is not blurred. 41,806 records.
+
+### Round 11, item 15: known broken or open issues (25 December 2026)
+
+**GDELT.** It is up again, but it refuses about half of all calls with 429 ("limit requests to
+one every 5 seconds"), however far apart they are. From the workspace, calls 20 seconds apart
+gave: refused, answered, refused. On GitHub the last four wire runs (24 and 25 December) got
+answers to between 4 and 6 of the 10 queries, after three tries each. The English queries put a
+few stories on the wire (7 kept in the last run). In the last run the language queries that got through (Persian, Urdu)
+returned 0 and 1 story and kept none, so GDELT has still added nothing in Persian, Urdu,
+Swahili, Amharic or Tagalog. That is thin coverage on GDELT's side, not a fault in the query:
+the same query form returns stories in English.
+Change made: `_gdelt()` now tries five times, waiting 15, 30, 45 and 60 seconds, instead of
+three times. The wire run uses about 15 of its 80 minutes, so there is room.
+
+**BBC language feeds.** Still kept nothing in the last four runs (Persian, Urdu, Swahili,
+Amharic, Arabic). Left as they are, as agreed.
+
+**DPAA and CWGC.** Checked again from the workspace: `www.dpaa.mil` 403, `www.cwgc.org` 403.
+Recorded only. No scraping added. CWGC's terms forbid it (see Round 3); DPAA's recoveries
+reach the map through news stories on the wire.
+
+**Links.** `lenses.yml` was run again (finished 26 December 00:22 UTC, 13 minutes).
+
+| | 25 Dec | 26 Dec |
+|---|---|---|
+| working | 418 | 416 |
+| forwards to a working page | 108 | 110 |
+| refuses automated visits | 67 | 68 |
+| faulty certificate | 13 | 13 |
+| no answer | 37 | 38 |
+| no address (search string only) | 83 | 81 |
+
+- Back since the last check: `www.icomos-serbia.com`, `www.nhri.no`, `dsvh.gov.vn` and
+  `www.sametinget.se` (the last two now forward).
+- No answer this time, after answering yesterday: `ombudsman.tj`, `www.aacai.com.au`,
+  `www.dgpr.bj`, `www.fhradc.org.fj`, `www.mot.gov.zm`. One miss each; not treated as gone.
+- The 68 that refuse: 62 answer 403, the rest 401, 405, 406 or 429. These are sites that turn
+  away programs, not broken links. Three of them opened from the workspace
+  (`www.icanh.gov.co`, `www.ombudsman.gov.ua`, `icomosdevenezuela.blogspot.com`).
+- The 38 with no answer: 18 timed out, 9 closed the connection, 8 gave a server error (500,
+  502, 503), 2 names did not resolve and 1 forwards in a loop (307). Four opened from the workspace with their own page title: `mvd.gov.kg`,
+  `solomons.gov.sb`, `www.palaugov.pw`, and `www.aacai.com.au` (a "one moment" check page).
+  21 have now failed five checks in a row, among them `culture.gov.ru`, `www.mcth.ir`,
+  `doa.gov.jo`, `heritage.moc.gov.sa`, `www.arts.gov.au` and `www.dcceew.gov.au`, which are
+  known to block visits from abroad or from programs. None was removed: a site that will
+  not answer GitHub is not proof that the office's address has changed.
+- The `try` addresses (63): 2 forward to a working page, 5 refuse, 9 have a faulty
+  certificate, 47 gave no answer. None was newly confirmed, so the 26 from item 5 stay as
+  `try`.
+- The full result for every address is in `lenses_status.json`.

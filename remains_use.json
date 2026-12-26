@@ -1,8 +1,8 @@
 {
   "_meta": {
     "what": "Cases where the bodies or bones of particular people were taken for science or display. Written and checked by hand, each against the sources named in it. Added to the map by repair_records.py so the daily harvest never drops them.",
-    "checked": "2026-12-22",
-    "places": "Coordinates come from each place's Wikidata entry (number given in 'place'). The mark is where the remains were held or used, not where anyone is buried."
+    "checked": "2026-12-25",
+    "places": "Coordinates come from each place's Wikidata entry (number given in 'place'). One place has no Wikidata location and uses another official source, named in 'place_src'. The mark is where the remains were held or used, not where anyone is buried."
   },
   "records": [
     {
@@ -126,6 +126,14 @@
       "kind": "remains-use", "posture": "harm", "trigger": "research",
       "country": "Japan", "region": "Kanoya, Kagoshima", "year": 1924,
       "lat": 31.3422, "lng": 130.8586, "geo": "exact", "place": "Q4661041",
+      "url": "https://www.mhlw.go.jp/topics/bukyoku/kenkou/hansen/kanren/dl/4c.pdf",
+      "source": "curated_remains_use", "impact": 4, "group": "hansen-fetuses"
+    },
+    {
+      "name": "Leprosy Research Center, Tokyo: preserved fetuses and newborns",
+      "kind": "remains-use", "posture": "harm", "trigger": "research",
+      "country": "Japan", "region": "Higashimurayama, Tokyo", "year": 1924,
+      "lat": 35.7686, "lng": 139.4998, "geo": "exact", "place_src": "Geospatial Information Authority of Japan, place-name search",
       "url": "https://www.mhlw.go.jp/topics/bukyoku/kenkou/hansen/kanren/dl/4c.pdf",
       "source": "curated_remains_use", "impact": 4, "group": "hansen-fetuses"
     }
