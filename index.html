@@ -20,7 +20,7 @@
     --accent:#8a6f3f; --accent-hi:#d8bd86; --accent-soft:rgba(138,111,63,0.30);
     --ink:#efe9dd; --muted:#a89b84; --dim:#7d7360;
     --panel:rgba(22,19,14,0.95); --popup:#1a1611;
-    --harm:#b5462f; --watch:#cdb9a6; --redress:#6f9e8c; --unlawful:#7d3350;
+    --harm:#b5462f; --watch:#cfdff0; --redress:#6f9e8c; --unlawful:#7d3350;
     --facility:#8f9bab;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -74,8 +74,9 @@
   #leftcol > .panel{pointer-events:auto;padding:11px 13px;min-height:0;display:flex;
     flex-direction:column;overflow:hidden;}
   #leftcol .pnl-body{flex:1 1 auto;min-height:0;overflow-y:auto;margin-top:8px;}
-  #legend{flex:1 1 50%;}
-  #wirePanel{flex:1 1 50%;margin-top:auto;}
+  /* The subject box keeps its half; the wire sits directly under it, open or folded. */
+  #legend{flex:0 1 calc(50% - 5px);}
+  #wirePanel{flex:1 1 50%;}
   /* a folded box keeps only its title bar; the other takes the room */
   #leftcol > .panel.collapsed{flex:0 0 auto;}
   #wireList{margin-top:8px;}
@@ -85,6 +86,19 @@
   #midcol > .panel{pointer-events:auto;padding:11px 13px;min-height:0;}
   #entryPanel{flex:0 1 auto;max-height:100%;display:none;flex-direction:column;overflow:hidden;min-height:0;}
   #entryPanel.open{display:flex;}
+  /* both left boxes folded: an opened box goes under them, not beside them */
+  body.left-folded #midcol{left:14px;}
+  .ent-tools{display:flex;align-items:center;gap:5px;flex:0 0 auto;}
+  .ent-nav{display:none;font-family:'Marcellus','Georgia',serif;font-size:10px;color:var(--accent-hi);cursor:pointer;
+    background:rgba(255,255,255,.04);border:1px solid var(--accent-soft);border-radius:6px;padding:3px 7px;white-space:nowrap;}
+  .ent-nav:hover{background:rgba(48,39,26,.98);}
+  .ent-nav[disabled]{opacity:.35;cursor:default;}
+  #entryPanel.is-unit .ent-nav{display:inline-block;}
+  .lay-here{font-family:'Marcellus','Georgia',serif;font-size:10px;color:var(--muted);line-height:1.5;margin:2px 0 8px 19px;}
+  .lay-here:empty{display:none;}
+  .lay-here b{color:var(--ink);font-weight:600;}
+  .leg-row .here{color:var(--accent-hi);}
+  #hereNote:empty{display:none;}
   #entryBody{overflow-y:auto;min-height:0;margin-top:8px;}
 
   /* rows of the key are switches */
@@ -179,7 +193,7 @@
   .pill.empty{opacity:.34;cursor:default;}
   .pill.empty:hover{border-color:rgba(255,255,255,.14);color:var(--muted);}
   .pill.p-harm.on{background:rgba(181,70,47,.24);color:#e79a86;border-color:var(--harm);}
-  .pill.p-watch.on{background:rgba(205,185,166,.22);color:#e3d5c6;border-color:var(--watch);}
+  .pill.p-watch.on{background:rgba(207,223,240,.2);color:#dbe7f5;border-color:var(--watch);}
   .pill.p-redress.on{background:rgba(111,158,140,.22);color:#a6cfc0;border-color:var(--redress);}
   .pill.p-unlawful.on{background:rgba(125,51,80,.26);color:#d093ab;border-color:var(--unlawful);}
 
@@ -234,7 +248,7 @@
   .tag{display:inline-block;font-size:8.5px;font-weight:700;text-transform:uppercase;
     letter-spacing:.075em;padding:2px 6px;border-radius:3px;margin:0 4px 5px 0;}
   .t-harm{background:rgba(181,70,47,.2);color:#e79a86;}
-  .t-watch{background:rgba(205,185,166,.2);color:#e3d5c6;}
+  .t-watch{background:rgba(207,223,240,.18);color:#dbe7f5;}
   .t-redress{background:rgba(111,158,140,.2);color:#a6cfc0;}
   .t-unlawful{background:rgba(125,51,80,.24);color:#d093ab;}
   .t-plain{background:rgba(255,255,255,.07);color:var(--muted);}
@@ -445,6 +459,8 @@
     <div class="leg-row tog" data-t="fac" data-k="layMus"><i><span class="sw" style="background:transparent;border:2px dashed #dfe3e6;border-radius:2px;"></span></i>
       <span><b>Dashed white square</b> &mdash; a museum: somewhere to ask, not a finding that it holds
       anyone</span></div>
+    <div class="leg-row tog" data-t="fac" data-k="layCon"><i><canvas id="conSw" width="22" height="15"></canvas></i>
+      <span><b>Grey triangle</b> &mdash; a building or development project, from the Live Global Project Map</span></div>
     <div class="leg-row tog" data-t="units" data-k="units"><i><span class="sw" style="background:transparent;border:2px solid #b8912f;border-radius:2px;"></span></i>
       <span><b>Gold outline</b> &mdash; a country, or a state, province or district inside it.
       Click one to open it and go down a level</span></div>
@@ -459,13 +475,15 @@
     <div class="leg-row tog" data-t="geo" data-k="coarsened"><i><canvas class="lg" data-geo="coarsened" width="22" height="15"></canvas></i>
       <span><b>Diffuse halo, no centre</b> &mdash; deliberately blurred to about
       5&nbsp;km, to keep looters and vandals away from a grave, or because the exact place is
-      not known. Size tracks scale, not certainty <span class="n"></span></span></div>
+      not known. Its size follows the number of people affected, not how sure the place is <span class="n"></span></span></div>
     </div>
     <div class="ctl-title">Layers</div>
+    <div class="ctl-note" id="hereNote" style="margin:0 2px 6px;"></div>
     <label class="chk"><input type="checkbox" id="layUnearth" checked>
       <b>Unearthings &amp; decisions</b> <span id="nUnearth" class="qn"></span>
       <span class="lay-desc">&mdash; every harvested record: permits, notices, licences,
       recoveries, grounds no longer there</span></label>
+    <div class="lay-here" id="hereUnearth"></div>
 
     <label class="chk"><input type="checkbox" id="layCem" checked>
       <b>Cemeteries &amp; burial grounds</b> <span id="nCem" class="qn">not loaded</span>
@@ -474,8 +492,8 @@
 
     <label class="chk"><input type="checkbox" id="layCrem" checked>
       <b>Crematoria</b> <span id="nCrem" class="qn">not loaded</span>
-      <span class="lay-desc">&mdash; relevant when a disposition names cremation rather
-      than reburial</span></label>
+      <span class="lay-desc">&mdash; shown because some decisions about remains name cremation
+      instead of reburial</span></label>
 
     <label class="chk"><input type="checkbox" id="layMort" checked>
       <b>Mortuaries &amp; funeral directors</b> <span id="nMort" class="qn">not loaded</span>
@@ -489,30 +507,37 @@
     <label class="chk"><input type="checkbox" id="layFind" checked>
       <b>Measured damage, density &amp; holdings</b> <span id="nFind" class="qn">not loaded</span>
       <span class="lay-desc">&mdash; published findings: how much has already been looted
-      or lost, and how many ancestors institutions still hold. Aggregates only; no site
-      locations are held or shown</span></label>
+      or lost, and how many ancestors institutions still hold. Totals for whole areas only; no
+      site locations are held or shown</span></label>
+    <div class="lay-here" id="hereFind"></div>
+
+    <label class="chk"><input type="checkbox" id="layCon" checked>
+      <b>Construction &amp; development projects</b> <span id="nCon" class="qn">not loaded</span>
+      <span class="lay-desc">&mdash; permits, environmental reviews and mapped building sites
+      from the Live Global Project Map. A mark shows work that is planned or under way. It
+      does not say that a grave is affected</span></label>
 
     <details class="disc">
     <summary>Where this data comes from &amp; what&rsquo;s not (yet) in it</summary>
     <div class="body">
 
-      <b class="h">Feeds in production</b>
+      <b class="h">Sources on the map now</b>
       <ul>
       <li><b>United States &mdash; NAGPRA notices.</b> Notices of Inventory Completion,
         Intent to Repatriate, Intended Disposition, and Transfer, from the
-        <i>Federal Register</i> API. This is the statutory venue: if remains are being
-        repatriated from a US museum or agency, it is published here.</li>
+        <i>Federal Register</i> API. The law requires these notices, so every return of remains
+        by a US museum or agency appears here.</li>
       <li><b>United States &mdash; federal reviews naming burials.</b> NEPA and NHPA
         notices whose text puts human remains in a project&rsquo;s path. Placed at
         state level only; these notices carry no coordinates.</li>
-      <li><b>Australia (NSW) &mdash; Aboriginal Heritage Impact Permits.</b> Legal
-        authorisations under s.90 of the <i>National Parks and Wildlife Act 1974</i>
-        to harm Aboriginal objects and places. Boundary polygons, quarterly refresh.
-        NSW DCCEEW, CC-BY. DCCEEW notes some permits are missing from the spatial
-        layer; the AHIP Public Register is authoritative.</li>
+      <li><b>Australia (NSW) &mdash; Aboriginal Heritage Impact Permits.</b> Permits
+        under s.90 of the <i>National Parks and Wildlife Act 1974</i> to harm Aboriginal
+        objects and places, each with the boundary of its permit area. Updated every three
+        months. From NSW DCCEEW, licence CC-BY. DCCEEW says some permits are missing from
+        this layer; its AHIP Public Register is the full list.</li>
       <li><b>California &mdash; CEQA filings.</b> State clearinghouse filings naming
-        burials or remains. California&rsquo;s AB&nbsp;52 tribal-consultation track
-        means disclosure lands here earlier than in federal notices.</li>
+        burials or remains. Under California&rsquo;s AB&nbsp;52, tribes are consulted early,
+        so burials are often disclosed here before they appear in federal notices.</li>
       <li><b>United Kingdom &mdash; planning applications.</b> Local-authority
         applications that mention a churchyard, cemetery or burial ground, via PlanIt. Most are
         for tree work, lighting or extensions, and are labelled that way. Removing remains also
@@ -552,39 +577,43 @@
       <li><b>Worldwide &mdash; government open-data portals.</b> Lists of cemeteries and burial
         grounds that councils and ministries publish. A listing says the place exists, not that
         anything is happening to it.</li>
+      <li><b>Worldwide &mdash; construction and development projects.</b> Every project on the
+        Live Global Project Map, a sister map: permits, environmental reviews and mapped
+        building sites from public sources, gathered each day. Shown as grey triangles on a
+        layer of their own. That map&rsquo;s country guides and write-ups stay on that map.</li>
       </ul>
 
-      <b class="h">Registers that exist but are not in yet</b>
-      Named so the gaps are legible rather than invisible. Each is real; what is missing
-      is a machine-readable, licence-clear route in.
+      <b class="h">Registers that exist but are not on the map yet</b>
+      Listed so that the gaps can be seen. Each register exists; what is missing is a way to
+      read it by machine under a clear licence.
       <ul>
-      <li><b>NPS National NAGPRA tables</b> &mdash; the Inventories and Unclaimed
-        Lists grids, which carry per-institution counts of individuals still held.
-        The single most valuable gap on this list.</li>
-      <li><b>Western Australia s.18 consents</b> &mdash; the WA equivalent of an AHIP.
-        Spatial reuse terms need checking first.</li>
-      <li><b>Queensland</b> Cultural Heritage Management Plans register.</li>
       <li><b>Spain</b> state Mapa de Fosas &mdash; Civil War and dictatorship mass
         graves. Not read directly; about 3,170 of these graves are here through Wikidata,
         blurred like the rest.</li>
       <li><b>Ireland</b> National Monuments excavation licences and excavations.ie.</li>
       <li><b>EAMENA</b> &mdash; disturbance and looting across the Middle East and
         North Africa. Account-gated.</li>
-      <li><b>Colombia</b> UBPD recovery of the disappeared; <b>Mexico</b> CNB
-        clandestine-grave registry.</li>
       <li><b>England &amp; Wales</b> Ministry of Justice licences to remove remains
-        (Burial Act 1857 s.25) &mdash; issued in volume, released only on request.</li>
+        (Burial Act 1857 s.25) &mdash; many are issued; they are released only on request.</li>
       <li><b>ICMP</b> &mdash; the fullest record of conflict-grave exhumations
-        anywhere; publishes reports, not data.</li>
+        anywhere; it publishes reports, not data.</li>
       </ul>
+
+      <b class="h">Left out on purpose</b>
+      Searches for the disappeared, such as Colombia&rsquo;s UBPD and Mexico&rsquo;s CNB
+      registry of clandestine graves, are not loaded onto this map.
 
     </div>
     </details>
 
-    <div class="ctl-title">Filter by data source</div>
-    <div id="fSource"></div>
-    <div class="ctl-note">Which register a record came from. Every source is described
-      under <b>Where this data comes from</b>, just above.</div>
+    <details class="disc" id="srcFold">
+    <summary>Filter by data source<span id="srcN"></span></summary>
+    <div class="body">
+      <div id="fSource"></div>
+      <div class="ctl-note">Which register a record came from. The main sources are described under <b>Where this
+        data comes from</b>, just above, and every record's own box says where it comes from.</div>
+    </div>
+    </details>
 
     <div class="ctl-title">Kind of record</div>
     <div id="fKind"></div>
@@ -594,8 +623,8 @@
 
     <div class="ctl-title">Scale &mdash; individuals affected</div>
     <div id="fScale"></div>
-    <div class="ctl-note">Scale rises only when a source <b>states</b> a number of
-      individuals. Most do not, so most records sit at their category floor.</div>
+    <div class="ctl-note">A record's scale goes up only when its source <b>states</b> a number of
+      people. Most do not, so most records stay at the lowest scale for their kind.</div>
 
     <div class="ctl-title">Recency &mdash; dated records</div>
     <div id="fWindow"></div>
@@ -618,7 +647,11 @@
       <div class="ent-kicker" id="entryKicker">Entry</div>
       <div class="pnl-head" style="cursor:default;" id="entryTitle">Opened entry</div>
     </div>
-    <button class="ent-close" onclick="closeEntry()" title="Close">&times;</button>
+    <div class="ent-tools">
+      <button class="ent-nav" id="entBack" onclick="gbStepUp()" title="Go up a level, to the larger area this one is part of">&lsaquo; Back</button>
+      <button class="ent-nav" id="entFwd" onclick="gbStepDown()" title="Go back down, to the area you just came up from">Forward &rsaquo;</button>
+      <button class="ent-close" onclick="closeEntry()" title="Close">&times;</button>
+    </div>
   </div>
   <div id="entryBody"></div>
 </div>
@@ -633,109 +666,108 @@
   </div>
   <div class="pnl-body">
     <div class="wire-intro">
-      <p>An unearthing is any moment buried people come back to the surface. Most begin by
-      accident. A trench
-      for a water main, a storm that eats a coastline, a farmer deepening a field. Some
-      are deliberate &mdash; a licensed excavation, a cemetery cleared to build. A few
-      are theft. What they share is that the people in the ground had no say.</p>
+      <p>An unearthing is any event that brings buried people back to the surface. Most happen by
+      accident: a trench dug for a water main, a storm that erodes a coastline, a farmer
+      ploughing deeper. Some are deliberate, such as a licensed excavation or a cemetery cleared
+      for building. A few are theft. In every case the people in the ground had no say.</p>
 
-      <p>The first question anyone asks is how old they are. Recent remains become a criminal matter: police, a coroner, an
-      investigation. Older remains pass a legal threshold and enter the heritage system
-      instead. Where the line sits differs by country. In United States federal law, for
-      example, it is 100 years (ARPA, 16 U.S.C. 470bb).</p>
+      <p>The first question asked is how old the remains are. Recent remains are a criminal matter,
+      handled by police and a coroner. Older remains fall under heritage law instead. The age at
+      which that changes differs by country. In United States federal law, for example, it is
+      100 years (ARPA, 16 U.S.C. 470bb).</p>
 
-      <p>Once it is a heritage matter, the law asks who has standing to speak for the
-      dead. The answer is usually determined by the state, using the state's own
-      records of who belongs where &mdash; frequently the same records produced by the
-      displacement that put the remains in the ground. A nation erased on paper has no
-      standing to claim what was taken from it, and communities that were moved,
-      renamed or never recognised routinely find themselves outside the process
-      entirely.</p>
+      <p>Once it is a heritage matter, the law asks who has the right to speak for the dead. The
+      state usually decides, using its own records of which people belong to which place. Often
+      those records were made when the people were displaced from the land where their dead are
+      buried. A nation the state no longer lists cannot claim what was taken from it, and
+      communities that were moved, renamed or never recognised are often left out of the
+      process.</p>
 
-      <p>Those with standing are then consulted. In most regimes the authority may proceed over an objection, having consulted
-      lawfully, and the file will show the process was followed. What consultation
-      reliably produces is a record &mdash; which is why a consultation that was skipped,
-      rushed or served on the wrong party is the most common ground on which a project is
-      later stopped.</p>
+      <p>The people with that right are then consulted. In most systems the authority can go ahead
+      over an objection, as long as it consulted lawfully. Consultation does leave a record, and
+      a consultation that was skipped, rushed or held with the wrong party is the most common
+      reason a project is later stopped.</p>
 
-      <p>Then a decision issues: a permit, a licence, a consent, recorded in a register.
-      This is the part most visible on this map, and the part most often misread. A
-      permit register is not a protection system. It exists to make disturbance orderly
-      &mdash; to say who may dig, under what conditions, with what reporting.</p>
+      <p>Then a decision is made: a permit, licence or consent, recorded in a register. Much of what
+      this map shows comes from such registers, and they are easy to misread. A permit register
+      does not protect graves. It records who may dig, under what conditions and with what
+      reporting.</p>
 
-      <p>Removal follows, carried out by an archaeologist working to some standard of
-      practice. Standards vary enormously between jurisdictions, and in most commercial
-      systems the developer chooses and pays the specialist who assesses the developer's
-      site. The remains then go somewhere &mdash; a university, a museum, a contractor's
-      store &mdash; and this is the step that, repeated for two centuries, built the collections now held across the world. Storage without a deadline is how
-      enormous numbers of people ended up in institutional custody without anyone ever deciding if they stay or not.</p>
+      <p>Removal follows, carried out by an archaeologist. Standards of practice vary widely between
+      jurisdictions, and in most commercial systems the developer chooses and pays the specialist
+      who assesses the developer's own site. The remains then go to a university, a museum or a
+      contractor's store. Repeated for two centuries, this step built the collections now held
+      across the world. Storage has no deadline, so very large numbers of people have stayed in
+      institutions without anyone deciding whether they should.</p>
 
-      <p>The holder then writes an inventory of what it has, then rules on affiliation
-      &mdash; whether these remains can be tied to a living people. If affiliation is
-      found, a public notice is published, opening a window for claims. If it is not, the
-      remains are declared unclaimed or culturally unidentifiable and stay on the shelf.
-      Limbo is the most common ending.</p>
+      <p>The holder then lists what it has and decides on affiliation: whether the remains can be
+      tied to a living people. If they can, a public notice is published and claims can be made
+      for a set period. If they cannot, the remains are declared unclaimed or culturally
+      unidentifiable and stay in storage. That is the most common outcome.</p>
 
       <div class="q" style="margin-top:16px;">How to use this map</div>
-      <p>Three panels surround the map. <b>This box</b>, top left, is the primer on the subject
-      and the guide to the map. <b>The wire</b>, bottom left, is the live news feed: filter it by
-      region, language, date and topic. On the right, <b>Who to go to, by country</b> lists the offices,
-      laws, courts and groups that serve the country you choose. Beneath it, <b>Layers &amp;
+      <p>Four boxes sit around the map. <b>This box</b>, top left, explains the subject and how to use
+      the map. <b>The wire</b>, below it, is the live news feed: filter it by region, language,
+      date and topic. On the right, <b>Who to go to, by country</b> lists the offices, laws,
+      courts and groups that serve the country you choose. Beneath it, <b>Layers &amp;
       filters</b> holds the key to the marks, where every row is also a switch, and the filters
       for source, kind, cause, scale, date and free-text search. The buttons along the top
-      right change the view: globe or flat map, five basemaps, place names, full screen.
-      On a phone, all four boxes sit folded at the bottom of the screen; tap a title to
-      open one.</p>
+      right change the view: globe or flat map, five basemaps, place names, outlines, full
+      screen. Click a box's title to fold it away or open it again. On a phone, all four boxes
+      sit folded at the bottom of the screen; tap a title to open one.</p>
 
       <p>Every mark is a public record about people who are buried or have been unearthed: a
       repatriation notice, a permit authorising harm to a burial ground, a mass grave that has
       been marked, an institution that holds ancestors, a ground that is no longer there.
       Click one and a box opens beside this one, saying what the record is, what it means and
-      what can be done about it.</p>
+      what can be done about it. If this box and the wire are both folded, it opens under
+      them instead.</p>
 
-      <p>Icon colour is <b>posture</b> &mdash; what is being done to the dead, from
-      authorising harm through to returning them. <b>Shape</b> is precision &mdash; how
-      exactly the location is known, from a named address down to a diffuse halo. Size
-      tracks how many people a record affects. Small squares are cemeteries, crematoria,
-      mortuaries and museums.</p>
+      <p>A mark's colour shows its <b>posture</b>: what is being done to the dead, from authorising
+      harm to returning them. Its <b>shape</b> shows how exactly the place is known, from a named
+      address to a blurred halo. Its size follows the number of people the record affects. Small
+      squares are cemeteries, crematoria, mortuaries and museums. Small grey triangles are
+      building and development projects.</p>
 
-      <p><b>Development projects reach this map two ways, and neither is complete.</b>
-      One feed catches projects that announce remains in their own text. The other
-      crosses every project footprint against the burial-ground layer and flags anything
-      within 250&nbsp;m, labelled <i>proximity flag, not a finding</i>. Both are thin for
-      the same reason: a project description rarely mentions burials even when the
-      project will disturb them. Disturbance surfaces later &mdash; in the environmental
-      statement, the salvage condition, the stop-work order &mdash; not in the title at
-      application time.</p>
+      <p><b>Building and development projects reach this map in three ways.</b>
+      The grey triangles are every project on the Live Global Project Map, shown whether or not
+      a grave is involved. Among the records, one feed picks out projects whose own text
+      mentions remains. Another compares every project's footprint with the burial-ground layer
+      and flags any within 250&nbsp;m, labelled <i>proximity flag, not a finding</i>. Both
+      record feeds are thin for the same reason: a project description rarely mentions burials,
+      even when the project will disturb them. Disturbance shows up later, in the environmental
+      statement, the salvage condition or the stop-work order.</p>
 
-      <p>On the flat map, countries are outlined in gold. Hovering lights one; clicking it
-      does two things at once &mdash; it opens that country in the box to the right of
-      this one, and it drops you a level into its states or provinces. Clicking again
-      goes deeper: state, county, municipal, as far down as that country publishes. To
-      come back up, click any empty space on the map.</p>
+      <p>Countries are outlined in gold, on the globe and on the flat map. Click one and two things
+      happen: its box opens beside this one, and the map moves in to show its states or
+      provinces. Click again to go deeper: state, county, municipality, as far down as that
+      country publishes. To come back up, press <b>Back</b> in the box or click empty space on
+      the map; <b>Forward</b> takes you down again the way you came. The <b>Outlines</b> button
+      at the top hides the gold shapes, so that a click can only open a mark.</p>
 
-      <p>Inside a country, everything is folded under a heading; click a heading to open it.
-      Resources are placed by the jurisdiction they serve, not by where their office is, so a
-      national programme sits at country level even though its building is in one city, and a
-      state regulator sits in that state alone. A court or treaty that covers a group of
-      countries appears only in those countries.</p>
+      <p>In a country's box, each list is folded under a heading; click a heading to open it. The
+      records inside the country or region are counted and listed in <b>Layers &amp; filters</b>,
+      against the layer they belong to. Resources are placed by the jurisdiction they serve, not
+      by where their office is, so a national programme sits at country level even though its
+      building is in one city, and a state regulator sits in that state alone. A court or treaty
+      that covers a group of countries appears only in those countries.</p>
 
-      <p>A record carries a number of individuals only where a source states one
-      explicitly &mdash; "at least", "a minimum of", or a figure in an inventory table.
-      Nothing is inferred from the size of a site or the length of a notice. A record
-      with no count means <b>no count was published</b>.</p>
+      <p>A record carries a number of people only where its source states one: "at least", "a
+      minimum of", or a figure in an inventory table. Nothing is inferred from the size of a site
+      or the length of a notice. A record with no count means <b>no count was published</b>.</p>
 
-      <p><b>The coverage is very uneven.</b> <span id="covText">Loading the current shares&hellip;</span>
-      The cause is structural: sources were built against registers, and registers of burial
-      disturbance exist mainly where a state built a permitting office that publishes them, or
-      where volunteers copied an official list of graves. Most of Africa, Asia and Latin America
-      is close to absent. For those, see the news wire, court filings, NGO reporting and UN
-      submissions, which do not require a state to have built a database first.</p>
+      <p><b>Coverage is very uneven.</b> <span id="covText">Loading the current shares&hellip;</span>
+      The reason is how the map was built. It reads registers, and registers of burial
+      disturbance exist mainly where a state runs a permit office that publishes them, or where
+      volunteers have copied an official list of graves. Most of Africa and Asia is nearly
+      absent, and so is most of Latin America outside Chile. For those regions, use the news
+      wire, court filings, NGO reports and UN submissions, which exist whether or not a state
+      keeps a database.</p>
 
-      <p>No percentage of world coverage is given, because no dataset holds the true
-      global count. Any figure would be invented. Sparse regions on this map are sparse in the
-      records, not necessarily in the ground &mdash; or the data is restricted, as in cases of
-      archaeological sites vulnerable to looting and vandalism.</p>
+      <p>No percentage of world coverage is given, because no one holds a true global count and any
+      figure would be invented. Where the map is sparse, few records have been published. That
+      does not mean few graves have been disturbed there. In some places the data is withheld on
+      purpose, as with archaeological sites at risk of looting and vandalism.</p>
 
       <div class="callout">In two valleys of southern Peru, twelve people searched
         satellite images for sites already found on foot. <b>On average they found 9.3%
@@ -745,20 +777,19 @@
         from above</b>, so a count made from imagery may lean toward sites that have
         already been dug into.</div>
 
-      <div class="q">Design notes &mdash; the calls made here, and how to overrule them</div>
-      <p><b>This map does not plot graves. That is the whole design.</b>
-        Anything that is itself a burial location is blurred to about 5&nbsp;km and drawn
-        as a halo with no centre. Precise burial locations are withheld by archaeologists,
-        descendant communities and states alike because publishing them invites
-        desecration &mdash; in the United States site-location data is exempt from
-        disclosure under NHPA&nbsp;s.304 and ARPA&nbsp;s.9 for exactly that reason. A
-        repatriation notice is plotted at the museum that holds the remains. A permit is
-        plotted at the office that issued it.</p>
-      <p><b>Spain is the case that tests the rule.</b>
-        Spain's Mapa de Fosas is an official, georeferenced state map of Civil War
-        mass graves, published deliberately so families can find their dead. Ley
-        20/2022 nonetheless places those sites under <i>preservaci&oacute;n
-        especial</i>. So, I've kept the blur.</p>
+      <div class="q">Design notes &mdash; the calls made here</div>
+      <p><b>This map does not mark the exact position of any grave.</b>
+        Any record that is itself a burial place is blurred to about 5&nbsp;km and drawn as a
+        halo with no centre. Archaeologists, descendant communities and states all withhold
+        exact burial locations, because publishing them invites desecration. In the United
+        States, site locations are exempt from disclosure for that reason under NHPA&nbsp;s.304
+        and ARPA&nbsp;s.9. A repatriation notice is placed at the museum that holds the remains.
+        A permit is placed at the office that issued it. Signposted cemeteries, memorials, camps
+        and institutions are public places and are shown where they stand.</p>
+      <p><b>Spain's mass graves are blurred too, although Spain publishes where they are.</b>
+        The Mapa de Fosas is the state's own map of Civil War mass graves, published so that
+        families can find their dead. Ley 20/2022 also places those sites under
+        <i>preservaci&oacute;n especial</i> (special protection), so this map keeps the blur.</p>
     </div>
   </div>
 </div>
@@ -769,7 +800,7 @@
   </div>
   <div class="pnl-body">
     <div class="wire-intro">
-      <p>This wire watches all of this in <b>39 languages</b>: 69 Google News editions, plus GDELT and BBC World Service for Persian, Urdu, Swahili and Amharic. Stories stay for 90 days.</p>
+      <p>The wire follows news of unearthings in <b>39 languages</b>: 69 Google News editions, plus GDELT and BBC World Service for Persian, Urdu, Swahili and Amharic. Stories stay for 90 days.</p>
     </div>
 
     <select id="wireRegion" aria-label="Place"><option value="">Everywhere</option></select>
@@ -810,7 +841,7 @@ var PLATE_IMG = "data:image/webp;base64,UklGRsIlBgBXRUJQVlA4WAoAAAAQAAAAPwYAmgUA
 <script>
 /* ------------------------------------------------------------------ config */
 var POSTURES=[['harm','Harm'],['watch','Watch'],['redress','Redress'],['unlawful','Unlawful']];
-var PCOLOR={harm:'#b5462f',watch:'#cdb9a6',redress:'#6f9e8c',unlawful:'#7d3350'};
+var PCOLOR={harm:'#b5462f',watch:'#cfdff0',redress:'#6f9e8c',unlawful:'#7d3350'};
 /* ------------------------------------------------------------------ glossary
    This subject runs on jargon, and a reader who does not already work in it will
    bounce off words like "disposition", "provenance" or "THPO" without knowing they
@@ -829,7 +860,7 @@ var GLOSS={
  'deaccession':'A museum formally removing something from its collection, so it can be returned, transferred or disposed of.',
  'funerary objects':'Things buried with a person, or made for their burial. Treated in law as belonging with them, not as artefacts.',
  'NAGPRA':'A 1990 US law requiring museums and agencies to inventory Native American ancestors they hold and return them to descendant nations.',
- 'THPO':'Tribal Historic Preservation Officer. The official who speaks for a tribe on heritage matters, with authority a federal agency must engage.',
+ 'THPO':'Tribal Historic Preservation Officer. The official who speaks for a tribe on heritage matters. A federal agency is required to consult this officer.',
  'SHPO':'State Historic Preservation Officer. The state-level equivalent, for sites not on tribal land.',
  'Section 106':'The step in US law where a federal project must identify historic properties it will affect and consult the people who care about them, before it proceeds.',
  'AHIP':'Aboriginal Heritage Impact Permit. A New South Wales licence that lawfully permits harm to Aboriginal heritage, including burials.',
@@ -965,21 +996,19 @@ var WTOPIC=[['opposition','Opposition'],['trade','Trade in remains'],
 /* Shown when a topic is selected. Opposition gets the longest note because it is
    the one topic with no register behind it at all. */
 var WTOPIC_DESC={
-  opposition:'A nation objects, a preservation officer files, a council blockades. '
-    +'Opposition is a speech act by a named party, and it lives in comment dockets, '
-    +'interventions, court filings and press \u2014 never in the permit record. That is '
-    +'why it is a wire topic rather than a map layer: no register collects it.',
-  trade:'The live market in human remains \u2014 auction and online listings, customs '
-    +'and INTERPOL seizures, smuggling. Press-driven rather than register-driven, so '
-    +'coverage is patchy by nature.',
-  redress:'Ancestors going home: repatriations, reburials, identifications returned to '
+  opposition:'A nation objects, a preservation officer files a complaint, a council blocks a site. '
+    +'Objections are made by named parties and appear in comment dockets, court filings and the '
+    +'press. Permit registers do not record them, so opposition is a wire topic and not a map layer.',
+  trade:'The trade in human remains: auction and online listings, customs and INTERPOL '
+    +'seizures, smuggling. This comes from news reports, not registers, so coverage is patchy.',
+  redress:'Ancestors returned: repatriations, reburials, and identified remains given back to '
     +'families.',
-  conflict:'Mass graves, the disappeared, war crimes, and the forensic teams that open '
-    +'them.',
+  conflict:'Mass graves, the disappeared, war crimes, and the forensic teams that open the '
+    +'graves.',
   development:'Construction, extraction and infrastructure meeting a burial ground.',
   desecration:'Vandalism, grave robbing and trafficking.',
-  institution:'Museums, universities and collections \u2014 who is holding whom.',
-  other:'On topic for this wire, but not falling into the categories above.'};
+  institution:'Museums, universities and collections, and whose remains they hold.',
+  other:'Stories that belong on this wire but fit none of the topics above.'};
 
 /* ------------------------------------------------------------------- state */
 var RECORDS=[], META={}, showUnearth=true;
@@ -1039,14 +1068,19 @@ var fWindow=0, inclUndated=true, query='';
 /* worldCopyJump: the world repeats east and west, and panning across the Pacific
    carries on into the next copy instead of hitting an edge. The view box (top
    right) does zooming, so Leaflet's own buttons are not added. */
-var map=L.map('map',{worldCopyJump:true,minZoom:2,maxZoom:18,zoomControl:false,
+var map=L.map('map',{worldCopyJump:false,minZoom:2,maxZoom:18,zoomControl:false,
+                     maxBounds:[[-85.06,-250],[85.06,250]],maxBoundsViscosity:1,
                      preferCanvas:true}).setView([26,10],3);
+/* One world. The flat map used to repeat east and west like tiles in a grid; now
+   it is drawn once, with space past its edges. The view can slide a little past
+   180 degrees each way so the Pacific edges can be pulled out from under the boxes. */
+var WORLD_BOUNDS=[[-85.06,-180],[85.06,180]];
 
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-  {maxZoom:18,updateWhenZooming:false,keepBuffer:2,
+  {maxZoom:18,updateWhenZooming:false,keepBuffer:2,noWrap:true,bounds:WORLD_BOUNDS,
    attribution:'Satellite: &copy; Esri, Maxar &middot; Facility layers &copy; OpenStreetMap contributors (ODbL) &middot; Data: verified public sources'}).addTo(map);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-  {maxZoom:18,opacity:0.6,maxNativeZoom:16,
+  {maxZoom:18,opacity:0.6,maxNativeZoom:16,noWrap:true,bounds:WORLD_BOUNDS,
    updateWhenZooming:false,keepBuffer:2}).addTo(window._refLabels=L.layerGroup().addTo(map));
 
 /* ------------------------------------------------- the atlas plate --------
@@ -1068,10 +1102,9 @@ try{
   _pp.style.zIndex = 250;
   _pp.style.pointerEvents = 'none';
   var _plates = [];
-  /* Three copies, side by side: the chart's east edge meets the next copy's
-     west edge in the Pacific, so the flat map runs on without a seam. */
+  /* One copy: the flat map shows the world once. */
   try{
-    [-360,0,360].forEach(function(dx){
+    [0].forEach(function(dx){
       _plates.push(L.imageOverlay(PLATE_IMG,
         [[PLATE_S, -180+dx],[PLATE_N, 180+dx]],
         {pane:'plate', interactive:false, className:'plate-img'}).addTo(map));
@@ -1189,10 +1222,26 @@ var MarkLayer=L.Layer.extend({
     this._c=L.DomUtil.create('canvas','leaflet-zoom-animated');
     this._c.style.pointerEvents='none';
     m.getPanes().overlayPane.appendChild(this._c);
-    m.on('moveend zoomend resize',this.redraw,this); this.redraw();
+    m.on('moveend zoomend resize viewreset',this.redraw,this);
+    m.on('zoomanim',this._anim,this); m.on('zoom',this._zm,this); this.redraw();
+  },
+  /* The marks are painted on one canvas, and it used to be repainted only when a
+     zoom had finished: the basemap grew or shrank under marks that stood still,
+     then the marks jumped. Now the canvas is scaled with the map while the zoom
+     runs (as Leaflet does for its own drawings) and repainted sharp at the end. */
+  _anim:function(e){ this._tf(e.center,e.zoom); },
+  _zm:function(){ this._tf(map.getCenter(),map.getZoom()); },
+  _tf:function(center,zoom){
+    if(!this._c||this._z==null||!this._cen)return;
+    try{
+      var m=map, scale=m.getZoomScale(zoom,this._z), half=m.getSize().multiplyBy(0.5),
+          off=half.multiplyBy(-scale).add(m.project(this._cen,zoom)).subtract(m._getNewPixelOrigin(center,zoom));
+      L.DomUtil.setTransform(this._c,off,scale);
+    }catch(e){}
   },
   onRemove:function(m){
-    m.off('moveend zoomend resize',this.redraw,this);
+    m.off('moveend zoomend resize viewreset',this.redraw,this);
+    m.off('zoomanim',this._anim,this); m.off('zoom',this._zm,this);
     if(this._c&&this._c.parentNode)this._c.parentNode.removeChild(this._c);
   },
   redraw:function(){
@@ -1200,6 +1249,7 @@ var MarkLayer=L.Layer.extend({
     var m=map,size=m.getSize(),tl=m.containerPointToLayerPoint([0,0]),
         dpr=window.devicePixelRatio||1;
     L.DomUtil.setPosition(this._c,tl);
+    this._cen=m.getCenter(); this._z=m.getZoom();
     this._c.width=size.x*dpr; this._c.height=size.y*dpr;
     this._c.style.width=size.x+'px'; this._c.style.height=size.y+'px';
     var ctx=this._c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -1207,8 +1257,29 @@ var MarkLayer=L.Layer.extend({
     var z=m.getZoom(), b=m.getBounds().pad(.2);
     this._hit=[];
 
-    /* facilities first: they sit UNDER the event marks, always */
     var self=this;
+    /* construction projects first of all: the quietest layer, under everything */
+    if(CON&&CON.on){
+      var cb0=b, cdeg=3*360/(256*Math.pow(2,z)), cbins={}, cn=0, useOv=conUseOverview();
+      var cS=cb0.getSouth(), cN=cb0.getNorth(), cW=cb0.getWest(), cE=cb0.getEast();
+      var clists=[];
+      if(useOv){ if(CON.ov) clists.push(CON.ov); }
+      else conVisible().forEach(function(k){ var c=CON.cells[k]; if(Array.isArray(c)) clists.push(c); });
+      for(var cl=0;cl<clists.length&&cn<60000;cl++){
+        var ca=clists[cl];
+        for(var cj=0;cj<ca.length;cj++){
+          var cr=ca[cj], cla=useOv?cr[0]:cr.lat, clo=useOv?cr[1]:cr.lng;
+          if(cla<cS||cla>cN||clo<cW||clo>cE)continue;
+          var ck=((cla/cdeg)|0)+':'+Math.floor(clo/cdeg);
+          if(cbins[ck])continue; cbins[ck]=1;
+          var cp=m.latLngToContainerPoint([cla,clo]);
+          drawCon(ctx,cp.x,cp.y,z); cn++;
+          if(!useOv) self._hit.push({x:cp.x,y:cp.y,r:6,con:cr});
+          if(cn>=60000)break;
+        }
+      }
+    }
+    /* then the facilities: they sit UNDER the event marks, always */
     Object.keys(FACILITIES).forEach(function(id){
       var f=FAC[id];
       if(!f||!f.on||!f.rows)return;
@@ -1290,7 +1361,9 @@ var MarkLayer=L.Layer.extend({
         var fr=order[oi];
         var fp=m.latLngToContainerPoint([fr[0],orderLng[oi]]);
         drawFacility(ctx,fp.x,fp.y,z,id); drawn++;
-        if(z>=10)self._hit.push({x:fp.x,y:fp.y,r:6,fac:fr,facType:id});
+        /* a square can be opened wherever it is a real, whole record: from the full
+           tiles (zoom 6 up), not from the thinned world-view file */
+        if(z>=10||!facUseOverview(f))self._hit.push({x:fp.x,y:fp.y,r:6,fac:fr,facType:id});
       }
       if(!self._drewOnce)self._drewOnce={};
       if(!self._drewOnce[id]){
@@ -1344,28 +1417,32 @@ var MarkLayer=L.Layer.extend({
     /* tell the globe when what it should show has changed */
     try{
       var sig=(showUnearth?VIS_VER+':'+shown.length:-1)+'|'+(findOn?1:0)+'|'+FINDINGS.length+'|'+Object.keys(FAC).map(function(k){
-        var f=FAC[k]; return k+(f&&f.on?1:0)+':'+((f&&f.overview&&f.overview.length)||(f&&f.rows&&f.rows.length)||0);}).join(',');
+        var f=FAC[k]; return k+(f&&f.on?1:0)+':'+((f&&f.overview&&f.overview.length)||(f&&f.rows&&f.rows.length)||0);}).join(',')
+        +'|c'+(CON&&CON.on?1:0)+':'+((CON&&CON.ov&&CON.ov.length)||0);
       if(sig!==window._globeSig){ window._globeSig=sig; window.dispatchEvent(new Event('remains:changed')); }
     }catch(e){}
   },
-  pick:function(pt){
+  /* A click near a mark counts as a click on it. Marks are a few pixels across and
+     sit on top of country and region shapes that fill the screen, so a near miss
+     used to open the country instead. PICK_SLOP widens every mark's target. */
+  pick:function(pt,slop){
     if(!this._hit)return null;
+    /* far out the marks are packed together and the wider target would swallow
+       every click on a country, so it applies from zoom 6 inward */
+    if(slop==null)slop=(map.getZoom()>=6?PICK_SLOP:1);
     var best=null,bd=1e9;
     /* iterate backwards so event marks (pushed last) win over facilities */
     for(var i=this._hit.length-1;i>=0;i--){
-      var h=this._hit[i],dx=h.x-pt.x,dy=h.y-pt.y,d=dx*dx+dy*dy;
-      if(d<=h.r*h.r&&d<bd){bd=d;best=h;}
+      var h=this._hit[i],dx=h.x-pt.x,dy=h.y-pt.y,d=dx*dx+dy*dy,rr=h.r+slop;
+      if(d<=rr*rr&&d<bd){bd=d;best=h;}
     }
     return best;
   }
 });
-/* Which whole-world shifts (0, +360, -360 ...) put a longitude inside the view.
-   The flat map repeats east and west, so a mark is drawn on every copy in view. */
 function wrapShifts(west,east){
-  var out=[], k0=Math.floor((west+180)/360), k1=Math.floor((east+180)/360);
-  for(var k=k0;k<=k1;k++) out.push(k*360);
-  return out.length?out:[0];
+  return [0];      /* one world: a mark is drawn once, at its own longitude */
 }
+var PICK_SLOP=(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)?12:6;
 var layer=new MarkLayer().addTo(map);
 
 /* A mark opens the ENTRY BOX docked under the map key, not a floating popup.
@@ -1376,6 +1453,7 @@ map.on('click',function(e){
   if(!h) return;                 /* boundary clicks are handled by the gb layer */
   if(h.finding) openFinding(h.finding);
   else if(h.rec) openRecord(h.rec);
+  else if(h.con) openCon(h.con);
   else      openEntry('facility', FACILITIES[h.facType][1].replace(/ \(.*/,''),
                       facilityHTML(h.fac,h.facType));
 });
@@ -1433,7 +1511,7 @@ function explain(r){
   } else if(s==='us_burial_reviews'||s==='ceqanet_burials'){
     w.what='A government review of a project whose papers mention burials or human remains.';
     w.means='The authority already knows people may be buried where the work is planned. No decision has been recorded here yet, which is when an objection counts most.';
-    w.act='Open the record to see whether comments are still being taken. Ask the agency for the archaeological report and for who was consulted; exact burial places may be withheld from the public, properly.';
+    w.act='Open the record to see whether comments are still being taken. Ask the agency for the archaeological report and for who was consulted; exact burial places may rightly be withheld from the public.';
     w.from=s==='ceqanet_burials'?'California’s state clearinghouse for environmental reviews.':'The US Federal Register.';
   } else if(s==='nsw_ahip'){
     w.what='The New South Wales government has given someone permission to damage, move or destroy Aboriginal objects or places within a mapped area. The register lists this permit as '+(r.status||'on file').toLowerCase()+'.';
@@ -1959,14 +2037,18 @@ function openEntry(kind,title,html){
     kind==='record'?'Opened record':kind==='facility'?'Opened place':kind==='finding'?'Published finding':'Opened country or region';
   document.getElementById('entryTitle').textContent = title||'Entry';
   document.getElementById('entryBody').innerHTML = html||'';
-  document.getElementById('entryPanel').classList.add('open');
+  var ep=document.getElementById('entryPanel');
+  ep.classList.add('open'); ep.classList.toggle('is-unit',kind==='unit');
   document.getElementById('entryBody').scrollTop=0;
+  if(typeof gbNavButtons==='function') gbNavButtons();
+  if(typeof placeEntry==='function') placeEntry();
 }
 function closeEntry(){
   if(typeof _openTok!=='undefined') _openTok++;   /* a record still being fetched must not reopen the panel */
   document.getElementById('entryPanel').classList.remove('open');
   document.getElementById('entryBody').innerHTML='';
   if(typeof gbSelect==='function') gbSelect(null);
+  if(typeof layersHere==='function') layersHere(null);
 }
 
 /* ---------------------------------------------------------------- filters */
@@ -2079,6 +2161,7 @@ function render(){
   document.getElementById('nUnearth').textContent=
     n===RECORDS.length?(n.toLocaleString()+' records')
                       :(n.toLocaleString()+' of '+RECORDS.length.toLocaleString());
+  var sn=document.getElementById('srcN'); if(sn) sn.textContent=fSource.size?' \u00b7 '+fSource.size+' chosen':'';
   document.getElementById('qn').textContent=
     n===RECORDS.length?(n+' records'):(n+' of '+RECORDS.length+' records shown');
   subtitle(n);
@@ -2092,7 +2175,7 @@ function subtitle(n){
 /* ------------------------------------------------------------- legend key */
 document.querySelectorAll('canvas.lg').forEach(function(c){
   var ctx=c.getContext('2d');
-  drawMark(ctx,11,7.5,4,'#d8bd86',c.getAttribute('data-geo'));
+  drawMark(ctx,11,7.5,4,'#cfdff0',c.getAttribute('data-geo'));
 });
 
 /* The key is a set of switches. Colour, shape and red-outline rows hide those
@@ -2112,7 +2195,7 @@ document.querySelectorAll('#key .tog').forEach(function(el){
     var on=el.getAttribute('aria-checked')!=='true';
     if(t==='fac'){ var cb=document.getElementById(k); cb.checked=on; cb.dispatchEvent(new Event('change')); return; }
     el.setAttribute('aria-checked',on);
-    if(t==='units'){ gbOn=on; if(on) gbDraw(gbFeats,false); else if(gbLayer&&map.hasLayer(gbLayer)) map.removeLayer(gbLayer); return; }
+    if(t==='units'){ setUnits(on); return; }
     if(on) HIDE[t].delete(k); else HIDE[t].add(k);
     render();
   }
@@ -2120,6 +2203,16 @@ document.querySelectorAll('#key .tog').forEach(function(el){
   el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); } });
   if(t==='fac') document.getElementById(k).addEventListener('change',function(){ el.setAttribute('aria-checked',this.checked); });
 });
+
+/* Country and region outlines on or off. Two switches drive this: the gold row in
+   the key, and the Outlines button at the top. With outlines off nothing but a
+   mark can be clicked. */
+function setUnits(on){
+  gbOn=!!on;
+  if(gbOn) gbDraw(gbFeats,false); else if(gbLayer&&map.hasLayer(gbLayer)) map.removeLayer(gbLayer);
+  var row=document.querySelector('#key .tog[data-t="units"]'); if(row) row.setAttribute('aria-checked',gbOn);
+  var b=document.getElementById('gbOutlines'); if(b) b.classList.toggle('on',gbOn);
+}
 
 /* ------------------------------------------------------------------ load */
 /* remains.json.gz is committed gzipped. GitHub Pages serves .gz files with
@@ -2304,12 +2397,15 @@ function gbDraw(fc,fit){
         try{ lyr.setStyle(gbStyle(feat)); }catch(e){} });
       lyr.on('click',function(ev){
         /* marks win: if a dot sits under the pointer, let the map handler have it */
-        try{ if(layer.pick(map.mouseEventToContainerPoint(ev.originalEvent))) return; }catch(e){}
+        /* (a click passed on from the globe has already been checked there) */
+        try{ if(!ev.fromGlobe&&layer.pick(map.mouseEventToContainerPoint(ev.originalEvent))) return; }catch(e){}
         L.DomEvent.stopPropagation(ev);
         gbUnitClick(feat);
       });
     }}).addTo(map);
-  if(fit){ try{ map.fitBounds(gbLayer.getBounds(),{padding:[40,40]}); }catch(e){} }
+  if(fit){ try{ map.fitBounds(gbLayer.getBounds(),{padding:[40,40]}); }catch(e){}
+    /* the globe, if it is the view in use, turns to the same place */
+    try{ if(window.remainsGlobeFit) window.remainsGlobeFit(gbLayer.getBounds()); }catch(e){} }
   gbHideLoad();
 }
 function gbSelect(feat){ gbSelFeat=feat||null; if(gbLayer)gbLayer.setStyle(gbStyle); }
@@ -2382,6 +2478,8 @@ function gbNextLevel(lvl){
 function gbUnitClick(feat){
   var pr=feat.properties||{};
   var nm=pr.shapeName||'Unit';
+  /* a fresh click starts a new path; Back and Forward keep theirs */
+  if(!gbNav) gbFwd=[]; gbNav=false;
 
   /* world view: a country opens its ADM1 and its country-level resources */
   if(gbLevel===null){
@@ -2557,20 +2655,36 @@ function unitHTML(feat,lvl){
   if(inside.length){
     var ks=Object.keys(byK).sort(function(a,b){return byK[b]-byK[a];});
     h+='<div class="say" style="margin-top:6px;">This map holds <b>'+inside.length.toLocaleString()+'</b> record'+(inside.length===1?'':'s')+' inside '+esc(nm)
-      +', mostly “'+esc((KIND_LABEL[ks[0]]||ks[0]).toLowerCase())+'”. Open a heading below for the records, or for who can help with what.</div>';
+      +', mostly “'+esc((KIND_LABEL[ks[0]]||ks[0]).toLowerCase())+'”. They are counted and listed in the <b>Layers &amp; filters</b> box. The headings below say who can help with what.</div>';
   } else {
     h+='<div class="say" style="margin-top:6px;">This map holds no records inside '+esc(nm)+'. That means nothing has been <b>published</b> in a form '
       +'it can read, not that nothing has happened. The headings below list who to ask.</div>';
   }
-  if(inside.length){
-    var inner='<div class="ent-empty">What each colour means is in the key, on the right.</div>';
-    POSTURES.forEach(function(p){ if(byP[p[0]]) inner+='<div class="kv"><span>'+p[1]+':</span> '+byP[p[0]].toLocaleString()+'</div>'; });
-    window._inside=inside.slice().sort(function(a,b){ return (b.date||'').localeCompare(a.date||'')||(b.impact||0)-(a.impact||0); });
-    inner+='<div id="insideList">'+insideRows(0)+'</div>';
-    h+=sec('Records here',inside.length,inner);
-  }
+  window._inside=inside.slice().sort(function(a,b){ return (b.date||'').localeCompare(a.date||'')||(b.impact||0)-(a.impact||0); });
+  layersHere({name:nm,feat:feat,inside:inside});
   h+=resourcesHTML(gbISO||'',gbISOName||nm,gbChain);
   return h;
+}
+/* What an opened country or region holds is shown in the Layers & filters box,
+   against the layer or key row it belongs to: a count on each colour, shape and
+   kind row, and the list of records under the Unearthings layer. */
+function layersHere(o){
+  var note=document.getElementById('hereNote'), hu=document.getElementById('hereUnearth'), hf=document.getElementById('hereFind');
+  if(!note||!hu) return;
+  var P={},G={},K={};
+  if(o) o.inside.forEach(function(r){ P[r.posture]=(P[r.posture]||0)+1; var g=r.geo||'admin'; G[g]=(G[g]||0)+1; K[r.kind]=(K[r.kind]||0)+1; });
+  document.querySelectorAll('#key .tog').forEach(function(el){
+    var t=el.getAttribute('data-t'), k=el.getAttribute('data-k'), n=el.querySelector('.n'); if(!n) return;
+    var h=el.querySelector('.here'); if(!h){ h=document.createElement('span'); h.className='here'; n.parentNode.insertBefore(h,n.nextSibling); }
+    h.textContent=o?' \u00b7 '+(((t==='posture'?P:t==='geo'?G:K)[k])||0).toLocaleString()+' here':'';
+  });
+  if(!o){ note.innerHTML=''; hu.innerHTML=''; if(hf) hf.innerHTML=''; return; }
+  note.innerHTML='Counts marked <b>here</b> are for <b>'+esc(o.name)+'</b>, the area open on the map.';
+  var n=o.inside.length;
+  hu.innerHTML='In '+esc(o.name)+': <b>'+n.toLocaleString()+'</b> record'+(n===1?'':'s')+'.'
+    +(n?'<details class="disc sub"><summary>List them, newest first</summary><div class="body" id="insideList">'+insideRows(0)+'</div></details>':'');
+  if(hf){ var fn=(typeof FINDINGS!=='undefined'?FINDINGS:[]).filter(function(f){ return f.lat!=null&&gbPtIn([f.lat,f.lng],o.feat); }).length;
+    hf.innerHTML='In '+esc(o.name)+': <b>'+fn+'</b> published finding'+(fn===1?'':'s')+'.'; }
 }
 function insideRows(from){
   var l=window._inside||[], to=Math.min(l.length,from+20), h='';
@@ -2589,6 +2703,7 @@ function refreshUnit(){
 
 /* --- chrome: level pills + breadcrumb ---------------------------------- */
 function gbRenderChrome(){
+  gbNavButtons();
   /* The level pills and breadcrumb were removed from the panel: the drilldown is
      driven entirely by clicking a unit to go in and empty space to come back out,
      which is how the projects map behaves and needs no chrome. These lookups are
@@ -2636,15 +2751,37 @@ if(_gbToggle) _gbToggle.addEventListener('change',function(){
    never reaches here, so this only fires on genuinely empty ground. */
 map.on('click',function(e){
   try{ if(layer.pick(e.containerPoint)) return; }catch(err){}
+  gbStepUp();
+});
+/* Back and Forward in an opened country or region box. Back goes up one level:
+   district to state, state to country, country to the world. Forward goes back
+   down the way you came. gbFwd holds the units stepped out of, nearest first. */
+var gbFwd=[], gbNav=false;
+function gbStepUp(){
   if(gbLevel===null) return;                 /* already at the world */
   if(gbChain.length>1){
-    gbChain.pop();
+    gbFwd.push(gbChain.pop());
     var up=gbChain[gbChain.length-1];
-    if(up && up.lvl==='ADM0'){ gbEnter(gbISO,gbISOName,'ADM1'); return; }
-    if(up){ gbSelect(null); gbUnitClick(up.feat); return; }
+    if(up.lvl==='ADM0'){
+      gbSelFeat=null;
+      if(up.feat) openEntry('unit',up.name,unitHTML(up.feat,'ADM0'));
+      gbEnter(gbISO,gbISOName,'ADM1'); return;
+    }
+    gbLevel=up.lvl; gbNav=true; gbUnitClick(up.feat); return;
   }
+  if(gbChain.length===1&&gbChain[0].feat) gbFwd.push(gbChain[0]);
   gbWorld(true);
-});
+}
+function gbStepDown(){
+  var n=gbFwd.pop(); if(!n||!n.feat){ gbNavButtons(); return; }
+  gbLevel=(n.lvl==='ADM0')?null:n.lvl;
+  gbNav=true; gbUnitClick(n.feat);
+}
+function gbNavButtons(){
+  var b=document.getElementById('entBack'), f=document.getElementById('entFwd');
+  if(b) b.disabled=(gbLevel===null);
+  if(f) f.disabled=!gbFwd.length;
+}
 
 /* --------------------------------------------------- measured damage layer
    Published AGGREGATE findings on how much has already been looted or destroyed,
@@ -2713,6 +2850,103 @@ function findingHTML(f){
   return h;
 }
 function openFinding(f){ openEntry('finding', f.place, findingHTML(f)); }
+
+/* ---------------------------------------------- construction projects layer
+   The projects of the sister Live Global Project Map: permits, environmental
+   reviews and mapped building sites. Far out, one small file kept in this
+   repository (construction_overview.json.gz: one real location per 0.1 degree
+   square). From zoom 7 the map reads that map's own published 5-degree tiles, so
+   every project and its details are current and nothing but locations is copied
+   here. Its country guides and write-ups stay on that map. */
+var CON={on:false,ov:null,total:0,index:null,tiles:{},cells:{}};
+var CON_BASE='https://welcometoyourgalaxy.github.io/local-map/projects/';
+var CON_SITE='https://welcometoyourgalaxy.github.io/local-map/';
+var CON_MAXOV=6;
+function conUseOverview(){ return map.getZoom()<=CON_MAXOV||!CON.index; }
+function drawCon(ctx,x,y,z){
+  var s=z<6?2.3:(z<9?3:(z<12?3.8:4.6));
+  ctx.beginPath(); ctx.moveTo(x,y-s); ctx.lineTo(x+s,y+s*0.78); ctx.lineTo(x-s,y+s*0.78); ctx.closePath();
+  ctx.fillStyle='#a3abb6'; ctx.fill();
+  ctx.lineWidth=0.8; ctx.strokeStyle='rgba(0,0,0,.6)'; ctx.stroke();
+}
+function conVisible(){
+  if(!CON.index) return [];
+  var d=CON.index.tile_span||5, b=map.getBounds(), out=[];
+  var la0=Math.floor(Math.max(-90,b.getSouth())/d)*d, la1=Math.floor(Math.min(89.99,b.getNorth())/d)*d;
+  var lo0=Math.floor(Math.max(-180,b.getWest())/d)*d, lo1=Math.floor(Math.min(179.99,b.getEast())/d)*d;
+  for(var la=la0;la<=la1;la+=d) for(var lo=lo0;lo<=lo1;lo+=d){ var k=la+'_'+lo; if(CON.tiles[k]) out.push(k); }
+  return out;
+}
+function conLabel(){
+  var lbl=document.getElementById('nCon'); if(!lbl) return;
+  if(!CON.on){ return; }
+  if(!CON.ov){ lbl.textContent='loading\u2026'; return; }
+  var t=(CON.total||0).toLocaleString()+' mapped';
+  if(map.getZoom()<=CON_MAXOV){ lbl.textContent=t+' \u00b7 zoom in for every mark to load'; return; }
+  var want=conVisible(), have=want.filter(function(k){ return Array.isArray(CON.cells[k]); }).length;
+  lbl.textContent=t+' \u00b7 '+have+'/'+want.length+' squares in view loaded';
+}
+function conEnsure(){
+  if(!CON.on) return;
+  if(!CON.ov&&!CON._ovp){
+    CON._ovp=fetch('construction_overview.json.gz',{cache:'no-cache'}).then(parseGz)
+      .then(function(j){ CON.ov=(j&&j.points)||[]; CON.total=(j&&j.count)||0; CON.generated=j&&j.generated; })
+      .catch(function(){ CON.ov=[]; })
+      .then(function(){ conLabel(); layer.redraw(); });
+  }
+  if(map.getZoom()<=CON_MAXOV){ conLabel(); return; }
+  if(!CON.index){
+    if(!CON._ixp) CON._ixp=fetch(CON_BASE+'index.json',{cache:'no-cache'})
+      .then(function(r){ if(!r.ok)throw 0; return r.json(); })
+      .then(function(j){ (j.tiles||[]).forEach(function(t){ CON.tiles[t.lat+'_'+t.lng]=t; }); CON.index=j; if(j.total) CON.total=j.total; })
+      .catch(function(){ CON._ixp=null; })
+      .then(function(){ if(CON.index) conEnsure(); });
+    return;
+  }
+  var cen=map.getCenter(), d=CON.index.tile_span||5;
+  var want=conVisible().filter(function(k){ return CON.cells[k]===undefined; })
+    .sort(function(a,b){ function q(k){ var p=k.split('_'); return Math.pow(+p[0]+d/2-cen.lat,2)+Math.pow(+p[1]+d/2-cen.lng,2); } return q(a)-q(b); });
+  want.forEach(function(k){ CON.cells[k]='loading'; });
+  conLabel();
+  var i=0, active=0;
+  (function next(){
+    while(active<3&&i<want.length){ (function(k){ active++;
+      fetch(CON_BASE+'tiles/'+CON.tiles[k].file+'?v='+(CON.tiles[k].bytes||''))
+        .then(function(r){ if(!r.ok)throw 0; return r.json(); })
+        .then(function(rows){ CON.cells[k]=Array.isArray(rows)?rows:[]; })
+        .catch(function(){ delete CON.cells[k]; })     /* tried again on the next move */
+        .then(function(){ active--; conLabel();
+          if(!CON._pt) CON._pt=setTimeout(function(){ CON._pt=null; layer.redraw(); },400);
+          next(); });
+    })(want[i++]); }
+  })();
+}
+function conHTML(p){
+  var ix=CON.index||{}, type=(ix.types||[])[p.t]||p.type||'Project', feed=(ix.sources||[])[p.s]||p.source||'';
+  var h='<div class="pk">'+esc(clipped(p.name||type))+'</div><span class="tag t-plain">Construction or development project</span>';
+  h+='<div class="q">What this is</div><div class="say">'+esc(type)+(p.status?'. Status on the source: '+esc(p.status):'')+'.'+(p.desc?' '+esc(p.desc):'')+'</div>';
+  var c=countryOf({lat:p.lat,lng:p.lng}), where=[p.state,p.country||c].filter(function(x,i,a){ return x&&a.indexOf(x)===i; }).join(', ');
+  if(where) h+='<div class="kv"><span>Where:</span> '+esc(where)+'</div>';
+  if(p.company) h+='<div class="kv"><span>Who is behind it:</span> '+esc(p.company)+'</div>';
+  if(p.size) h+='<div class="kv"><span>Size:</span> '+esc(p.size)+'</div>';
+  if(p.date) h+='<div class="kv"><span>Date on the record:</span> '+esc(p.date)+'</div>';
+  if(p.deadline) h+='<div class="kv"><span>Deadline:</span> <b>'+esc(p.deadline)+'</b></div>';
+  h+='<div class="q">Why it is on this map</div><div class="say">Digging for building work can reach graves, marked or unmarked. '
+    +'This mark shows where work is planned, permitted or under way, so that you can compare it with the burial grounds and records around it. '
+    +'It does not say that any grave is affected.</div>';
+  h+='<div class="q">What you can do</div><div class="say">Look at the cemetery squares and the records near this mark. If a burial ground is close, ask the authority that approves the work '
+    +'whether the ground was taken into account, and whether an archaeologist will watch the digging. '
+    +'The Live Global Project Map has a guide for each country on how to question or object to a project.</div>';
+  h+='<div class="q">Where the mark is</div><div class="say">'+(p.precise===false?'The source gives the place only roughly, so the mark may sit at the centre of a town or district and not on the site.'
+    :'At the location the source gives for the project.')+'</div>';
+  h+='<div class="q">Where this comes from</div><div class="say">The Live Global Project Map, a sister map that gathers permits, environmental reviews and mapped building sites from public sources each day.'
+    +(feed?' Its feed for this record: '+esc(feed)+'.':'')+' The details above are read from that map when a mark is opened.</div>';
+  if(p.url) h+='<a class="plink" href="'+esc(p.url)+'" target="_blank" rel="noopener">Open the original &rarr;</a> &nbsp; ';
+  h+='<a class="plink" href="'+CON_SITE+'" target="_blank" rel="noopener">Open the Live Global Project Map &rarr;</a>';
+  return h;
+}
+function openCon(p){ gloReset(); openEntry('facility','Construction project',conHTML(p)); }
+map.on('moveend',conEnsure);
 
 /* ------------------------------------------------------- facility loading */
 /* --------------------------------------------------- facility layers -------
@@ -3020,7 +3254,7 @@ function renderWire(){
       : '';
     el.innerHTML='<div class="ctl-note">Nothing on the wire'
       +(who?' for <b>'+who+'</b>':' for this selection')+' right now. '
-      +'That is a gap in <b>reporting</b>, not necessarily in events.</div>';
+      +'That means no story was found, not that nothing happened.</div>';
     return;
   }
   el.innerHTML=items.slice(0,60).map(function(w){
@@ -3271,6 +3505,12 @@ facCheckbox('mus','layMus','nMus');
 document.getElementById('layFind').addEventListener('change',function(){
   findOn=this.checked; layer.redraw();
 });
+document.getElementById('layCon').addEventListener('change',function(){
+  CON.on=this.checked;
+  if(CON.on) conEnsure(); else document.getElementById('nCon').textContent=CON.total?CON.total.toLocaleString()+' mapped \u00b7 hidden':'hidden';
+  layer.redraw();
+});
+(function(){ var c=document.getElementById('conSw'); if(c) drawCon(c.getContext('2d'),9,8,10); })();
 /* PHONES. Below 860px the left column used to be hidden, so the primer and the
    wire never showed on a phone. Now all four boxes sit folded in one stack at the
    bottom of the screen and open one at a time, so the map stays in view. */
@@ -3291,9 +3531,22 @@ function ensureWire(){ if(wireLoaded)return; wireLoaded=true; loadWire(); }
       var open=!el.classList.contains('collapsed');
       if(open&&id==='wirePanel') ensureWire();
       if(open&&PHONE) ids.forEach(function(o){ if(o!==id) document.getElementById(o).classList.add('collapsed'); });
+      placeEntry();
     });
   });
 })();
+/* When the subject box and the wire are both folded, the left column is two title
+   bars with empty room beneath. An opened record, place or country box then goes
+   into that room, under the two bars. Open either box again and it moves back to
+   its place beside them. */
+function placeEntry(){
+  if(PHONE) return;
+  var lg=document.getElementById('legend'), wp=document.getElementById('wirePanel'), mc=document.getElementById('midcol');
+  var both=lg.classList.contains('collapsed')&&wp.classList.contains('collapsed');
+  document.body.classList.toggle('left-folded',both);
+  mc.style.top=both?(Math.round(wp.getBoundingClientRect().bottom)+9)+'px':'';
+}
+window.addEventListener('resize',function(){ placeEntry(); });
 load(); loadLenses(); loadFindings(); loadGuides(); gbWorld(false);
 /* The wire is about 1 MB. On a computer it is on screen, so it loads once the
    records are in; on a phone it loads when its box is opened. */
@@ -3316,7 +3569,7 @@ if(!PHONE&&!document.getElementById('wirePanel').classList.contains('collapsed')
    window resize covers the map being laid out again later, which is exactly what
    happens inside an iframe on the live site. */
 function kickLayers(){
-  ['layCem','layCrem','layMort','layMus','layFind'].forEach(function(id){
+  ['layCem','layCrem','layMort','layMus','layFind','layCon'].forEach(function(id){
     var el=document.getElementById(id);
     if(el&&el.checked) el.dispatchEvent(new Event('change'));
   });
@@ -3353,8 +3606,8 @@ window.addEventListener('resize', function(){
     ["night","Bioluminescent","Earth at night","NASA's picture of the planet's lights after dark, in navy and ice, with a glow along every shore."],
     ["hell","Hell","oxblood, basalt","The same Earth drawn in oxblood sea, black land and red rivers."],
     ["outlines","Standard","plain outlines","Plain country shapes on dark water, with roads, rivers and buildings close in."]];
-  var BM_KEY="remains-globe-basemap";
-  var BASEMAP="atlas";
+  var BM_KEY="remains-globe-basemap-2";   // new key: Hell became the opening basemap on 25 December 2026
+  var BASEMAP="hell";
   try{ var kept=localStorage.getItem(BM_KEY); if(kept&&BASEMAPS.some(function(b){return b[0]===kept;})) BASEMAP=kept; }catch(e){}
 
   var ctl=document.createElement("div"); ctl.id="globeBox";
@@ -3369,6 +3622,7 @@ window.addEventListener('resize', function(){
     '<div class="gb-grp gb-zoom"><button type="button" id="gbZoomIn" title="Zoom in">+</button><button type="button" id="gbZoomOut" title="Zoom out">&minus;</button></div>'+
     '<div class="gb-sep"></div>'+
     '<div class="gb-grp"><button type="button" id="gbNames" class="on" title="Show or hide place names">Names</button>'+
+    '<button type="button" id="gbOutlines" class="on" title="Show or hide the gold country and region outlines. With them off, a click can only open a mark.">Outlines</button>'+
     '<button type="button" id="gbFull" title="Fill the screen">Full screen</button></div>'+
     '<button type="button" id="gbWorld" title="Zoom back out until the whole planet is in view">Back to world view</button>';
   document.body.appendChild(ctl);
@@ -3781,7 +4035,7 @@ window.addEventListener('resize', function(){
   function ensureFlatGL(){
     var m=flatMap(); if(flatGL||!m||!L.maplibreGL) return;
     if(!m.getPane("glBase")){ m.createPane("glBase"); m.getPane("glBase").style.zIndex=205; m.getPane("glBase").style.pointerEvents="none"; }
-    flatGL=L.maplibreGL({style:baseStyle("mercator"),pane:"glBase",interactive:false,renderWorldCopies:true,fadeDuration:0,minZoom:-2,
+    flatGL=L.maplibreGL({style:baseStyle("mercator"),pane:"glBase",interactive:false,renderWorldCopies:false,fadeDuration:0,minZoom:-2,
       transformConstrain:freeConstrain,pixelRatio:Math.min(window.devicePixelRatio||1,1.5)}).addTo(m);
     var gm=flatGL.getMaplibreMap();
     gm.on("load",function(){ FLAT_BY=addBasemaps(gm,false,"flat"); showBasemap(gm,FLAT_BY,BASEMAP,false); });
@@ -3827,6 +4081,10 @@ window.addEventListener('resize', function(){
       var rows=(f.spec&&f.spec.mode==="tiled")?(f.overview||[]):(f.rows||[]);
       var c=(FACILITIES[id]&&FACILITIES[id][3])||"#8f9bab";
       for(var i=0;i<rows.length;i++) feats.push({type:"Feature",properties:{c:c,hollow:id==="mus"},geometry:{type:"Point",coordinates:[rows[i][1],rows[i][0]]}}); }); }catch(e){}
+    // Construction projects: the world-view file, in the same grey as the flat map.
+    var cons=[];
+    try{ if(typeof CON!=="undefined"&&CON.on&&CON.ov) for(var j=0;j<CON.ov.length;j++) cons.push({type:"Feature",properties:{c:"#a3abb6",hollow:false},geometry:{type:"Point",coordinates:[CON.ov[j][1],CON.ov[j][0]]}}); }catch(e){}
+    feats=cons.concat(feats);
     src.setData({type:"FeatureCollection",features:feats});
   }
   window.addEventListener("remains:changed",function(){ feedPoints(); feedFacilities(); });
@@ -3902,32 +4160,54 @@ window.addEventListener('resize', function(){
     return top.properties.n;
   }
   function showTip(e,html){ tip.innerHTML=html; tip.style.display="block"; tip.style.left=(e.point.x+14)+"px"; tip.style.top=(e.point.y+10)+"px"; }
+  // A click or hover near a marker counts as on it: markers are a few pixels
+  // across and lie on top of country shapes that fill the screen.
+  var NEAR=(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)?12:7;
+  function ptsNear(point){
+    // Far out the markers are packed together, and a wider target would swallow
+    // every click on a country: there, only a marker itself counts.
+    var near=globe.getZoom()>=5?NEAR:0;
+    var fs=globe.queryRenderedFeatures([[point.x-near,point.y-near],[point.x+near,point.y+near]],{layers:["pt-glow","pt-core"]});
+    if(fs.length<2) return fs;
+    var d=function(f){ try{ var q=globe.project(f.geometry.coordinates); return (q.x-point.x)*(q.x-point.x)+(q.y-point.y)*(q.y-point.y); }catch(e){ return 1e9; } };
+    return fs.map(function(f){ return [d(f),f]; }).sort(function(a,b){ return a[0]-b[0]; }).map(function(x){ return x[1]; });
+  }
   globe.on("mousemove",function(e){
-    var pts=globe.queryRenderedFeatures(e.point,{layers:["pt-glow","pt-core"]});
+    var pts=ptsNear(e.point);
     if(pts.length){ setHover(null); globe.getCanvas().style.cursor="pointer";
       var names=[]; for(var i=0;i<pts.length&&names.length<4;i++){ var n=pts[i].properties.n; if(n&&names.indexOf(n)<0) names.push(n); }
-      showTip(e,"<b>"+names.map(esc).join("<br>")+(pts.length>names.length?"<br>&hellip; "+pts.length+" records here":"")+"</b><span>Click to open on the flat map</span>"); return; }
+      showTip(e,"<b>"+names.map(esc).join("<br>")+(pts.length>names.length?"<br>&hellip; "+pts.length+" records here":"")+"</b><span>Click to open</span>"); return; }
     var f=topMirror(e.point);
     if(f){ setHover(f.properties.g==="area"?f.properties.fid:null); globe.getCanvas().style.cursor="pointer";
-      showTip(e,(nameAt(e.point,f)?"<b>"+esc(nameAt(e.point,f))+"</b>":"")+"<span>Click to open on the flat map</span>"); return; }
+      showTip(e,(nameAt(e.point,f)?"<b>"+esc(nameAt(e.point,f))+"</b>":"")+"<span>Click to open</span>"); return; }
     setHover(null); globe.getCanvas().style.cursor=""; tip.style.display="none";
   });
   globe.on("mouseout",function(){ setHover(null); tip.style.display="none"; });
   var dragged=false; globe.on("dragstart",function(){ dragged=true; }); globe.on("dragend",function(){ setTimeout(function(){ dragged=false; },50); });
   globe.on("click",function(e){
     if(dragged) return;
-    var pts=globe.queryRenderedFeatures(e.point,{layers:["pt-glow","pt-core"]});
+    // Everything opens where you are: the globe stays the globe. The flat map
+    // underneath is told about the click, and the globe copies what it draws.
+    var pts=ptsNear(e.point);
     if(pts.length){ var o=PTS[pts[0].properties.k]; if(!o) return;
-      toFlat([o.la,o.lo],Math.max(6,Math.round(globe.getZoom()+1)),function(){
-        try{ if(o.rec) openRecord(o.rec); else if(o.finding) openFinding(o.finding); }catch(e){} }); return; }
-    var f=topMirror(e.point); if(!f) return;
+      try{ if(o.rec) openRecord(o.rec); else if(o.finding) openFinding(o.finding); }catch(err){} return; }
+    var f=topMirror(e.point);
+    if(!f){ try{ if(typeof gbStepUp==="function") gbStepUp(); }catch(err){} return; }   // empty space: up a level, as on the flat map
     var l=MIRROR_LAYERS[f.properties.fid]; if(!l) return;
     var ll=(l instanceof L.Marker)?l.getLatLng():L.latLng(e.lngLat.lat,e.lngLat.lng);
-    toFlat([ll.lat,ll.lng],Math.max(3,Math.round(globe.getZoom()+1)),function(){
-      try{ var m=flatMap(), cp=m.latLngToContainerPoint(ll);
-        l.fire("click",{latlng:ll,layerPoint:m.latLngToLayerPoint(ll),containerPoint:cp,originalEvent:new MouseEvent("click",{clientX:cp.x,clientY:cp.y})}); }
-      catch(err){ console.warn("[globe] open on flat map:",err.message||err); } });
+    try{ var m=flatMap(), cp=m.latLngToContainerPoint(ll);
+      l.fire("click",{fromGlobe:true,latlng:ll,layerPoint:m.latLngToLayerPoint(ll),containerPoint:cp,originalEvent:new MouseEvent("click",{clientX:cp.x,clientY:cp.y})}); }
+    catch(err){ console.warn("[globe] open:",err.message||err); }
   });
+  // When the flat map fits a country or region, the globe turns to it too.
+  window.remainsGlobeFit=function(b){
+    if(VIEW!=="globe"||!b||!b.isValid||!b.isValid()) return;
+    var w=b.getWest(), e=b.getEast(), s=Math.max(-84,b.getSouth()), n=Math.min(84,b.getNorth());
+    try{
+      if(e-w>=300){ globe.easeTo({center:[globe.getCenter().lng,20],zoom:OPENING_ZOOM,pitch:0,bearing:0,duration:900}); return; }
+      globe.fitBounds([[w,s],[e,n]],{padding:36,duration:900,maxZoom:9,pitch:0,bearing:0});
+    }catch(err){ try{ globe.easeTo({center:[(w+e)/2,(s+n)/2],duration:900}); }catch(e2){} }
+  };
 
   /* ---------- the two views ---------- */
   var bGlobe=document.getElementById("gbViewGlobe"), bFlat=document.getElementById("gbViewFlat");
@@ -3956,7 +4236,8 @@ window.addEventListener('resize', function(){
   document.getElementById("gbZoomIn").addEventListener("click",function(){ var m=flatMap(); if(VIEW==="globe") globe.zoomIn(); else if(m) m.zoomIn(); });
   document.getElementById("gbZoomOut").addEventListener("click",function(){ var m=flatMap(); if(VIEW==="globe") globe.zoomOut(); else if(m) m.zoomOut(); });
   document.getElementById("gbWorld").addEventListener("click",function(){
-    if(VIEW==="globe"){ fitPadding(); globe.easeTo({center:[globe.getCenter().lng,20],zoom:OPENING_ZOOM,pitch:0,bearing:0,roll:0,duration:900}); return; }
+    if(VIEW==="globe"){ try{ if(typeof gbLevel!=="undefined"&&gbLevel!==null) gbWorld(false); }catch(e){}
+      fitPadding(); globe.easeTo({center:[globe.getCenter().lng,20],zoom:OPENING_ZOOM,pitch:0,bearing:0,roll:0,duration:900}); return; }
     var m=flatMap(); if(!m) return;
     try{ m.closePopup(); gbWorld(false); m.setView([26,10],3); }catch(e){}
   });
@@ -3971,6 +4252,7 @@ window.addEventListener('resize', function(){
     var m=flatMap(); if(m&&window._refLabels){ if(NAMES){ if(!m.hasLayer(window._refLabels)) window._refLabels.addTo(m); } else m.removeLayer(window._refLabels); }
   }
   document.getElementById("gbNames").addEventListener("click",function(){ NAMES=!NAMES; this.classList.toggle("on",NAMES); applyNames(); });
+  document.getElementById("gbOutlines").addEventListener("click",function(){ try{ setUnits(!gbOn); }catch(e){} });
   var _sb=showBasemap; showBasemap=function(m,by,kind,isGlobe){ _sb(m,by,kind,isGlobe); if(!NAMES) applyNames(); };
 
   /* ---------- full screen ---------- */

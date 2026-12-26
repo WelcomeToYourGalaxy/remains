@@ -463,3 +463,11 @@ if __name__ == "__main__":
         split_records.main(FILE)
     except Exception as e:
         print("split_records failed:", e)
+    # Then the world-view file for the map's construction layer, made from the
+    # sibling Live Global Project Map's harvest (see build_construction.py). If
+    # that map cannot be read, yesterday's file stays.
+    try:
+        import build_construction
+        build_construction.main()
+    except Exception as e:
+        print("build_construction failed:", e)
