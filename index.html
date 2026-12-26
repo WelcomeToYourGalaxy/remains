@@ -2351,29 +2351,77 @@ function gbStyle(feat){
   return st;
 }
 
-/* --- antimeridian: a far-eastern unit (Chukotka, Fiji, NZ) can be a
-   MultiPolygon with pieces on BOTH sides of 180 without any single ring
-   spanning it, so a per-ring test never fires and the unit renders as a
-   globe-spanning streak that also swallows clicks. Shift the minority side
-   (by point count) across, keeping it contiguous. Same fix as the projects
-   map, and gbNormLng is its click-side companion. ---------------------- */
+/* --- the 180 degree line: the flat map shows one world, from 180 west to 180
+   east. A unit that crosses the line (Chukotka, Fiji, the Aleutians) is cut
+   along it, and each part is drawn on its own side, where the basemap and the
+   marks are. Nothing is drawn past the map's edge. ----------------------- */
 function gbUnwrapAntimeridian(fc){
   if(!fc||!fc.features)return fc;
-  function scan(c,st){ if(!c||!c.length)return;
-    if(typeof c[0]==='number'){var x=c[0];if(x<st.lo)st.lo=x;if(x>st.hi)st.hi=x;
-      if(x<0)st.nn++;else st.np++;return;}
-    for(var i=0;i<c.length;i++)scan(c[i],st); }
-  function apply(c,shiftNeg){ if(!c||!c.length)return;
-    if(typeof c[0]==='number'){ if(shiftNeg){if(c[0]<0)c[0]+=360;}
-      else{if(c[0]>0)c[0]-=360;} return; }
-    for(var i=0;i<c.length;i++)apply(c[i],shiftNeg); }
+  /* cut a closed ring by the line x=X, keeping the side where keep(x) is true */
+  function clip(ring,X,right){
+    var out=[];
+    for(var i=0;i<ring.length;i++){
+      var a=ring[i], b=ring[(i+1)%ring.length];
+      var ain=right?a[0]>=X:a[0]<=X, bin=right?b[0]>=X:b[0]<=X;
+      if(ain) out.push(a);
+      if(ain!==bin&&b[0]!==a[0]){ var t=(X-a[0])/(b[0]-a[0]); out.push([X,a[1]+t*(b[1]-a[1])]); }
+    }
+    if(out.length<3) return null;
+    out.push(out[0].slice()); return out;
+  }
+  function shift(ring,d){ return ring.map(function(p){ return [p[0]+d,p[1]]; }); }
+  /* one polygon (outer ring and holes) -> list of polygons, all inside +-180 */
+  function poly(rings){
+    if(!rings||!rings.length) return [];
+    var polar=false;
+    var cont=rings.map(function(r,ri){ var o=[], off=0;
+      for(var i=0;i<r.length;i++){ if(i&&!(Math.abs(r[i][0])===180&&Math.abs(r[i-1][0])===180)){ var d=r[i][0]-r[i-1][0]; if(d>180)off-=360; else if(d<-180)off+=360; }
+        o.push([r[i][0]+off,r[i][1]]); }
+      if(!ri&&off!==0) polar=true;      /* a ring that goes all the way round a pole (Antarctica) */
+      return o; });
+    if(polar) return [rings];
+    var lo=Infinity, hi=-Infinity;
+    cont[0].forEach(function(p){ if(p[0]<lo)lo=p[0]; if(p[0]>hi)hi=p[0]; });
+    if(lo>=-180&&hi<=180) return [rings];
+    if(lo>=180) return [cont.map(function(r){ return shift(r,-360); })];
+    if(hi<=-180) return [cont.map(function(r){ return shift(r,360); })];
+    var X=hi>180?180:-180, res=[];
+    [false,true].forEach(function(right){
+      var part=cont.map(function(r){ var open=r.slice(0,r.length-1); return clip(open,X,right); }).filter(Boolean);
+      if(!part.length||!clip(cont[0].slice(0,cont[0].length-1),X,right)) return;
+      var beyond=(X===180&&right)||(X===-180&&!right);
+      res.push(beyond?part.map(function(r){ return shift(r,X===180?-360:360); }):part);
+    });
+    return res;
+  }
   fc.features.forEach(function(f){
-    if(!f.geometry||!f.geometry.coordinates)return;
-    var st={lo:Infinity,hi:-Infinity,nn:0,np:0};
-    scan(f.geometry.coordinates,st);
-    if(st.hi>170&&st.lo<-170) apply(f.geometry.coordinates,st.np>=st.nn);
+    var g=f.geometry; if(!g||!g.coordinates)return;
+    var polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:null;
+    if(!polys)return;
+    var out=[], changed=false;
+    polys.forEach(function(pl){ var r=poly(pl); if(r.length!==1||r[0]!==pl)changed=true; out=out.concat(r); });
+    if(changed){ f.geometry={type:'MultiPolygon',coordinates:out}; }
   });
   return fc;
+}
+/* Where to turn the view for a set of units. A set that sits on both sides of
+   the 180 degree line (Russia, Fiji) would otherwise ask for the whole world.
+   Returns [flat, globe]: the flat map gets the larger side only; the globe has
+   no edge, so it gets the whole set, counted across the line. */
+function gbFitBoth(fc){
+  var S=90,N=-90,W=180,E=-180, pos=[181,-181,0], neg=[181,-181,0];
+  (fc.features||[]).forEach(function(f){ (function w(c){ if(!c||!c.length)return;
+    if(typeof c[0]==='number'){ var x=c[0], y=c[1]; if(y<S)S=y; if(y>N)N=y; if(x<W)W=x; if(x>E)E=x;
+      var q=x<0?neg:pos; if(x<q[0])q[0]=x; if(x>q[1])q[1]=x; q[2]++; return; }
+    for(var i=0;i<c.length;i++)w(c[i]); })(f.geometry&&f.geometry.coordinates); });
+  if(N<S) return null;
+  var whole=L.latLngBounds([S,W],[N,E]);
+  /* both sides in use, with open water between them wider than the units: across the line */
+  if(pos[2]&&neg[2]&&E-W>300&&(pos[0]-neg[1])>((pos[1]-pos[0])+(neg[1]-neg[0]))){
+    var more=pos[2]>=neg[2]?pos:neg;
+    return [L.latLngBounds([S,more[0]],[N,more[1]]), L.latLngBounds([S,pos[0]],[N,neg[1]+360])];
+  }
+  return [whole,whole];
 }
 function gbBbox(g){var b=[Infinity,Infinity,-Infinity,-Infinity];
   (function w(c){ if(!c||!c.length)return;
@@ -2430,9 +2478,10 @@ function gbDraw(fc,fit){
         gbUnitClick(feat);
       });
     }}).addTo(map);
-  if(fit){ try{ map.fitBounds(gbLayer.getBounds(),{padding:[40,40]}); }catch(e){}
+  if(fit){ var fb=gbFitBoth(fc)||[gbLayer.getBounds(),gbLayer.getBounds()];
+    try{ map.fitBounds(fb[0],{padding:[40,40]}); }catch(e){}
     /* the globe, if it is the view in use, turns to the same place */
-    try{ if(window.remainsGlobeFit) window.remainsGlobeFit(gbLayer.getBounds()); }catch(e){} }
+    try{ if(window.remainsGlobeFit) window.remainsGlobeFit(fb[1]); }catch(e){} }
   gbHideLoad();
 }
 function gbSelect(feat){ gbSelFeat=feat||null; if(gbLayer)gbLayer.setStyle(gbStyle); }
@@ -3107,8 +3156,13 @@ function facLoadOverview(id){
   var f=FAC[id], ov=f&&f.spec&&f.spec.overview;
   if(!ov||f.overview||f._ovPromise)return f&&f._ovPromise;
   var base=ov.file.replace(/\.json\.gz$/,'');
-  f._ovPromise=facFetch(base,ov.count||'')
-    .then(function(rows){ f.overview=Array.isArray(rows)?rows:null; })
+  f._ovPromise=facFetch(base,(ov.count||'')+(ov.enc||''))
+    .then(function(rows){
+      /* packed form: whole numbers (degrees x scale), each the difference from the one before */
+      if(rows&&Array.isArray(rows.delta)){ var d=rows.delta, k=rows.scale||1000, out=new Array(d.length>>1), a=0, b=0;
+        for(var i=0;i+1<d.length;i+=2){ a+=d[i]; b+=d[i+1]; out[i>>1]=[a/k,b/k]; }
+        rows=out; }
+      f.overview=Array.isArray(rows)?rows:null; })
     .catch(function(){ f.overview=null; faclog(id+' overview FAILED -- using tiles'); })
     .then(function(){ facEnsureTiles(id); layer.redraw(); });
   return f._ovPromise;
