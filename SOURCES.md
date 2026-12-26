@@ -2649,3 +2649,13 @@ Looked up, nothing confirmed:
   and Arts (SOMASCA). Name left as it is until an official page says so.
 - NSW Part 6A: `legislation.nsw.gov.au` is the right site (the search index holds the
   Act there) but the exact page was not opened.
+
+## Round 18 (26 December 2026)
+
+**Boundary lines** are pale blue-white (`#bcd0e6`), not gold (user's choice).
+
+**180 degree line.** One islet ring of Fiji in world-atlas goes from -180 to 180 at the same
+latitude. `gbUnwrapAntimeridian` skipped that step, so the ring was joined the long way round
+the world. The skip now applies only above 80 degrees latitude. The globe gets each country
+uncut (`feature.whole`). Antarctica is closed along the pole and its coast is drawn as a line
+(`feature.coast`), which removes the circles round the pole.

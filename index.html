@@ -461,8 +461,8 @@
       anyone</span></div>
     <div class="leg-row tog" data-t="fac" data-k="layCon"><i><canvas id="conSw" width="22" height="15"></canvas></i>
       <span><b>Grey triangle</b> &mdash; a building or development project, from the Live Global Project Map</span></div>
-    <div class="leg-row tog" data-t="units" data-k="units"><i><span class="sw" style="background:transparent;border:2px solid #b8912f;border-radius:2px;"></span></i>
-      <span><b>Gold outline</b> &mdash; a country, or a state, province or district inside it.
+    <div class="leg-row tog" data-t="units" data-k="units"><i><span class="sw" style="background:transparent;border:2px solid #bcd0e6;border-radius:2px;"></span></i>
+      <span><b>Pale blue outline</b> &mdash; a country, or a state, province or district inside it.
       Click one to open it and go down a level</span></div>
 
     <div class="leg-sec">Shape &mdash; how precise the placement is</div>
@@ -738,12 +738,12 @@
       even when the project will disturb them. Disturbance shows up later, in the environmental
       statement, the salvage condition or the stop-work order.</p>
 
-      <p>Countries are outlined in gold, on the globe and on the flat map. Click one and two things
+      <p>Countries are outlined in pale blue, on the globe and on the flat map. Click one and two things
       happen: its box opens beside this one, and the map moves in to show its states or
       provinces. Click again to go deeper: state, county, municipality, as far down as that
       country publishes. To come back up, press <b>Back</b> in the box or click empty space on
       the map; <b>Forward</b> takes you down again the way you came. The <b>Outlines</b> button
-      at the top hides the gold shapes, so that a click can only open a mark.</p>
+      at the top hides the outlines, so that a click can only open a mark.</p>
 
       <p>In a country's box, each list is folded under a heading; click a heading to open it. The
       records inside the country or region are counted and listed in <b>Layers &amp; filters</b>,
@@ -2205,7 +2205,7 @@ document.querySelectorAll('canvas.lg').forEach(function(c){
 
 /* The key is a set of switches. Colour, shape and red-outline rows hide those
    records; square rows drive the same layers as the boxes under Layers, and the two
-   stay in step; the gold row turns the country outlines on and off. */
+   stay in step; the outline row turns the country outlines on and off. */
 function keyCounts(){
   var P=tally('posture'),G=tally(null,function(r){return r.geo||'admin';}),K=tally('kind');
   document.querySelectorAll('#key .tog').forEach(function(el){
@@ -2229,7 +2229,7 @@ document.querySelectorAll('#key .tog').forEach(function(el){
   if(t==='fac') document.getElementById(k).addEventListener('change',function(){ el.setAttribute('aria-checked',this.checked); });
 });
 
-/* Country and region outlines on or off. Two switches drive this: the gold row in
+/* Country and region outlines on or off. Two switches drive this: the outline row in
    the key, and the Outlines button at the top. With outlines off nothing but a
    mark can be clicked. */
 function setUnits(on){
@@ -2273,7 +2273,7 @@ function showStatus(title,body){
    level pills disable themselves when a fetch comes back 404 rather than
    pretending the level exists.
 
-   Gold styling matches the projects map exactly, so the two atlases read as one
+   Lines are pale blue-white (user's choice, 26 December 2026; they were gold), so the two atlases differ here
    family. The layer sits in its own pane at zIndex 350 -- above the atlas plate
    (250), below the marks (400) -- so a unit outline never covers a dot.
 
@@ -2331,15 +2331,15 @@ function gbShowLoad(t){var el=document.getElementById('gbLoad');
   el.textContent=t; el.style.display=t?'block':'none';}
 function gbHideLoad(){gbShowLoad('');}
 
-/* --- gold, exactly as the projects map draws it ------------------------- */
+/* --- pale blue-white boundaries ------------------------------------------ */
 function gbStyle(feat){
   var lit = (gbLevel!==null);
-  var st = lit?{color:'#b8912f',weight:2.6,opacity:1,fillColor:'#d8b24a',fillOpacity:0.34}
-              :{color:'rgba(184,145,47,0.55)',weight:2.2,opacity:1,
-                fillColor:'rgba(216,178,74,0.05)',fillOpacity:0.06};
+  var st = lit?{color:'#bcd0e6',weight:2.2,opacity:1,fillColor:'#a9c0da',fillOpacity:0.16}
+              :{color:'rgba(188,208,230,0.5)',weight:1.8,opacity:1,
+                fillColor:'rgba(169,192,218,0.05)',fillOpacity:0.06};
   if(gbHovFeat && feat===gbHovFeat){
-    /* hover lights the unit gold without claiming it is selected */
-    st.color='#d8b24a'; st.weight=Math.max(st.weight,3.0); st.opacity=1;
+    /* hover brightens the unit without claiming it is selected */
+    st.color='#dfe9f5'; st.weight=Math.max(st.weight,3.0); st.opacity=1;
     st.fillOpacity=Math.max(st.fillOpacity,0.20);
   }
   if(gbSelFeat && feat===gbSelFeat){
@@ -2368,19 +2368,38 @@ function gbUnwrapAntimeridian(fc){
     out.push(out[0].slice()); return out;
   }
   function shift(ring,d){ return ring.map(function(p){ return [p[0]+d,p[1]]; }); }
+  var coast=[], isPolar=false, whole=[];   /* the same shapes uncut, for the globe, which has no edge */
   /* one polygon (outer ring and holes) -> list of polygons, all inside +-180 */
   function poly(rings){
     if(!rings||!rings.length) return [];
-    var polar=false;
+    var polar=false, crossed=false;
     var cont=rings.map(function(r,ri){ var o=[], off=0;
-      for(var i=0;i<r.length;i++){ if(i&&!(Math.abs(r[i][0])===180&&Math.abs(r[i-1][0])===180)){ var d=r[i][0]-r[i-1][0]; if(d>180)off-=360; else if(d<-180)off+=360; }
+      for(var i=0;i<r.length;i++){ if(i&&!(Math.abs(r[i][0])===180&&Math.abs(r[i-1][0])===180&&Math.abs(r[i][1])>80)){ var d=r[i][0]-r[i-1][0]; if(d>180){off-=360;crossed=true;} else if(d<-180){off+=360;crossed=true;} }
         o.push([r[i][0]+off,r[i][1]]); }
       if(!ri&&off!==0) polar=true;      /* a ring that goes all the way round a pole (Antarctica) */
       return o; });
-    if(polar) return [rings];
+    if(polar||cont.some(function(c){ return c.length&&Math.abs(c[c.length-1][0]-c[0][0])>300; })){
+      /* Antarctica: open the coast at the 180 degree line and close it along the pole.
+         The coast alone is kept as a line, so nothing is drawn round the pole. */
+      var made=[];
+      rings.forEach(function(q){
+        if(q.every(function(p){ return Math.abs(p[1])>89; })) return;
+        var n=q.length-1, at=-1;
+        for(var i=1;i<=n;i++) if(Math.abs(q[i][0]-q[i-1][0])>180) at=i;
+        if(at<0){ made.push(q); coast.push(q); return; }
+        var o=[]; for(var k=0;k<n;k++) o.push(q[(at+k)%n]);
+        var A=o[0][0]<0?-180:180, lat=(o[0][1]+o[n-1][1])/2, pole=lat<0?-90:90;
+        o=[[A,lat]].concat(o,[[-A,lat]]);
+        coast.push(o); made.push(o.concat([[-A,pole],[A,pole],[A,lat]]));
+      });
+      isPolar=true; whole.push(made); return [made];
+    }
+    cont.forEach(function(q){ coast.push(q); });
+    if(!crossed&&cont[0].every(function(p){ return p[0]>=-180&&p[0]<=180; })){ whole.push(rings); return [rings]; }
+    whole.push(cont);
     var lo=Infinity, hi=-Infinity;
     cont[0].forEach(function(p){ if(p[0]<lo)lo=p[0]; if(p[0]>hi)hi=p[0]; });
-    if(lo>=-180&&hi<=180) return [rings];
+    if(lo>=-180&&hi<=180) return [cont];   /* touches the line on both sides (an islet of Fiji): no longer joined the long way round */
     if(lo>=180) return [cont.map(function(r){ return shift(r,-360); })];
     if(hi<=-180) return [cont.map(function(r){ return shift(r,360); })];
     var X=hi>180?180:-180, res=[];
@@ -2396,9 +2415,10 @@ function gbUnwrapAntimeridian(fc){
     var g=f.geometry; if(!g||!g.coordinates)return;
     var polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:null;
     if(!polys)return;
-    var out=[], changed=false;
+    var out=[], changed=false; whole=[]; coast=[]; isPolar=false;
     polys.forEach(function(pl){ var r=poly(pl); if(r.length!==1||r[0]!==pl)changed=true; out=out.concat(r); });
-    if(changed){ f.geometry={type:'MultiPolygon',coordinates:out}; }
+    if(changed){ f.geometry={type:'MultiPolygon',coordinates:out}; f.whole={type:'MultiPolygon',coordinates:whole}; }
+    if(isPolar) f.coast={type:'MultiLineString',coordinates:coast};
   });
   return fc;
 }
@@ -2501,8 +2521,13 @@ function gbWorld(fit){
         f.properties.iso3=NUM2A3[id]||NAME2A3[(f.properties||{}).name]||'';
         f.properties.shapeName=f.properties.name||f.properties.shapeName||'';
       });
-      try{ window.__gmoCountries=JSON.parse(JSON.stringify(fc)); }catch(e){}
       fc=gbUnwrapAntimeridian(fc);
+      /* the basemaps get each country uncut, so no line is drawn along or across 180 degrees */
+      window.__gmoCountries={type:'FeatureCollection',features:[]};
+      fc.features.forEach(function(f){
+        window.__gmoCountries.features.push({type:'Feature',id:f.id,geometry:f.whole||f.geometry,
+          properties:f.coast?Object.assign({fillOnly:1},f.properties):f.properties});
+        if(f.coast) window.__gmoCountries.features.push({type:'Feature',id:f.id,properties:f.properties,geometry:f.coast}); });
       gbCache[k]=fc; gbDraw(fc,!!fit); fillCountryPicker();
     })
     .catch(function(err){ gbShowLoad('Countries failed to load'); 
@@ -3743,7 +3768,7 @@ window.addEventListener('resize', function(){
     '<div class="gb-grp gb-zoom"><button type="button" id="gbZoomIn" title="Zoom in">+</button><button type="button" id="gbZoomOut" title="Zoom out">&minus;</button></div>'+
     '<div class="gb-sep"></div>'+
     '<div class="gb-grp"><button type="button" id="gbNames" class="on" title="Show or hide place names">Names</button>'+
-    '<button type="button" id="gbOutlines" class="on" title="Show or hide the gold country and region outlines. With them off, a click can only open a mark.">Outlines</button>'+
+    '<button type="button" id="gbOutlines" class="on" title="Show or hide the country and region outlines. With them off, a click can only open a mark.">Outlines</button>'+
     '<button type="button" id="gbFull" title="Fill the screen">Full screen</button></div>'+
     '<button type="button" id="gbWorld" title="Zoom back out until the whole planet is in view">Back to world view</button>';
   document.body.appendChild(ctl);
@@ -3928,7 +3953,7 @@ window.addEventListener('resize', function(){
   function outlineLayers(){ var fade=function(a){ return fadeZ(3.5,6,a); }, road=function(w){ return ["interpolate",["exponential",1.4],["zoom"],5,w*.3,10,w,16,w*6]; };
     return [
       {id:"outline-ocean",type:"fill",source:"world-sheet",paint:{"fill-color":"#141C1F","fill-antialias":false}},
-      {id:"outline-land",type:"fill",source:"countries",paint:{"fill-color":"#202825"}},
+      {id:"outline-land",type:"fill",source:"countries",filter:["==",["geometry-type"],"Polygon"],paint:{"fill-color":"#202825"}},
       {id:"outline-relief",type:"hillshade",source:"outline-dem",minzoom:3.5,paint:{"hillshade-exaggeration":.45,"hillshade-shadow-color":"#050504","hillshade-highlight-color":"#4A4A40","hillshade-accent-color":"#15150F"}},
       {id:"outline-water",type:"fill",source:"osm","source-layer":"water",minzoom:3.5,paint:{"fill-color":"#0B1017","fill-opacity":1}},
       {id:"outline-green",type:"fill",source:"osm","source-layer":"landcover",minzoom:5,filter:kind(["wood","forest","grass","wetland","farmland"]),
@@ -3941,7 +3966,7 @@ window.addEventListener('resize', function(){
       {id:"outline-road",type:"line",source:"osm","source-layer":"transportation",minzoom:7,filter:kind(["secondary","tertiary"]),paint:{"line-color":"#44484A","line-width":road(.6)}},
       {id:"outline-road-major",type:"line",source:"osm","source-layer":"transportation",minzoom:4,filter:kind(["motorway","trunk","primary"]),paint:{"line-color":"#5E6264","line-width":road(.8),"line-opacity":fade(1)}},
       {id:"outline-buildings",type:"fill-extrusion",source:"osm","source-layer":"building",minzoom:13,paint:{"fill-extrusion-color":"#34383A","fill-extrusion-height":["coalesce",["get","render_height"],6],"fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":["interpolate",["linear"],["zoom"],13,0,14,.9]}},
-      {id:"outline-line",type:"line",source:"countries",paint:{"line-color":"rgba(214,211,200,.17)","line-width":["interpolate",["linear"],["zoom"],3,.6,4,.9]}} ]; }
+      {id:"outline-line",type:"line",source:"countries",filter:["!",["has","fillOnly"]],paint:{"line-color":"rgba(214,211,200,.17)","line-width":["interpolate",["linear"],["zoom"],3,.6,4,.9]}} ]; }
   function hellLayers(){ var road=function(w){ return ["interpolate",["exponential",1.4],["zoom"],4,w*.25,10,w,16,w*6]; };
     return [
       {id:"hell-sheet",type:"fill",source:"world-sheet",paint:{"fill-color":HELL.sheet,"fill-antialias":false}},
@@ -3960,7 +3985,7 @@ window.addEventListener('resize', function(){
       {id:"hell-road",type:"line",source:"osm","source-layer":"transportation",minzoom:7,filter:kind(["secondary","tertiary"]),paint:{"line-color":HELL.road[1],"line-width":road(.6)}},
       {id:"hell-road-major",type:"line",source:"osm","source-layer":"transportation",minzoom:4,filter:kind(["motorway","trunk","primary"]),paint:{"line-color":HELL.road[2],"line-width":road(.8),"line-opacity":fadeZ(4,6,1)}},
       {id:"hell-buildings",type:"fill-extrusion",source:"osm","source-layer":"building",minzoom:13,paint:{"fill-extrusion-color":HELL.building,"fill-extrusion-height":["coalesce",["get","render_height"],6],"fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":["interpolate",["linear"],["zoom"],13,0,14,.9]}},
-      {id:"hell-border",type:"line",source:"countries",paint:{"line-color":HELL.border,"line-width":["interpolate",["linear"],["zoom"],2,.5,5,.9]}} ]; }
+      {id:"hell-border",type:"line",source:"countries",filter:["!",["has","fillOnly"]],paint:{"line-color":HELL.border,"line-width":["interpolate",["linear"],["zoom"],2,.5,5,.9]}} ]; }
   function hellNameLayers(){ var nm=["coalesce",["get","name_en"],["get","name:latin"],["get","name"]];
     var cls=function(list){ return ["match",["get","class"],list,true,false]; };
     var zs=function(){ return ["interpolate",["linear"],["zoom"]].concat(Array.prototype.slice.call(arguments)); };
@@ -3986,7 +4011,7 @@ window.addEventListener('resize', function(){
       {id:"night-road-minor",type:"line",source:"osm","source-layer":"transportation",minzoom:11,filter:kind(["minor","service","street","street_limited"]),paint:{"line-color":NIGHT.road[0],"line-width":road(.4),"line-opacity":fadeZ(11,13,1)}},
       {id:"night-road",type:"line",source:"osm","source-layer":"transportation",minzoom:9,filter:kind(["secondary","tertiary"]),paint:{"line-color":NIGHT.road[1],"line-width":road(.5),"line-opacity":fadeZ(9,11,1)}},
       {id:"night-road-major",type:"line",source:"osm","source-layer":"transportation",minzoom:7,filter:kind(["motorway","trunk","primary"]),layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":NIGHT.road[2],"line-width":road(.6),"line-opacity":fadeZ(7,9,1)}},
-      {id:"night-border",type:"line",source:"countries",paint:{"line-color":NIGHT.border,"line-width":["interpolate",["linear"],["zoom"],2,.4,6,.8]}} ]; }
+      {id:"night-border",type:"line",source:"countries",filter:["!",["has","fillOnly"]],paint:{"line-color":NIGHT.border,"line-width":["interpolate",["linear"],["zoom"],2,.4,6,.8]}} ]; }
 
   /* ---------- the painted plate, cut into map squares ---------- */
   // As the Culprits atlas does it (platePiece): each square of the map is cut
@@ -4119,7 +4144,7 @@ window.addEventListener('resize', function(){
       layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":["get","c"],"line-opacity":["get","o"],"line-width":["get","w"]}});
     globe.addLayer({id:"mirror-dash",type:"line",source:"mirror",filter:["all",["!=",["get","g"],"point"],["get","stroke"],["get","dash"]],
       paint:{"line-color":["get","c"],"line-opacity":["get","o"],"line-width":["get","w"],"line-dasharray":[2,1.6]}});
-    globe.addLayer({id:"mirror-hover",type:"line",source:"mirror",filter:["==",["get","g"],"area"],
+    globe.addLayer({id:"mirror-hover",type:"line",source:"mirror",filter:["all",["==",["get","g"],"area"],["get","stroke"]],
       paint:{"line-color":"rgba(223,231,245,0.75)","line-width":1.6,"line-opacity":["case",["boolean",["feature-state","hover"],false],1,0]}});
     globe.addLayer({id:"mirror-pt",type:"circle",source:"mirror",filter:["==",["get","g"],"point"],
       paint:{"circle-radius":["get","r"],"circle-color":["get","fc"],"circle-opacity":["get","fo"],
@@ -4272,7 +4297,7 @@ window.addEventListener('resize', function(){
       if(l instanceof L.Marker){ var ll=l.getLatLng(); geom={type:"Point",coordinates:[ll.lng,ll.lat]}; g="point"; }
       else {
         var key=l._latlngs||l._latlng, c=geomCache[id];
-        if(c&&c.key===key) geom=c.geom; else { try{ geom=l.toGeoJSON().geometry; }catch(e){ geom=null; } geomCache[id]={key:key,geom:geom}; }
+        if(l.feature&&l.feature.whole) geom=l.feature.whole; else if(c&&c.key===key) geom=c.geom; else { try{ geom=l.toGeoJSON().geometry; }catch(e){ geom=null; } geomCache[id]={key:key,geom:geom}; }
         if(!geom) return;
         g=(l instanceof L.CircleMarker)?"point":(l instanceof L.Polygon)?"area":"line";
       }
@@ -4284,6 +4309,7 @@ window.addEventListener('resize', function(){
       if(l instanceof L.Marker){ var ic=iconColours(l); props.fc=ic.fc; props.c=ic.c; props.r=ic.r; props.w=2; props.fo=1; props.o=1; props.fill=true; props.stroke=true;
         props.n=String((l.options.title)||(l.getTooltip&&l.getTooltip()&&l.getTooltip().getContent&&typeof l.getTooltip().getContent()==="string"?l.getTooltip().getContent():"")||""); }
       MIRROR_LAYERS.push(l);
+      if(l.feature&&l.feature.coast){ feats.push({type:"Feature",properties:Object.assign({},props,{g:"line",fill:false}),geometry:l.feature.coast}); props.stroke=false; }
       feats.push({type:"Feature",properties:props,geometry:geom});
     });
     src.setData({type:"FeatureCollection",features:feats});
