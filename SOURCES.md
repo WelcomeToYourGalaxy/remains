@@ -2589,3 +2589,63 @@ named like the search word, or its first layer. Test on two search words: 336 it
 32 of the first 34 layers answered with features in degrees. Not run end to end here (the
 privacy guard refuses commands that run the harvester); the next daily harvest is the
 first full run. Check its log line "arcgis hub: N permit items discovered".
+
+## Round 17 (26 December 2026)
+
+**The 42 entries with only `try` addresses.** One web search per office, then a page
+read where the search gave a page on the office's own site or a government page about
+it. Ten entries changed; 32 (40 `try` addresses) are still unconfirmed.
+
+Given an address:
+- Royal Grenada Police Force: `rgpf.gd/index.php/about-us` read (the force's "About us").
+  The home page had loaded with no title in the browser pass.
+- Namibian Police Force: `nampol.gov.na` and its `about-us1` page read. The `www.`
+  form gave a certificate fault in the browser pass, so the address is the bare one.
+- Kenya, National Police Service: `nationalpolice.go.ke` read ("Welcome To National
+  Police Service").
+- Somali Police Force: `police.gov.so/?p=6500` read (title "Police", the force's own
+  description). The home page answered 503 in the browser pass.
+- Saudi Arabia, Ministry of Interior: a page of `www.moi.gov.sa` read.
+- Barbados Police Service: the force's own address is still unconfirmed. The link is
+  the government's page `gov.bb/Departments/police-department`, which describes the
+  Barbados Police Service.
+- Tajikistan, Ministry of Culture: `vfarhang.tj` still fails. The link is the ministry's
+  page on the government portal, `egov.tj/site/farhang-tjk` (title "Ministry of Culture
+  of the Republic of Tajikistan").
+- St Vincent and the Grenadines National Trust: `svgnationaltrust.org` still has a
+  certificate fault. The link is the tourism ministry's page about the Trust.
+- France, Atlas des patrimoines: the Ministry of Culture's own page "Atlas des
+  patrimoines" gives the address `http://atlas.patrimoines.culture.fr`. The site itself
+  showed "Service en maintenance" on 25 December; the entry says so.
+
+Seychelles. `seychellescultureinstitute.org` was the National Institute's site (its
+"About" page is in a stored copy) and now forwards to `seychellesculturalencounters.com`,
+which names a Department of Culture, Arts and National Heritage. The Official Gazette
+supplement of 1 June 2026 carries the Seychelles Culture, Heritage and the Arts Act 2026
+(Act 7 of 2026, assent 26 May 2026). Section 69 repeals the 2021 Act that set up the
+Institute; sections 70 to 72 move its functions, staff and property to the ministry;
+section 43 sets up the Seychelles Heritage Agency; section 45 requires its written
+approval before an archaeological dig; section 47 requires a finder to stop work and tell
+the Agency and the National Monuments Board. The Act has no commencement clause. The
+entry now names the Seychelles Heritage Agency and links to the Act. No website for the
+Agency was found. The sections were read through a page summariser, not line by line:
+worth one direct read of the PDF.
+
+Looked up, nothing confirmed:
+- No working site found: Afghanistan MoIC, Bolivia (ministry reorganised in late 2025),
+  Gabon ANPN, Laos (heritage and public security), Libya (antiquities and the human
+  rights council), Mali (DNPC and CNDH), Palestine MOTA, Papua New Guinea museum,
+  Timor-Leste (culture and PNTL), Central African Republic CPS, New Caledonia Sénat
+  coutumier, Saint Lucia police, Belize police, Eswatini police, Seychelles police,
+  Mozambique PRM, Niger police, Bosnia MPI, Mexico CNB.
+- Named by others but not opened: Belarus `mvd.gov.by`, Egypt `moi.gov.eg`, Cuba
+  `minint.gob.cu`, Algeria `algeriepolice.dz` (Wikipedia now cites `dgsn.dz`), Iran
+  `police.ir`. News or reference pages give these addresses; no page on them was read.
+- St Vincent police: the government site carries the force's notices; no page for the
+  force itself was found. The Gambia police: `ons.gov.gm/gambiapoliceforce` describes
+  the force but gives no contact, so it was not used.
+- Somali Academy of Science and Arts: an email of January 2026 gives `www.somasa.gov.so`,
+  not yet opened. Two news pages of 2026 call it the Somali Academy of Science, Culture
+  and Arts (SOMASCA). Name left as it is until an official page says so.
+- NSW Part 6A: `legislation.nsw.gov.au` is the right site (the search index holds the
+  Act there) but the exact page was not opened.
