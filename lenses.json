@@ -6746,17 +6746,15 @@
     },
     {
      "name": "Ghana Police Service",
-     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "url": "https://police.gov.gh/",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
      "kind": "police",
      "level": "national",
      "serves": [
       "GHA"
      ],
      "intent": "find",
-     "find": "Ghana Police Service",
-     "try": [
-      "https://police.gov.gh/"
-     ]
+     "find": "Ghana Police Service"
     },
     {
      "name": "The Gambia Police Force",

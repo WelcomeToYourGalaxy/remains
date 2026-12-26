@@ -2483,3 +2483,48 @@ larger side, the globe to the whole unit.
 before; `facLoadOverview` adds them back up. Cemeteries 1.20 MB to 0.53, museums 0.31
 to 0.15, mortuaries 0.13 to 0.06. These files are used only from far out, and on the
 globe.
+
+## Round 15 (26 December 2026)
+
+**Construction rows with grid coordinates: placed.** The user allowed a change to
+local-map for this. 5,390 of the 5,391 rows are now on both maps (400,075 of 400,076).
+Each was converted with the coordinate system its own file or service names, and kept
+only if it landed inside a box drawn round its place:
+- Ireland, "Planning Application Points" (1,347): the file says EPSG:3857.
+- Ireland, three Roscommon County Council files (2,914): the files say EPSG:2157.
+- Montreal, "Programmes particuliers d'urbanisme" (26): the file says EPSG:32188.
+- Angers, address file (800): x, y are Lambert-93; the same rows carry long, lat and
+  the two agree to 7 decimals.
+- Eure-et-Loir, rpls (5): its own `epsg` column says 2154.
+- Seattle, residential permits (272): columns named LATITUDE and LONGITUDE hold
+  state-plane feet (layer system EPSG:2926), within 2 m of the feature's geometry.
+- Morgantown WV, demolition permits (22): layer system 102100 (Web Mercator).
+- Global Energy Monitor, four Russian fields: latitude and longitude were swapped.
+One row is still off (Montreal, "Environment and natural environments"): its file
+could not be read from the workspace, so its system is not confirmed. The next
+federation harvest reads the file itself and will place it or leave it out.
+
+In local-map: `harvest_projects.py` has "grid-fix" notes (helpers `_crs_name`,
+`_to_degrees`, `_ll_grid`; a last gate in `_finish`); `fix_grid_coords.py` is the
+one-off repair of saved rows; projects.yml and projects_federations.yml install
+pyproj (optional). The earlier failed attempt guessed one system per feed; this one
+reads the system per file.
+
+**local-map's `projects/tiles/` folder is not read by its page.** Round 14 said the
+page reads that old folder close in. That was wrong. The live page asks only for
+`projects.json.gz` (checked by logging its requests, far out and close in). The
+folder is a leftover; nothing was changed.
+
+**Seen in local-map, not changed.**
+- ArcGIS Hub's search address (`opendata.arcgis.com/api/v3/datasets`) answers 410
+  "no longer supported". The `arcgis_hub` feed finds nothing new; its 47,949 rows are
+  kept from earlier runs.
+- Six workflows retry a rejected push with `git reset --soft FETCH_HEAD`, which
+  commits the job's older copy of every other file and so undoes whatever was pushed
+  while the job ran. Do not push to local-map while a harvest is running.
+- `harvest_projects.py` carries a personal email in its `UA` line.
+
+**Resources.** Ghana Police Service has its address (police.gov.gh; title read by the
+link check). The other `try` addresses, the 23 silent links and the Office for the
+Arts page "Museum Grants repatriations" were not opened: the user said yes, but
+their Chrome was not connected.
