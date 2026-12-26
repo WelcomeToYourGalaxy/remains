@@ -1,0 +1,59 @@
+name: Refresh construction layer
+# Keeps the map's construction layer equal to the sibling Live Global Project
+# Map. That map (WelcomeToYourGalaxy/local-map) rewrites one file,
+# projects.json.gz, after each of its harvests. This job reads that one file
+# every three hours. If it has changed, build_construction.py rewrites
+# construction_overview.json.gz and the construction/ folder, and the job
+# commits them. If it has not changed, the job ends in a few seconds.
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: construction-layer
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Rebuild from the sibling map's harvest file
+        run: python -u build_construction.py
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain -- construction construction_overview.json.gz)" ]; then
+            echo "No change -- nothing to commit."
+            exit 0
+          fi
+          KEEP="$(mktemp -d)"
+          cp -r construction "$KEEP/construction"
+          cp construction_overview.json.gz "$KEEP/"
+          BR="$(git rev-parse --abbrev-ref HEAD)"
+          for i in 1 2 3 4 5; do
+            git fetch origin "$BR" || true
+            git reset --hard "origin/$BR"
+            rm -rf construction
+            cp -r "$KEEP/construction" construction
+            cp "$KEEP/construction_overview.json.gz" construction_overview.json.gz
+            git add -A -- construction construction_overview.json.gz
+            if git diff --staged --quiet; then
+              echo "identical to remote -- nothing to push"; exit 0
+            fi
+            git commit -q -m "chore(construction): follow the project map's harvest $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push origin HEAD:"$BR"; then echo "pushed"; exit 0; fi
+            echo "push race, retry $i"; sleep $((i * 5))
+          done
+          echo "::error::could not push after 5 tries"; exit 1

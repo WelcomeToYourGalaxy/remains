@@ -580,7 +580,9 @@
       <li><b>Worldwide &mdash; construction and development projects.</b> Every project on the
         Live Global Project Map, a sister map: permits, environmental reviews and mapped
         building sites from public sources, gathered each day. Shown as grey triangles on a
-        layer of their own. That map&rsquo;s country guides and write-ups stay on that map.</li>
+        layer of their own, and copied from that map every few hours. About 5,400 of its 400,000
+        projects are left off: their feeds give a location in a map grid, not in latitude and
+        longitude, so they cannot be placed. That map&rsquo;s country guides and write-ups stay on that map.</li>
       </ul>
 
       <b class="h">Registers that exist but are not on the map yet</b>
@@ -1069,8 +1071,22 @@ var fWindow=0, inclUndated=true, query='';
 /* worldCopyJump: the world repeats east and west, and panning across the Pacific
    carries on into the next copy instead of hitting an edge. The view box (top
    right) does zooming, so Leaflet's own buttons are not added. */
+/* Room past every edge. Leaflet stops the view at 85 degrees north and south,
+   the last row of map tiles. Raising that limit lets the view slide on past the
+   top and bottom into the star field, as it already could east and west. Marks
+   and shapes are still drawn no further than the last row of the map. */
+var MAP_EDGE=85.0511287798, SKY_EDGE=88.5;
+L.Projection.SphericalMercator.MAX_LATITUDE=SKY_EDGE;
+(function(){ var f=L.Map.prototype.latLngToLayerPoint, raw=false;
+  L.Map.prototype.latLngToLayerPoint=function(ll){ ll=L.latLng(ll);
+    if(!raw&&ll&&(ll.lat>MAP_EDGE||ll.lat<-MAP_EDGE)) ll=L.latLng(Math.max(-MAP_EDGE,Math.min(MAP_EDGE,ll.lat)),ll.lng);
+    return f.call(this,ll); };
+  /* dragging measures how far the view may go with the same function: there the
+     sky's edge counts, not the map's */
+  var ds=L.Map.Drag.prototype._onDragStart;
+  L.Map.Drag.prototype._onDragStart=function(){ raw=true; try{ return ds.apply(this,arguments); } finally{ raw=false; } }; })();
 var map=L.map('map',{worldCopyJump:false,minZoom:2,maxZoom:18,zoomControl:false,
-                     maxBounds:[[-85.06,-250],[85.06,250]],maxBoundsViscosity:1,
+                     maxBounds:[[-SKY_EDGE,-330],[SKY_EDGE,330]],maxBoundsViscosity:1,
                      preferCanvas:true}).setView([26,10],3);
 /* One world. The flat map used to repeat east and west like tiles in a grid; now
    it is drawn once, with space past its edges. The view can slide a little past
@@ -1276,6 +1292,7 @@ var MarkLayer=L.Layer.extend({
           var cp=m.latLngToContainerPoint([cla,clo]);
           drawCon(ctx,cp.x,cp.y,z); cn++;
           if(!useOv) self._hit.push({x:cp.x,y:cp.y,r:6,con:cr});
+          else self._hit.push({x:cp.x,y:cp.y,r:3,conAt:cr});
           if(cn>=60000)break;
         }
       }
@@ -1455,6 +1472,7 @@ map.on('click',function(e){
   if(h.finding) openFinding(h.finding);
   else if(h.rec) openRecord(h.rec);
   else if(h.con) openCon(h.con);
+  else if(h.conAt) conOpenAt(h.conAt[0],h.conAt[1]);
   else      openEntry('facility', FACILITIES[h.facType][1].replace(/ \(.*/,''),
                       facilityHTML(h.fac,h.facType));
 });
@@ -2862,13 +2880,13 @@ function openFinding(f){ openEntry('finding', f.place, findingHTML(f)); }
 
 /* ---------------------------------------------- construction projects layer
    The projects of the sister Live Global Project Map: permits, environmental
-   reviews and mapped building sites. Far out, one small file kept in this
-   repository (construction_overview.json.gz: one real location per 0.1 degree
-   square). From zoom 7 the map reads that map's own published 5-degree tiles, so
-   every project and its details are current and nothing but locations is copied
-   here. Its country guides and write-ups stay on that map. */
+   reviews and mapped building sites. This repository rebuilds its own copy from
+   that map's harvest file every few hours (build_construction.py):
+   construction_overview.json.gz (one real location per 0.1 degree square) for
+   the view from far out, and construction/ (every project, in squares) for close
+   in and for opening a mark. Its country guides and write-ups stay on that map. */
 var CON={on:false,ov:null,total:0,index:null,tiles:{},cells:{}};
-var CON_BASE='https://welcometoyourgalaxy.github.io/local-map/projects/';
+var CON_BASE='construction/';
 var CON_SITE='https://welcometoyourgalaxy.github.io/local-map/';
 var CON_MAXOV=6;
 function conUseOverview(){ return map.getZoom()<=CON_MAXOV||!CON.index; }
@@ -2878,66 +2896,107 @@ function drawCon(ctx,x,y,z){
   ctx.fillStyle='#a3abb6'; ctx.fill();
   ctx.lineWidth=0.8; ctx.strokeStyle='rgba(0,0,0,.6)'; ctx.stroke();
 }
-function conVisible(){
-  if(!CON.index) return [];
-  var d=CON.index.tile_span||5, b=map.getBounds(), out=[];
-  var la0=Math.floor(Math.max(-90,b.getSouth())/d)*d, la1=Math.floor(Math.min(89.99,b.getNorth())/d)*d;
-  var lo0=Math.floor(Math.max(-180,b.getWest())/d)*d, lo1=Math.floor(Math.min(179.99,b.getEast())/d)*d;
-  for(var la=la0;la<=la1;la+=d) for(var lo=lo0;lo<=lo1;lo+=d){ var k=la+'_'+lo; if(CON.tiles[k]) out.push(k); }
+/* the squares that touch a box of latitude and longitude */
+function conTilesIn(S,W,N,E){
+  var out=[]; if(!CON.index) return out;
+  var ts=CON.index.tiles||[];
+  for(var i=0;i<ts.length;i++){ var t=ts[i];
+    if(t.lat>N||t.lat+t.span<S||t.lng>E||t.lng+t.span<W) continue;
+    out.push(t.file); }
   return out;
 }
+function conVisible(){
+  if(!CON.index) return [];
+  var b=map.getBounds();
+  return conTilesIn(b.getSouth(),b.getWest(),b.getNorth(),b.getEast());
+}
+function conDay(){ return CON.generated?String(CON.generated).slice(0,10):''; }
 function conLabel(){
   var lbl=document.getElementById('nCon'); if(!lbl) return;
   if(!CON.on){ return; }
   if(!CON.ov){ lbl.textContent='loading\u2026'; return; }
-  var t=(CON.total||0).toLocaleString()+' mapped';
-  if(map.getZoom()<=CON_MAXOV){ lbl.textContent=t+' \u00b7 zoom in for every mark to load'; return; }
+  var t=(CON.total||0).toLocaleString()+' mapped'+(conDay()?' \u00b7 harvest of '+conDay():'');
+  if(map.getZoom()<=CON_MAXOV){ lbl.textContent=t+' \u00b7 zoom in to see every one'; return; }
   var want=conVisible(), have=want.filter(function(k){ return Array.isArray(CON.cells[k]); }).length;
   lbl.textContent=t+' \u00b7 '+have+'/'+want.length+' squares in view loaded';
+}
+/* the list of squares, read once */
+function conIndex(){
+  if(CON.index) return Promise.resolve(CON.index);
+  if(!CON._ixp) CON._ixp=fetch(CON_BASE+'index.json',{cache:'no-cache'})
+    .then(function(r){ if(!r.ok)throw 0; return r.json(); })
+    .then(function(j){ (j.tiles||[]).forEach(function(t){ CON.tiles[t.file]=t; });
+      CON.index=j; if(j.total) CON.total=j.total; if(j.generated) CON.generated=j.generated; return j; })
+    .catch(function(){ CON._ixp=null; return null; });
+  return CON._ixp;
+}
+/* read squares, three at a time, nearest to (lat,lng) first; step() after each */
+function conFetch(keys,lat,lng,step){
+  var want=keys.filter(function(k){ return CON.cells[k]===undefined&&CON.tiles[k]; })
+    .sort(function(a,b){ function q(k){ var t=CON.tiles[k]; return Math.pow(t.lat+t.span/2-lat,2)+Math.pow(t.lng+t.span/2-lng,2); } return q(a)-q(b); });
+  want.forEach(function(k){ CON.cells[k]='loading'; });
+  var i=0, active=0;
+  (function next(){
+    while(active<3&&i<want.length){ (function(k){ active++;
+      fetch(CON_BASE+'tiles/'+k+'?v='+(CON.tiles[k].h||''))
+        .then(function(r){ if(!r.ok)throw 0; return r.json(); })
+        .then(function(rows){ CON.cells[k]=Array.isArray(rows)?rows:[]; })
+        .catch(function(){ delete CON.cells[k]; })     /* tried again on the next move */
+        .then(function(){ active--; if(step) step(k); next(); });
+    })(want[i++]); }
+  })();
+  return want.length;
 }
 function conEnsure(){
   if(!CON.on) return;
   if(!CON.ov&&!CON._ovp){
     CON._ovp=fetch('construction_overview.json.gz',{cache:'no-cache'}).then(parseGz)
-      .then(function(j){ CON.ov=(j&&j.points)||[]; CON.total=(j&&j.count)||0; CON.generated=j&&j.generated; })
+      .then(function(j){ CON.ov=(j&&j.points)||[]; if(!CON.total) CON.total=(j&&j.count)||0; if(!CON.generated) CON.generated=j&&j.generated; })
       .catch(function(){ CON.ov=[]; })
-      .then(function(){ conLabel(); layer.redraw(); });
+      .then(function(){ conLabel(); layer.redraw(); try{ window.dispatchEvent(new Event('remains:con')); }catch(e){} });
   }
   if(map.getZoom()<=CON_MAXOV){ conLabel(); return; }
-  if(!CON.index){
-    if(!CON._ixp) CON._ixp=fetch(CON_BASE+'index.json',{cache:'no-cache'})
-      .then(function(r){ if(!r.ok)throw 0; return r.json(); })
-      .then(function(j){ (j.tiles||[]).forEach(function(t){ CON.tiles[t.lat+'_'+t.lng]=t; }); CON.index=j; if(j.total) CON.total=j.total; })
-      .catch(function(){ CON._ixp=null; })
-      .then(function(){ if(CON.index) conEnsure(); });
-    return;
-  }
-  var cen=map.getCenter(), d=CON.index.tile_span||5;
-  var want=conVisible().filter(function(k){ return CON.cells[k]===undefined; })
-    .sort(function(a,b){ function q(k){ var p=k.split('_'); return Math.pow(+p[0]+d/2-cen.lat,2)+Math.pow(+p[1]+d/2-cen.lng,2); } return q(a)-q(b); });
-  want.forEach(function(k){ CON.cells[k]='loading'; });
+  if(!CON.index){ conIndex().then(function(j){ if(j) conEnsure(); }); return; }
+  var cen=map.getCenter();
+  conFetch(conVisible(),cen.lat,cen.lng,function(){ conLabel();
+    if(!CON._pt) CON._pt=setTimeout(function(){ CON._pt=null; layer.redraw(); },400); });
   conLabel();
-  var i=0, active=0;
-  (function next(){
-    while(active<3&&i<want.length){ (function(k){ active++;
-      fetch(CON_BASE+'tiles/'+CON.tiles[k].file+'?v='+(CON.tiles[k].bytes||''))
-        .then(function(r){ if(!r.ok)throw 0; return r.json(); })
-        .then(function(rows){ CON.cells[k]=Array.isArray(rows)?rows:[]; })
-        .catch(function(){ delete CON.cells[k]; })     /* tried again on the next move */
-        .then(function(){ active--; conLabel();
-          if(!CON._pt) CON._pt=setTimeout(function(){ CON._pt=null; layer.redraw(); },400);
-          next(); });
-    })(want[i++]); }
-  })();
+}
+/* A mark drawn from the far-out file holds only a location. Opening it reads the
+   square it sits in and shows the project at that spot. */
+function conOpenAt(lat,lng){
+  gloReset(); openEntry('facility','Construction project','<div class="say">Reading this project\u2026</div>');
+  var tok=CON._tok=(CON._tok||0)+1;
+  function fail(){ if(tok===CON._tok) openEntry('facility','Construction project',
+    '<div class="say">The details of this project did not arrive. Check your connection and click the mark again.</div>'); }
+  conIndex().then(function(j){
+    if(!j){ fail(); return; }
+    var keys=conTilesIn(lat,lng,lat,lng), left=keys.length;
+    if(!left){ fail(); return; }
+    function done(){
+      var best=null, bd=1e9;
+      keys.forEach(function(k){ var c=CON.cells[k]; if(!Array.isArray(c)) return;
+        for(var i=0;i<c.length;i++){ var d=Math.pow(c[i].lat-lat,2)+Math.pow(c[i].lng-lng,2); if(d<bd){ bd=d; best=c[i]; } } });
+      if(tok!==CON._tok) return;
+      if(best) openCon(best); else fail();
+    }
+    var asked=conFetch(keys,lat,lng,function(){ if(--asked<=0) done(); });
+    if(!asked){
+      /* already read, or being read by the map itself: wait for it */
+      var tries=0; (function wait(){ if(keys.every(function(k){ return CON.cells[k]!=='loading'; })||++tries>80) done(); else setTimeout(wait,250); })();
+    }
+  });
 }
 function conHTML(p){
-  var ix=CON.index||{}, type=(ix.types||[])[p.t]||p.type||'Project', feed=(ix.sources||[])[p.s]||p.source||'';
+  var type=p.type||'Project', feed=p.source||'';
+  var SCALE={1:'minor',2:'local',3:'regional',4:'major',5:'landscape'};
   var h='<div class="pk">'+esc(clipped(p.name||type))+'</div><span class="tag t-plain">Construction or development project</span>';
   h+='<div class="q">What this is</div><div class="say">'+esc(type)+(p.status?'. Status on the source: '+esc(p.status):'')+'.'+(p.desc?' '+esc(p.desc):'')+'</div>';
   var c=countryOf({lat:p.lat,lng:p.lng}), where=[p.state,p.country||c].filter(function(x,i,a){ return x&&a.indexOf(x)===i; }).join(', ');
   if(where) h+='<div class="kv"><span>Where:</span> '+esc(where)+'</div>';
   if(p.company) h+='<div class="kv"><span>Who is behind it:</span> '+esc(p.company)+'</div>';
   if(p.size) h+='<div class="kv"><span>Size:</span> '+esc(p.size)+'</div>';
+  if(SCALE[p.impact]) h+='<div class="kv"><span>Scale, as that map rates it:</span> '+SCALE[p.impact]+' ('+p.impact+' of 5)</div>';
   if(p.date) h+='<div class="kv"><span>Date on the record:</span> '+esc(p.date)+'</div>';
   if(p.deadline) h+='<div class="kv"><span>Deadline:</span> <b>'+esc(p.deadline)+'</b></div>';
   h+='<div class="q">Why it is on this map</div><div class="say">Digging for building work can reach graves, marked or unmarked. '
@@ -2949,7 +3008,7 @@ function conHTML(p){
   h+='<div class="q">Where the mark is</div><div class="say">'+(p.precise===false?'The source gives the place only roughly, so the mark may sit at the centre of a town or district and not on the site.'
     :'At the location the source gives for the project.')+'</div>';
   h+='<div class="q">Where this comes from</div><div class="say">The Live Global Project Map, a sister map that gathers permits, environmental reviews and mapped building sites from public sources each day.'
-    +(feed?' Its feed for this record: '+esc(feed)+'.':'')+' The details above are read from that map when a mark is opened.</div>';
+    +(feed?' Its feed for this record: '+esc(feed)+'.':'')+' This map copies that map\u2019s harvest every few hours'+(conDay()?'; the copy shown here is the harvest of '+esc(conDay()):'')+'.</div>';
   if(p.url) h+='<a class="plink" href="'+esc(p.url)+'" target="_blank" rel="noopener">Open the original &rarr;</a> &nbsp; ';
   h+='<a class="plink" href="'+CON_SITE+'" target="_blank" rel="noopener">Open the Live Global Project Map &rarr;</a>';
   return h;
@@ -3518,6 +3577,7 @@ document.getElementById('layCon').addEventListener('change',function(){
   CON.on=this.checked;
   if(CON.on) conEnsure(); else document.getElementById('nCon').textContent=CON.total?CON.total.toLocaleString()+' mapped \u00b7 hidden':'hidden';
   layer.redraw();
+  try{ window.dispatchEvent(new Event('remains:con')); }catch(e){}
 });
 (function(){ var c=document.getElementById('conSw'); if(c) drawCon(c.getContext('2d'),9,8,10); })();
 /* PHONES. Below 860px the left column used to be hidden, so the primer and the
@@ -4019,6 +4079,10 @@ window.addEventListener('resize', function(){
     globe.addLayer({id:"fac-pt",type:"circle",source:"fac",paint:{"circle-radius":facR,
       "circle-color":["get","c"],"circle-opacity":["case",["get","hollow"],0,0.9],
       "circle-stroke-color":["get","c"],"circle-stroke-width":["case",["get","hollow"],0.9,0],"circle-stroke-opacity":0.95}});
+    // Construction projects: grey, under the record markers.
+    globe.addSource("con",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+    globe.addLayer({id:"con-pt",type:"circle",source:"con",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,0.9,3,1.4,5,2.4,8,3.6,12,4.6],
+      "circle-color":"#a3abb6","circle-opacity":0.92,"circle-stroke-color":"rgba(0,0,0,.6)","circle-stroke-width":["interpolate",["linear"],["zoom"],0,0,5,0.6]}});
     // The markers: the same points, colours and sizes the flat map draws.
     globe.addSource("points",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
     var imp=["match",["get","i"],5,1.7,4,1.45,3,1.25,2,1.08,1];
@@ -4090,11 +4154,43 @@ window.addEventListener('resize', function(){
       var rows=(f.spec&&f.spec.mode==="tiled")?(f.overview||[]):(f.rows||[]);
       var c=(FACILITIES[id]&&FACILITIES[id][3])||"#8f9bab";
       for(var i=0;i<rows.length;i++) feats.push({type:"Feature",properties:{c:c,hollow:id==="mus"},geometry:{type:"Point",coordinates:[rows[i][1],rows[i][0]]}}); }); }catch(e){}
-    // Construction projects: the world-view file, in the same grey as the flat map.
-    var cons=[];
-    try{ if(typeof CON!=="undefined"&&CON.on&&CON.ov) for(var j=0;j<CON.ov.length;j++) cons.push({type:"Feature",properties:{c:"#a3abb6",hollow:false},geometry:{type:"Point",coordinates:[CON.ov[j][1],CON.ov[j][0]]}}); }catch(e){}
-    feats=cons.concat(feats);
     src.setData({type:"FeatureCollection",features:feats});
+    feedCon();
+  }
+  // Construction projects. Far out: the world-view file (a location only; a
+  // click reads the project). From zoom 5.5 in: every project in view.
+  var CONG=[], conMode="", conTimer=null;
+  function feedCon(){
+    var src=globe.getSource&&globe.getSource("con"); if(!src) return;
+    if(typeof CON==="undefined"||!CON.on){ CONG=[]; conMode=""; src.setData({type:"FeatureCollection",features:[]}); return; }
+    var close=VIEW==="globe"&&globe.getZoom()>=5.5;
+    if(close&&!CON.index){ conIndex().then(function(j){ if(j) feedCon(); }); close=false; }
+    if(!close){
+      if(conMode==="ov"&&CONG.length===0&&src._n===(CON.ov||[]).length) return;
+      var ov=CON.ov||[], fs=[];
+      for(var j=0;j<ov.length;j++) fs.push({type:"Feature",properties:{},geometry:{type:"Point",coordinates:[ov[j][1],ov[j][0]]}});
+      CONG=[]; conMode="ov"; src._n=ov.length; src.setData({type:"FeatureCollection",features:fs}); return;
+    }
+    var b=globe.getBounds(), S=b.getSouth(), W=b.getWest(), N=b.getNorth(), E=b.getEast(), c=globe.getCenter();
+    var keys=conTilesIn(S,W,N,E);
+    conFetch(keys,c.lat,c.lng,function(){ clearTimeout(conTimer); conTimer=setTimeout(feedCon,350); });
+    var out=[], feats=[];
+    for(var i=0;i<keys.length&&out.length<60000;i++){ var rows=CON.cells[keys[i]]; if(!Array.isArray(rows)) continue;
+      for(var r=0;r<rows.length&&out.length<60000;r++){ var p=rows[r];
+        if(p.lat<S||p.lat>N||p.lng<W||p.lng>E) continue;
+        feats.push({type:"Feature",properties:{k:out.length,n:p.name||""},geometry:{type:"Point",coordinates:[p.lng,p.lat]}}); out.push(p); } }
+    CONG=out; conMode="full"; src._n=-1; src.setData({type:"FeatureCollection",features:feats});
+  }
+  globe.on("moveend",function(){ if(VIEW==="globe"&&typeof CON!=="undefined"&&CON.on){ clearTimeout(conTimer); conTimer=setTimeout(feedCon,200); } });
+  window.addEventListener("remains:con",feedCon);
+  function conNear(point){
+    if(!globe.getLayer("con-pt")) return null;
+    var near=globe.getZoom()>=5?NEAR:2;
+    var fs=globe.queryRenderedFeatures([[point.x-near,point.y-near],[point.x+near,point.y+near]],{layers:["con-pt"]});
+    if(!fs.length) return null;
+    var best=null, bd=1e9;
+    fs.forEach(function(f){ try{ var q=globe.project(f.geometry.coordinates), d=(q.x-point.x)*(q.x-point.x)+(q.y-point.y)*(q.y-point.y); if(d<bd){ bd=d; best=f; } }catch(e){} });
+    return best;
   }
   window.addEventListener("remains:changed",function(){ feedPoints(); feedFacilities(); });
 
@@ -4186,6 +4282,9 @@ window.addEventListener('resize', function(){
     if(pts.length){ setHover(null); globe.getCanvas().style.cursor="pointer";
       var names=[]; for(var i=0;i<pts.length&&names.length<4;i++){ var n=pts[i].properties.n; if(n&&names.indexOf(n)<0) names.push(n); }
       showTip(e,"<b>"+names.map(esc).join("<br>")+(pts.length>names.length?"<br>&hellip; "+pts.length+" records here":"")+"</b><span>Click to open</span>"); return; }
+    var cf=conNear(e.point);
+    if(cf){ setHover(null); globe.getCanvas().style.cursor="pointer";
+      showTip(e,"<b>"+esc(cf.properties.n||"Construction or development project")+"</b><span>Click to open</span>"); return; }
     var f=topMirror(e.point);
     if(f){ setHover(f.properties.g==="area"?f.properties.fid:null); globe.getCanvas().style.cursor="pointer";
       showTip(e,(nameAt(e.point,f)?"<b>"+esc(nameAt(e.point,f))+"</b>":"")+"<span>Click to open</span>"); return; }
@@ -4200,6 +4299,8 @@ window.addEventListener('resize', function(){
     var pts=ptsNear(e.point);
     if(pts.length){ var o=PTS[pts[0].properties.k]; if(!o) return;
       try{ if(o.rec) openRecord(o.rec); else if(o.finding) openFinding(o.finding); }catch(err){} return; }
+    var cf=conNear(e.point);
+    if(cf){ try{ var cp=CONG[cf.properties.k]; if(cp) openCon(cp); else conOpenAt(cf.geometry.coordinates[1],cf.geometry.coordinates[0]); }catch(err){} return; }
     var f=topMirror(e.point);
     if(!f){ try{ if(typeof gbStepUp==="function") gbStepUp(); }catch(err){} return; }   // empty space: up a level, as on the flat map
     var l=MIRROR_LAYERS[f.properties.fid]; if(!l) return;
