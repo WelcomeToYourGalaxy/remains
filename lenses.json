@@ -1564,7 +1564,7 @@
       "LCA"
      ],
      "intent": "stop",
-     "url": "https://slunatrust.org/"
+     "url": "https://saintlucianationaltrust.com/"
     },
     {
      "name": "Government of St Vincent and the Grenadines (the ministry responsible for culture)",
@@ -5232,17 +5232,15 @@
     },
     {
      "name": "Office of the Ombudsman",
-     "note": "An officer of Parliament under section 66 of the constitution and the Ombudsman Act 1994. Takes complaints against government offices and statutory bodies. Its website could not be reached or confirmed on 23 December 2026.",
+     "url": "https://ombudsman.gov.ag/",
+     "note": "An officer of Parliament under section 66 of the constitution and the Ombudsman Act 1994. Takes complaints against government offices and statutory bodies.",
      "kind": "complaint",
      "level": "national",
      "serves": [
       "ATG"
      ],
      "intent": "help",
-     "find": "Office of the Ombudsman Antigua and Barbuda",
-     "try": [
-      "http://www.ombudsman.gov.ag/"
-     ]
+     "find": "Office of the Ombudsman Antigua and Barbuda"
     },
     {
      "name": "Royal Bahamas Police Force",
@@ -5414,6 +5412,7 @@
     },
     {
      "name": "UN Special Rapporteur on the situation of human rights in Eritrea",
+     "url": "https://www.ohchr.org/en/special-procedures/sr-eritrea",
      "note": "The UN's independent expert on Eritrea. Eritrea has not let the expert in, so the expert gathers accounts from outside the country.",
      "kind": "un",
      "level": "national",
@@ -5421,10 +5420,7 @@
       "ERI"
      ],
      "intent": "help",
-     "find": "UN Special Rapporteur on the situation of human rights in Eritrea",
-     "try": [
-      "https://www.ohchr.org/en/special-procedures/sr-eritrea"
-     ]
+     "find": "UN Special Rapporteur on the situation of human rights in Eritrea"
     },
     {
      "name": "Føroya Politi (Faroe Islands Police)",
@@ -5681,17 +5677,15 @@
     },
     {
      "name": "Independent Commission of Investigations (INDECOM)",
-     "note": "Investigates deaths and injuries caused by the police and soldiers. Its website could not be reached or confirmed on 23 December 2026.",
+     "url": "https://www.indecom.gov.jm/",
+     "note": "Investigates deaths and injuries caused by the police and soldiers.",
      "kind": "complaint",
      "level": "national",
      "serves": [
       "JAM"
      ],
      "intent": "help",
-     "find": "INDECOM Jamaica Independent Commission of Investigations",
-     "try": [
-      "https://www.indecom.gov.jm/"
-     ]
+     "find": "INDECOM Jamaica Independent Commission of Investigations"
     },
     {
      "name": "Kiribati Police Service",
@@ -5976,6 +5970,7 @@
     },
     {
      "name": "UN Special Rapporteur on the situation of human rights in the DPRK",
+     "url": "https://www.ohchr.org/en/special-procedures/sr-dprk",
      "note": "The UN's independent expert on North Korea. The government does not cooperate, so the expert gathers accounts from people who have left the country.",
      "kind": "un",
      "level": "national",
@@ -5983,10 +5978,7 @@
       "PRK"
      ],
      "intent": "help",
-     "find": "UN Special Rapporteur on the situation of human rights in the Democratic People's Republic of Korea",
-     "try": [
-      "https://www.ohchr.org/en/special-procedures/sr-dprk"
-     ]
+     "find": "UN Special Rapporteur on the situation of human rights in the Democratic People's Republic of Korea"
     },
     {
      "name": "Royal Solomon Islands Police Force",
@@ -6144,17 +6136,15 @@
     },
     {
      "name": "National Human Rights Commission (Control Yuan)",
-     "note": "Taiwan's human rights commission. Takes complaints about rights violations by the state. Its website could not be reached or confirmed on 23 December 2026.",
+     "url": "https://nhrc.cy.gov.tw/",
+     "note": "Taiwan's human rights commission. Takes complaints about rights violations by the state.",
      "kind": "rights body",
      "level": "national",
      "serves": [
       "TWN"
      ],
      "intent": "help",
-     "find": "National Human Rights Commission Control Yuan Taiwan",
-     "try": [
-      "https://nhrc.cy.gov.tw/"
-     ]
+     "find": "National Human Rights Commission Control Yuan Taiwan"
     },
     {
      "name": "Governatorato (Governorate of Vatican City State)",
@@ -6679,17 +6669,15 @@
     },
     {
      "name": "Ministry of Public Security",
-     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "url": "https://www.mps.gov.cn/",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
      "kind": "police",
      "level": "national",
      "serves": [
       "CHN"
      ],
      "intent": "find",
-     "find": "中华人民共和国公安部 Ministry of Public Security",
-     "try": [
-      "https://www.mps.gov.cn/"
-     ]
+     "find": "中华人民共和国公安部 Ministry of Public Security"
     },
     {
      "name": "Ministerio del Interior",
@@ -6892,17 +6880,15 @@
     },
     {
      "name": "Poliția Română (Romanian Police)",
-     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "url": "https://politiaromana.ro/",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
      "kind": "police",
      "level": "national",
      "serves": [
       "ROU"
      ],
      "intent": "find",
-     "find": "Poliția Română",
-     "try": [
-      "https://www.politiaromana.ro/"
-     ]
+     "find": "Poliția Română"
     },
     {
      "name": "Ministry of Interior",
@@ -6920,17 +6906,15 @@
     },
     {
      "name": "Policía Nacional Civil (PNC)",
-     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "url": "https://www.pnc.gob.sv/",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
      "kind": "police",
      "level": "national",
      "serves": [
       "SLV"
      ],
      "intent": "find",
-     "find": "Policía Nacional Civil El Salvador",
-     "try": [
-      "https://www.pnc.gob.sv/"
-     ]
+     "find": "Policía Nacional Civil El Salvador"
     },
     {
      "name": "Somali Police Force",
@@ -7001,17 +6985,15 @@
     },
     {
      "name": "Zimbabwe Republic Police",
-     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "url": "https://zrp.gov.zw/",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
      "kind": "police",
      "level": "national",
      "serves": [
       "ZWE"
      ],
      "intent": "find",
-     "find": "Zimbabwe Republic Police",
-     "try": [
-      "https://www.zrp.gov.zw/"
-     ]
+     "find": "Zimbabwe Republic Police"
     },
     {
      "name": "Løgtingsins umboðsmaður (Parliamentary Ombudsman)",
@@ -7095,17 +7077,15 @@
     },
     {
      "name": "Cơ sở dữ liệu quốc gia về văn bản pháp luật (national database of legal documents)",
-     "note": "Vietnam's laws, free to read online. Start here to find which law protects a burial place. Its website could not be reached or confirmed on 24 December 2026.",
+     "url": "https://vbpl.vn/",
+     "note": "Vietnam's laws, free to read online. Start here to find which law protects a burial place.",
      "kind": "database",
      "level": "national",
      "serves": [
       "VNM"
      ],
      "intent": "rule",
-     "find": "Cơ sở dữ liệu quốc gia về văn bản pháp luật vbpl.vn",
-     "try": [
-      "https://vbpl.vn/"
-     ]
+     "find": "Cơ sở dữ liệu quốc gia về văn bản pháp luật vbpl.vn"
     },
     {
      "name": "International Committee of the Red Cross in Afghanistan",
