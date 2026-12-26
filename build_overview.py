@@ -26,6 +26,7 @@ import os
 
 MANIFEST = "remains_local_manifest.json"
 BIN_DEG = 0.1
+SCALE = 1000
 
 
 def _read(fn):
@@ -71,15 +72,25 @@ def main():
                 if b in seen:
                     continue
                 seen.add(b)
-                pts.append([round(la, 4), round(lo, 4)])
+                pts.append((int(round(la * SCALE)), int(round(lo * SCALE))))
         if not pts:
             print("  overview: %s has no readable tiles -- skipped" % ftype)
             continue
         out = "remains_local_%s_overview.json.gz" % ftype
-        with gzip.open(out, "wb", compresslevel=9) as fh:
-            fh.write(json.dumps(pts, separators=(",", ":")).encode("utf-8"))
+        # Small on the wire: whole numbers (degrees x 1000, about 110 m), sorted so
+        # neighbours follow each other, each stored as its difference from the
+        # one before. The map adds them back up (facLoadOverview in index.html).
+        # This cut the cemetery file from 1.2 MB to about 0.5 MB.
+        step = int(SCALE * BIN_DEG)
+        pts.sort(key=lambda t: (t[0] // step, t[1], t[0]))
+        flat, pa, pb = [], 0, 0
+        for a, b in pts:
+            flat += [a - pa, b - pb]
+            pa, pb = a, b
+        with gzip.GzipFile(out, "wb", compresslevel=9, mtime=0) as fh:
+            fh.write(json.dumps({"scale": SCALE, "delta": flat}, separators=(",", ":")).encode("utf-8"))
         spec["overview"] = {"file": out, "count": len(pts), "bin_deg": BIN_DEG,
-                            "max_zoom": 5}
+                            "max_zoom": 5, "enc": "delta3"}
         changed = True
         print("  overview: %s -> %d points from %d rows (%.2f MB gz)%s"
               % (out, len(pts), spec.get("count", 0),
