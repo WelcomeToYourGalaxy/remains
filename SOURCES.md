@@ -2467,6 +2467,19 @@ server answered 429 to 22 of 24 calls in the last run, and the OAI-PMH address a
 
 **Resources.** Third entry added for Comoros (the national human rights commission;
 it has no website, so a search string) and San Marino (the parliament's law archive,
-page title read). 805 entries. Still at two: The Bahamas, Eritrea, Equatorial Guinea,
-São Tomé and Príncipe. The Bahamas passed an Ombudsman Act in 2024; no office site
-could be found, so it was not added.
+page title read), The Bahamas (the government's law collection, laws.bahamas.gov.bs)
+and São Tomé and Príncipe (Legis-PALOP+TL, legis-palop.org, which lists the country).
+807 entries. Still at two: Eritrea and Equatorial Guinea. The Bahamas passed an
+Ombudsman Act in 2024; no office site could be found, so no ombudsman was added.
+
+**Units that cross 180 degrees.** `gbUnwrapAntimeridian` used to move the smaller part
+of such a unit past the map's edge (Chukotka at 180 to 191 east). It now cuts each
+shape along the line and draws each part on its own side. A ring that circles a pole
+(Antarctica) is left as it is. `gbFitBoth` picks the view: the flat map turns to the
+larger side, the globe to the whole unit.
+
+**Facility world-view files packed.** `build_overview.py` now writes whole numbers
+(degrees x 1000, about 110 m), sorted, each stored as the difference from the one
+before; `facLoadOverview` adds them back up. Cemeteries 1.20 MB to 0.53, museums 0.31
+to 0.15, mortuaries 0.13 to 0.06. These files are used only from far out, and on the
+globe.

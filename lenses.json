@@ -11,7 +11,7 @@
   "audit_2026_12_22": "Regional and national bodies had been tagged GLOBAL and appeared in every country (the Society for American Archaeology under Germany, for one). Each now lists only the countries it serves, or a group of countries defined under \"groups\". Every country now has at least its heritage office. Membership sources: ICC Assembly of States Parties; UN Treaty Collection IV-16; GANHRI accreditation chart, June 2026; ICOMOS national committees page; World Bank member list; ILO Convention 169 ratifications.",
   "round8": "Round 8 (23 December 2026) added the police, ombudsman, human rights body, Indigenous body, legal aid or UN office for the 60 countries and territories that had only one resource. Each address was looked up and its page title read; where no site could be confirmed the entry carries a search string and, if one is likely, a 'try' address.",
   "round11": "Round 11 (24 December 2026) added a third resource for countries that had only a heritage office plus one other: mostly the police or the ministry in charge of them, and for a few an ombudsman, a law database or a UN body. Each address was looked up and its page title read; where no site could be confirmed the entry carries a search string and, if one is likely, a 'try' address.",
-  "round14": "Round 14 (26 December 2026) added a third resource for Comoros (the national human rights commission; no website, so a search string) and San Marino (the parliament's law archive; page title read)."
+  "round14": "Round 14 (26 December 2026) added a third resource for Comoros (the national human rights commission; no website, so a search string), San Marino (the parliament's law archive), The Bahamas (the government's law collection) and São Tomé and Príncipe (Legis-PALOP+TL). Page titles were read for the three with an address."
  },
  "lenses": [
   {
@@ -7163,6 +7163,28 @@
      ],
      "intent": "help",
      "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti.html"
+    },
+    {
+     "name": "Bahamas Legislation (laws.bahamas.gov.bs)",
+     "note": "The government’s free online collection of the laws of The Bahamas. Start here to find which law protects a burial place.",
+     "kind": "database",
+     "level": "national",
+     "serves": [
+      "BHS"
+     ],
+     "intent": "help",
+     "url": "https://laws.bahamas.gov.bs/"
+    },
+    {
+     "name": "Legis-PALOP+TL",
+     "note": "An online library of the laws of the Portuguese-speaking African countries and Timor-Leste, São Tomé and Príncipe among them. Start here to find which law protects a burial place.",
+     "kind": "database",
+     "level": "national",
+     "serves": [
+      "STP"
+     ],
+     "intent": "help",
+     "url": "https://www.legis-palop.org/"
     }
    ]
   },
