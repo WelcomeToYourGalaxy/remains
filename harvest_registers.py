@@ -137,7 +137,7 @@ Round 11 (December 2026), United States:
 
   cz_mo_decisions   Czech Republic, Ministry of Defence: what it decided each year on requests
                     to set up, move, change or remove a war grave (annual reports on the care
-                    of war graves, 2023 to 2025; the 2022 report is a scan and is not read).
+                    of war graves, 2022 to 2025; the 2022 report is a scan, read separately).
                     Nothing is fetched here: build_cz_mo_decisions.py reads the report PDFs
                     by hand-run and writes cz_mo_decisions.json. Marks are on the municipality
                     or cadastre the report names (Wikidata's point), blurred to about 5 km.
@@ -2101,6 +2101,37 @@ def au_arts_returns():
     return out
 
 
+AU_ARTS_DOM = "au_arts_domestic.json"   # read by hand from arts.gov.au, as above
+
+
+def au_arts_domestic():
+    """The Office for the Arts' 'Domestic repatriation' page: what each of the major
+    Australian museums it funds did, year by year, about the ancestors it holds. One
+    record per museum per financial year where the page speaks of ancestors."""
+    d = json.load(open(AU_ARTS_DOM, encoding="utf-8"))
+    out = []
+    for e in d["entries"]:
+        m = d["museums"][e["museum"]]
+        y0 = int(e["year"][:4])
+        when = "July %d to June %d" % (y0, y0 + 1)
+        done = e["returned"]
+        r = {"name": ("%s -- %s, %s" % (e["museum"], "returned First Nations ancestors to their communities"
+                      if done else "work towards returning First Nations ancestors", e["year"]))[:230],
+             "kind": "repatriation" if done else "holding", "posture": "redress" if done else "watch",
+             "trigger": "institution", "country": "Australia", "region": m["state"],
+             "url": d["page"], "source": "au_arts_domestic", "lat": m["lat"], "lng": m["lng"],
+             "geo": "exact", "place_level": "institution", "actor": e["museum"], "held_by": e["museum"],
+             "date": "%d-06" % (y0 + 1), "when": when, "heading": e["year"], "returned": done,
+             "desc": e["say"], "lang": "en", "impact": 3}
+        if "count" in e:
+            r["count"] = e["count"]
+        out.append(r)
+    if len(out) < 16:
+        raise RuntimeError("list looks cut short: %d records" % len(out))
+    print("  au_arts_domestic: %d records (read by hand %s)" % (len(out), d["read"]))
+    return out
+
+
 # ---------------------------------------------------------------------------
 # UNITED STATES -- National NAGPRA Program (National Park Service): Inventories
 # and Unclaimed Lists
@@ -2805,7 +2836,7 @@ def cz_mo_decisions():
         if e["numbers"]:
             r["numbers"] = ", ".join(e["numbers"])
         out.append(r)
-    if len(out) < 140:    # three reports gave 143
+    if len(out) < 160:    # four reports gave 167
         raise RuntimeError("list looks cut short: %d records" % len(out))
     print("  cz_mo_decisions: %d decisions from %d reports (built %s)" % (len(out), len(d["reports"]), d["read"]))
     return out
@@ -2816,7 +2847,7 @@ SOURCES = {"cz_war_graves": cz_war_graves, "berlin_war_graves": berlin_war_grave
            "mx_inah_salvamentos": mx_inah_salvamentos, "za_sahra_notices": za_sahra_notices,
            "il_hadashot": il_hadashot, "nz_tepapa_repatriations": nz_tepapa_repatriations,
            "jp_ainu_remains": jp_ainu_remains, "au_wa_s18": au_wa_s18, "au_qld_chmp": au_qld_chmp,
-           "au_sa_s23": au_sa_s23, "au_arts_returns": au_arts_returns,
+           "au_sa_s23": au_sa_s23, "au_arts_returns": au_arts_returns, "au_arts_domestic": au_arts_domestic,
            "us_nps_nagpra": us_nps_nagpra,
            "jp_nabunken": jp_nabunken, "tr_koruma_kurullari": tr_koruma_kurullari,
            "cz_mo_decisions": cz_mo_decisions}

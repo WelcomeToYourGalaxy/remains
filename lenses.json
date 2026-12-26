@@ -7119,7 +7119,7 @@
     {
      "name": "National NAGPRA Program (US)",
      "url": "https://www.nps.gov/subjects/nagpra/index.htm",
-     "note": "The compliance hub: law, regulations, notice templates, grants.",
+     "note": "The US office that runs NAGPRA. Its site has the law, the regulations, notice templates and grants.",
      "kind": "regulator",
      "level": "federal",
      "serves": [
@@ -7130,7 +7130,7 @@
     {
      "name": "National NAGPRA public databases",
      "url": "https://www.nps.gov/subjects/nagpra/databases.htm",
-     "note": "Inventories, Summaries, Federal Register notices, Notices in Newspapers, Unclaimed Lists, Grants. The Inventories and Unclaimed tables carry counts of individuals still held.",
+     "note": "Inventories, Summaries, Federal Register notices, Notices in Newspapers, Unclaimed Lists and Grants. The Inventories and Unclaimed tables give the number of people each holder still has.",
      "kind": "database",
      "level": "federal",
      "serves": [
@@ -7141,7 +7141,7 @@
     {
      "name": "NAGPRA notices index",
      "url": "https://www.nps.gov/subjects/nagpra/databases.htm",
-     "note": "Notice process, templates, and the published-notice databases. The database’s own page answered “not found” on 22 December 2026, so this link goes to the Park Service page that lists it.",
+     "note": "How notices work, templates, and the databases of published notices. The database’s own page answered “not found” on 22 December 2026, so this link goes to the Park Service page that lists it.",
      "kind": "database",
      "level": "federal",
      "serves": [
@@ -7151,7 +7151,7 @@
     },
     {
      "name": "Federal Register",
-     "note": "Statutory venue for every US NAGPRA notice. Free API; this map harvests it directly.",
+     "note": "Every US NAGPRA notice must be published here. Its data is free for programs to read, and this map reads it.",
      "kind": "primary",
      "level": "federal",
      "serves": [
@@ -7163,7 +7163,7 @@
     {
      "name": "Indigenous Repatriation Program (Australia)",
      "url": "https://www.arts.gov.au/",
-     "note": "Commonwealth program returning ancestral remains from Australian and overseas collections.",
+     "note": "The Australian Government's program for returning ancestral remains from collections in Australia and overseas.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7174,7 +7174,7 @@
     {
      "name": "Karanga Aotearoa Repatriation Programme, Te Papa (NZ)",
      "url": "https://www.tepapa.govt.nz/",
-     "note": "Crown-mandated repatriation of Māori and Moriori ancestral remains.",
+     "note": "The New Zealand government's programme, run by Te Papa, for bringing home Māori and Moriori ancestral remains.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7184,7 +7184,7 @@
     },
     {
      "name": "ICOM Code of Ethics for Museums",
-     "note": "The international professional floor for holding and returning human remains.",
+     "note": "The minimum standard museums worldwide agree to on holding and returning human remains.",
      "kind": "standard",
      "level": "international",
      "serves": [
@@ -7195,7 +7195,7 @@
     },
     {
      "name": "UK guidance on the care of human remains in museums",
-     "note": "Sets what English and Welsh museums must do; underpins claims against them.",
+     "note": "Says what museums in England and Wales are expected to do with human remains. A claim against a museum can quote it.",
      "kind": "standard",
      "level": "national",
      "serves": [
@@ -7206,7 +7206,7 @@
     },
     {
      "name": "German Museums Association guidance on human remains",
-     "note": "The reference standard for German collections, including colonial-era acquisitions.",
+     "note": "The standard German collections follow, including for remains acquired in the colonial period.",
      "kind": "standard",
      "level": "national",
      "serves": [
@@ -7217,7 +7217,7 @@
     },
     {
      "name": "Dutch committee on colonial collections",
-     "note": "Advises on return of objects and remains taken under colonial rule.",
+     "note": "Advises on returning objects and remains taken under colonial rule.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7239,7 +7239,7 @@
     },
     {
      "name": "Belgian restitution of remains from the Congo",
-     "note": "Belgium legislated on returning colonial-era collections; human remains are handled separately from objects.",
+     "note": "Belgium has passed a law on returning colonial-era collections. Human remains are handled separately from objects.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7262,7 +7262,7 @@
     },
     {
      "name": "Ainu remains repatriation (Japan)",
-     "note": "Japan runs a government process for returning Ainu remains held by universities, with a national ossuary at Upopoy as the default destination.",
+     "note": "Japan's government returns Ainu remains held by universities. Remains that are not returned to a group go to a national memorial at Upopoy.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7274,7 +7274,7 @@
     {
      "name": "Museums Association (UK) — ethics",
      "url": "https://www.museumsassociation.org/",
-     "note": "Sets and updates the professional line UK museums are held to on holding, displaying and returning human remains.",
+     "note": "Sets and updates the ethics code UK museums are expected to follow on holding, displaying and returning human remains.",
      "kind": "professional",
      "level": "national",
      "serves": [
@@ -7293,7 +7293,7 @@
     {
      "name": "NATHPO — Tribal Historic Preservation Officers (US)",
      "url": "https://www.nathpo.org/",
-     "note": "The THPO network. A THPO holds SHPO-equivalent authority on tribal lands.",
+     "note": "The association of Tribal Historic Preservation Officers (THPOs). On tribal lands a THPO has the authority a State Historic Preservation Officer has elsewhere.",
      "kind": "network",
      "level": "tribal",
      "serves": [
@@ -7304,7 +7304,7 @@
     {
      "name": "NCSHPO — State Historic Preservation Officers (US)",
      "url": "https://ncshpo.org/",
-     "note": "Directory of every SHPO; the Section 106 counterparty in each state.",
+     "note": "Lists every State Historic Preservation Officer, the office a federal agency consults under Section 106 in each state.",
      "kind": "network",
      "level": "state",
      "serves": [
@@ -7326,7 +7326,7 @@
     {
      "name": "AIATSIS (Australia)",
      "url": "https://aiatsis.gov.au/",
-     "note": "Research and collections institute; also the reference point for ethical research protocols.",
+     "note": "Australia's national institute for Aboriginal and Torres Strait Islander research and collections. Its code is the usual standard for ethical research.",
      "kind": "institute",
      "level": "national",
      "serves": [
@@ -7337,7 +7337,7 @@
     {
      "name": "Heritage NSW — Aboriginal cultural heritage",
      "url": "https://www.environment.nsw.gov.au/topics/heritage/permits-agreements-aboriginal-places-objects",
-     "note": "Registered Aboriginal Parties, consultation requirements, and the AHIP process this map harvests.",
+     "note": "Registered Aboriginal Parties, the consultation requirements, and the AHIP permits this map shows.",
      "kind": "regulator",
      "level": "state",
      "serves": [
@@ -7348,7 +7348,7 @@
     {
      "name": "National Native Title Tribunal (Australia)",
      "url": "http://www.nntt.gov.au/",
-     "note": "Establishes who holds native title or an ILUA over the ground in question.",
+     "note": "Shows who holds native title, or has an Indigenous land use agreement (ILUA), over a piece of ground.",
      "kind": "tribunal",
      "level": "national",
      "serves": [
@@ -7359,7 +7359,7 @@
     {
      "name": "Native Land Digital",
      "url": "https://native-land.ca/",
-     "note": "Community-maintained map of territories, treaties and languages. Orientation, not legal authority — its own makers say so.",
+     "note": "A community-made map of territories, treaties and languages. Use it to get your bearings; its makers say it is not a legal authority.",
      "kind": "community",
      "level": "international",
      "serves": [
@@ -7370,7 +7370,7 @@
     {
      "name": "National Congress of American Indians",
      "url": "https://www.ncai.org/",
-     "note": "The oldest and largest inter-tribal body in the US; policy positions on repatriation and consultation carry weight.",
+     "note": "The oldest and largest inter-tribal body in the US. Its policy positions on repatriation and consultation are widely cited.",
      "kind": "network",
      "level": "tribal",
      "serves": [
@@ -7381,7 +7381,7 @@
     {
      "name": "Assembly of First Nations (Canada)",
      "url": "https://afn.ca/",
-     "note": "National advocacy body for First Nations; the entry point for national-level positions on burials and residential-school sites.",
+     "note": "The national advocacy body for First Nations. Go here for national positions on burials and residential school sites.",
      "kind": "network",
      "level": "national",
      "serves": [
@@ -7392,7 +7392,7 @@
     {
      "name": "Inuit Tapiriit Kanatami",
      "url": "https://itk.ca/",
-     "note": "National Inuit representative organisation. Inuit land claims mean a different consultation route from First Nations.",
+     "note": "The national organisation representing Inuit. Under Inuit land claims agreements, consultation follows a different route from First Nations.",
      "kind": "network",
      "level": "national",
      "serves": [
@@ -7402,7 +7402,7 @@
     },
     {
      "name": "Registered Aboriginal Parties (Victoria, Australia)",
-     "note": "Victoria formally appoints RAPs with decision-making power over cultural heritage in a defined area. Check which RAP covers the ground before anything else. The Aboriginal Heritage Council appoints them and lists who covers where.",
+     "note": "Victoria formally appoints Registered Aboriginal Parties (RAPs), which decide on cultural heritage in a defined area. First check which RAP covers the ground. The Aboriginal Heritage Council appoints them and lists who covers where.",
      "kind": "regulator",
      "level": "state",
      "serves": [
@@ -7413,7 +7413,7 @@
     },
     {
      "name": "Sámediggi / Sametinget (Norway)",
-     "note": "Three separate parliaments across three states; a cross-border case needs all the relevant ones.",
+     "note": "Norway, Sweden and Finland each have their own Sámi parliament. A case that crosses a border needs each one concerned.",
      "kind": "assembly",
      "level": "national",
      "serves": [
@@ -7425,7 +7425,7 @@
     {
      "name": "Office of Hawaiian Affairs",
      "url": "https://www.oha.org/",
-     "note": "The state agency for Native Hawaiian interests; a necessary party in most Hawaiian burial matters.",
+     "note": "The state agency for Native Hawaiian interests. It takes part in most Hawaiian burial matters.",
      "kind": "regulator",
      "level": "state",
      "serves": [
@@ -7435,7 +7435,7 @@
     },
     {
      "name": "Island Burial Councils (Hawaiʻi)",
-     "note": "Hawaiʻi runs a distinct regime: island-level councils decide the treatment of previously identified iwi kūpuna. Nothing else in the US works this way.",
+     "note": "In Hawaiʻi, a council on each island decides how previously identified iwi kūpuna (ancestral remains) are treated. No other US state does this.",
      "kind": "regulator",
      "level": "state",
      "serves": [
@@ -7455,7 +7455,7 @@
     {
      "name": "Heritage NSW — apply for an AHIP",
      "url": "https://www.environment.nsw.gov.au/topics/heritage/permits-agreements-aboriginal-places-objects/apply-for-ahip",
-     "note": "s.90 permits to harm Aboriginal objects and places. Applications now run through AHIMS online.",
+     "note": "Permits under s.90 to harm Aboriginal objects and places. Applications are made online through AHIMS.",
      "kind": "regulator",
      "level": "state",
      "serves": [
@@ -7466,7 +7466,7 @@
     {
      "name": "AHIP Boundaries dataset (NSW)",
      "url": "https://data.nsw.gov.au/data/dataset/aboriginal-heritage-impact-permit-boundaries",
-     "note": "CC-BY polygon layer of permits issued, varied, surrendered or revoked. Harvested by this map. DCCEEW notes some permits are missing; the AHIP Public Register is authoritative.",
+     "note": "A map layer (licence CC-BY) of permits issued, varied, surrendered or revoked. This map shows it. DCCEEW says some permits are missing; the AHIP Public Register is the full list.",
      "kind": "primary",
      "level": "state",
      "serves": [
@@ -7476,7 +7476,7 @@
     },
     {
      "name": "WA Department of Planning, Lands and Heritage",
-     "note": "The WA equivalent of an AHIP. Check reuse terms before harvesting.",
+     "note": "Handles applications for section 18 consent, Western Australia's permission to damage an Aboriginal site.",
      "kind": "regulator",
      "level": "state",
      "serves": [
@@ -7488,7 +7488,7 @@
     {
      "name": "Heritage New Zealand Pouhere Taonga",
      "url": "https://www.heritage.org.nz/",
-     "note": "Archaeological authorities under the HNZPTA — permission to modify or destroy an archaeological site, kōiwi tangata included.",
+     "note": "Grants archaeological authorities under its Act: permission to modify or destroy an archaeological site, including one with kōiwi tangata (human remains).",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7499,7 +7499,7 @@
     {
      "name": "Historic England",
      "url": "https://historicengland.org.uk/",
-     "note": "Advice and consent regime for burial archaeology in England.",
+     "note": "Advises on, and gives consent for, archaeology at burial places in England.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7510,7 +7510,7 @@
     {
      "name": "Historic Environment Scotland",
      "url": "https://www.historicenvironment.scot/",
-     "note": "Scottish consents; note Scotland's separate human-remains call-off procedure.",
+     "note": "Gives consents in Scotland. Scotland has its own arrangement for human remains that are found.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7521,7 +7521,7 @@
     {
      "name": "National Monuments Service (Ireland)",
      "url": "https://www.archaeology.ie/",
-     "note": "Issues excavation licences; consent is required to disturb any burial.",
+     "note": "Issues excavation licences. Consent is needed to disturb any burial.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7532,7 +7532,7 @@
     {
      "name": "Advisory Council on Historic Preservation (US)",
      "url": "https://www.achp.gov/",
-     "note": "Runs Section 106. The route by which a federal project's effect on burials becomes a formal, challengeable finding.",
+     "note": "Oversees Section 106, the review through which a federal project's effect on burials is formally recorded and can be challenged.",
      "kind": "regulator",
      "level": "federal",
      "serves": [
@@ -7543,7 +7543,7 @@
     {
      "name": "Parks Canada — archaeology and heritage",
      "url": "https://parks.canada.ca/",
-     "note": "Federal lands permits; provinces run their own heritage-permit systems alongside.",
+     "note": "Issues permits on federal lands. Each province runs its own heritage permits.",
      "kind": "regulator",
      "level": "federal",
      "serves": [
@@ -7554,7 +7554,7 @@
     {
      "name": "INRAP (France)",
      "url": "https://www.inrap.fr/",
-     "note": "The national preventive-archaeology operator. In France a development that hits burials usually routes through INRAP or a licensed equivalent.",
+     "note": "France's national body for rescue archaeology. When a development meets burials, the dig is usually done by INRAP or another licensed operator.",
      "kind": "operator",
      "level": "national",
      "serves": [
@@ -7565,7 +7565,7 @@
     {
      "name": "Rijksdienst voor het Cultureel Erfgoed (Netherlands)",
      "url": "https://www.cultureelerfgoed.nl/",
-     "note": "Dutch heritage agency; sets the excavation-certification regime under the Erfgoedwet.",
+     "note": "The Dutch heritage agency. It sets the rules for certifying excavators under the Heritage Act (Erfgoedwet).",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7576,7 +7576,7 @@
     {
      "name": "INAH (Mexico)",
      "url": "https://www.inah.gob.mx/",
-     "note": "Holds exclusive authority over archaeological remains in Mexico. Any excavation touching pre-Hispanic burials needs INAH consent.",
+     "note": "The only authority over archaeological remains in Mexico. Any dig that touches pre-Hispanic burials needs its consent.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7587,7 +7587,7 @@
     {
      "name": "SAHRA (South Africa)",
      "url": "https://www.sahra.org.za/",
-     "note": "Permits under the National Heritage Resources Act, including the specific permit regime for graves and burial grounds.",
+     "note": "Issues permits under the National Heritage Resources Act, including the permits for graves and burial grounds.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7598,7 +7598,7 @@
     {
      "name": "Archaeological Survey of India",
      "url": "https://asi.nic.in/",
-     "note": "Central authority for protected monuments and excavation licensing.",
+     "note": "India's central authority for protected monuments and for excavation licences.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7609,7 +7609,7 @@
     {
      "name": "Riksantikvarieämbetet (Sweden)",
      "url": "https://www.raa.se/",
-     "note": "Swedish National Heritage Board; runs the permit regime and the Fornsök site register.",
+     "note": "The Swedish National Heritage Board. It oversees permits and runs the Fornsök register of sites.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7620,7 +7620,7 @@
     {
      "name": "Riksantikvaren (Norway)",
      "url": "https://riksantikvaren.no/",
-     "note": "Norwegian Directorate for Cultural Heritage; automatic protection means burials are protected whether or not they are recorded.",
+     "note": "Norway's Directorate for Cultural Heritage. Old burials are protected by law whether or not they are recorded.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7630,7 +7630,7 @@
     },
     {
      "name": "IPHAN (Brazil)",
-     "note": "Brazilian federal heritage institute. Archaeological endorsement is a condition of environmental licensing, which is how burials surface in IBAMA files.",
+     "note": "Brazil's federal heritage institute. Its archaeological approval is a condition of environmental licences, so burials appear in the files of IBAMA, the environment agency.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7641,7 +7641,7 @@
     },
     {
      "name": "Ministerio de Cultura CIRA (Peru)",
-     "note": "A CIRA certifies that no archaeological remains exist on a site. Its absence, or a contested one, is often where a Peruvian project can be challenged.",
+     "note": "A CIRA certifies that a site holds no archaeological remains. A Peruvian project can often be challenged where the certificate is missing or disputed.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7661,7 +7661,7 @@
     {
      "name": "ICMP — International Commission on Missing Persons",
      "url": "https://www.icmp.int/",
-     "note": "The fullest institutional record of conflict-grave exhumation anywhere. Publishes reports rather than open data.",
+     "note": "Holds the fullest record anywhere of exhumations of conflict graves. It publishes reports, not open data.",
      "kind": "institution",
      "level": "international",
      "serves": [
@@ -7672,7 +7672,7 @@
     {
      "name": "EAAF — Equipo Argentino de Antropología Forense",
      "url": "https://eaaf.org/",
-     "note": "The team that invented much of this field. Works across Latin America and beyond.",
+     "note": "The Argentine Forensic Anthropology Team, which developed many of the field's methods. It works across Latin America and beyond.",
      "kind": "ngo",
      "level": "international",
      "serves": [
@@ -7694,7 +7694,7 @@
     {
      "name": "UBPD (Colombia)",
      "url": "https://ubpdbusquedadesaparecidos.co/",
-     "note": "Unidad de Búsqueda de Personas dadas por Desaparecidas — the state search unit. Datasets appear on datos.gov.co.",
+     "note": "Unidad de Búsqueda de Personas dadas por Desaparecidas: Colombia's state unit that searches for people reported disappeared. Its datasets appear on datos.gov.co.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7705,7 +7705,7 @@
     {
      "name": "Comisión Nacional de Búsqueda (Mexico)",
      "find": "Comisión Nacional de Búsqueda registro fosas clandestinas",
-     "note": "Clandestine-grave registry. Publication is intermittent and aggregate.",
+     "note": "Keeps Mexico's registry of clandestine graves. It publishes totals only, and not regularly.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7720,7 +7720,7 @@
     {
      "name": "ICRC — missing persons and the dead",
      "url": "https://www.icrc.org/en",
-     "note": "Sets the humanitarian standard for handling the dead in armed conflict, including proper burial and traceability.",
+     "note": "Sets the humanitarian standard for handling the dead in armed conflict, including proper burial and keeping track of who is buried where.",
      "kind": "standard",
      "level": "international",
      "serves": [
@@ -7731,7 +7731,7 @@
     {
      "name": "UN Committee on Enforced Disappearances",
      "url": "https://www.ohchr.org/",
-     "note": "Treaty body under the Convention against Enforced Disappearance; takes urgent actions and country reports.",
+     "note": "The UN committee under the Convention against Enforced Disappearance. It takes urgent requests and reviews country reports.",
      "kind": "treaty-body",
      "level": "international",
      "serves": [
@@ -7742,7 +7742,7 @@
     {
      "name": "Forensic Architecture",
      "url": "https://forensic-architecture.org/",
-     "note": "Spatial and open-source investigation of state violence, including grave sites.",
+     "note": "Investigates state violence, including grave sites, using maps, models and public sources.",
      "kind": "ngo",
      "level": "international",
      "serves": [
@@ -7752,7 +7752,7 @@
     },
     {
      "name": "Committee on Missing Persons in Cyprus",
-     "note": "A bicommunal body exhuming and identifying the missing from both communities. One of the few such programmes run jointly by former adversaries.",
+     "note": "A body of both communities that exhumes and identifies the missing from both. Few such programmes are run jointly by former opponents.",
      "kind": "institution",
      "level": "international",
      "serves": [
@@ -7764,7 +7764,7 @@
     {
      "name": "Missing Persons Institute (Bosnia and Herzegovina)",
      "find": "Missing Persons Institute Bosnia Herzegovina exhumation",
-     "note": "The state institute; works alongside ICMP rather than in place of it.",
+     "note": "The state institute. It works alongside ICMP, not in its place.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7777,7 +7777,7 @@
     },
     {
      "name": "Mass Graves Directorate (Iraq)",
-     "note": "State body responsible for locating and exhuming mass graves, including Yazidi sites in Sinjar.",
+     "note": "The state body responsible for finding and exhuming mass graves, including Yazidi sites in Sinjar.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7788,7 +7788,7 @@
     },
     {
      "name": "Servicio Médico Legal (Chile)",
-     "note": "Runs Chile’s forensic identification of the disappeared, after the earlier misidentification scandal forced the process to be rebuilt.",
+     "note": "Runs Chile’s forensic identification of the disappeared. The process was rebuilt after earlier misidentifications.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7799,7 +7799,7 @@
     },
     {
      "name": "Banco Nacional de Datos Genéticos (Argentina)",
-     "note": "The genetic archive that makes Argentine identifications possible decades on. The model much of the field copied.",
+     "note": "The genetic archive that allows identifications in Argentina decades later. Many other countries have copied it.",
      "kind": "institution",
      "level": "national",
      "serves": [
@@ -7810,7 +7810,7 @@
     },
     {
      "name": "INTERPOL Disaster Victim Identification",
-     "note": "The international standard for identification procedure. Cited well beyond disaster contexts because it is the clearest published protocol.",
+     "note": "The international standard procedure for identifying the dead. It is used beyond disasters because it is the clearest published protocol.",
      "kind": "standard",
      "level": "international",
      "serves": [
@@ -7822,7 +7822,7 @@
     {
      "name": "Ukraine exhumation and identification",
      "find": "Ukraine exhumation identification war dead prosecutor general forensic",
-     "note": "An active, fast-moving programme documented mostly through prosecutorial and ICRC channels rather than a standing register.",
+     "note": "A current programme, recorded mostly by prosecutors and the ICRC. There is no standing register.",
      "kind": "regulator",
      "level": "national",
      "serves": [
@@ -7841,7 +7841,7 @@
     {
      "name": "NAGPRA and 43 CFR Part 10 (US)",
      "url": "https://www.nps.gov/subjects/nagpra/the-law.htm",
-     "note": "The Act plus the 2024 revised regulations that put duty-of-care and deference to Tribes on a firmer footing.",
+     "note": "The Act and its regulations, revised in 2024 to strengthen the duty of care and deference to Tribes.",
      "kind": "statute",
      "level": "federal",
      "serves": [
@@ -7852,7 +7852,7 @@
     {
      "name": "NHPA §106 and §304 (US)",
      "url": "https://www.achp.gov/",
-     "note": "§106 creates the review; §304 is why site locations may lawfully be withheld — the legal basis for this map's blurring rule.",
+     "note": "§106 creates the review. §304 allows site locations to be withheld, which is the legal basis for this map's blurring.",
      "kind": "statute",
      "level": "federal",
      "serves": [
@@ -7862,7 +7862,7 @@
     },
     {
      "name": "Archaeological Resources Protection Act (US)",
-     "note": "§9 withholds site location from disclosure; the criminal provisions cover looting on federal and tribal land.",
+     "note": "§9 keeps site locations from disclosure. Its criminal provisions cover looting on federal and tribal land.",
      "kind": "statute",
      "level": "federal",
      "serves": [
@@ -7874,7 +7874,7 @@
     {
      "name": "Ley 20/2022 de Memoria Democrática (Spain)",
      "url": "https://www.boe.es/",
-     "note": "Art. 17 creates the state map of the disappeared AND requires 'preservación especial' of the zones it names — a state publishing grave locations while treating them as needing protection.",
+     "note": "Article 17 creates the state map of graves of the disappeared and also requires 'preservación especial' (special protection) of the places it names. The state publishes where the graves are and protects them at the same time.",
      "kind": "statute",
      "level": "national",
      "serves": [
@@ -7884,7 +7884,7 @@
     },
     {
      "name": "Burial Act 1857 s.25 (England & Wales)",
-     "note": "Removal of human remains requires a Ministry of Justice licence. Issued in volume; not published as open data.",
+     "note": "Removing human remains needs a Ministry of Justice licence. Many are issued; they are not published as open data.",
      "kind": "statute",
      "level": "national",
      "serves": [
@@ -7907,7 +7907,7 @@
     },
     {
      "name": "Aboriginal Heritage Act (Western Australia)",
-     "note": "The s.18 consent regime. Amended repeatedly since Juukan Gorge — check which version is in force.",
+     "note": "Sets up consent under s.18. It has been amended several times since Juukan Gorge, so check which version is in force.",
      "kind": "statute",
      "level": "state",
      "serves": [
@@ -7930,7 +7930,7 @@
     {
      "name": "UNDRIP Article 12",
      "url": "https://social.desa.un.org/issues/indigenous-peoples",
-     "note": "The right to repatriation of human remains, stated at international level. Persuasive rather than directly enforceable in most courts.",
+     "note": "States the right to the repatriation of human remains at international level. Most courts treat it as persuasive, not binding.",
      "kind": "declaration",
      "level": "international",
      "serves": [
@@ -7940,7 +7940,7 @@
     },
     {
      "name": "Vermillion Accord on Human Remains",
-     "note": "The 1989 professional agreement that respect for the dead and for descendant wishes outranks research interest. It is part of the World Archaeological Congress’s codes of ethics.",
+     "note": "The 1989 professional agreement that respect for the dead and for the wishes of descendants comes before research. It is part of the World Archaeological Congress’s codes of ethics.",
      "kind": "standard",
      "level": "international",
      "serves": [
@@ -7973,7 +7973,7 @@
     },
     {
      "name": "Faro Convention (heritage and society)",
-     "note": "Frames heritage as a matter of community rights rather than expert custody — useful where a community’s standing is being denied. Binding only where ratified: the linked page lists which members have.",
+     "note": "Treats heritage as a right of communities, not only a matter for experts. Useful where a community is being denied a say. Binding only where ratified: the linked page lists which members have.",
      "kind": "treaty",
      "level": "international",
      "serves": [
@@ -7984,7 +7984,7 @@
     },
     {
      "name": "UNESCO 1970 Convention (illicit transfer)",
-     "note": "The instrument behind restitution claims for trafficked material, including remains that entered the market. Works only between countries that have joined it.",
+     "note": "The treaty behind claims for the return of trafficked material, including remains that were sold. It works only between countries that have joined it.",
      "kind": "treaty",
      "level": "international",
      "serves": [
@@ -7996,7 +7996,7 @@
     {
      "name": "Rome Statute",
      "url": "https://www.icc-cpi.int/",
-     "note": "Enforced disappearance as a crime against humanity; also the destruction of cultural and religious property as a war crime.",
+     "note": "Makes enforced disappearance a crime against humanity, and the destruction of cultural and religious property a war crime.",
      "kind": "treaty",
      "level": "international",
      "serves": [
@@ -8006,7 +8006,7 @@
     },
     {
      "name": "36 CFR Part 800 (Section 106 regulations)",
-     "note": "The procedural detail Section 106 actually runs on — timelines, who must be consulted, and what counts as an adverse effect. Where compliance arguments are won or lost.",
+     "note": "The detailed rules for Section 106: time limits, who must be consulted, and what counts as an adverse effect. Most disputes over compliance turn on these.",
      "kind": "regulation",
      "level": "federal",
      "serves": [
@@ -8017,7 +8017,7 @@
     },
     {
      "name": "Hawaiʻi HRS Chapter 6E and burial rules",
-     "note": "Creates the burial councils and the inadvertent-discovery procedure. Stronger protection for previously identified burials than most US states offer.",
+     "note": "Creates the burial councils and the procedure for remains found by accident. It protects previously identified burials more strongly than most US states do.",
      "kind": "statute",
      "level": "state",
      "serves": [
@@ -8037,7 +8037,7 @@
     {
      "name": "FOIA.gov (US)",
      "url": "https://www.foia.gov/",
-     "note": "Route to agency records. Expect §304 / ARPA §9 withholding on site locations — that is lawful, and it is not a reason to stop.",
+     "note": "The way to ask US agencies for records. Expect site locations to be withheld under NHPA §304 or ARPA §9. That is lawful, and the rest of the record can still be released.",
      "kind": "tool",
      "level": "federal",
      "serves": [
@@ -8059,7 +8059,7 @@
     {
      "name": "Archaeology Data Service (UK)",
      "url": "https://archaeologydataservice.ac.uk/",
-     "note": "Holds OASIS records and grey-literature excavation reports — often the only public account of a burial dig.",
+     "note": "Holds OASIS records and unpublished excavation reports, often the only public account of a dig at a burial place.",
      "kind": "archive",
      "level": "national",
      "serves": [
@@ -8070,7 +8070,7 @@
     {
      "name": "Heritage Gateway (England)",
      "url": "https://www.heritagegateway.org.uk/gateway/",
-     "note": "Cross-search of Historic Environment Records held by local authorities.",
+     "note": "Searches the Historic Environment Records kept by local authorities, all at once.",
      "kind": "database",
      "level": "national",
      "serves": [
@@ -8124,7 +8124,7 @@
     },
     {
      "name": "Askeladden / Kulturminnesøk (Norway)",
-     "note": "Norway’s heritage register, with a public-facing search layer.",
+     "note": "Norway’s heritage register, with a search page for the public.",
      "kind": "database",
      "level": "national",
      "serves": [
@@ -8158,7 +8158,7 @@
     {
      "name": "Atlas des patrimoines / Patriarche (France)",
      "find": "Atlas des patrimoines Patriarche carte archeologique nationale",
-     "note": "France’s national archaeological map. Access to the sensitive layers is restricted — which is itself the same reasoning this map applies.",
+     "note": "France’s national archaeological map. Access to the sensitive layers is restricted, for the same reason this map blurs graves.",
      "kind": "database",
      "level": "national",
      "serves": [
@@ -8172,7 +8172,7 @@
     {
      "name": "National NAGPRA Summaries database",
      "url": "https://www.nps.gov/subjects/nagpra/databases.htm",
-     "note": "Which Tribes and Native Hawaiian organizations should have received a summary of a collection, and when. Establishes whether consultation was even attempted. The database’s own page answered “not found” on 22 December 2026, so this link goes to the Park Service page that lists it.",
+     "note": "Shows which Tribes and Native Hawaiian organizations should have been sent a summary of a collection, and when. Use it to check whether consultation was attempted. The database’s own page answered “not found” on 22 December 2026, so this link goes to the Park Service page that lists it.",
      "kind": "database",
      "level": "federal",
      "serves": [
@@ -8183,7 +8183,7 @@
     {
      "name": "National NAGPRA newspaper notices",
      "url": "https://www.nps.gov/subjects/nagpra/databases.htm",
-     "note": "Notices of intended disposition published in newspapers before January 2024, when the requirement moved to the Federal Register. The only route to that earlier window. The database’s own page answered “not found” on 22 December 2026, so this link goes to the Park Service page that lists it.",
+     "note": "Notices of intended disposition published in newspapers before January 2024, when the requirement moved to the Federal Register. These notices are found nowhere else. The database’s own page answered “not found” on 22 December 2026, so this link goes to the Park Service page that lists it.",
      "kind": "database",
      "level": "federal",
      "serves": [
@@ -8194,7 +8194,7 @@
     {
      "name": "National NAGPRA grants database",
      "url": "https://www.nps.gov/subjects/nagpra/databases.htm",
-     "note": "Every NAGPRA grant awarded since 1994, filterable by state. Shows which institutions and Tribes have been funded to do this work — and which have not. The database’s own page answered “not found” on 22 December 2026, so this link goes to the Park Service page that lists it.",
+     "note": "Every NAGPRA grant awarded since 1994, by state. It shows which institutions and Tribes have been funded to do this work. The database’s own page answered “not found” on 22 December 2026, so this link goes to the Park Service page that lists it.",
      "kind": "database",
      "level": "federal",
      "serves": [
@@ -8213,7 +8213,7 @@
     {
      "name": "EAMENA",
      "url": "https://eamena.org/",
-     "note": "Endangered Archaeology in the Middle East and North Africa. Records disturbance and looting with geometry; access is account-gated.",
+     "note": "Endangered Archaeology in the Middle East and North Africa. It maps disturbance and looting. Access needs an account.",
      "kind": "database",
      "level": "international",
      "serves": [
@@ -8224,7 +8224,7 @@
     {
      "name": "Copernicus Data Space",
      "url": "https://dataspace.copernicus.eu/",
-     "note": "Free Sentinel-1 and Sentinel-2 imagery. Sentinel-2 at 10 m will show clearance and new roads, not individual pits.",
+     "note": "Free Sentinel-1 and Sentinel-2 satellite images. At 10 m, Sentinel-2 shows cleared ground and new roads, not single pits.",
      "kind": "imagery",
      "level": "international",
      "serves": [
@@ -8235,7 +8235,7 @@
     {
      "name": "USGS EarthExplorer",
      "url": "https://earthexplorer.usgs.gov/",
-     "note": "Landsat plus declassified historic imagery — useful for proving a cemetery existed before it was built over.",
+     "note": "Landsat images and declassified older images. Useful for showing that a cemetery existed before it was built over.",
      "kind": "imagery",
      "level": "international",
      "serves": [
@@ -8259,7 +8259,7 @@
     {
      "name": "NCAP — National Collection of Aerial Photography",
      "url": "https://www.ncap.org/",
-     "note": "Historic aerial photography; often the best evidence of a burial ground's former extent.",
+     "note": "Historic aerial photographs, often the best evidence of how far a burial ground once extended.",
      "kind": "archive",
      "level": "national",
      "serves": [
@@ -8270,7 +8270,7 @@
     {
      "name": "Global Forest Watch",
      "url": "https://www.globalforestwatch.org/",
-     "note": "Near-real-time clearance alerts. Not a burial tool, but clearance is what precedes a dig, and the alerts are dated.",
+     "note": "Alerts, within days, when forest is cleared. It is not made for burials, but clearing often comes before digging, and the alerts carry dates.",
      "kind": "imagery",
      "level": "international",
      "serves": [
@@ -8291,7 +8291,7 @@
     },
     {
      "name": "Planet NICFI basemaps",
-     "note": "Free high-resolution tropical basemaps for non-commercial use. Resolution enough to see access tracks.",
+     "note": "Free high-resolution maps of the tropics for non-commercial use, detailed enough to show access tracks.",
      "kind": "imagery",
      "level": "international",
      "serves": [
@@ -8302,7 +8302,7 @@
     },
     {
      "name": "National Library of Scotland georeferenced maps",
-     "note": "Historic Ordnance Survey sheets aligned to modern coordinates. Often the single best evidence that a burial ground existed where something has since been built — and how far it extended.",
+     "note": "Historic Ordnance Survey maps laid over modern ones. Often the best evidence that a burial ground existed where something has since been built, and of how far it extended.",
      "kind": "archive",
      "level": "national",
      "serves": [
@@ -8322,7 +8322,7 @@
     {
      "name": "Association on American Indian Affairs",
      "url": "https://www.indian-affairs.org/",
-     "note": "Long-running repatriation advocacy and technical support to Tribes.",
+     "note": "Has long campaigned for repatriation and gives Tribes technical support.",
      "kind": "ngo",
      "level": "national",
      "serves": [
@@ -8344,7 +8344,7 @@
     {
      "name": "International Coalition of Sites of Conscience",
      "url": "https://www.sitesofconscience.org/",
-     "note": "Network of memory sites and the practice of turning sites of atrocity into public account.",
+     "note": "A network of places of memory. It helps turn sites of atrocity into public records of what happened.",
      "kind": "network",
      "level": "international",
      "serves": [
@@ -8366,7 +8366,7 @@
     {
      "name": "Survival International",
      "url": "https://www.survivalinternational.org/",
-     "note": "Campaigns with Indigenous and uncontacted peoples, including against extraction on their ground.",
+     "note": "Campaigns with Indigenous and uncontacted peoples, including against mining and drilling on their land.",
      "kind": "ngo",
      "level": "international",
      "serves": [
@@ -8389,7 +8389,7 @@
     {
      "name": "World Archaeological Congress",
      "url": "https://worldarchaeologicalcongress.com/",
-     "note": "Keeper of the Vermillion Accord and the Tamaki Makau-rau Accord on display of human remains.",
+     "note": "Keeps the Vermillion Accord and the Tamaki Makau-rau Accord on the display of human remains.",
      "kind": "professional",
      "level": "international",
      "serves": [
@@ -8400,7 +8400,7 @@
     {
      "name": "IWGIA",
      "url": "https://www.iwgia.org/en/",
-     "note": "Documentation and advocacy on Indigenous rights worldwide; annual country reporting is citable.",
+     "note": "Documents and campaigns on Indigenous rights worldwide. Its yearly country reports can be cited.",
      "kind": "ngo",
      "level": "international",
      "serves": [
@@ -8411,7 +8411,7 @@
     {
      "name": "Cultural Survival",
      "url": "https://www.culturalsurvival.org/",
-     "note": "Indigenous-led advocacy and community media; good route to local voices on a specific site.",
+     "note": "Indigenous-led advocacy and community media. A good way to reach local people about a particular site.",
      "kind": "ngo",
      "level": "international",
      "serves": [
@@ -8463,7 +8463,7 @@
     },
     {
      "name": "European Association of Archaeologists",
-     "note": "Pan-European professional body; its statements are the citable European counterpart to the SAA and WAC positions.",
+     "note": "The professional body for archaeologists across Europe. Its statements are the European counterpart to those of the SAA and WAC.",
      "kind": "professional",
      "level": "international",
      "serves": [
@@ -8495,7 +8495,7 @@
     {
      "name": "National NAGPRA Inventories database",
      "url": "https://www.nps.gov/subjects/nagpra/databases.htm",
-     "note": "Counts of individuals and associated funerary objects reported by each US museum and federal agency and still pending consultation or notice. The single most direct answer to \"who still has them\". The database’s own page answered “not found” on 22 December 2026, so this link goes to the Park Service page that lists it.",
+     "note": "The number of people and associated funerary objects that each US museum and federal agency has reported and not yet offered back. The most direct answer to who still holds them. The database’s own page answered “not found” on 22 December 2026, so this link goes to the Park Service page that lists it.",
      "kind": "database",
      "level": "federal",
      "serves": [
@@ -8506,7 +8506,7 @@
     {
      "name": "National NAGPRA Unclaimed Lists",
      "url": "https://www.nps.gov/subjects/nagpra/databases.htm",
-     "note": "Human remains and cultural items reported as unclaimed by federal agencies and DHHL. Filterable by agency and state. The database’s own page answered “not found” on 22 December 2026, so this link goes to the Park Service page that lists it.",
+     "note": "Human remains and cultural items that federal agencies and Hawaii's Department of Hawaiian Home Lands (DHHL) report as unclaimed. Can be filtered by agency and state. The database’s own page answered “not found” on 22 December 2026, so this link goes to the Park Service page that lists it.",
      "kind": "database",
      "level": "federal",
      "serves": [
@@ -8516,7 +8516,7 @@
     },
     {
      "name": "ProPublica Repatriation Database",
-     "note": "Searchable by institution and by tribe, built from the federal filings. Often faster to read than the government tables it derives from.",
+     "note": "Searchable by institution and by tribe, built from the federal filings. Often quicker to read than the government tables it comes from.",
      "kind": "journalism",
      "level": "federal",
      "serves": [
@@ -8528,7 +8528,7 @@
     {
      "name": "Field Museum repatriation catalogues",
      "url": "https://repatriation.fieldmuseum.org/",
-     "note": "A museum publishing its own searchable catalogue of ancestral remains not yet culturally affiliated — the disclosure standard others are measured against.",
+     "note": "The museum publishes its own searchable catalogue of ancestral remains not yet culturally affiliated. An example of open disclosure by a holder.",
      "kind": "collection",
      "level": "institution",
      "serves": [
@@ -8540,7 +8540,7 @@
     {
      "name": "Smithsonian National Museum of Natural History",
      "url": "https://naturalhistory.si.edu/",
-     "note": "Holds one of the largest collections of human remains anywhere and operates under its own statute (the NMAI Act) rather than NAGPRA.",
+     "note": "Holds one of the largest collections of human remains anywhere. It comes under its own law (the NMAI Act), not NAGPRA.",
      "kind": "collection",
      "level": "federal",
      "serves": [
@@ -8552,7 +8552,7 @@
     {
      "name": "Natural History Museum, London",
      "url": "https://www.nhm.ac.uk/",
-     "note": "Large documented human-remains collection; UK law permits deaccession of remains under 1,000 years old.",
+     "note": "Holds a large, documented collection of human remains. UK law lets museums release remains less than 1,000 years old.",
      "kind": "collection",
      "level": "institution",
      "serves": [
@@ -8564,7 +8564,7 @@
     {
      "name": "Peabody Museum, Harvard",
      "url": "https://peabody.harvard.edu/",
-     "note": "A repeated focus of US repatriation reporting; useful as a worked example of how slowly a large collection moves.",
+     "note": "Often in the news on repatriation in the US. It shows how slowly a large collection is returned.",
      "kind": "collection",
      "level": "institution",
      "serves": [
@@ -8587,7 +8587,7 @@
     },
     {
      "name": "Iziko Museums / UCT human remains (South Africa)",
-     "note": "South African institutions publicly reckoning with skeletal collections assembled under colonialism and apartheid.",
+     "note": "South African institutions that are publicly examining skeleton collections built up under colonialism and apartheid.",
      "kind": "collection",
      "level": "institution",
      "serves": [
@@ -8600,7 +8600,7 @@
     {
      "name": "Musée du quai Branly (France)",
      "url": "https://www.quaibranly.fr/en/",
-     "note": "Holds a large documented collection of human remains; the reference case for how the 2023 French restitution law is applied in practice.",
+     "note": "Holds a large, documented collection of human remains. Its cases show how the 2023 French restitution law is applied.",
      "kind": "collection",
      "level": "institution",
      "serves": [
@@ -8612,7 +8612,7 @@
     {
      "name": "Australian Museum",
      "url": "https://australian.museum/",
-     "note": "Publishes its repatriation programme and provenance work; a useful comparison point for what disclosure looks like when a museum chooses it.",
+     "note": "Publishes its repatriation programme and its research into where remains came from. An example of what a museum can disclose when it chooses to.",
      "kind": "collection",
      "level": "institution",
      "serves": [
@@ -8624,7 +8624,7 @@
     {
      "name": "University anatomical collections",
      "find": "university anatomical museum human remains provenance audit collection",
-     "note": "Medical and anatomy schools hold remains that sit outside the museum sector entirely, and outside most repatriation policy. Often the last place anyone thinks to ask.",
+     "note": "Medical and anatomy schools hold remains outside the museum sector and outside most repatriation policies. They are often overlooked.",
      "kind": "collection",
      "level": "institution",
      "serves": [
@@ -8643,7 +8643,7 @@
     {
      "name": "ACHP — Section 106 objections and foreclosure",
      "url": "https://www.achp.gov/",
-     "note": "A federal agency that starts work before finishing Section 106 has foreclosed the process. That is a specific, chargeable failure, not a general grievance.",
+     "note": "A federal agency that starts work before finishing Section 106 has 'foreclosed' the process. That is a specific failure you can cite.",
      "kind": "regulator",
      "level": "federal",
      "serves": [
@@ -8654,7 +8654,7 @@
     {
      "name": "Stop-work and interim protection orders (NSW)",
      "find": "NSW National Parks Wildlife Act stop work order interim protection order Aboriginal object",
-     "note": "Part 6A of the NPW Act lets the regulator stop work and impose interim protection and remediation directions — the fastest statutory brake in the jurisdictions this map covers well.",
+     "note": "Part 6A of the NPW Act lets the regulator stop work and order interim protection and repair. It is the fastest legal stop among the places this map covers well.",
      "kind": "remedy",
      "level": "state",
      "serves": [
@@ -8668,7 +8668,7 @@
     {
      "name": "Native American Rights Fund",
      "url": "https://narf.org/",
-     "note": "Litigates repatriation and sacred-sites cases. The obvious first call for a US tribal claim.",
+     "note": "Litigates repatriation and sacred-sites cases. A first call for a tribal claim in the US.",
      "kind": "legal",
      "level": "national",
      "serves": [
@@ -8679,7 +8679,7 @@
     {
      "name": "ELAW — Environmental Law Alliance Worldwide",
      "url": "https://elaw.org/",
-     "note": "Connects community lawyers across jurisdictions and supplies technical and scientific backup to local counsel.",
+     "note": "Links community lawyers across countries and gives local lawyers technical and scientific support.",
      "kind": "legal",
      "level": "international",
      "serves": [
@@ -8690,7 +8690,7 @@
     {
      "name": "World Bank Inspection Panel",
      "url": "https://www.inspectionpanel.org/",
-     "note": "If a Bank-financed project harms a burial ground, affected people can file directly. ESS8 covers cultural heritage, and non-compliance is findable.",
+     "note": "If a project financed by the World Bank harms a burial ground, the people affected can complain directly. The Bank's standard ESS8 covers cultural heritage, and the Panel can find that the Bank did not follow it.",
      "kind": "complaint",
      "level": "international",
      "serves": [
@@ -8701,7 +8701,7 @@
     {
      "name": "IFC/MIGA Compliance Advisor Ombudsman",
      "url": "https://www.cao-ombudsman.org/",
-     "note": "The equivalent channel for private-sector arms of the World Bank Group; handles both dispute resolution and compliance investigation.",
+     "note": "The same kind of channel for the World Bank Group's private-sector arms. It handles both dispute resolution and compliance investigations.",
      "kind": "complaint",
      "level": "international",
      "serves": [
@@ -8723,7 +8723,7 @@
     {
      "name": "UN Special Rapporteur on the Rights of Indigenous Peoples",
      "url": "https://www.ohchr.org/",
-     "note": "Accepts communications on individual cases and can send an urgent appeal to a state while a project is live.",
+     "note": "Accepts communications on individual cases and can send an urgent appeal to a state while a project is under way.",
      "kind": "complaint",
      "level": "international",
      "serves": [
@@ -8733,7 +8733,7 @@
     },
     {
      "name": "INTERPOL Stolen Works of Art database",
-     "note": "Where trafficked material — including remains that entered the market — gets flagged internationally.",
+     "note": "Where trafficked material, including remains that were sold, is flagged internationally.",
      "kind": "database",
      "level": "international",
      "serves": [
@@ -8744,7 +8744,7 @@
     },
     {
      "name": "NAGPRA Review Committee",
-     "note": "Hears disputes over cultural affiliation and repatriation and issues findings. Non-binding, but a finding is a public, citable statement that an institution is out of step.",
+     "note": "Hears disputes over cultural affiliation and repatriation and issues findings. They are not binding, but they are public and can be cited.",
      "kind": "remedy",
      "level": "federal",
      "serves": [
@@ -8755,7 +8755,7 @@
     },
     {
      "name": "NAGPRA civil penalties",
-     "note": "A museum that fails to comply can be assessed a civil penalty on an allegation from anyone. Rarely used, and the process is public.",
+     "note": "Anyone can allege that a museum has failed to comply, and the museum can then be fined. It is rarely used, and the process is public.",
      "kind": "remedy",
      "level": "federal",
      "serves": [
@@ -8766,7 +8766,7 @@
     },
     {
      "name": "National NAGPRA grants programme",
-     "note": "Money to do the work: consultation and documentation grants for Tribes, NHOs and museums, plus repatriation grants for the physical return.",
+     "note": "Funding for the work: grants for consultation and documentation for Tribes, Native Hawaiian organizations and museums, and grants for the return itself.",
      "kind": "funding",
      "level": "federal",
      "serves": [
@@ -8800,7 +8800,7 @@
      "serves": [
       "@OAS"
      ],
-     "note": "The door to the Court, and useful on its own: precautionary measures can be requested urgently where a site or a community faces irreparable harm while the case is pending.",
+     "note": "The route to the Court, and useful by itself: you can ask for urgent precautionary measures where a site or a community faces irreparable harm while the case is pending.",
      "intent": "rule"
     },
     {
@@ -8810,7 +8810,7 @@
      "serves": [
       "@ACHPR"
      ],
-     "note": "Communications procedure, plus a Working Group on Indigenous Populations/Communities. The Endorois and Ogiek decisions are the reference points for community land and cultural claims in Africa.",
+     "note": "Takes complaints (communications) and has a Working Group on Indigenous Populations/Communities. Its Endorois and Ogiek decisions are the leading rulings on community land and cultural claims in Africa.",
      "intent": "rule"
     },
     {
@@ -8820,7 +8820,7 @@
      "serves": [
       "@COE"
      ],
-     "note": "Takes individual complaints against its member states once national courts are exhausted. Has ruled on access to relatives’ remains, reburial and failures to investigate disappearances.",
+     "note": "Takes individual complaints against its member states once the national courts have been tried. Has ruled on access to relatives’ remains, reburial and failures to investigate disappearances.",
      "intent": "rule"
     },
     {
@@ -8830,7 +8830,7 @@
      "serves": [
       "GLOBAL"
      ],
-     "note": "Where a state has accepted the relevant procedure, an individual or community can complain directly. Views are not binding like a court judgment, but they name the law as the violation, which is what a reform campaign needs on paper.",
+     "note": "Where a state has accepted the procedure, a person or community can complain directly. The committee's views are not binding like a court judgment, but they say in writing that the law itself breaches the treaty, which a reform campaign can use.",
      "intent": "rule"
     },
     {
@@ -8839,7 +8839,7 @@
      "serves": [
       "GLOBAL"
      ],
-     "note": "The fastest UN route. Does not require exhausting domestic remedies and has been used repeatedly on Indigenous sacred sites and burial grounds facing imminent destruction.",
+     "note": "The fastest UN route. National remedies need not be tried first, and it has been used several times for Indigenous sacred sites and burial grounds about to be destroyed.",
      "intent": "rule",
      "url": "https://www.ohchr.org/en/treaty-bodies/cerd/early-warning-and-urgent-action-procedure"
     },
@@ -8849,7 +8849,7 @@
      "serves": [
       "@ICPPED"
      ],
-     "note": "Article 30 urgent actions on the disappeared, and Article 33 country visits. The committee has pressed states directly on search, exhumation and identification obligations.",
+     "note": "Urgent actions on the disappeared (Article 30) and country visits (Article 33). The committee has pressed states directly on their duties to search, exhume and identify.",
      "intent": "rule",
      "url": "https://www.ohchr.org/en/treaty-bodies/ced/urgent-actions"
     },
@@ -8860,7 +8860,7 @@
      "serves": [
       "GLOBAL"
      ],
-     "note": "Provides country engagement and technical advice on bringing domestic law into line with UNDRIP — useful where the aim is to rewrite a heritage act rather than win a case.",
+     "note": "Works with countries and gives technical advice on bringing national law into line with UNDRIP. Useful where the aim is to rewrite a heritage act, not to win one case.",
      "intent": "rule"
     },
     {
@@ -8869,7 +8869,7 @@
      "serves": [
       "GLOBAL"
      ],
-     "note": "An annual venue where states answer in public. Interventions are on the record and are frequently the first international notice a domestic repatriation failure receives.",
+     "note": "A yearly meeting where states answer in public. Statements are on the record, and a failure to repatriate is often first raised internationally here.",
      "intent": "rule",
      "url": "https://social.desa.un.org/issues/indigenous-peoples/unpfii"
     },
@@ -8879,7 +8879,7 @@
      "serves": [
       "@ILO169"
      ],
-     "note": "Only 24-odd states have ratified, but where they have, a workers' or employers' organisation can file a representation alleging non-observance — including of the consultation duties that heritage law usually breaches.",
+     "note": "About two dozen states have ratified it. In those states a workers' or employers' organisation can file a representation saying the Convention is not being observed, including its duties to consult.",
      "intent": "rule",
      "url": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:12100:0::NO::P12100_ILO_CODE:C169"
     },
@@ -8890,7 +8890,7 @@
      "serves": [
       "GLOBAL"
      ],
-     "note": "Practical guidance on choosing a case for its precedent, and on the risk nobody mentions: a badly chosen case that loses sets the rule against everyone who comes after.",
+     "note": "Practical guidance on choosing a case for the precedent it could set, and on the risk: a badly chosen case that loses sets a rule against everyone who comes later.",
      "intent": "rule"
     },
     {
@@ -8900,7 +8900,7 @@
      "serves": [
       "GLOBAL"
      ],
-     "note": "A searchable database of economic, social and cultural rights judgments worldwide. The place to find whether a court anywhere has already ruled on the argument you are about to make.",
+     "note": "A searchable database of judgments on economic, social and cultural rights worldwide. Use it to see whether a court has already ruled on your argument.",
      "intent": "rule"
     },
     {
@@ -8920,7 +8920,7 @@
      "serves": [
       "GLOBAL"
      ],
-     "note": "Supports communities bringing international claims where domestic law offers nothing, particularly on land tenure and consultation.",
+     "note": "Supports communities bringing international claims where national law gives them no remedy, especially on land tenure and consultation.",
      "intent": "rule"
     },
     {
@@ -8930,7 +8930,7 @@
      "serves": [
       "GLOBAL"
      ],
-     "note": "Took Endorois and Ogiek to the African system. A working model of litigation aimed at a continental precedent rather than one community's remedy.",
+     "note": "Took the Endorois and Ogiek cases to the African system. An example of litigation aimed at a precedent for the whole continent.",
      "intent": "rule"
     },
     {
@@ -8940,7 +8940,7 @@
      "serves": [
       "USA"
      ],
-     "note": "Litigates without charge and picks cases for their reach. Sacred-site and consultation cases sit alongside the environmental docket because in practice they run on the same statutes.",
+     "note": "Litigates without charge and chooses cases for their wider effect. It takes sacred-site and consultation cases as well as environmental ones, because they rest on the same laws.",
      "intent": "rule"
     },
     {
@@ -8950,7 +8950,7 @@
      "serves": [
       "USA"
      ],
-     "note": "Free full-text search of US federal and state opinions plus PACER dockets. Where you check whether a NAGPRA or Section 106 argument has already been run, and how it went.",
+     "note": "Free full-text search of US federal and state court opinions, and of PACER dockets. Use it to check whether a NAGPRA or Section 106 argument has been tried before, and what happened.",
      "intent": "rule"
     },
     {
@@ -8960,7 +8960,7 @@
      "serves": [
       "GLOBAL"
      ],
-     "note": "Tracks cases against companies worldwide, including claims over sacred sites and destruction of cultural heritage. Useful for finding the corporate defendant's litigation history before you name them.",
+     "note": "Tracks cases against companies worldwide, including claims over sacred sites and destroyed cultural heritage. Use it to look up a company's record in court before naming it.",
      "intent": "rule"
     },
     {
@@ -8970,7 +8970,7 @@
      "serves": [
       "USA"
      ],
-     "note": "Amendments to NAGPRA, NHPA and ARPA all move through here. Set an alert on a bill number rather than checking: the comment and markup windows are short.",
+     "note": "Amendments to NAGPRA, NHPA and ARPA all pass through here. Set an alert on a bill number: the periods for comment and markup are short.",
      "intent": "rule"
     },
     {
@@ -8980,7 +8980,7 @@
      "serves": [
       "GBR"
      ],
-     "note": "Where changes to the Burial Act regime and the Human Tissue Act would appear, with committee evidence sessions that accept written submissions.",
+     "note": "Changes to the Burial Act or the Human Tissue Act would appear here. Committees take written evidence.",
      "intent": "rule"
     },
     {
@@ -8990,7 +8990,7 @@
      "serves": [
       "USA"
      ],
-     "note": "State repatriation and burial-protection statutes vary enormously, and the strongest ones are copied between states. Tracking one state's bill is how you find the model text for another.",
+     "note": "State laws on repatriation and burial protection differ widely, and the strongest are copied from state to state. Following one state's bill can give you model text for another.",
      "intent": "rule"
     },
     {
@@ -8999,7 +8999,7 @@
      "serves": [
       "USA/California"
      ],
-     "note": "California's statute reaches institutions the federal act does not and sets harder deadlines. The working example that a state can legislate above the federal floor.",
+     "note": "California's law covers institutions the federal act does not and sets stricter deadlines. It shows that a state can go further than federal law.",
      "intent": "rule",
      "url": "https://nahc.ca.gov/calnagpra/"
     }
@@ -9025,7 +9025,7 @@
     {
      "name": "BABAO",
      "url": "https://babao.org.uk/",
-     "note": "British Association for Biological Anthropology and Osteoarchaeology. Its ethics and practice guidance is the working reference for how excavated human remains should be treated, recorded and stored.",
+     "note": "British Association for Biological Anthropology and Osteoarchaeology. Its ethics and practice guidance is the usual reference for how excavated human remains should be treated, recorded and stored.",
      "kind": "professional",
      "level": "national",
      "serves": [
@@ -9035,7 +9035,7 @@
     },
     {
      "name": "APABE (Advisory Panel on the Archaeology of Burials in England)",
-     "note": "Joint Church of England and Historic England panel. Its guidance is what English practice is measured against, including reburial and retention decisions.",
+     "note": "A joint panel of the Church of England and Historic England. English practice, including decisions to rebury or keep remains, is judged against its guidance.",
      "kind": "standard",
      "level": "national",
      "serves": [
@@ -9046,7 +9046,7 @@
     },
     {
      "name": "Register of Professional Archaeologists (US)",
-     "note": "A US register with an enforceable code and a grievance procedure. Whether a consultant is on it, and whether anyone has filed against them, is public.",
+     "note": "A US register with a code it can enforce and a grievance procedure. Whether a consultant is on it, and whether a complaint has been filed against them, is public.",
      "kind": "professional",
      "level": "federal",
      "serves": [
@@ -9068,7 +9068,7 @@
     },
     {
      "name": "Australian consulting archaeology standards",
-     "note": "Sets the practice floor for the consultants who write the cultural heritage assessments behind AHIPs and s.18 consents.",
+     "note": "Sets the minimum standard for the consultants who write the cultural heritage assessments behind AHIPs and s.18 consents.",
      "kind": "professional",
      "level": "national",
      "serves": [
@@ -9079,7 +9079,7 @@
     },
     {
      "name": "Ground-penetrating radar guidance for burial survey",
-     "note": "GPR finds soil disturbance, not bodies. Knowing that distinction is what stops both over-claiming and dismissal — it has been central to the residential-school reporting.",
+     "note": "Ground-penetrating radar finds disturbed soil, not bodies. Keeping that in mind prevents both claiming too much and dismissing a result. It has been central to reporting on residential schools.",
      "kind": "standard",
      "level": "international",
      "serves": [
@@ -9106,32 +9106,32 @@
   {
    "key": "who",
    "label": "Find out who is holding them",
-   "desc": "Before anything else: which institution has these ancestors, what has it admitted to, and what has it filed."
+   "desc": "Start here: which institution has these ancestors, what it has reported, and what it has filed."
   },
   {
    "key": "home",
    "label": "Get them home",
-   "desc": "The return itself — who is obliged to give ancestors back, under what process, and what a claim has to contain."
+   "desc": "The return itself: who must give ancestors back, by what process, and what a claim has to contain."
   },
   {
    "key": "stop",
    "label": "Stop a disturbance",
-   "desc": "Something is about to be dug, or is being dug now. Who authorised it, who had a right to be asked, and what can actually halt it."
+   "desc": "Something is about to be dug, or is being dug now. Who authorised it, who had a right to be asked, and what can stop it."
   },
   {
    "key": "rule",
    "label": "Change the rule itself",
-   "desc": "When the problem is not that a permit was wrongly granted but that the law allows it to be granted at all."
+   "desc": "For when a permit was granted lawfully and the problem is the law that allows it."
   },
   {
    "key": "find",
    "label": "Find and identify the dead",
-   "desc": "Recovery, forensic identification, and watching ground nobody is monitoring."
+   "desc": "Recovery, forensic identification, and watching ground that no one else is monitoring."
   },
   {
    "key": "help",
    "label": "Get help and check the work",
-   "desc": "The people already doing this, and how to tell whether whoever is holding the shovel is competent."
+   "desc": "People and groups already doing this work, and how to judge whether a dig is being done competently."
   }
  ],
  "groups": {
