@@ -2299,6 +2299,9 @@ Swahili, Amharic or Tagalog. That is thin coverage on GDELT's side, not a fault 
 the same query form returns stories in English.
 Change made: `_gdelt()` now tries five times, waiting 15, 30, 45 and 60 seconds, instead of
 three times. The wire run uses about 15 of its 80 minutes, so there is room.
+Tested with a wire run right after the change: 8 of 10 queries answered (5 to 6 before),
+9 stories kept from GDELT, run time 31 minutes (15 before). Swahili, Amharic and Persian
+answered with no stories; Urdu with one, not kept; Tagalog was refused five times.
 
 **BBC language feeds.** Still kept nothing in the last four runs (Persian, Urdu, Swahili,
 Amharic, Arabic). Left as they are, as agreed.
