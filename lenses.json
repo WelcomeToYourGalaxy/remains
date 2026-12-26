@@ -1,7 +1,7 @@
 {
  "_meta": {
   "tranche": 10,
-  "compiled": "2026-12-25",
+  "compiled": "2026-12-26",
   "note": "Curated resource lenses for the unearthings map. Every entry names a real body or instrument. URLs are NOT live-checked in this file -- check_lenses.py verifies them and writes lenses_status.json, which the map reads to grey out anything that no longer resolves. An entry with no url carries a \"find\" string instead: the search that reaches it. That is deliberate; a guessed URL that 404s is worse than an honest search string, because it looks authoritative. \"try\" holds addresses that are likely but unconfirmed: the checker tests them and records each page title, and the map does not show them.",
   "coverage_warning": "Every country has a heritage office listed, and most have a human rights body and an ICOMOS committee. That is a starting point, not a full directory: regional offices, community organisations and local lawyers are thin outside the United States, Canada, Australia and the United Kingdom.",
   "blind_spot": "Erosion, permafrost thaw and wildfire unearth human remains with no permit, no applicant and no accountable party. Every register this map harvests is a consent or compliance regime, so none of them can see that. The climate lens is a partial answer; the dot layer has no answer at all, and that gap is structural rather than a matter of adding another feed.",
@@ -11,7 +11,8 @@
   "audit_2026_12_22": "Regional and national bodies had been tagged GLOBAL and appeared in every country (the Society for American Archaeology under Germany, for one). Each now lists only the countries it serves, or a group of countries defined under \"groups\". Every country now has at least its heritage office. Membership sources: ICC Assembly of States Parties; UN Treaty Collection IV-16; GANHRI accreditation chart, June 2026; ICOMOS national committees page; World Bank member list; ILO Convention 169 ratifications.",
   "round8": "Round 8 (23 December 2026) added the police, ombudsman, human rights body, Indigenous body, legal aid or UN office for the 60 countries and territories that had only one resource. Each address was looked up and its page title read; where no site could be confirmed the entry carries a search string and, if one is likely, a 'try' address.",
   "round11": "Round 11 (24 December 2026) added a third resource for countries that had only a heritage office plus one other: mostly the police or the ministry in charge of them, and for a few an ombudsman, a law database or a UN body. Each address was looked up and its page title read; where no site could be confirmed the entry carries a search string and, if one is likely, a 'try' address.",
-  "round14": "Round 14 (26 December 2026) added a third resource for Comoros (the national human rights commission; no website, so a search string), San Marino (the parliament's law archive), The Bahamas (the government's law collection) and São Tomé and Príncipe (Legis-PALOP+TL). Page titles were read for the three with an address."
+  "round14": "Round 14 (26 December 2026) added a third resource for Comoros (the national human rights commission; no website, so a search string), San Marino (the parliament's law archive), The Bahamas (the government's law collection) and São Tomé and Príncipe (Legis-PALOP+TL). Page titles were read for the three with an address.",
+  "round17": "Round 17 (26 December 2026) gave nine entries an address after a page on the same site, or the publisher's own page naming the address, was read: the police of Grenada, Namibia, Kenya, Somalia and Barbados (the government's page), Saudi Arabia's interior ministry, Tajikistan's culture ministry (the government portal's page), the St Vincent and the Grenadines National Trust (the tourism ministry's page) and France's Atlas des patrimoines. The Seychelles entry now names the Seychelles Heritage Agency: Act 7 of 2026 repeals the National Institute's law."
  },
  "lenses": [
   {
@@ -1644,19 +1645,16 @@
      "url": "https://heritage.gov.rs/"
     },
     {
-     "name": "Seychelles National Institute for Culture, Heritage and the Arts",
-     "note": "The office responsible for archaeology and old burial places in Seychelles. Ask here who issued a permit to dig, and report remains or damage here. Its website could not be reached or confirmed on 22 December 2026.",
+     "name": "Seychelles Heritage Agency",
+     "url": "https://www.gazette.sc/sites/default/files/2026-06/Act%207%202026%20-%20Seychelles%20Culture%20Heritage%20and%20the%20Arts%20Act%202026.pdf",
+     "note": "Set up by the Seychelles Culture, Heritage and the Arts Act 2026, published on 1 June 2026. That Act repeals the law behind the National Institute for Culture, Heritage and the Arts, which this entry named before. A dig needs the Agency's written approval first. Anyone who finds a relic, monument or artefact must stop work and tell the Agency and the National Monuments Board. The link is the Act. No website for the Agency was found.",
      "kind": "regulator",
      "level": "national",
      "serves": [
       "SYC"
      ],
      "intent": "stop",
-     "find": "Seychelles Seychelles National Institute for Culture, Heritage and the Arts archaeology permit human remains",
-     "try": [
-      "https://www.snicha.gov.sc/",
-      "https://www.snicha.sc/"
-     ]
+     "find": "Seychelles Heritage Agency archaeology permit human remains"
     },
     {
      "name": "Monuments and Relics Commission",
@@ -1840,18 +1838,15 @@
     },
     {
      "name": "Ministry of Culture",
-     "note": "The office responsible for archaeology and old burial places in Tajikistan. Ask here who issued a permit to dig, and report remains or damage here. Its website could not be reached or confirmed on 22 December 2026.",
+     "url": "https://egov.tj/site/farhang-tjk?lang=en",
+     "note": "The office responsible for archaeology and old burial places in Tajikistan. Ask here who issued a permit to dig, and report remains or damage here. The link is the ministry's page on Tajikistan's government portal.",
      "kind": "regulator",
      "level": "national",
      "serves": [
       "TJK"
      ],
      "intent": "stop",
-     "find": "Tajikistan Ministry of Culture archaeology permit human remains",
-     "try": [
-      "https://vfarhang.tj/",
-      "https://www.vfarhang.tj/"
-     ]
+     "find": "Tajikistan Ministry of Culture archaeology permit human remains"
     },
     {
      "name": "Antiquities Division, Ministry of Natural Resources and Tourism",
@@ -6654,18 +6649,15 @@
     },
     {
      "name": "Barbados Police Service",
-     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "url": "https://www.gov.bb/Departments/police-department",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. The link is the government's page for the police.",
      "kind": "police",
      "level": "national",
      "serves": [
       "BRB"
      ],
      "intent": "find",
-     "find": "Barbados Police Service",
-     "try": [
-      "https://barbadospolice.gov.bb/",
-      "https://www.barbadospoliceservice.gov.bb/"
-     ]
+     "find": "Barbados Police Service"
     },
     {
      "name": "Ministry of Public Security",
@@ -6760,17 +6752,15 @@
     },
     {
      "name": "Royal Grenada Police Force",
-     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "url": "https://www.rgpf.gd/",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
      "kind": "police",
      "level": "national",
      "serves": [
       "GRD"
      ],
      "intent": "find",
-     "find": "Royal Grenada Police Force",
-     "try": [
-      "https://www.rgpf.gd/"
-     ]
+     "find": "Royal Grenada Police Force"
     },
     {
      "name": "Law Enforcement Command (FARAJA)",
@@ -6788,17 +6778,15 @@
     },
     {
      "name": "National Police Service",
-     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "url": "https://nationalpolice.go.ke/",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
      "kind": "police",
      "level": "national",
      "serves": [
       "KEN"
      ],
      "intent": "find",
-     "find": "National Police Service Kenya",
-     "try": [
-      "https://www.nationalpolice.go.ke/"
-     ]
+     "find": "National Police Service Kenya"
     },
     {
      "name": "Ministry of Public Security",
@@ -6841,17 +6829,15 @@
     },
     {
      "name": "Namibian Police Force (NamPol)",
-     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "url": "https://nampol.gov.na/",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
      "kind": "police",
      "level": "national",
      "serves": [
       "NAM"
      ],
      "intent": "find",
-     "find": "Namibian Police Force",
-     "try": [
-      "https://www.nampol.gov.na/"
-     ]
+     "find": "Namibian Police Force"
     },
     {
      "name": "Police Nationale du Niger",
@@ -6892,17 +6878,15 @@
     },
     {
      "name": "Ministry of Interior",
-     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "url": "https://www.moi.gov.sa/",
+     "note": "The ministry in charge of the police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
      "kind": "police",
      "level": "national",
      "serves": [
       "SAU"
      ],
      "intent": "find",
-     "find": "Saudi Arabia Ministry of Interior",
-     "try": [
-      "https://www.moi.gov.sa/"
-     ]
+     "find": "Saudi Arabia Ministry of Interior"
     },
     {
      "name": "Policía Nacional Civil (PNC)",
@@ -6918,17 +6902,15 @@
     },
     {
      "name": "Somali Police Force",
-     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating. Its website could not be reached or confirmed on 24 December 2026.",
+     "url": "https://police.gov.so/",
+     "note": "The national police. If you find human bones, leave them where they are and report them here first. The police decide whether a death needs investigating.",
      "kind": "police",
      "level": "national",
      "serves": [
       "SOM"
      ],
      "intent": "find",
-     "find": "Somali Police Force",
-     "try": [
-      "https://police.gov.so/"
-     ]
+     "find": "Somali Police Force"
     },
     {
      "name": "Royal Eswatini Police Service",
@@ -7063,17 +7045,15 @@
     },
     {
      "name": "St Vincent and the Grenadines National Trust",
-     "note": "A body set up by law to look after the country's historic places. Ask it about a threatened burial place. Its website could not be reached or confirmed on 24 December 2026.",
+     "url": "https://tourism.gov.vc/tourism/index.php/svg-national-trust",
+     "note": "A body set up by law to look after the country's historic places. Ask it about a threatened burial place. The link is the tourism ministry's page about the Trust.",
      "kind": "regulator",
      "level": "national",
      "serves": [
       "VCT"
      ],
      "intent": "stop",
-     "find": "St Vincent and the Grenadines National Trust",
-     "try": [
-      "https://svgnationaltrust.org/"
-     ]
+     "find": "St Vincent and the Grenadines National Trust"
     },
     {
      "name": "Cơ sở dữ liệu quốc gia về văn bản pháp luật (national database of legal documents)",
@@ -8213,17 +8193,15 @@
     },
     {
      "name": "Atlas des patrimoines / Patriarche (France)",
+     "url": "http://atlas.patrimoines.culture.fr/",
      "find": "Atlas des patrimoines Patriarche carte archeologique nationale",
-     "note": "France’s national archaeological map. Access to the sensitive layers is restricted, for the same reason this map blurs graves.",
+     "note": "France’s national archaeological map. Access to the sensitive layers is restricted, for the same reason this map blurs graves. The site showed a maintenance notice on 25 December 2026.",
      "kind": "database",
      "level": "national",
      "serves": [
       "FRA"
      ],
-     "intent": "who",
-     "try": [
-      "http://atlas.patrimoines.culture.fr/"
-     ]
+     "intent": "who"
     },
     {
      "name": "National NAGPRA Summaries database",
