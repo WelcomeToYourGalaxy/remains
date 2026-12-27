@@ -1,19 +1,19 @@
 {
 "au_sa_s23": {
-"adelaide airport ltd | adelaide airport - burbridge park": "2026-12-26",
-"adelaide city council | river torrens retaining wall": "2026-12-26",
-"barn hill wind farm pty ltd | barn hill wind farm and battery project": "2026-12-26",
-"bhp lonsdale developments pty ltd | carrapateena mine stage 2b tailings storage facility project": "2026-12-26",
-"bhp olympic dam corporation pty ltd | oak dam underground access project (okduga)": "2026-12-26",
-"dr g malone | construct private dwelling and associated infrastructure": "2026-12-26",
-"gp energy (klg) pty ltd | koolunga battery energy storage system (bess)": "2026-12-26",
-"hickinbotham developments south (number 1) pty ltd | onkaparinga river recreation park sunset wetland": "2026-12-26",
-"maxwell nominees pty ltd | residential development - 91 batson parade, hindmarsh island sa": "2026-12-26",
-"nbn co ltd | goolwa and hindmarsh island nbn upgrade": "2026-12-26",
-"nora creina golf and tourism resort pty ltd | nora creina golf and tourism resort": "2026-12-26",
-"parafield airport ltd subsidiary of adelaide airport ltd | parafield airport - airport business precinct": "2026-12-26",
-"renewal sa | playford alive east development": "2026-12-26",
-"walker pastoral pty ltd | riverlea development stormwater channels": "2026-12-26"
+"adelaide airport ltd | adelaide airport - burbridge park": "2026-12-27",
+"adelaide city council | river torrens retaining wall": "2026-12-27",
+"barn hill wind farm pty ltd | barn hill wind farm and battery project": "2026-12-27",
+"bhp lonsdale developments pty ltd | carrapateena mine stage 2b tailings storage facility project": "2026-12-27",
+"bhp olympic dam corporation pty ltd | oak dam underground access project (okduga)": "2026-12-27",
+"dr g malone | construct private dwelling and associated infrastructure": "2026-12-27",
+"gp energy (klg) pty ltd | koolunga battery energy storage system (bess)": "2026-12-27",
+"hickinbotham developments south (number 1) pty ltd | onkaparinga river recreation park sunset wetland": "2026-12-27",
+"maxwell nominees pty ltd | residential development - 91 batson parade, hindmarsh island sa": "2026-12-27",
+"nbn co ltd | goolwa and hindmarsh island nbn upgrade": "2026-12-27",
+"nora creina golf and tourism resort pty ltd | nora creina golf and tourism resort": "2026-12-27",
+"parafield airport ltd subsidiary of adelaide airport ltd | parafield airport - airport business precinct": "2026-12-27",
+"renewal sa | playford alive east development": "2026-12-27",
+"walker pastoral pty ltd | riverlea development stormwater channels": "2026-12-27"
 },
 "cl_cmn_actas": {
 "/sites/default/files/2025-06/19931228_acta.pdf": -1,
@@ -5666,6 +5666,14 @@
 "999": 0
 },
 "jp_nabunken": {
+"139152|志手町遺跡": 1,
+"139200|糞置遺跡": 1,
+"139210|岡津横穴群B群": 1,
+"139411|上ノ原横穴墓群": 1,
+"139411|山脇横穴墓": 1,
+"139433|榎田遺跡": 1,
+"139434|榎田遺跡": 1,
+"139726|松原遺跡": 1,
 "139739|居家以岩陰遺跡": 1,
 "139740|居家以岩陰遺跡": 1,
 "139741|居家以岩陰遺跡": 1,
@@ -5750,7 +5758,7 @@
 "148502|在家塚・細道遺跡": 1,
 "148725|東中山台遺跡群(80)": 1,
 "148790|平田１７号墳": 1,
-"page": 9,
+"page": 10,
 "total": 4176
 },
 "tr_koruma_kurullari": {
